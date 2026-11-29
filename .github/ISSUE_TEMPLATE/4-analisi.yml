@@ -110,7 +110,7 @@ body:
         - [ ] La Definition of Done è soddisfatta
         - [ ] L'output è linkato in un commento di questa issue
         - [ ] Completo: risponde a tutte le domande elencate
-        - [ ] Non ambiguo: ogni affermazione ha una fonte (capitolato, documentazione ufficiale, verbale)
+        - [ ] Non ambiguo: ogni affermazione ha una fonte (capitolato, documentazione ufficiale, verbale, riunione con la proponente)
         - [ ] Tracciabile: indica a quale requisito, decisione o riunione serve
         - [ ] Le domande rimaste aperte sono riportate per la prossima riunione
 

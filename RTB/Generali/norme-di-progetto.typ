@@ -84,7 +84,7 @@ I termini con pedice #sub[G] rimandano alla voce corrispondente del #g("glossari
 
 La fornitura comprende i rapporti con il proponente, Var Group S.p.A., e con le altre aziende incontrate dal gruppo.
 
-=== Comunicazione con il proponente
+=== Comunicazione con il proponente <comunicazione-proponente>
 
 #procedura(
   chi: [#g("responsabile", "Responsabile")],
@@ -110,6 +110,173 @@ La fornitura comprende i rapporti con il proponente, Var Group S.p.A., e con le 
   + L'Amministratore apre l'issue del verbale con il modulo *Verbale esterno*, assegnata al redattore.
   + Il redattore scrive il verbale seguendo la procedura dei verbali (@verbali).
 ]
+
+== Sviluppo
+
+=== Analisi dei requisiti <analisi>
+
+L'analisi dei requisiti trasforma le fonti del capitolato in requisiti verificabili. Si svolge in due fasi, ognuna chiusa dalla #g("validazione", "validazione") della proponente.
+
+==== Procedura
+
+Prima di cominciare, l'Amministratore apre un'issue del modulo *Documento* per l'analisi dei requisiti (@apertura).
+
+#procedura(
+  chi: [Analista; Responsabile, per l'invio alla proponente e la raccolta della validazione; Verificatore],
+  input: [Capitolato C6; verbali esterni; esiti delle sessioni di #g("design-thinking", "design thinking") ;#g("stand-up", "stand-up") con la proponente],
+  output: [Documento di Analisi dei Requisiti con Business Requirements, User Story, Use Case e diagrammi, validato dalla proponente],
+  strumenti: [Typst, GitHub, Gmail, draw.io, Documenti Google],
+)[
+  L'output dei passi 1 e 2 sono forniti in un documento Google condiviso con il gruppo.
+  + *Analisi delle fonti.* L'Analista studia il capitolato, i verbali esterni, gli esiti del design thinking e i chiarimenti derivati dagli stand-up con la proponente.
+    - Per ogni informazione utile ne annota la fonte.
+    - Dalle informazioni ricava le sezioni del progetto e ne compila la tabella (@uc-sezioni).
+  + *Business Requirements e User Story Mapping.* L'Analista scrive i BR (@br) e le US (@us).
+    - Il Verificatore verifica BR e US con la procedura di verifica (@verifica).
+    - Dopo l'approvazione del Verificatore, il Responsabile invia BR e US alla proponente (@comunicazione-proponente), chiedendone la validazione.
+    - Se la proponente chiede modifiche, l'Analista le applica e si ripete la verifica. Il passo 3 non comincia senza la validazione.
+  + *Use case e diagrammi.* Dopo la validazione del passo 2, l'Analista scrive in Typst i casi d'uso (@uc) e i diagrammi di sequenza e dei componenti.
+    - Aggiunge un diagramma #g("uml", "UML") solo dove serve (@uml).
+    - Il Verificatore approva il documento secondo la procedura di verifica (@verifica)
+  + *Validazione finale.* Il Responsabile invia il documento alla proponente per la validazione. Se la proponente chiede modifiche, l'Analista le applica e si ripete la verifica. Dopo la validazione, il documento si rilascia con la procedura di rilascio (@rilascio).
+]
+
+==== Business Requirements <br>
+
+I #g("business-requirements", "Business Requirements") descrivono perché il prodotto esiste e quale valore deve dare alla proponente. Non dicono come si comporta il sistema.
+
+- Si identificano come `BR.n`, con `n` intero che aumenta man mano. Un numero non si riusa, nemmeno se il BR viene eliminato.
+- Ogni BR indica da dove è stato ricavato: capitolato, verbale esterno, design thinking o stand-up, con il riferimento preciso.
+
+==== User Story Mapping <us>
+
+Lo #g("user-story-mapping", "User Story Mapping") è la prima espansione dei BR: descrive, per ogni #g("user-story", "user story"), cosa vuole fare l'utente e perché.
+
+- Si identificano come `US.n`, con `n` intero che aumenta man mano, senza riuso dei numeri.
+- Ogni US indica nella descrizione il `BR.n` o i `BR.n` che soddisfa.
+- Ogni `BR.n` deve necessariamente essere riferita da almeno un `US.n`.
+
+==== Use Case <uc>
+
+Gli #g("use-case", "Use Case") descrivono come un attore raggiunge un obiettivo con il sistema, con scenario principale ed estensioni. Rappresentano la formalizzazione finale dei requisiti. Il modello è quello di #g("cockburn", "Cockburn") in forma _fully dressed_, con queste differenze:
+- non ci sono i campi *Stakeholder e interessi* e *Livello*: i casi d'uso sono tutti a livello di sviluppo;
+- il campo *Ambito* indica il tipo di requisito che il caso d'uso soddisfa (@uc-ambiti);
+- il campo *Origine* richiama la user story di riferimento (`US.n`), e quindi anche il BR da cui discende;
+- il campo *Sezione* indica la macro sezione del progetto a cui il caso d'uso appartiene (@uc-sezioni);
+- c'è il campo *Verificabilità*: come si accerta che il caso d'uso è soddisfatto.
+
+I campi di un caso d'uso sono quelli seguenti. Per ognuno si indica cosa deve contenere e una regola pratica per compilarlo.
+
+*Nome e identificativo.*
+- Il nome è una frase breve, con un verbo all'attivo, che esprime l'obiettivo dell'attore (per esempio «Registrare un ordine»).
+- L'identificativo segue le regole dei nomi (@uc-nomi): `UCn-<ambito>-<priorità>` oppure `UCn.m-<ambito>-<priorità>`.
+- Il nome descrive cosa ottiene l'attore, non come lo ottiene: niente riferimenti all'interfaccia.
+
+*Ambito.*
+- Indica il tipo di requisito che il caso d'uso soddisfa. Ogni caso d'uso ha un solo ambito, scelto tra quelli della tabella (@uc-ambiti).
+- Se un obiettivo richiede requisiti di tipo diverso, si divide in più casi d'uso, ognuno con il suo ambito.
+
+*Sezione.*
+- Indica la macro sezione del progetto a cui il caso d'uso si riferisce (@uc-sezioni).
+- Ogni caso d'uso ha una sola sezione. Un sottocaso ha la stessa sezione del caso padre.
+
+*Origine.*
+- Richiama la user story che il caso d'uso realizza, con il riferimento `US.n`.
+- Il riferimento alla US porta implicitamente al BR da cui discende: ogni caso d'uso risale così alla sua origine.
+- Un caso d'uso senza `US.n` è un errore. Una stessa US può essere realizzata da più casi d'uso.
+
+*Attore primario ed eventuali attori secondari.*
+- L'attore primario è chi avvia il caso d'uso per raggiungere il proprio obiettivo. Ce n'è uno solo.
+- Gli attori secondari sono le persone o i sistemi esterni che il sistema coinvolge per completare il lavoro (per esempio un servizio esterno di autenticazione). Se non ce ne sono, il campo si omette.
+- Gli attori si indicano con il nome del loro ruolo rispetto al sistema, non con il nome di una persona.
+
+*Precondizioni.*
+- Descrivono cosa deve essere vero prima che il caso d'uso cominci, e che il sistema garantisce (per esempio «l'utente è autenticato»).
+- Non vanno ripetute le condizioni già coperte dal trigger.
+- Se la precondizione corrisponde al risultato di un altro caso d'uso, si cita l'identificativo di quel caso.
+
+*Garanzie minime e garanzie di successo.*
+- Le *garanzie minime* dicono cosa il sistema assicura in ogni caso, anche se l'obiettivo non viene raggiunto (per esempio «nessun dato viene perso» o «nessun pagamento viene addebitato»).
+- Le *garanzie di successo* (postcondizioni) dicono cosa è vero alla fine se l'obiettivo è stato raggiunto (per esempio «l'ordine è registrato e la conferma è inviata»).
+- Le garanzie descrivono lo stato del sistema, non i passi per arrivarci.
+
+*Trigger.*
+- È l'evento che avvia il caso d'uso: un'azione dell'attore primario o un evento esterno (per esempio «l'utente richiede l'esportazione dei dati»).
+- Il primo passo dello scenario principale segue il trigger e non lo ripete.
+
+*Scenario principale di successo.*
+- È la sequenza di passi con cui l'attore raggiunge l'obiettivo quando tutto va bene.
+- Regole di scrittura:
+  - passi numerati, uno per riga, di norma da 3 a 9;
+  - ogni passo è una frase semplice in forma attiva, nella forma soggetto-verbo-complemento, che indica chi compie l'azione;
+  - ogni passo descrive l'intenzione e fa avanzare verso l'obiettivo, senza dettagli di interfaccia;
+  - niente condizioni o cicli nel flusso: le varianti stanno nelle estensioni;
+  - un passo che richiama un altro caso d'uso ne riporta l'identificativo (per esempio «Il sistema esegue `UC2.1-<ambito>-OBB`»).
+
+*Estensioni.*
+- Descrivono tutto ciò che si discosta dallo scenario principale: errori, alternative e casi rari.
+- Ogni estensione si aggancia a un passo dello scenario principale, con il numero del passo e una lettera (`5a`, `5b`), e indica:
+  - la *condizione* che si verifica (per esempio «5a. Il pagamento è rifiutato»);
+  - i *passi di gestione*, numerati (`5a1`, `5a2`);
+  - l'*esito*: si rientra nello scenario principale a un passo indicato, oppure il caso d'uso fallisce.
+- Per trovarle, a ogni passo ci si chiede: «cosa può andare storto o essere diverso qui?».
+- Un'estensione abbastanza lunga o riusabile diventa un sottocaso (`UCn.m`).
+- Nel diagramma UML, l'estensione che è anche un sottocaso si disegna con una relazione «extend» che porta scritta la condizione (@uml). Il testo resta la fonte: condizione e passo di aggancio devono coincidere con quelli del campo.
+
+*Verificabilità.*
+- Dice come si accerta che il caso d'uso è soddisfatto: quale test, controllo o misura lo dimostra.
+- Il criterio deve essere oggettivo. Per un requisito non funzionale è misurabile (per esempio «copertura dei test almeno del 70%», come richiede il capitolato).
+- Per un requisito funzionale si indica il comportamento osservabile da controllare (per esempio «dopo l'esportazione, il file contiene tutti i record selezionati»).
+- Un caso d'uso senza criterio di verifica non è completo: il Verificatore lo segnala.
+
+===== Nomi <uc-nomi>
+
+Un caso d'uso si chiama `UCn-<ambito>-<priorità>`; un sottocaso, `UCn.m-<ambito>-<priorità>`. Per esempio, `UC4.2-FUN-OBB` è il secondo sottocaso del quarto caso d'uso: requisito funzionale, obbligatorio.
+- Il numero del caso padre e quello del sottocaso sono sequenziali: per questo non nascono doppioni.
+- La sezione non entra nel nome: sta nel suo campo.
+- *Ambito*: si usa la sigla della tabella degli ambiti (@uc-ambiti).
+- *Priorità*: ogni caso d'uso ha una sola priorità, scelta tra quelle della tabella (@uc-priorita).
+
+===== Ambiti <uc-ambiti>
+
+#tabella(
+  (auto, auto, 1fr),
+  ("Ambito", "Sigla", "Significato"),
+  [Funzionale], [`FUN`], [Cosa il sistema fa: servizi offerti e reazioni agli input],
+  [Performance], [`PRE`], [Prestazioni misurabili del sistema: tempi, carico, risorse],
+  [Qualità], [`QUA`], [Qualità del prodotto e del processo: affidabilità, usabilità, manutenibilità, copertura dei test],
+  [Vincolo di dominio], [`VIN`], [Condizioni imposte dal dominio applicativo: leggi, standard, regole di settore e vincoli del capitolato],
+)
+
+===== Priorità <uc-priorita>
+
+#tabella(
+  (auto, auto, 1fr),
+  ("Priorità", "Sigla", "Significato"),
+  [Obbligatorio], [`OBB`], [Richiesto dal capitolato o indispensabile al funzionamento del prodotto],
+  [Desiderabile], [`DES`], [Porta valore, ma il prodotto funziona anche senza],
+  [Opzionale], [`OPZ`], [Si realizza solo se le risorse del gruppo lo consentono],
+)
+
+===== Sezioni <uc-sezioni>
+
+La sezione indica la macro sezione del progetto. L'Analista ne compila l'elenco in una tabella (nome, descrizione) all'inizio del documento di Analisi dei Requisiti, ricavandolo dai BR, e la aggiorna prima di usare una sezione nuova. Il nome di una sezione già usata non cambia significato.
+
+===== Tabelle riassuntive
+
+In fondo al documento, alcune tabelle raggruppano i casi d'uso per ambito, per priorità e per sezione.
+
+===== Diagrammi UML <uml>
+
+I diagrammi UML servono per i casi d'uso che non sono riutilizzabili e che coinvolgono altri casi d'uso atomici. I casi d'uso atomici si descrivono solo con il testo.
+I diagrammi si disegnano attraverso il sito draw.io.
+
+Il diagramma dei casi d'uso segue queste regole:
+- le estensioni si rappresentano con relazioni «extend», dirette dal caso d'uso che estende verso quello esteso;
+- su ogni relazione «extend» si scrive la *condizione* in cui l'estensione avviene, nella stessa forma del campo Estensioni (per esempio «se il pagamento è rifiutato»);
+- se l'estensione si aggancia a un passo preciso, si indica anche il punto di estensione (per esempio `passo 5`);
+- una relazione «extend» senza condizione è un errore: il Verificatore la segnala;
+- un'inclusione obbligatoria si rappresenta con «include», senza condizione.
 
 = Processi di supporto <supporto>
 

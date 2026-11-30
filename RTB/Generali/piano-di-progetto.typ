@@ -131,12 +131,12 @@
     // TODO: retrospettiva da confermare alla riunione del 2026-12-01
     retrospettiva: (
       bene: (
-        [In un solo sprint il gruppo ha definito e automatizzato il proprio modo di lavorare: moduli delle issue, versionamento e rilascio automatici dei documenti, prima stesura delle Norme di Progetto (#issue(60), #issue(65), #issue(66), #issue(67)).],
+        [Nel primo sprint il gruppo ha definito e automatizzato il proprio modo di lavorare: moduli delle issue, versionamento e rilascio automatici dei documenti, prima stesura delle Norme di Progetto (#issue(60), #issue(65), #issue(66), #issue(67)).],
         [La rendicontazione delle ore produttive è attiva dal primo sprint (#issue(4, repo: "MemoryLeakersTeam.github.io")), quindi preventivo e consuntivo si possono confrontare da subito.],
         [Le domande preparate in anticipo hanno reso utile l'incontro del 2026-11-13 con Var Group.],
       ),
       migliorare: (
-        [*Stima delle ore.* Le issue aperte prima dei moduli non hanno una stima e le ore di verifica e di gestione non erano stimate, quindi il preventivo dello sprint è stato ricostruito a posteriori. Dallo sprint 2 ogni issue ha la sua stima all'inizio dello sprint.],
+        [*Stima delle ore.* Le issue aperte prima dei moduli non hanno una stima e le ore di verifica e di gestione non erano stimate, quindi il preventivo dello sprint è stato ricostruito a sprint concluso. Dallo sprint 2 ogni issue ha la sua stima all'inizio dello sprint.],
         [*Ore registrate senza issue.* 8,5 delle 11,5 ore registrate nello sprint non indicano l'issue a cui si riferiscono, quindi è servito ricostruire a mano su quali attività sono state spese. Chi registra le ore indica sempre l'issue.],
         [*#g("definition-of-done", "Definition of Done") e checklist di verifica.* Alcune issue sono state chiuse con la Definition of Done o la checklist di verifica non compilate (#issue(65), #issue(66)). Ogni issue si chiude solo con entrambe compilate e l'esito spuntato; se la verifica richiede 
         prima il merge della pull request, si compilano subito dopo il merge.],
@@ -149,14 +149,15 @@
         codice: "RO6",
         descrizione: [La risposta di Var Group alla prima mail del gruppo dopo l'aggiudicazione (verbale interno del 2026-11-03, A1) è arrivata in ritardo per un problema nell'invio programmato della loro email (diario di bordo del 2026-11-09). Con la risposta Var Group 
         ha proposto l'incontro conoscitivo del 2026-11-13, in cui si è fissata la sessione di design thinking al 2026-11-18, poi confermata dal gruppo per email.],
-        efficacia: [Il rischio non era ancora tra quelli individuati. Le domande preparate in anticipo hanno reso utile l'incontro del 2026-11-13; da questa esperienza nasce RO6, con il canale Microsoft Teams per le comunicazioni rapide.],
+        efficacia: [Il rischio non era ancora tra quelli individuati. Le domande preparate in anticipo hanno reso utile l'incontro del 2026-11-13; in seguito a questo episodio è stato aggiunto il rischio RO6, con il canale Microsoft Teams per le comunicazioni rapide.],
       ),
     ),
+    raggiunto: [in parte. Le Norme di Progetto hanno una prima stesura, le milestone fino alla RTB sono fissate e i contatti con il proponente sono avviati; l'aggiornamento dei template è rimasto allo sprint 2.],
     nota: [Alcuni componenti si sono occupati della stesura dei verbali, che non è ora produttiva. Per l'Amministratore il gruppo ha riconosciuto 5 ore produttive, tenendo conto di tutto il lavoro svolto nello sprint.
-      Il preventivo dello sprint è stato ricostruito a posteriori.],
+    Il preventivo dello sprint è stato ricostruito a posteriori.],
     a-finire: (
-      ristima: (:),
-      nota: [A fine sprint 1 il gruppo non ha ristimato le ore per ruolo: le ore svolte sono poche e il preventivo dello sprint è stato ricostruito a posteriori. Per questo la stima a finire coincide con le ore residue. Il calendario rimanente (@calendario) non cambia.],
+    ristima: (:),
+    nota: [A fine sprint 1 il gruppo non ha ristimato le ore per ruolo: le ore svolte sono poche e il preventivo dello sprint è stato calcolato alla fine dello sprint. Per questo la stima a finire coincide con le ore residue. Il calendario rimanente (@calendario) non cambia.],
     ),
   ),
   (
@@ -197,7 +198,7 @@
       (
         codice: "RP2",
         descrizione: [Un componente non ha potuto partecipare alla sessione di design thinking con Var Group del 2026-11-18 per impegni di lavoro (diario di bordo del 2026-11-23).],
-        efficacia: [Il rischio non era tra quelli attesi per lo sprint. Gli appunti della sessione sono stati condivisi con tutto il gruppo, così chi era assente ha potuto recuperarne i contenuti.],
+        efficacia: [Il rischio non era tra quelli attesi per lo sprint. Gli appunti della sessione sono stati condivisi con tutto il gruppo, così chi era assente ha potuto aggiornarsi su quanto discusso.],
       ),
     ),
   ),
@@ -400,17 +401,16 @@ Per ogni rischio si indicano:
   ),
   (
     codice: "RO1", nome: "Stima errata delle risorse",
-    descrizione: [La ripartizione delle ore tra i ruoli e nel tempo potrebbe rivelarsi errata, per l'inesperienza del gruppo nella pianificazione di progetti di queste dimensioni, causando carenza di risorse su alcune attività.],
+    descrizione: [La ripartizione delle ore tra i ruoli e nel tempo potrebbe rivelarsi errata, per l'inesperienza del gruppo nella pianificazione di progetti di queste dimensioni, rischiando di restare con poche ore per alcune attività.],
     probabilita: "Alta", impatto: "Alto",
-    mitigazione: [Il Responsabile confronta a ogni sprint le ore svolte con quelle preventivate (@sprint-sez). Gli scostamenti si discutono nella riunione successiva, per ridistribuire le attività o pianificare un riallineamento.],
+    mitigazione: [Il Responsabile confronta a ogni sprint le ore svolte con quelle preventivate (@sprint-sez). Gli scostamenti si discutono nella riunione successiva, per ridistribuire le attività o recuperare il ritardo nello sprint successivo.],
     contingenza: [Il Responsabile ridistribuisce le ore tra ruoli e sprint e aggiorna il preventivo a finire. Se il budget complessivo è a rischio, il gruppo concorda con il proponente quali requisiti desiderabili e opzionali rimandare.],
   ),
   (
     codice: "RO2", nome: "Incomprensione dei requisiti",
-    descrizione: [Un'analisi superficiale o una comunicazione insufficiente con il proponente potrebbero portare a requisiti incompleti o fraintesi, con modifiche costose nelle fasi avanzate.],
+    descrizione: [Se l'analisi non è abbastanza approfondita o il confronto con il proponente è insufficiente, i requisiti possono risultare incompleti o sbagliati e correggerli più avanti costa molto.],
     probabilita: "Media", impatto: "Alto",
-    mitigazione: [Analisi dei requisiti attenta, con domande raccolte in modo asincrono e chiarite con Var Group negli incontri periodici. Ogni requisito riporta la sua fonte e il gruppo sottopone 
-    i requisiti al proponente per la validazione.],
+    mitigazione: [Analisi dei requisiti attenta, raccogliendo le domande in anticipo su un documento condiviso per chiarirle con Var Group negli incontri periodici. Ogni requisito riporta la sua fonte e il gruppo sottopone i requisiti al proponente per la validazione.],
     contingenza: [Gli analisti correggono i requisiti con una nuova issue appena il proponente segnala l'errore. Il Responsabile valuta l'impatto sulle attività e sulle ore già pianificate.],
   ),
   (
@@ -440,8 +440,7 @@ Per ogni rischio si indicano:
   ),
   (
     codice: "RO6", nome: "Difficoltà di comunicazione con il proponente",
-    descrizione: [Le risposte del proponente potrebbero arrivare in ritardo e gli incontri, fissati in orari concordati con l'azienda, potrebbero non essere accessibili a tutto il gruppo. Domande senza risposta e componenti assenti agli incontri rallentano 
-    l'analisi e le decisioni.],
+    descrizione: [Le risposte del proponente potrebbero arrivare in ritardo e gli incontri, fissati in orari concordati con l'azienda, potrebbero cadere in momenti in cui non tutti riescono a partecipare. Domande senza risposta e componenti assenti agli incontri rallentano l'analisi e le decisioni.],
     probabilita: "Media", impatto: "Medio",
     mitigazione: [Il gruppo raccoglie le domande in anticipo in un documento condiviso e usa il canale #g("microsoft-teams", "Microsoft Teams") concordato con Var Group per le comunicazioni rapide. Chi partecipa a un incontro ne riporta l'esito agli assenti.],
     contingenza: [Se una risposta tarda, il Responsabile sollecita il proponente. Nel frattempo il gruppo prosegue sulle parti che non dipendono dalla risposta e segna come da confermare i requisiti coinvolti.],
@@ -660,6 +659,10 @@ committente nel diario di bordo del 2026-11-23. Ogni membro registra le proprie 
       Non hanno ore produttive registrate nello sprint: #senza-ore.join(", ", last: " e ").
     ]
     #if s.at("nota", default: none) != none [ #s.nota ]
+
+    #let n-svolte = attivita.filter(a => a.stato == "Svolta").len()
+    Attività svolte: #n-svolte su #attivita.len().
+    #if s.at("raggiunto", default: none) != none [ Obiettivo dello sprint raggiunto: #s.raggiunto ]
 
     === Rischi occorsi
     #let occorsi = s.at("rischi-occorsi", default: none)

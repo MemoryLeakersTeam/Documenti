@@ -91,10 +91,10 @@
 #let mezz-ora(x) = calc.round(x * 2) / 2
 
 // Collegamento a una issue: issue(62) -> "#62" (repository Documenti);
-// issue(4, repo: "MemoryLeakersTeam.github.io") -> "sito #4" (repository del sito)
+// issue(4, repo: "MemoryLeakersTeam.github.io") -> "#4" (repository del sito)
 #let issue(n, repo: "Documenti") = link(
   "https://github.com/MemoryLeakersTeam/" + repo + "/issues/" + str(n),
-  (if repo == "Documenti" { "" } else { "sito " }) + "#" + str(n),
+  "#" + str(n),
 )
 
 // ---------------------------------------------------------------------------
@@ -153,7 +153,11 @@
       ),
     ),
     nota: [Alcuni componenti si sono occupati della stesura dei verbali, che non è ora produttiva. Per l'Amministratore il gruppo ha riconosciuto 5 ore produttive, tenendo conto di tutto il lavoro svolto nello sprint.
-     Il preventivo dello sprint è stato ricostruito a posteriori.],
+      Il preventivo dello sprint è stato ricostruito a posteriori.],
+    a-finire: (
+      ristima: (:),
+      nota: [A fine sprint 1 il gruppo non ha ristimato le ore per ruolo: le ore svolte sono poche e il preventivo dello sprint è stato ricostruito a posteriori. Per questo la stima a finire coincide con le ore residue. Il calendario rimanente (@calendario) non cambia.],
+    ),
   ),
   (
     codice: "S2", numero: 2, inizio: "2026-11-17", fine: "2026-11-30", stato: "In corso",
@@ -273,7 +277,7 @@ Il documento si aggiorna alla fine di ogni sprint (@redazione).
 Il Piano si aggiorna alla fine di ogni sprint, con questa #g("procedura", "procedura"):
 + ogni componente registra le proprie #g("ore-produttive", "ore produttive") sul sito, nella pagina `/ore`, entro la fine dello sprint;
 + chi aggiorna il Piano scarica il CSV delle ore dello sprint dalla pagina `/ore` e lo salva in `dati/ore/` con il nome `ore-Sn.csv`, dove `n` è il numero dello sprint;
-+ nella voce dello sprint concluso imposta lo stato «Concluso» e inserisce rischi occorsi e #g("sprint-retrospective", "retrospettiva"), discussi nella riunione di fine sprint a partire dalle difficoltà riportate nei #g("diario-di-bordo", "diari di bordo") dello sprint;
++ nella voce dello sprint concluso imposta lo stato «Concluso» e inserisce rischi occorsi, preventivo a finire e #g("sprint-retrospective", "retrospettiva"), discussi nella riunione di fine sprint a partire dalle difficoltà riportate nei #g("diario-di-bordo", "diari di bordo") dello sprint;
 + aggiunge la voce dello sprint nuovo: date, ruoli, file delle ore, nome dello sprint sulla bacheca, rischi attesi e preventivo;
 + rivede l'analisi dei rischi (rischi nuovi, probabilità e impatto) e il calendario;
 + segue la procedura dei documenti delle #g("norme-di-progetto", "Norme di Progetto") (#g("issues", "issue"), #g("branch", "branch"), #g("pull-request", "pull request") e verifica); dopo la verifica, il #g("responsabile", "Responsabile") approva il rilascio.
@@ -298,15 +302,19 @@ I termini con pedice #sub[G] rimandano alla voce corrispondente del #g("glossari
 == Riferimenti
 
 === Riferimenti normativi
-- Regolamento del progetto didattico, Ingegneria del Software, A.A. 2026/2027 (consultato dal 2026-10-06 al 2026-11-26);
-- Norme di Progetto, Memory Leakers: `RTB/Generali/norme-di-progetto.typ`.
+- Regolamento del progetto didattico, Ingegneria del Software, A.A. 2026/2027: #link("https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/PD1.pdf") (consultato dal 2026-10-06 al 2026-11-26);
+- Norme di Progetto, Memory Leakers: #link("https://github.com/MemoryLeakersTeam/Documenti/blob/main/RTB/Generali/norme-di-progetto.typ").
 
 === Riferimenti informativi
-- Capitolato C6 «SCSDF», Var Group S.p.A. (consultato dal 2026-10-13 al 2026-11-26);
-- Gestione di progetto (T4), Ingegneria del Software, A.A. 2026/2027 (consultato dal 2026-10-19 al 2026-11-26);
-- Dichiarazione degli impegni, Memory Leakers: `Candidatura/Generali/Dichiarazione-degli-impegni.typ`;
-- #g("verbale", "Verbale") interno del 2026-11-17: `RTB/Verbali_interni/2026-11-17.typ`;
-- Diari di bordo, Memory Leakers: `RTB/Diario_di_bordo/`.
+- Capitolato C6 «SCSDF», Var Group S.p.A.: #link("https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C6-SCSDF.pdf") (consultato dal 2026-10-13 al 2026-11-26);
+- Presentazione del capitolato C6 «SCSDF», Var Group S.p.A.: #link("https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C6p.pdf") (consultata dal 2026-10-13 al 2026-11-26);
+- Gestione di progetto (T4), Ingegneria del Software, A.A. 2026/2027: #link("https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T04.pdf") (consultato dal 2026-10-19 al 2026-11-26);
+- Dichiarazione degli impegni, Memory Leakers: #link("https://memoryleakersteam.github.io/pdf/candidatura/generali/Dichiarazione-degli-impegni.pdf")\;
+- #g("verbale", "Verbale") interno del 2026-11-17: #link("https://memoryleakersteam.github.io/pdf/rtb/verbali_interni/2026-11-17.pdf")\;
+- Diari di bordo, Memory Leakers:
+  - 2026-11-09: #link("https://memoryleakersteam.github.io/pdf/rtb/diario_di_bordo/2026-11-09.pdf")\;
+  - 2026-11-16: #link("https://memoryleakersteam.github.io/pdf/rtb/diario_di_bordo/2026-11-16.pdf")\;
+  - 2026-11-23: #link("https://memoryleakersteam.github.io/pdf/rtb/diario_di_bordo/2026-11-23.pdf").
 
 = Modello di sviluppo
 
@@ -316,9 +324,12 @@ Il gruppo segue un modello #g("agile", "agile"), a sprint di due settimane. A og
 - alla fine registra le ore produttive, confronta preventivo e consuntivo, riporta i rischi occorsi e svolge la retrospettiva.
 
 Il progetto ha due revisioni di avanzamento, che sono le #g("milestone", "milestone") principali:
-- #g("rtb", "RTB") (Requirements and Technology Baseline), il 2027-01-18: #g("analisi-dei-requisiti", "Analisi dei Requisiti") validata dal proponente e #g("poc", "PoC") che dimostra 
-  la fattibilità delle tecnologie scelte;
-- #g("pb", "PB") (Product Baseline): Specifica Tecnica e #g("mvp", "MVP") validato dal proponente, con data ancora da fissare.
+- #g("rtb", "RTB") (Requirements and Technology Baseline): #g("analisi-dei-requisiti", "Analisi dei Requisiti") concordata con il proponente e #g("poc", "PoC") che dimostra la fattibilità delle tecnologie scelte. Il gruppo punta a presentarsi il 2027-01-18;
+- #g("pb", "PB") (Product Baseline): Specifica Tecnica e prodotto che il proponente valuta come #g("mvp", "MVP"), con data ancora da fissare.
+
+Ogni revisione ha due parti. Nella prima il Prof. Riccardo Cardin valuta i documenti «a semaforo»: Analisi dei Requisiti e PoC per la RTB, Specifica Tecnica per la PB. Se il semaforo è rosso servono correzioni. Con il semaforo verde il gruppo passa alla seconda parte, la presentazione al Prof. Tullio Vardanega. Per la PB, tra le due parti il gruppo presenta il prodotto al proponente, che lo valuta come MVP.
+
+L'accesso alle revisioni è «a sportello»: il gruppo si candida quando è pronto. Per questo le date delle revisioni sono obiettivi del gruppo, non date fissate (Regolamento del progetto didattico).
 
 Le milestone intermedie sono nel calendario (@calendario).
 
@@ -437,7 +448,7 @@ Per ogni rischio si indicano:
   ),
   (
     codice: "RP1", nome: "Esami e sessione",
-    descrizione: [Durante la sessione invernale, dal 2027-01-18 al 2027-02-19, e nelle settimane prima degli appelli i componenti hanno meno tempo per il progetto. La sessione inizia lo stesso giorno della RTB.],
+    descrizione: [Durante la sessione invernale, dal 2027-01-18 al 2027-02-19, e nelle settimane prima degli appelli i componenti hanno meno tempo per il progetto. La sessione inizia lo stesso giorno fissato come obiettivo per la RTB.],
     probabilita: "Alta", impatto: "Medio",
     mitigazione: [Le milestone critiche (Analisi dei Requisiti e PoC) cadono prima della sessione. Ogni componente comunica in anticipo i propri appelli e il preventivo dello sprint tiene conto della disponibilità ridotta.],
     contingenza: [Il Responsabile ridistribuisce le attività tra i componenti disponibili e sposta agli sprint successivi quelle non urgenti.],
@@ -485,7 +496,7 @@ Il gruppo lavora a sprint di due settimane, dal martedì al lunedì di due setti
   [S3], [2026-12-01], [2026-12-14], [2026-12-11: chiusura dell'Analisi dei Requisiti (obiettivo)],
   [S4], [2026-12-15], [2026-12-28], [2026-12-18: validazione dell'Analisi dei Requisiti; dal 2026-12-24 periodo natalizio],
   [S5], [2026-12-29], [2027-01-11], [fino al 2027-01-01 periodo natalizio],
-  [S6], [2027-01-12], [2027-01-25], [2027-01-12: PoC; 2027-01-18: RTB; dal 2027-01-18 sessione d'esame],
+  [S6], [2027-01-12], [2027-01-25], [2027-01-12: PoC; 2027-01-18: RTB (obiettivo); dal 2027-01-18 sessione d'esame],
   [S7], [2027-01-26], [2027-02-08], [sessione d'esame],
   [S8], [2027-02-09], [2027-02-22], [sessione d'esame fino al 2027-02-19],
   [S9], [2027-02-23], [2027-03-08], [],
@@ -497,12 +508,12 @@ Milestone dal verbale interno del 2026-11-17; periodi di rallentamento dalla Dic
 
 = Pianificazione della RTB <pianificazione-rtb>
 
-Per la RTB servono l'Analisi dei Requisiti, validata dal proponente, e il PoC (@calendario).
+Per la RTB servono l'Analisi dei Requisiti, concordata con il proponente, e il PoC (@calendario).
 // TODO: sottosezione sul PoC
 
 == Analisi dei Requisiti
 
-L'Analisi dei Requisiti stabilisce che cosa deve fare il prodotto, in accordo con il proponente: attori, casi d'uso e requisiti, ognuno con la sua fonte e il tracciamento. È la base della progettazione e della verifica del prodotto. Le regole per scriverla sono nelle Norme di Progetto.
+L'Analisi dei Requisiti stabilisce che cosa deve fare il prodotto, in accordo con il proponente: attori, casi d'uso e requisiti, ognuno con la sua fonte e il tracciamento. È la base della progettazione e della verifica del prodotto. Le regole per scriverla sono nelle Norme di Progetto (#issue(113)).
 
 Il gruppo la redige con queste attività:
 + raccolta delle informazioni dal capitolato e dagli incontri con Var Group (verbali esterni, sessione di #g("design-thinking", "design thinking") del 2026-11-18, stand-up settimanali);
@@ -549,7 +560,7 @@ Ore preventivate per componente e ruolo:
 
 = Sprint <sprint-sez>
 
-Per ogni sprint si riportano i ruoli, l'obiettivo, le attività con la loro stima, i rischi attesi, il preventivo confrontato con le ore effettive, il consuntivo per componente, i rischi occorsi e la retrospettiva. 
+Per ogni sprint si riportano i ruoli, l'obiettivo, le attività con la loro stima, i rischi attesi, il preventivo confrontato con le ore effettive, il consuntivo per componente, i rischi occorsi, il preventivo a finire e la retrospettiva. 
 Le attività di ogni sprint sono le issue della bacheca del gruppo in #g("github-projects", "GitHub Projects"), filtrate per sprint.
 
 Le ore sono quelle produttive registrate sul sito nella pagina `/ore`. Riunioni e stesura dei verbali non sono ore produttive: le riunioni sono escluse dalle Norme di Progetto, la stesura dei verbali su indicazione del 
@@ -666,6 +677,53 @@ committente nel diario di bordo del 2026-11-23. Ogni membro registra le proprie 
       )
     ]
 
+    === Preventivo a finire
+    #let fine = s.at("a-finire", default: none)
+    #if s.stato != "Concluso" or fine == none [
+      Da compilare a fine sprint.
+    ] else [
+      #let fino-qui = sprint.filter(x => x.numero <= s.numero).map(ore-di).flatten()
+      #let svolte(r) = ore-ruolo(fino-qui, r.id)
+      #let residue(i, r) = preventivo-ruolo(i) - svolte(r)
+      #let stima(i, r) = fine.ristima.at(r.id, default: residue(i, r))
+      #let finale(i, r) = svolte(r) + stima(i, r)
+      #let segno(x) = if x > 0 { "+" + num(x) } else { num(x) }
+      #let costo-finale = ruoli.enumerate().map(((i, r)) => finale(i, r) * r.tariffa).sum()
+
+      Ore rimanenti di ciascun componente per ogni ruolo: preventivo iniziale meno le ore svolte fino alla fine dello sprint. Tra parentesi le ore svolte nello sprint.
+      #tabella(
+        (2.4fr,) + ruoli.map(_ => 1fr) + (1fr,),
+        ("Componente",) + ruoli.map(r => r.sigla) + ("Totale",),
+        ..membri.map(m => (
+          m.nome,
+          ..ruoli.enumerate().map(((i, r)) => {
+            let nello-sprint = ore-persona-ruolo(righe, m.login, r.id)
+            num(m.preventivo.at(i) - ore-persona-ruolo(fino-qui, m.login, r.id)) + if nello-sprint > 0 { "\u{a0}(-" + num(nello-sprint) + ")" } else { "" }
+          }),
+          [*#num(m.preventivo.sum() - ore-persona(fino-qui, m.login))*],
+        )).flatten(),
+      )
+
+      Stima a finire per ruolo: le ore che il gruppo prevede di usare ancora fino alla fine del progetto.
+      #tabella(
+        (1.4fr, 1fr, 1fr, 1fr, 1fr, 1.2fr),
+        ("Ruolo", "Ore svolte", "Ore residue", "Stima a finire", "Scostamento", "Costo finale previsto"),
+        ..ruoli.enumerate().map(((i, r)) => (
+          r.nome, num(svolte(r)), num(residue(i, r)), num(stima(i, r)),
+          segno(finale(i, r) - preventivo-ruolo(i)), euro(finale(i, r) * r.tariffa),
+        )).flatten(),
+        [*Totale*],
+        [*#num(somma(fino-qui))*],
+        [*#num(preventivo-ore - somma(fino-qui))*],
+        [*#num(ruoli.enumerate().map(((i, r)) => stima(i, r)).sum())*],
+        [*#segno(ruoli.enumerate().map(((i, r)) => finale(i, r)).sum() - preventivo-ore)*],
+        [*#euro(costo-finale)*],
+      )
+      Lo scostamento è la differenza tra ore svolte più stima a finire e il preventivo iniziale del ruolo: è positivo se servono più ore del previsto. Il costo finale previsto è #euro(costo-finale), contro il limite di #euro(preventivo-costo).
+
+      #fine.nota
+    ]
+
     === Retrospettiva
     #let retro = s.at("retrospettiva", default: none)
     #if retro == none [
@@ -682,9 +740,7 @@ committente nel diario di bordo del 2026-11-23. Ogni membro registra le proprie 
 
 = Budget residuo
 
-// TODO: preventivo a finire, cioè una nuova stima delle ore che servono per finire il progetto e non solo il residuo. Metodo da decidere alla riunione del 2026-12-01.
-
-Ore e costi svolti dall'inizio del progetto, confrontati con il preventivo iniziale.
+Ore e costi svolti dall'inizio del progetto, confrontati con il preventivo iniziale. La nuova stima delle ore che servono per finire il progetto è nel preventivo a finire di ogni sprint concluso (@sprint-sez).
 
 == Per ruolo
 

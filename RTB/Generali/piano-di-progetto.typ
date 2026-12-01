@@ -317,7 +317,8 @@ I termini con pedice #sub[G] rimandano alla voce corrispondente del #g("glossari
 - Diari di bordo, Memory Leakers:
   - 2026-11-09: #link("https://memoryleakersteam.github.io/pdf/rtb/diario_di_bordo/2026-11-09.pdf")\;
   - 2026-11-16: #link("https://memoryleakersteam.github.io/pdf/rtb/diario_di_bordo/2026-11-16.pdf")\;
-  - 2026-11-23: #link("https://memoryleakersteam.github.io/pdf/rtb/diario_di_bordo/2026-11-23.pdf").
+  - 2026-11-23: #link("https://memoryleakersteam.github.io/pdf/rtb/diario_di_bordo/2026-11-23.pdf")\;
+  - 2026-11-30: #link("https://memoryleakersteam.github.io/pdf/rtb/diario_di_bordo/2026-11-30.pdf").
 
 = Modello di sviluppo
 

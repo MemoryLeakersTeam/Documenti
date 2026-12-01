@@ -4,7 +4,7 @@
   titolo: "Norme di Progetto",
   sottotitolo: "",
   tipo-documento: "Documento Interno",
-  autore: "Riccardo Peresson",
+  autore: "Jacopo De Donà",
   data: datetime(year: 2026, month: 11, day: 11),
   file-nome: "norme-di-progetto.pdf",
   // Versione, stato, verificatore, firma e registro: li scrive l'automazione dopo il merge
@@ -176,7 +176,7 @@ Al passaggio a una nuova tappa (per esempio da `RTB/` a `PB/`), un documento si 
   + Fa i commit seguendo le regole dei commit (@commit).
   + Spunta le voci della #g("definition-of-done", "Definition of Done") man mano che le completa.
   + Apre la pull request seguendo la procedura delle pull request (@pr).
-  + Effettua il merge della pull request in seguito all'approvazione del verificatore (@pr).
+  + Effettua il merge della pull request in seguito all'approvazione del Verificatore (@pr).
 ]
 
 === Verbali <verbali>
@@ -197,7 +197,7 @@ Ogni riunione ha un verbale, scritto da una sola persona, il redattore, con la s
     - la decisione da cui nasce;
     - il numero della sua issue.
   + Non usa «Tutti», «da definire» o `N/D`: se un'attività non ha ancora un'issue, chiede all'Amministratore di aprirla prima di chiedere la verifica.
-  + Apre la pull request. La descrizione cita le issue delle attività con `Refs #n`, perché il merge non le chiuda. Per un verbale interno chiude anche l'issue del verbale (`Closes #n`); per un verbale esterno la cita solo con `Refs #n`, perché quell'issue si chiude con il PDF firmato.
+  + Apre la pull request (@pr). La descrizione cita le issue delle attività con `Refs #n`, perché il merge non le chiuda. Per un verbale interno chiude anche l'issue del verbale (`Closes #n`); per un verbale esterno la cita solo con `Refs #n`, perché quell'issue si chiude con il PDF firmato.
   + Per un verbale esterno:
     - compila il campo `azienda`;
     - la pull request si integra in `main` con l'approvazione del Verificatore, come ogni altra (@pr), senza attendere la firma. Il verbale entra in `main` con la versione 0.1.0 e lo stato «Verificato»;
@@ -345,7 +345,7 @@ I messaggi di commit seguono i #g("conventional-commits", "Conventional Commits"
   + Chiede la review al Verificatore dello sprint, che riceve così la notifica.
   + Attende che la CI compili i documenti senza errori e che il controllo *Registro delle modifiche* passi.
   + Se il Verificatore chiede modifiche, le applica con nuovi commit e chiede di nuovo la review.
-  + All'approvazione del verificatore, effettua il merge su `main`.
+  + All'approvazione del Verificatore, effettua il merge su `main`, entro il giorno successivo all'approvazione e comunque prima della rotazione dei ruoli.
 ]
 
 Il controllo *Registro delle modifiche* è obbligatorio nel ruleset di `main`: finché non passa, la pull request non si integra. Il motivo del blocco è nel riepilogo del controllo. Il controllo blocca la pull request se:

@@ -91,10 +91,10 @@
 #let mezz-ora(x) = calc.round(x * 2) / 2
 
 // Collegamento a una issue: issue(62) -> "#62" (repository Documenti);
-// issue(4, repo: "MemoryLeakersTeam.github.io") -> "#4" (repository del sito)
+// issue(4, repo: "MemoryLeakersTeam.github.io") -> "sito #4" (repository del sito)
 #let issue(n, repo: "Documenti") = link(
   "https://github.com/MemoryLeakersTeam/" + repo + "/issues/" + str(n),
-  "#" + str(n),
+  (if repo == "Documenti" { "" } else { "sito " }) + "#" + str(n),
 )
 
 // ---------------------------------------------------------------------------
@@ -128,7 +128,6 @@
       (issue: 7, repo: "MemoryLeakersTeam.github.io", titolo: [Documenti in revisione mantenuti all'ultima versione approvata], stato: "Svolta", ruolo: "amministratore", ore: 1),    
     ),
     rischi-attesi: ("RT1", "RO1", "RO2"),
-    // TODO: retrospettiva da confermare alla riunione del 2026-12-01
     retrospettiva: (
       bene: (
         [Nel primo sprint il gruppo ha definito e automatizzato il proprio modo di lavorare: moduli delle issue, versionamento e rilascio automatici dei documenti, prima stesura delle Norme di Progetto (#issue(60), #issue(65), #issue(66), #issue(67)).],
@@ -157,7 +156,7 @@
     Il preventivo dello sprint è stato ricostruito a posteriori.],
     a-finire: (
     ristima: (:),
-    nota: [A fine sprint 1 il gruppo non ha ristimato le ore per ruolo: le ore svolte sono poche e il preventivo dello sprint è stato calcolato alla fine dello sprint. Per questo la stima a finire coincide con le ore residue. Il calendario rimanente (@calendario) non cambia.],
+    nota: [A fine sprint 1 il gruppo non ha ristimato le ore per ruolo. Nello sprint sono state svolte 11,5 ore contro le 29 preventivate, e per nessun ruolo le ore svolte superano quelle preventivate: Analista 2 su 2, Responsabile 1,5 su 4, Verificatore 3 su 8,5, Amministratore 5 su 14,5 (ore riconosciute dal gruppo per tutto il lavoro dello sprint). Nessun ruolo ha quindi bisogno di più ore del previsto, e le ore non usate restano disponibili negli sprint successivi: per questo la stima a finire coincide con le ore residue. Le ore svolte sono l'1,8% delle 651 del progetto, troppo poche per spostare ore tra i ruoli. Più avanti il gruppo valuterà se ridistribuire le ore tra i ruoli di ciascun componente, senza superare il costo totale. Il calendario rimanente (@calendario) non cambia.],
     ),
   ),
   (
@@ -278,10 +277,9 @@ Il documento si aggiorna alla fine di ogni sprint (@redazione).
 
 == Redazione del documento <redazione>
 
-// TODO: chi aggiorna il Piano a fine sprint (Amministratore, analisti o Responsabile), da definire alla riunione del 2026-12-01; poi va scritto anche nelle Norme di Progetto.
 Il Piano si aggiorna alla fine di ogni sprint, con questa #g("procedura", "procedura"):
 + ogni componente registra le proprie #g("ore-produttive", "ore produttive") sul sito, nella pagina `/ore`, entro la fine dello sprint;
-+ chi aggiorna il Piano scarica il CSV delle ore dello sprint dalla pagina `/ore` e lo salva in `dati/ore/` con il nome `ore-Sn.csv`, dove `n` è il numero dello sprint;
++ il Responsabile scarica il CSV delle ore dello sprint dalla pagina `/ore` e lo salva in `dati/ore/` con il nome `ore-Sn.csv`, dove `n` è il numero dello sprint;
 + nella voce dello sprint concluso imposta lo stato «Concluso» e inserisce rischi occorsi, preventivo a finire e #g("sprint-retrospective", "retrospettiva"), discussi nella riunione di fine sprint a partire dalle difficoltà riportate nei #g("diario-di-bordo", "diari di bordo") dello sprint;
 + aggiunge la voce dello sprint nuovo: date, ruoli, file delle ore, nome dello sprint sulla bacheca, rischi attesi e preventivo;
 + rivede l'analisi dei rischi (rischi nuovi, probabilità e impatto) e il calendario;
@@ -307,13 +305,13 @@ I termini con pedice #sub[G] rimandano alla voce corrispondente del #g("glossari
 == Riferimenti
 
 === Riferimenti normativi
-- Regolamento del progetto didattico, Ingegneria del Software, A.A. 2026/2027: #link("https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/PD1.pdf") (consultato dal 2026-10-06 al 2026-11-26);
+- Regolamento del progetto didattico, Ingegneria del Software, A.A. 2026/2027: #link("https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/PD1.pdf") (consultato dal 2026-10-06 al 2026-12-01);
 - Norme di Progetto, Memory Leakers: #link("https://github.com/MemoryLeakersTeam/Documenti/blob/main/RTB/Generali/norme-di-progetto.typ").
 
 === Riferimenti informativi
-- Capitolato C6 «SCSDF», Var Group S.p.A.: #link("https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C6-SCSDF.pdf") (consultato dal 2026-10-13 al 2026-11-26);
-- Presentazione del capitolato C6 «SCSDF», Var Group S.p.A.: #link("https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C6p.pdf") (consultata dal 2026-10-13 al 2026-11-26);
-- Gestione di progetto (T4), Ingegneria del Software, A.A. 2026/2027: #link("https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T04.pdf") (consultato dal 2026-10-19 al 2026-11-26);
+- Capitolato C6 «SCSDF», Var Group S.p.A.: #link("https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C6-SCSDF.pdf") (consultato dal 2026-10-13 al 2026-12-01);
+- Presentazione del capitolato C6 «SCSDF», Var Group S.p.A.: #link("https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C6p.pdf") (consultata dal 2026-10-13 al 2026-12-01);
+- Gestione di progetto (T4), Ingegneria del Software, A.A. 2026/2027: #link("https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T04.pdf") (consultato dal 2026-10-19 al 2026-12-01);
 - Dichiarazione degli impegni, Memory Leakers: #link("https://memoryleakersteam.github.io/pdf/candidatura/generali/Dichiarazione-degli-impegni.pdf")\;
 - #g("verbale", "Verbale") interno del 2026-11-17: #link("https://memoryleakersteam.github.io/pdf/rtb/verbali_interni/2026-11-17.pdf")\;
 - Diari di bordo, Memory Leakers:
@@ -359,7 +357,7 @@ Il gruppo è composto da sette componenti. Il Regolamento del progetto didattico
 )
 
 Le ore preventivate e rendicontate sono ore produttive: ore di lavoro su un'attività del progetto, svolte nel ruolo assegnato nello sprint e registrate sul sito (@sprint-sez). Per regolamento ogni 
-componente ne dedica tra 80 e 95, contate solo dopo l'aggiudicazione del 2026-11-03; il gruppo ne ha dichiarate 93 a testa.
+componente ne dedica tra 80 e 95, contate solo dopo l'aggiudicazione del 2026-11-03; il gruppo ne ha dichiarate 93 a testa. Lo studio individuale su strumenti e metodi non è ora produttiva (Norme di Progetto; dispensa «Gestione di progetto»).
 
 La ripartizione delle ore tra ruoli e componenti del preventivo iniziale è un obiettivo verso cui tendere, non un vincolo: il Responsabile la rivede a ogni sprint in base al consuntivo. Il costo totale accettato 
 all'aggiudicazione, #euro(preventivo-costo), è invece un limite che non si può superare: se il costo sostenuto si avvicina a quel limite, il gruppo rinegozia al ribasso i requisiti con il proponente (Regolamento del progetto didattico).
@@ -392,7 +390,7 @@ Per ogni rischio si indicano:
     descrizione: [Il capitolato propone tecnologie sconosciute alla maggior parte del gruppo, in particolare quelle legate alla cache semantica: LiteLLM, i #g("modelli-di-embedding", "modelli di embedding"), 
     i #g("vector-store", "vector store") e #g("redis", "Redis"). Il tempo per impararle potrebbe rallentare progettazione e sviluppo.],
     probabilita: "Alta", impatto: "Medio",
-    mitigazione: [Studio delle tecnologie fin dalle prime settimane, condivisione delle conoscenze nel gruppo e confronto con il proponente in caso di dubbi.],
+    mitigazione: [Studio delle tecnologie fin dalle prime settimane (che non è ora produttiva), condivisione delle conoscenze nel gruppo e confronto con il proponente in caso di dubbi.],
     contingenza: [Il Responsabile sposta allo sprint successivo le attività che dipendono dalla tecnologia e il gruppo chiede a Var Group un incontro di formazione o un esempio di riferimento.],
   ),
   (
@@ -491,6 +489,8 @@ Per ogni rischio si indicano:
 
 Il gruppo lavora a sprint di due settimane, dal martedì al lunedì di due settimane dopo, con le date della pagina `/ore` del sito. La tabella riporta per ogni sprint le milestone e i periodi di disponibilità ridotta. La consegna finale è prevista entro il 2027-03-23 (Dichiarazione degli impegni).
 
+// TODO: confini degli sprint da allineare in tutto il progetto: il Piano e il sito (/ore) usano martedì–lunedì, le Norme (Sprint e riunioni) martedì–martedì; da decidere in riunione
+
 #tabella(
   (auto, auto, auto, 1fr),
   ("Sprint", "Inizio", "Fine", "Milestone e note"),
@@ -569,9 +569,6 @@ Le attività di ogni sprint sono le issue della bacheca del gruppo in #g("github
 Le ore sono quelle produttive registrate sul sito nella pagina `/ore`. Riunioni e stesura dei verbali non sono ore produttive: le riunioni sono escluse dalle Norme di Progetto, la stesura dei verbali su indicazione del 
 committente nel diario di bordo del 2026-11-23. Ogni membro registra le proprie ore entro la fine dello sprint: per uno sprint in corso il consuntivo è parziale.
 
-// TODO: metodo del preventivo da confermare alla riunione del 2026-12-01
-// (stime delle issue, verifica al 60%, 0,3 ore per issue all'Amministratore, 2 ore per sprint al Responsabile).
-
 // Nome di un rischio a partire dal suo codice, per esempio "RT1"
 #let nome-rischio(codice) = {
   let r = rischi.find(r => r.codice == codice)
@@ -645,7 +642,7 @@ committente nel diario di bordo del 2026-11-23. Ogni membro registra le proprie 
         [*#euro(usati.map(r => prev(r) * r.tariffa).sum())*],
         [*#euro(costo(righe))*],
       )
-      Il preventivo è la somma delle stime scritte nelle issue dello sprint. Le issue senza stima non entrano nel preventivo: verbali e diari di bordo non sono ore produttive e le attività più piccole non sono state stimate.      
+      Il preventivo è la somma delle stime scritte nelle issue dello sprint. Non entrano nel preventivo le issue dei verbali e dei diari di bordo, che non sono ore produttive, le comunicazioni del Responsabile, già comprese nelle sue ore di gestione, e le attività più piccole non stimate.     
       Le issue non stimano la verifica: le ore del Verificatore sono stimate come il #num(rapporto-verifica * 100)% delle ore stimate per le attività da verificare. 
       All'Amministratore si aggiungono #num(ore-per-issue) ore per ogni issue dello sprint, per aprirla con la sua descrizione: queste ore non passano dalla verifica.
       Al Responsabile si aggiungono #num(gestione-responsabile) ore per sprint per i rapporti con il proponente, le email e il coordinamento del gruppo, anche queste senza verifica.

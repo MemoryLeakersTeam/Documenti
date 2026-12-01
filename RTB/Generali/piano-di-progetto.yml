@@ -1,11 +1,16 @@
 # Dati del documento gestiti dall'automazione del registro delle modifiche
 # (Scripts/registro.py): dopo ogni merge aggiorna versione, stato,
 # verificatore e registro. Non modificare questo file a mano.
-versione: "0.1.0"
+versione: "0.2.0"
 stato: "Verificato"
 verificatore: "Jacopo De Donà"
 firma-responsabile: ""
 registro:
+  - versione: "0.2.0"
+    data: "2026-12-01"
+    descrizione: "Revisione dopo la verifica della #104: rischi, revisioni RTB e PB, preventivo a finire, attività e preventivo degli sprint 1 e 2"
+    autore: "Jacopo Franco"
+    verificatore: "Jacopo De Donà"
   - versione: "0.1.0"
     data: "2026-11-24"
     descrizione: "Prima bozza: rischi, calendario, preventivo iniziale, consuntivo degli sprint 1 e 2 e budget residuo"

@@ -1,11 +1,16 @@
 # Dati del documento gestiti dall'automazione del registro delle modifiche
 # (Scripts/registro.py): dopo ogni merge aggiorna versione, stato,
 # verificatore e registro. Non modificare questo file a mano.
-versione: "0.1.0"
+versione: "0.2.0"
 stato: "Verificato"
-verificatore: "Jacopo Franco"
+verificatore: "Jacopo De Donà"
 firma-responsabile: ""
 registro:
+  - versione: "0.2.0"
+    data: "2026-12-01"
+    descrizione: "Aggiunto chiarimento sui merge e sulla rendicontazione delle ore"
+    autore: "Riccardo Peresson"
+    verificatore: "Jacopo De Donà"
   - versione: "0.1.0"
     data: "2026-11-17"
     descrizione: "Prima stesura: struttura per processi, regole del Way of Working 1.0.0 riscritte come procedure, nuove regole su issue, verbali, verifica e registro delle modifiche"

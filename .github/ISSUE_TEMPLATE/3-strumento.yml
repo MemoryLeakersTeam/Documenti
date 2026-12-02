@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Una issue = **una persona** e **una scadenza**. Assegnala a una sola persona dalla barra laterale e imposta la milestone.
-        Nel titolo usa il tipo dei Conventional Commits (`ci`, `chore`, `build`, `fix`...). Se il lavoro richiede più di 3 giorni, dividilo in più issue.
+        Nel titolo usa il tipo dei Conventional Commits (`ci`, `chore`, `build`, `fix`...). Se il lavoro non si chiude entro lo sprint o ha parti indipendenti, dividilo in più issue.
 
   - type: input
     id: origine

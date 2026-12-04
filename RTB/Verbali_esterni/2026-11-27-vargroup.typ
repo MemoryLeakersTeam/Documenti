@@ -47,7 +47,7 @@
   decisioni: (
     (
       [DE10],
-      [Adottare un approccio incrementale, partendo da una soluzione semplice e aumentandone la sofisticazione in modo graduale]
+      [Adottare un approccio incrementale, partendo da una soluzione semplice e aumentandone la complessità in modo graduale]
     ),
     (
       [DE11],
@@ -67,7 +67,7 @@
     ),
     (
       [DE15],
-      [Utilizzare la chat di Teams per porre domande utili alla stesura degli ADR qualora le riunioni si dilunghino]
+      [Utilizzare la chat di Teams per porre domande utili alla stesura dell'analisi dei requisiti qualora le riunioni si dilunghino]
     )
   ),
   attivita-todo: (
@@ -84,36 +84,36 @@
 )
 
 = Introduzione
-Il presente documento riporta quanto abbiamo discusso durante la riunione con la proponente *Var Group S.p.A.*, tenutasi in data *2026-11-27*.
-L'incontro ha avuto l'obiettivo di validare le proposte architetturali e il diagramma di flusso elaborati dopo la sessione del 2026-11-18, definire la gestione del contesto nelle conversazioni multi-turno, chiarire i listini dei costi e concordare il calendario della formazione.
+Il presente documento riporta quanto abbiamo discusso durante la riunione con la #g("proponente")[proponente] *Var Group S.p.A.*, tenutasi in data *2026-11-27*.
+L'incontro ha avuto l'obiettivo di validare le proposte architetturali e il diagramma di flusso elaborati dopo la sessione del 2026-11-18, definire la gestione del contesto nelle #g("conversazioni-multi-turno")[conversazioni multi-turno], chiarire i listini dei costi e concordare il calendario della formazione.
 
 = Resoconto
 
 == Calendario della formazione
 Abbiamo concordato con la proponente le date degli incontri formativi:
-- *Embedding*: giovedì *2026-12-10*, dalle ore *14:00* alle ore *16:00*;
-- *LiteLLM*: mercoledì *2026-12-02*, dalle ore *15:00* alle ore *18:00*;
-- *Dashboard React*: Var Group deve ancora confermare le tempistiche.
+- *#g("modelli-di-embedding")[Embedding]*: giovedì *2026-12-10*, dalle ore *14:00* alle ore *16:00*;
+- *#g("litellm")[LiteLLM]*: mercoledì *2026-12-02*, dalle ore *15:00* alle ore *18:00*;
+- *#g("dashboard")[Dashboard] React*: Var Group deve ancora confermare le tempistiche.
 
 == Architettura, diagramma di flusso e gestione multi-turno
-Var Group ha validato tutte le proposte architetturali presentate. Il consiglio è di *partire da una soluzione semplice*, per evitare complessità premature, aumentando poi la sofisticazione in modo graduale.
+Var Group ha validato tutte le proposte architetturali presentate. Il consiglio è di *partire da una soluzione semplice*, per evitare complessità premature, aumentando poi la complessità in modo graduale.
 
-Per la gestione del contesto nelle #g("conversazioni-multi-turno")[conversazioni multi-turno] e il rispetto del vincolo di latenza di *0.5 s* abbiamo osservato che:
-- se il calcolo dell'#g("modelli-di-embedding")[embedding] della domanda, usato per associare il contesto, è gestito in modo *asincrono*, non impatta sul vincolo di latenza;
-- l'uso di un *LLM* per l'elaborazione del contesto garantisce risultati qualitativamente migliori, ma rischia di superare la soglia dei 0.5 s; occorre comunque ottimizzare i tempi per restare sotto tale limite;
-- è consigliato testare anche un *approccio misto* e confrontare le due modalità tramite *benchmark qualitativi*, tenendo presente che mantenere lo stato facilita gli *hit* in cache.
+Per la gestione del contesto nelle conversazioni multi-turno e il rispetto del vincolo di latenza di *0.5 s* abbiamo osservato che:
+- se il calcolo dell'embedding della domanda, usato per associare il contesto, è gestito in modo *#g("asincrona")[asincrono]*, non impatta sul vincolo di latenza;
+- l'uso di un *#g("llm")[LLM]* per l'elaborazione del contesto garantisce risultati qualitativamente migliori, ma rischia di superare la soglia dei 0.5 s; occorre comunque ottimizzare i tempi per restare sotto tale limite;
+- è consigliato testare anche un *approccio misto* e confrontare le due modalità tramite *benchmark qualitativi*, tenendo presente che mantenere lo stato facilita gli *hit* nella *#g("cache-semantica")[cache semantica]*.
 
 Var Group ha inoltre apprezzato l'idea di introdurre un #g("classificatore")[classificatore] dedicato a verificare preventivamente se la singola domanda contiene già un contesto autosufficiente o se necessita di recupero dallo storico.
 
 == Costi, modelli e dati per le previsioni
 Abbiamo chiarito i listini di riferimento per le stime dei costi:
 - *Layer 1 (Anthropic)*: listino Claude Enterprise, con fatturazione a consumo di token per singolo modello;
-- *Layer 2 (AWS Bedrock)*: listino pubblico con costo a token sulla region *EU (Francoforte)*. I costi variano anche in base alla region selezionata.
+- *Layer 2 (#g("aws-bedrock")[AWS Bedrock])*: listino pubblico con costo a token sulla region *EU (Francoforte)*. I costi variano anche in base alla region selezionata.
 
 Per le previsioni di consumo (FinOps), Var Group fornirà dataset storici suddivisi per team con granularità mensile. I dati non saranno particolarmente estesi; seguiranno aggiornamenti su modalità e tempistiche di consegna.
 
 == Comunicazione
-È stato approvato l'invio di domande direttamente nella chat di #g("microsoft-teams")[Microsoft Teams] per la stesura degli *ADR* (_Architectural Decision Records_), qualora le riunioni dovessero dilungarsi oltre il previsto.
+È stato approvato l'invio di domande direttamente nella chat di #g("microsoft-teams")[Microsoft Teams] per la stesura dell'*#g("analisi-dei-requisiti")[analisi dei requisiti]*, qualora le riunioni dovessero dilungarsi oltre il previsto.
 
 = Decisioni e attività
 Di seguito riportiamo le decisioni prese durante l'incontro e le relative attività individuate per darne seguito.

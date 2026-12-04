@@ -453,7 +453,7 @@ Si apre un'issue per ogni attività che:
 - richiede #g("ore-produttive", "ore produttive"), da rendicontare (@ore);
 - modifica il contenuto di un repository.
 
-Lo studio individuale su strumenti e metodi non ha un'issue: non conta tra le ore produttive.
+Lo studio individuale su strumenti e metodi non ha un'issue (@non-produttive).
 
 #tabella(
   (auto, 1fr),
@@ -492,12 +492,19 @@ Le ore produttive si consuntivano sul sito del gruppo, nella pagina `/ore` (deci
   output: [Ore registrate in `data/ore.json` del repository del sito],
   strumenti: [Pannello di amministrazione del sito (`/admin`), scheda _Ore_],
 )[
-  + Registra solo le ore produttive svolte dal 2026-11-03, data dell'aggiudicazione. Le riunioni e la stesura dei verbali non sono ore produttive.
+  + Registra solo le ore produttive svolte dal 2026-11-03, data dell'aggiudicazione. Non registra le attività non produttive (@non-produttive).
   + Registra le proprie ore entro la fine dello sprint, a passi di 0,5 ore, con il ruolo ricoperto in quel momento e, se c'è, l'issue su cui ha lavorato (`Repository#numero`).
   + Ogni registrazione o eliminazione è un commit sul repository del sito e si pubblica subito.
 ]
 
 Il pannello non impedisce di registrare le ore di un altro membro: ognuno registra solo le proprie, e la cronologia dei commit mostra chi ha scritto cosa. Se il preventivo per persona e per ruolo cambia, si aggiorna `preventivo` in `data/ore.json`.
+
+=== Attività non produttive <non-produttive>
+
+Sono ore produttive tutte le ore di lavoro svolte per il progetto, tranne quelle delle attività seguenti, che non si registrano:
+- le riunioni, comprese quelle con l'azienda (stand-up e incontri di formazione);
+- la stesura dei verbali;
+- lo studio individuale su strumenti e metodi.
 
 == Gestione delle infrastrutture
 

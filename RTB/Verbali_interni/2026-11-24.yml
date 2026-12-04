@@ -1,11 +1,16 @@
 # Dati del documento gestiti dall'automazione del registro delle modifiche
 # (Scripts/registro.py): dopo ogni merge aggiorna versione, stato,
 # verificatore e registro. Non modificare questo file a mano.
-versione: "0.1.0"
-stato: "Verificato"
+versione: "1.0.0"
+stato: "Approvato"
 verificatore: "Jacopo De Donà"
-firma-responsabile: ""
+firma-responsabile: "Matteo Arcandi"
 registro:
+  - versione: "1.0.0"
+    data: "2026-12-04"
+    descrizione: "Approvazione per il rilascio"
+    autore: "Matteo Arcandi"
+    verificatore: ""
   - versione: "0.1.0"
     data: "2026-12-01"
     descrizione: "Stesura del verbale della riunione interna del 2026-11-24"

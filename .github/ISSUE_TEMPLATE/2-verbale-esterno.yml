@@ -35,29 +35,6 @@ body:
     validations:
       required: true
 
-  - type: dropdown
-    id: ruolo
-    attributes:
-      label: Ruolo
-      description: Il ruolo con cui il redattore svolge l'attività (serve per il consuntivo delle ore).
-      options:
-        - Responsabile
-        - Amministratore
-        - Analista
-        - Progettista
-        - Programmatore
-        - Verificatore
-    validations:
-      required: true
-
-  - type: input
-    id: stima
-    attributes:
-      label: Stima delle ore
-      placeholder: "es. 2"
-    validations:
-      required: true
-
   - type: input
     id: verificatore
     attributes:

@@ -343,6 +343,7 @@ Al passaggio a una nuova tappa (per esempio da `RTB/` a `PB/`), un documento si 
   + Fa i commit seguendo le regole dei commit (@commit).
   + Spunta le voci della #g("definition-of-done", "Definition of Done") man mano che le completa.
   + Apre la pull request seguendo la procedura delle pull request (@pr).
+  + Effettua il merge della pull request in seguito all'approvazione del Verificatore (@pr).
 ]
 
 === Verbali <verbali>
@@ -363,7 +364,7 @@ Ogni riunione ha un verbale, scritto da una sola persona, il redattore, con la s
     - la decisione da cui nasce;
     - il numero della sua issue.
   + Non usa «Tutti», «da definire» o `N/D`: se un'attività non ha ancora un'issue, chiede all'Amministratore di aprirla prima di chiedere la verifica.
-  + Apre la pull request. La descrizione cita le issue delle attività con `Refs #n`, perché il merge non le chiuda. Per un verbale interno chiude anche l'issue del verbale (`Closes #n`); per un verbale esterno la cita solo con `Refs #n`, perché quell'issue si chiude con il PDF firmato.
+  + Apre la pull request (@pr). La descrizione cita le issue delle attività con `Refs #n`, perché il merge non le chiuda. Per un verbale interno chiude anche l'issue del verbale (`Closes #n`); per un verbale esterno la cita solo con `Refs #n`, perché quell'issue si chiude con il PDF firmato.
   + Per un verbale esterno:
     - compila il campo `azienda`;
     - la pull request si integra in `main` con l'approvazione del Verificatore, come ogni altra (@pr), senza attendere la firma. Il verbale entra in `main` con la versione 0.1.0 e lo stato «Verificato»;
@@ -511,6 +512,7 @@ I messaggi di commit seguono i #g("conventional-commits", "Conventional Commits"
   + Chiede la review al Verificatore dello sprint, che riceve così la notifica.
   + Attende che la CI compili i documenti senza errori e che il controllo *Registro delle modifiche* passi.
   + Se il Verificatore chiede modifiche, le applica con nuovi commit e chiede di nuovo la review.
+  + All'approvazione del Verificatore, effettua il merge su `main`, entro il giorno successivo all'approvazione e comunque prima della rotazione dei ruoli.
 ]
 
 Il controllo *Registro delle modifiche* è obbligatorio nel ruleset di `main`: finché non passa, la pull request non si integra. Il motivo del blocco è nel riepilogo del controllo. Il controllo blocca la pull request se:
@@ -618,7 +620,7 @@ Si apre un'issue per ogni attività che:
 - richiede #g("ore-produttive", "ore produttive"), da rendicontare (@ore);
 - modifica il contenuto di un repository.
 
-Lo studio individuale su strumenti e metodi non ha un'issue: non conta tra le ore produttive.
+Lo studio individuale su strumenti e metodi non ha un'issue (@non-produttive).
 
 #tabella(
   (auto, 1fr),
@@ -657,12 +659,19 @@ Le ore produttive si consuntivano sul sito del gruppo, nella pagina `/ore` (deci
   output: [Ore registrate in `data/ore.json` del repository del sito],
   strumenti: [Pannello di amministrazione del sito (`/admin`), scheda _Ore_],
 )[
-  + Registra solo le ore produttive svolte dal 2026-11-03, data dell'aggiudicazione. Le riunioni non sono ore produttive.
+  + Registra solo le ore produttive svolte dal 2026-11-03, data dell'aggiudicazione. Non registra le attività non produttive (@non-produttive).
   + Registra le proprie ore entro la fine dello sprint, a passi di 0,5 ore, con il ruolo ricoperto in quel momento e, se c'è, l'issue su cui ha lavorato (`Repository#numero`).
   + Ogni registrazione o eliminazione è un commit sul repository del sito e si pubblica subito.
 ]
 
 Il pannello non impedisce di registrare le ore di un altro membro: ognuno registra solo le proprie, e la cronologia dei commit mostra chi ha scritto cosa. Se il preventivo per persona e per ruolo cambia, si aggiorna `preventivo` in `data/ore.json`.
+
+=== Attività non produttive <non-produttive>
+
+Sono ore produttive tutte le ore di lavoro svolte per il progetto, tranne quelle delle attività seguenti, che non si registrano:
+- le riunioni, comprese quelle con l'azienda (stand-up e incontri di formazione);
+- la stesura dei verbali;
+- lo studio individuale su strumenti e metodi.
 
 == Gestione delle infrastrutture
 

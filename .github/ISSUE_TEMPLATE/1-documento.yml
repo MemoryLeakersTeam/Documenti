@@ -7,8 +7,7 @@ body:
     attributes:
       value: |
         Una issue = **una persona** e **una scadenza**. Assegnala a una sola persona dalla barra laterale e imposta la milestone.
-        Se il lavoro richiede più di 3 giorni (la vita massima di un branch), dividilo in più issue.
-
+        Se il lavoro non si chiude entro lo sprint o ha parti indipendenti, dividilo in più issue.
   - type: input
     id: origine
     attributes:

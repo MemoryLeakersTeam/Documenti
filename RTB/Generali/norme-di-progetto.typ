@@ -230,11 +230,19 @@ Ogni requisito ha questi campi:
   [Opzionale], [Si realizza solo se le risorse del gruppo lo consentono],
 )
 
+Regole di scrittura dei requisiti:
+- ogni requisito esprime una sola capacità;
+- la descrizione comincia con «Il sistema deve…» oppure con l'attore, per esempio «L'Amministratore deve poter…»;
+- niente verbi vaghi come «supportare» o «gestire»: si dice che cosa il sistema fa;
+- niente scelte tecniche (per esempio «salvare su Redis»), a meno che la proponente non le imponga: in quel caso il requisito è un vincolo.
+
 In fondo al documento ci sono le tabelle di tracciamento:
 - requisito → fonti;
 - requisito → casi d'uso;
 - BR → casi d'uso;
 - requisiti raggruppati per tipo e per priorità.
+
+Ogni caso d'uso dà origine ad almeno un requisito. Ogni punto del capitolato è coperto da almeno un requisito, oppure è escluso con una motivazione scritta nel documento.
 
 Il tracciamento dei requisiti verso i test si aggiunge con il Piano di Qualifica.
 
@@ -247,6 +255,7 @@ Ogni BR e ogni requisito indica da dove è stato ricavato, in una di queste form
   ("Fonte", "Come si scrive"),
   [Capitolato], [«Capitolato C6», con la slide se serve],
   [Decisione di un verbale], [Codice della decisione e verbale, per esempio «DE2 del verbale esterno del 2026-11-13» o «D3 del verbale interno del 2026-11-17»],
+  [Verbale senza codici delle decisioni], [Verbale e sezione, per esempio «verbale esterno del 2026-10-26, sezione Cache semantica e privacy»],
   [Riunione con la proponente non riportata nel verbale], [«Riunione con la proponente del AAAA-MM-GG» (sondaggio del 2026-11-25)],
   [Dominio], [«Dominio», con una nota breve su cosa si intende],
 )
@@ -264,6 +273,8 @@ Gli identificativi dei casi d'uso e dei requisiti si prenotano in una tabella de
 
 Un caso d'uso che ha relazioni con altri casi d'uso (inclusione, estensione o generalizzazione) si rappresenta anche con un diagramma, che mostra queste relazioni e gli attori coinvolti. Un caso d'uso senza relazioni con altri casi d'uso si descrive solo con il testo.
 I diagrammi si disegnano attraverso il sito draw.io.
+
+Un comportamento interno del sistema che nessun attore avvia né vede, e che quindi non è un caso d'uso, si può descrivere con un diagramma di attività, collegato ai requisiti che ne derivano.
 
 Il diagramma dei casi d'uso segue queste regole:
 - le estensioni si rappresentano con relazioni «extend», dirette dal caso d'uso che estende verso quello esteso;

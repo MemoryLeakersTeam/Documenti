@@ -77,7 +77,7 @@
     ),
     (
       [D44],
-      [Confronto con la proponente sui dubbi emersi per l'Analisi dei Requisiti e rinvio della creazione e assegnazione delle issue su use case e diagrammi UML al verbale esterno di venerdì.],
+      [Confronto con la proponente sui dubbi emersi per l'Analisi dei Requisiti e rinvio della creazione e assegnazione delle issue su use case e diagrammi UML al verbale esterno del 2026-12-04.],
     ),
     (
       [D45],
@@ -174,13 +174,13 @@ Con questo incontro abbiamo chiuso lo #g("sprint", "sprint") 2 tramite la consue
 == Retrospettiva dello sprint 2
 Durante il secondo sprint abbiamo redatto la prima stesura del #g("piano-di-progetto", "Piano di Progetto") con le sezioni di analisi dei rischi e i preventivi degli sprint; abbiamo inoltre aggiornato le #g("norme-di-progetto", "Norme di Progetto") con la regola sul merge delle #g("pull-request", "pull request"), l'esclusione dalla rendicontazione delle #g("ore-produttive", "ore produttive") del tempo dedicato alla stesura dei verbali e le norme per l'#g("analisi-dei-requisiti", "analisi dei requisiti").
 
-Abbiamo inoltre proseguito, lavorando a coppie, la bozza dell'Analisi dei Requisiti definendo attori e #g("user-story-mapping", "user story"): Matteo Arcandi e Jacopo Franco hanno curato i requisiti obbligatori, opzionali e desiderabili relativi alla #g("dashboard", "dashboard"), mentre Chiara Protopapa e Paolo Prevedello Ramirez hanno sviluppato i requisiti obbligatori opzionali e desiderabili per il caching semantico.
+Abbiamo inoltre proseguito, lavorando a coppie, la bozza dell'Analisi dei Requisiti definendo attori e #g("user-story-mapping", "user story"): Matteo Arcandi e Jacopo Franco hanno curato i requisiti obbligatori, opzionali e desiderabili relativi alla #g("dashboard", "dashboard"), mentre Chiara Protopapa e Paolo Prevedello Ramirez hanno sviluppato i requisiti obbligatori, opzionali e desiderabili per il caching semantico.
 
 == Rendicontazione delle ore produttive
-Abbiamo effettuato il consuntivo delle ore produttive effettivamente erogate da ciascun membro nel corso dello sprint 2, confrontandole con i preventivi. Il nuovo #g("responsabile", "Responsabile") integrerà i dati raccolti all'interno del Piano di Progetto durante la chiusura dello sprint 2 e l'apertura dello sprint 3.
+Abbiamo effettuato il #g("consuntivo", "consuntivo") delle ore produttive effettivamente erogate da ciascun membro nel corso dello sprint 2, confrontandole con i #g("preventivo", "preventivi"). Il nuovo #g("responsabile", "responsabile") integrerà i dati raccolti all'interno del Piano di Progetto durante la chiusura dello sprint 2 e l'apertura dello sprint 3.
 
 == Proseguimento stesura documenti
-Discutendo su come proseguire l'Analisi dei Requisiti, sono emersi alcuni dubbi che affronteremo durante la riunione con la #g("proponente", "proponente"): abbiamo quindi rimandato al #g("verbale", "verbale") esterno di venerdì la creazione e l'assegnazione delle #g("issues", "issue") relative a #g("use-case", "use case") e #g("uml", "diagrammi UML").
+Discutendo su come proseguire l'Analisi dei Requisiti, sono emersi alcuni dubbi che affronteremo durante la riunione con la #g("proponente", "proponente"): abbiamo quindi rimandato al #g("verbale", "verbale") esterno d 2026-12-04 la creazione e l'assegnazione delle #g("issues", "issue") relative a #g("use-case", "use case") e #g("uml", "diagrammi UML").
 
 Abbiamo inoltre stabilito di proseguire con la stesura e l'aggiornamento del Piano di Progetto, delle Norme di Progetto e della prima bozza del #g("piano-di-qualifica", "Piano di Qualifica").
 
@@ -190,7 +190,7 @@ Durante la settimana abbiamo aperto due proposte di miglioramento sui processi d
 - *Issue \#125*: riguarda l'aggiunta di una sezione specifica nelle Norme di Progetto per formalizzare i criteri di calcolo, gestione e rendicontazione delle ore produttive.
 
 == Ruoli dello sprint 3
-Abbiamo ridefinito i ruoli dei componenti del team per lo sprint 3 ritenendo opportuno mantenere quattro #g("analista", "analisti"), un #g("verificatore", "verificatore"), un #g("amministratore", "amministratore") e un responsabile i dettagli delle assegnazioni sono riportati nella #context {
+Abbiamo ridefinito i ruoli dei componenti del team per lo sprint 3 ritenendo opportuno mantenere quattro #g("analista", "analisti"), un #g("verificatore", "verificatore"), un #g("amministratore", "amministratore") e un responsabile. I dettagli delle assegnazioni sono riportati nella #context {
   let target = query(heading.where(body: [Tabella Ruoli per la Prossima Settimana])).first()
   link(target.location())[Tabella Ruoli per la Prossima Settimana]
 }.
@@ -201,7 +201,7 @@ Abbiamo discusso le modalità di inserimento dei collegamenti ipertestuali al #g
 == Chiusura della milestone e gestione delle issue aperte
 Analizzando lo stato di avanzamento della prima milestone appena conclusa, abbiamo rilevato diverse issue ancora aperte sulla #g("kanban", "board Kanban") di #g("github", "GitHub"). Abbiamo quindi stabilito che tutti gli assegnatari completino e chiudano le rispettive issue in corso entro la fine della giornata (2026-12-01), attivando la rotazione dei ruoli per lo sprint 3 solo dopo la chiusura.
 
-Abbiamo inoltre constatato che molte attività risultavano già concluse, ma restavano aperte perché gli assegnatari non avevano spuntato la checklist della #g("definition-of-done", "Definition of Done") (DoD). Per evitare simili ritardi, abbiamo introdotto una nuova regola operativa: il Responsabile di progetto dovrà monitorare regolarmente la board Kanban e sollecitare gli assegnatari qualora una issue prossima alla scadenza non risulti ancora presa in carico o aggiornata.
+Abbiamo inoltre constatato che molte attività risultavano già concluse, ma restavano aperte perché gli assegnatari non avevano spuntato la checklist della #g("definition-of-done", "Definition of Done") (DoD). Per evitare simili ritardi, abbiamo introdotto una nuova regola operativa: il responsabile di progetto dovrà monitorare regolarmente la board Kanban e sollecitare gli assegnatari qualora una issue prossima alla scadenza non risulti ancora presa in carico o aggiornata.
 
 = Decisioni e attività
 Considerando la festività del 2026-12-08, abbiamo fissato la prossima riunione interna per mercoledì *2026-12-09*. Abbiamo infine ripartito le attività emerse durante l'incontro secondo la tabella seguente.

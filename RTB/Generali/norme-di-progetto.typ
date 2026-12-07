@@ -220,7 +220,7 @@ Ogni requisito ha questi campi:
 - *Descrizione*: una frase che dice cosa deve essere vero, in modo verificabile. Per un requisito funzionale indica un comportamento osservabile; per un requisito non funzionale un valore misurabile (per esempio «copertura dei test almeno del 70%», come richiede il capitolato);
 - *Priorità*: una sola, scelta tra quelle della tabella seguente;
 - *Fonti*: almeno una (@fonti);
-- *Casi d'uso*: gli identificativi dei casi d'uso da cui deriva il requisito. Un vincolo può non derivare da nessun caso d'uso.
+- *Casi d'uso*: gli identificativi dei casi d'uso da cui deriva il requisito. Un requisito non funzionale o di vincolo può non derivare da un caso d'uso. Un requisito funzionale può non derivare da un caso d'uso solo se è collegato a un diagramma di attività (@uml). In ogni caso ogni requisito ha almeno una fonte.
 
 #tabella(
   (auto, 1fr),
@@ -269,6 +269,8 @@ Gli identificativi dei BR, dei casi d'uso e dei requisiti si prenotano in una ta
 - si prende il primo numero libero mai assegnato, senza saltarne;
 - se due analisti prenotano lo stesso numero, vale la prima prenotazione e l'altro prende il numero successivo;
 - un identificativo non si riusa, nemmeno se il BR, il caso d'uso o il requisito viene eliminato.
+
+Il documento di Analisi dei Requisiti controlla durante la compilazione che gli identificativi siano unici: se due BR, due casi d'uso o due requisiti hanno lo stesso identificativo, la compilazione si ferma e la CI segnala l'errore. Un elemento eliminato resta nei dati del documento, segnato come eliminato e con la motivazione, così il controllo impedisce anche di riusarne l'identificativo. La tabella del documento condiviso serve a prenotare i numeri prima di usarli; il controllo impedisce che un doppione entri in `main`. Il Verificatore controlla che il controllo sia presente.
 
 ==== Diagrammi UML <uml>
 

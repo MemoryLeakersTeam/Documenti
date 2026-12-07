@@ -180,7 +180,7 @@ Abbiamo inoltre proseguito, lavorando a coppie, la bozza dell'Analisi dei Requis
 Abbiamo effettuato il #g("consuntivo", "consuntivo") delle ore produttive effettivamente erogate da ciascun membro nel corso dello sprint 2, confrontandole con i #g("preventivo", "preventivi"). Il nuovo #g("responsabile", "responsabile") integrerà i dati raccolti all'interno del Piano di Progetto durante la chiusura dello sprint 2 e l'apertura dello sprint 3.
 
 == Proseguimento stesura documenti
-Discutendo su come proseguire l'Analisi dei Requisiti, sono emersi alcuni dubbi che affronteremo durante la riunione con la #g("proponente", "proponente"): abbiamo quindi rimandato al #g("verbale", "verbale") esterno d 2026-12-04 la creazione e l'assegnazione delle #g("issues", "issue") relative a #g("use-case", "use case") e #g("uml", "diagrammi UML").
+Discutendo su come proseguire l'Analisi dei Requisiti, sono emersi alcuni dubbi che affronteremo durante la riunione con la #g("proponente", "proponente"): abbiamo quindi rimandato al #g("verbale", "verbale") esterno del 2026-12-04 la creazione e l'assegnazione delle #g("issues", "issue") relative a #g("use-case", "use case") e #g("uml", "diagrammi UML").
 
 Abbiamo inoltre stabilito di proseguire con la stesura e l'aggiornamento del Piano di Progetto, delle Norme di Progetto e della prima bozza del #g("piano-di-qualifica", "Piano di Qualifica").
 

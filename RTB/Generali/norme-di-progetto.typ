@@ -116,7 +116,7 @@ La fornitura comprende i rapporti con il proponente, Var Group S.p.A., e con le 
 === Analisi dei requisiti <analisi>
 
 // TODO: regole proposte con la #113, da confermare a verbale nella prossima riunione interna
-L'analisi dei requisiti trasforma le fonti del capitolato in requisiti verificabili. Si chiude con un'unica #g("validazione", "validazione") della proponente sul documento completo.
+L'analisi dei requisiti trasforma le informazioni raccolte dalle varie fonti (@fonti) in requisiti verificabili. Si chiude con un'unica #g("validazione", "validazione") della proponente sul documento completo.
 
 Il documento di Analisi dei Requisiti contiene, in quest'ordine, i Business Requirements (@br), i casi d'uso con i loro diagrammi (@uc) e i requisiti (@requisiti). Non contiene User Story: i casi d'uso descrivono già le interazioni con il sistema.
 
@@ -126,7 +126,7 @@ Prima di cominciare, l'Amministratore apre un'issue del modulo *Documento* per l
 
 #procedura(
   chi: [Analista; Responsabile, per l'invio alla proponente e la raccolta della validazione; Verificatore],
-  input: [Capitolato C6; verbali esterni; esiti delle sessioni di #g("design-thinking", "design thinking"); #g("stand-up", "stand-up") con la proponente],
+  input: [Capitolato C6; verbali esterni; esiti delle sessioni di #g("design-thinking", "design thinking")\; #g("stand-up", "stand-up") con la proponente],
   output: [Documento di Analisi dei Requisiti con Business Requirements, casi d'uso, diagrammi e requisiti, validato dalla proponente],
   strumenti: [Typst, GitHub, Gmail, draw.io, Documenti Google],
 )[
@@ -136,20 +136,20 @@ Prima di cominciare, l'Amministratore apre un'issue del modulo *Documento* per l
   + *Casi d'uso e diagrammi.* L'Analista scrive i casi d'uso (@uc) e aggiunge un diagramma #g("uml", "UML") dove serve (@uml).
   + *Requisiti.* L'Analista ricava i requisiti dai casi d'uso e dalle fonti (@requisiti).
   + *Verifica.* Il Verificatore verifica il documento con la procedura di verifica (@verifica).
-  + *Validazione.* Il Responsabile invia il documento alla proponente (@comunicazione-proponente) e ne chiede la validazione. Se la proponente chiede modifiche, l'Analista le applica e si ripete la verifica. Dopo la validazione, il documento si rilascia con la procedura di rilascio (@rilascio).
+  + *Validazione.* Il Responsabile invia il documento alla proponente (@comunicazione-proponente) e ne chiede la validazione. Se la proponente chiede modifiche, l'Analista le applica, il Verificatore effettua una nuova verifica e il Responsabile invia nuovamente il documento alla proponente. Eventualmente, il ciclo si ripete fino alla validazione del documento completo. Dopo la validazione, il documento si rilascia con la procedura di rilascio (@rilascio).
 ]
 
 ==== Business Requirements <br>
 
 I #g("business-requirements", "Business Requirements") descrivono perché il prodotto esiste e quale valore deve dare alla proponente. Non dicono come si comporta il sistema.
 
-- Si identificano come `BR.n`, con `n` intero che aumenta man mano. Un numero non si riusa, nemmeno se il BR viene eliminato.
+- Si identificano come `BR.n`, con `n` intero che aumenta progressivamente. Un numero non si riusa, nemmeno se il BR viene eliminato. Si prenota prima di usarlo (@id).
 - Ogni BR indica la sua fonte (@fonti).
 - Ogni `BR.n` è richiamato da almeno un caso d'uso, nel campo *Origine* (@uc).
 
 ==== Casi d'uso <uc>
 
-Gli #g("use-case", "Use Case") descrivono come un attore raggiunge un obiettivo con il sistema. I campi sono quelli della specifica dei casi d'uso del corso, più il campo *Origine*. Per ogni campo si indica cosa deve contenere e una regola pratica per compilarlo.
+Gli #g("use-case", "Use Case") descrivono come un #g("attore", "attore") raggiunge un obiettivo con il sistema. I campi sono quelli della specifica dei casi d'uso del corso, più il campo *Origine*. Per ogni campo si indica cosa deve contenere e una regola pratica per compilarlo.
 
 *Identificativo e nome.*
 - L'identificativo segue le regole degli identificativi (@uc-id): `UCn` oppure `UCn.m`.
@@ -198,7 +198,7 @@ Gli #g("use-case", "Use Case") descrivono come un attore raggiunge un obiettivo 
 
 ===== Identificativi <uc-id>
 
-- Un caso d'uso si identifica come `UCn`, con `n` intero che aumenta man mano.
+- Un caso d'uso si identifica come `UCn`, con `n` intero che aumenta progressivamente.
 - `UCn.m` indica un sotto-caso che appartiene a un solo caso padre, `UCn`: per esempio `UC4.2` è il secondo sotto-caso di `UC4`.
 - Un caso d'uso incluso o esteso da più casi d'uso ha un suo identificativo `UCn`, perché non appartiene a un solo padre.
 - L'identificativo si prenota prima di usarlo (@id) e non si riusa, nemmeno se il caso d'uso viene eliminato.
@@ -210,13 +210,13 @@ I requisiti dicono cosa il prodotto deve fare o rispettare. Si ricavano dai casi
 #tabella(
   (auto, auto, 1fr),
   ("Tipo", "Sigla", "Significato"),
-  [Funzionale], [`RF`], [Cosa il sistema fa: servizi offerti e reazioni agli input],
-  [Non funzionale], [`RNF`], [Come il sistema lo fa: prestazioni misurabili (tempi, carico, risorse) e qualità (affidabilità, usabilità, manutenibilità)],
-  [Vincolo], [`RV`], [Limiti imposti dal capitolato, dal dominio o dalle tecnologie da usare],
+  [#g("requisiti-funzionali", "Funzionale")], [`RF`], [Cosa il sistema fa: servizi offerti e reazioni agli input],
+  [#g("requisiti-non-funzionali", "Non funzionale")], [`RNF`], [Come il sistema lo fa: prestazioni misurabili (tempi, carico, risorse) e qualità (affidabilità, usabilità, manutenibilità)],
+  [#g("requisiti-di-vincolo", "Vincolo")], [`RV`], [Limiti imposti dal capitolato, dal dominio o dalle tecnologie da usare],
 )
 
 Ogni requisito ha questi campi:
-- *Codice*: la sigla del tipo seguita da un numero, per esempio `RF12` o `RNF3`. Il numero aumenta man mano per ogni tipo, si prenota prima di usarlo (@id) e non si riusa, nemmeno se il requisito viene eliminato. La priorità non entra nel codice: se cambia, il codice resta lo stesso;
+- *Codice*: la sigla del tipo seguita da un numero, per esempio `RF12` o `RNF3`. Il numero aumenta progressivamente per ogni tipo, si prenota prima di usarlo (@id) e non si riusa, nemmeno se il requisito viene eliminato. La priorità non entra nel codice: se cambia, il codice resta lo stesso;
 - *Descrizione*: una frase che dice cosa deve essere vero, in modo verificabile. Per un requisito funzionale indica un comportamento osservabile; per un requisito non funzionale un valore misurabile (per esempio «copertura dei test almeno del 70%», come richiede il capitolato);
 - *Priorità*: una sola, scelta tra quelle della tabella seguente;
 - *Fonti*: almeno una (@fonti);
@@ -225,9 +225,9 @@ Ogni requisito ha questi campi:
 #tabella(
   (auto, 1fr),
   ("Priorità", "Significato"),
-  [Obbligatorio], [Richiesto dal capitolato o indispensabile al funzionamento del prodotto],
-  [Desiderabile], [Porta valore, ma il prodotto funziona anche senza],
-  [Opzionale], [Si realizza solo se le risorse del gruppo lo consentono],
+  [Obbligatorio], [Indispensabile al funzionamento del prodotto, secondo quanto concordato con la proponente],
+  [Desiderabile], [Aggiunge valore significativo, ma la sua assenza non compromette il funzionamento. Si realizza dopo gli obbligatori, se le risorse lo consentono],
+  [Opzionale], [Miglioramento aggiuntivo di valore minore. Si realizza solo dopo i requisiti con priorità più alta, se restano risorse],
 )
 
 Regole di scrittura dei requisiti:
@@ -236,10 +236,11 @@ Regole di scrittura dei requisiti:
 - niente verbi vaghi come «supportare» o «gestire»: si dice che cosa il sistema fa;
 - niente scelte tecniche (per esempio «salvare su Redis»), a meno che la proponente non le imponga: in quel caso il requisito è un vincolo.
 
-In fondo al documento ci sono le tabelle di tracciamento:
+In fondo al documento ci sono le tabelle di #g("tracciamento", "tracciamento"):
 - requisito → fonti;
 - requisito → casi d'uso;
 - BR → casi d'uso;
+- BR → fonti;
 - requisiti raggruppati per tipo e per priorità.
 
 Ogni caso d'uso dà origine ad almeno un requisito. Ogni punto del capitolato è coperto da almeno un requisito, oppure è escluso con una motivazione scritta nel documento.
@@ -264,10 +265,10 @@ Le risposte della proponente su Microsoft Teams non sono un verbale: si riportan
 
 ==== Elenco degli identificativi <id>
 
-Gli identificativi dei casi d'uso e dei requisiti si prenotano in una tabella del documento Google condiviso, con identificativo, nome e analista, prima di usarli:
-- si prende il primo numero libero, senza saltarne;
+Gli identificativi dei BR, dei casi d'uso e dei requisiti si prenotano in una tabella del documento Google condiviso, con identificativo, nome e analista, prima di usarli:
+- si prende il primo numero libero mai assegnato, senza saltarne;
 - se due analisti prenotano lo stesso numero, vale la prima prenotazione e l'altro prende il numero successivo;
-- un identificativo non si riusa, nemmeno se il caso d'uso o il requisito viene eliminato.
+- un identificativo non si riusa, nemmeno se il BR, il caso d'uso o il requisito viene eliminato.
 
 ==== Diagrammi UML <uml>
 

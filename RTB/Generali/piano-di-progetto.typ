@@ -156,11 +156,11 @@
     Il preventivo dello sprint è stato ricostruito a posteriori.],
     a-finire: (
     ristima: (:),
-    nota: [A fine sprint 1 il gruppo non ha ristimato le ore per ruolo. Nello sprint sono state svolte 11,5 ore contro le 29 preventivate, e per nessun ruolo le ore svolte superano quelle preventivate: Analista 2 su 2, Responsabile 1,5 su 4, Verificatore 3 su 8,5, Amministratore 5 su 14,5 (ore riconosciute dal gruppo per tutto il lavoro dello sprint). Nessun ruolo ha quindi bisogno di più ore del previsto, e le ore non usate restano disponibili negli sprint successivi: per questo la stima a finire coincide con le ore residue. Le ore svolte sono l'1,8% delle 651 del progetto, troppo poche per spostare ore tra i ruoli. Più avanti il gruppo valuterà se ridistribuire le ore tra i ruoli di ciascun componente, senza superare il costo totale. Il calendario rimanente (@calendario) non cambia.],
+    nota: [A fine sprint 1 il gruppo non ha ristimato le ore per ruolo (decisione della riunione interna del 2026-12-01). Nello sprint sono state svolte 11,5 ore contro le 29 preventivate, e per nessun ruolo le ore svolte superano quelle preventivate: Analista 2 su 2, Responsabile 1,5 su 4, Verificatore 3 su 8,5, Amministratore 5 su 14,5 (ore riconosciute dal gruppo per tutto il lavoro dello sprint). Nessun ruolo ha quindi bisogno di più ore del previsto, e le ore non usate restano disponibili negli sprint successivi: per questo la stima a finire coincide con le ore residue. Le ore svolte sono l'1,8% delle 651 del progetto, troppo poche per spostare ore tra i ruoli. Più avanti il gruppo valuterà se ridistribuire le ore tra i ruoli di ciascun componente, senza superare il costo totale. Il calendario rimanente (@calendario) non cambia.],
     ),
   ),
   (
-    codice: "S2", numero: 2, inizio: "2026-11-17", fine: "2026-11-30", stato: "In corso",
+    codice: "S2", numero: 2, inizio: "2026-11-17", fine: "2026-11-30", stato: "Concluso",
     file: "../../dati/ore/ore-S2.csv",
     ruoli: (
       "Matteomarcon": "Responsabile", "Ric02P": "Amministratore", "jeidi19": "Verificatore",
@@ -173,7 +173,7 @@
       (issue: 78, titolo: [Conferma alla proponente della data del design thinking e della fascia degli stand-up (mail del 2026-11-13, issue aperta nello sprint 2 per tracciabilità)], stato: "Svolta"),
       (issue: 79, titolo: [Formato AAAA-MM-GG nei template], stato: "Svolta", ruolo: "amministratore", ore: 0.15),
       (issue: 81, titolo: [Rimozione delle voci ridondanti dalla tabella «Controllo documentale»], stato: "Svolta", ruolo: "amministratore", ore: 0.15),
-      (issue: 87, titolo: [Stesura dell'Analisi dei Requisiti in Typst], stato: "In corso", ruolo: "analista", ore: 3),
+      (issue: 87, titolo: [Stesura dell'Analisi dei Requisiti in Typst], stato: "Svolta", ruolo: "analista", ore: 3),
       (issue: 88, titolo: [Diario di bordo del 2026-11-23], stato: "Svolta"),
       (issue: 89, titolo: [Verbale interno del 2026-11-17], stato: "Svolta"),
       (issue: 90, titolo: [Verbale esterno del 2026-11-18], stato: "Svolta"),
@@ -181,19 +181,20 @@
       (issue: 93, titolo: [Formato AAAA-MM-GG anche per la data della prossima riunione nei verbali], stato: "Svolta", ruolo: "amministratore", ore: 0.15),
       (issue: 97, titolo: [Diagramma di flusso della chat e similarità nelle conversazioni multiturno], stato: "Svolta", ruolo: "analista", ore: 1),
       (issue: 98, titolo: [Invio del diagramma di flusso alla proponente sul canale Teams], stato: "Svolta"),
-      (issue: 99, titolo: [Scelta delle tecnologie per le sessioni di formazione], stato: "Da fare", ruolo: "analista", ore: 0.3),
+      (issue: 99, titolo: [Scelta delle tecnologie per le sessioni di formazione], stato: "Svolta", ruolo: "analista", ore: 0.3),
       (issue: 101, titolo: [Link alla voce del glossario anche nel template dei verbali], stato: "Svolta", ruolo: "amministratore", ore: 0.15),
-      (issue: 106, titolo: [Prosecuzione del Piano di Progetto dopo la verifica della prima bozza], stato: "In revisione", ruolo: "analista", ore: 1),
-      (issue: 107, titolo: [Revisione delle Norme di Progetto: verbali e merge delle pull request], stato: "In revisione", ruolo: "amministratore", ore: 0.3),
-      (issue: 108, titolo: [Verbale interno del 2026-11-24], stato: "In revisione"),
+      (issue: 106, titolo: [Prosecuzione del Piano di Progetto dopo la verifica della prima bozza], stato: "Svolta", ruolo: "analista", ore: 1),
+      (issue: 107, titolo: [Revisione delle Norme di Progetto: verbali e merge delle pull request], stato: "Svolta", ruolo: "amministratore", ore: 0.3),
+      (issue: 108, titolo: [Verbale interno del 2026-11-24], stato: "Svolta"),
       (issue: 110, titolo: [Diario di bordo del 2026-11-30], stato: "Svolta"),
-      (issue: 114, titolo: [Requisiti obbligatori della cache semantica], stato: "In corso", ruolo: "analista", ore: 2),
-      (issue: 115, titolo: [Requisiti opzionali della cache semantica], stato: "In corso", ruolo: "analista", ore: 1),
-      (issue: 116, titolo: [Requisiti desiderabili della cache semantica], stato: "In corso", ruolo: "analista", ore: 1),
-      (issue: 117, titolo: [Requisiti obbligatori della dashboard FinOps], stato: "In corso", ruolo: "analista", ore: 2),
-      (issue: 118, titolo: [Requisiti opzionali della dashboard FinOps], stato: "In corso", ruolo: "analista", ore: 1),
-      (issue: 119, titolo: [Requisiti desiderabili della dashboard FinOps], stato: "In corso", ruolo: "analista", ore: 1),
-      (issue: 121, titolo: [Verbale esterno del 2026-11-27], stato: "Da fare"),
+      (issue: 113, titolo: [Norme di Progetto: regole per l'Analisi dei Requisiti], stato: "In corso", ruolo: "amministratore", ore: 1),
+      (issue: 114, titolo: [Requisiti obbligatori della cache semantica], stato: "Svolta", ruolo: "analista", ore: 2),
+      (issue: 115, titolo: [Requisiti opzionali della cache semantica], stato: "Svolta", ruolo: "analista", ore: 1),
+      (issue: 116, titolo: [Requisiti desiderabili della cache semantica], stato: "Svolta", ruolo: "analista", ore: 1),
+      (issue: 117, titolo: [Requisiti obbligatori della dashboard FinOps], stato: "Svolta", ruolo: "analista", ore: 2),
+      (issue: 118, titolo: [Requisiti opzionali della dashboard FinOps], stato: "Svolta", ruolo: "analista", ore: 1),
+      (issue: 119, titolo: [Requisiti desiderabili della dashboard FinOps], stato: "Svolta", ruolo: "analista", ore: 1),
+      (issue: 121, titolo: [Verbale esterno del 2026-11-27], stato: "Svolta"),
       (issue: 10, repo: "MemoryLeakersTeam.github.io", titolo: [Vista delle ore per ruolo e per persona], stato: "Svolta", ruolo: "analista", ore: 1),
     ),
     rischi-attesi: ("RT1", "RO2", "RO3", "RO4", "RO6"),
@@ -203,7 +204,80 @@
         descrizione: [Un componente non ha potuto partecipare alla sessione di design thinking con Var Group del 2026-11-18 per impegni di lavoro (diario di bordo del 2026-11-23).],
         efficacia: [Il rischio non era tra quelli attesi per lo sprint. Gli appunti della sessione sono stati condivisi con tutto il gruppo, così chi era assente ha potuto aggiornarsi su quanto discusso.],
       ),
+      (
+        codice: "RO2",
+        descrizione: [Nella verifica della prima stesura dell'Analisi dei Requisiti (#issue(123), 2026-12-01) sono emerse contraddizioni tra requisiti, requisiti non misurabili e 35 #g("user-story-mapping", "user story") senza fonte. Il documento non era ancora stato inviato a Var Group.],
+        efficacia: [La mitigazione ha funzionato in parte. La verifica ha intercettato i difetti prima dell'invio e le domande raccolte in anticipo hanno avuto risposta da Var Group il 2026-11-30 (#issue(129)). Non tutti i requisiti riportavano però la fonte. Le correzioni passano da una nuova issue.],
+      ),
+      (
+        codice: "RO4",
+        descrizione: [Le coppie hanno scritto i requisiti per area dal 2026-11-24 (verbale interno del 2026-11-24) in un documento Google condiviso (dalla #issue(114) alla #issue(119)), mentre l'Analisi dei Requisiti in Typst (#issue(87)) ha seguito la struttura delle Norme di Progetto del 2026-11-29, con #g("business-requirements", "business requirements"), user story e casi d'uso. Nella prima stesura (#issue(123), 2026-12-01) il testo del caching semantico è stato rivisto per adeguarlo alla struttura.],
+        efficacia: [Il rischio era atteso. Ogni attività aveva la sua issue e il suo assegnatario, e non risultano lavoro doppio né conflitti tra branch. Gli autori sono stati informati della revisione e della nuova numerazione, ma la struttura non era stata comunicata prima: la mitigazione ha funzionato in parte.],
+      ),
     ),
+    raggiunto: [in parte. La sessione di design thinking si è svolta, i template sono aggiornati e la prima bozza del Piano di Progetto è stata verificata. La prima stesura dell'Analisi dei Requisiti e la scelta delle tecnologie sono state consegnate il 2026-12-01, un giorno dopo la milestone del 2026-11-30, e le Norme sull'Analisi dei Requisiti (#issue(113)) sono ancora aperte.],
+    nota: [La #issue(113) compare anche nello sprint 3, con le ore che restano da svolgere.
+
+    Indicatori dello sprint, provvisori: li definisce il Piano di Qualifica.
+    #tabella(
+      (1.5fr, 2.2fr, 1.1fr, 1fr),
+      ("Indicatore", "Come si calcola", "Sprint 2", "Sprint 1"),
+      [Puntualità delle issue], [issue chiuse entro la scadenza su issue chiuse], [8 su 25 (32%)], [-],
+      [Tempestività delle ore], [ore registrate entro la fine dello sprint su ore svolte], [3 su 18,5 (16%)], [-],
+      [Tracciabilità delle ore], [ore con issue o nota su ore registrate], [15,5 su 18,5 (84%)], [-],
+      [Rapporto tra le ore], [ore svolte su ore preventivate], [49%], [40%],
+    )],
+    a-finire: (
+      ristima: (:),
+      nota: [A fine sprint 2 il gruppo non ha ristimato le ore per ruolo. Nello sprint sono state svolte 18,5 ore contro le 38 preventivate: Responsabile 1,5 su 2, Amministratore 3 su 10, Analista 11 su 15,5, Verificatore 3 su 10,5. Le ore di Amministratore e Verificatore si stimano con parametri fissi (0,3 ore per issue e 60% delle ore stimate), non con una stima per ogni issue, e nello sprint 1 lo scarto era analogo. Nessun ruolo ha quindi bisogno di più ore del previsto: all'Analista restano 67 ore delle 80 preventivate. Quanto manca all'Analisi dei Requisiti è stimato nelle issue dello sprint 3: 25 ore da Analista (#issue(140), #issue(141), #issue(142), #issue(143) e #issue(145)), che lasciano 42 ore per le correzioni dopo la validazione con Var Group e per le attività successive. Il costo finale previsto resta 12.865 €. Le date del calendario rimanente (@calendario) non cambiano.],
+    ),
+    retrospettiva: (
+      bene: (
+        [La prima stesura dell'Analisi dei Requisiti è nel repository (#issue(123), 2026-12-01): attori, 9 Business Requirements e 81 user story con la fonte, con il tracciamento calcolato dal documento. La verifica l'ha letta prima dell'invio a Var Group.],
+        [Le domande raccolte in anticipo hanno avuto risposta da Var Group il 2026-11-30 (#issue(129)) e gli incontri di formazione sono fissati (verbale esterno del 2026-11-27).],
+        [Gli impegni dello sprint 1 sono stati rispettati: i template hanno il formato AAAA-MM-GG e la tabella «Controllo documentale» ridotta (#issue(79), #issue(81), #issue(93)) e ogni issue produttiva ha la sua stima.],
+        [Tutti e sette i componenti hanno ore produttive registrate; nello sprint 1 alcuni non ne avevano.],
+      ),
+      migliorare: (
+        [*Scadenze.* 17 issue su 25 si sono chiuse dopo la scadenza, da 1 a 11 giorni. Le sei issue sui requisiti (dalla #issue(114) alla #issue(119)) si sono chiuse il 2026-12-01 con la verifica, quattro giorni dopo; i cinque verbali e i due diari di bordo si sono chiusi con 1-5 giorni di ritardo. La scadenza della #issue(99) era stata spostata al 2026-11-30 (verbale interno del 2026-11-24).],
+        [*Registrazione delle ore.* Solo 3 delle 18,5 ore dello sprint sono state registrate sul sito entro il 2026-11-30; le altre tra il 2026-12-01 e il 2026-12-04.],
+        [*Ore e issue.* 7,5 delle 18,5 ore registrate non indicano l'issue (40%); nello sprint 1 erano 8,5 su 11,5 (74%).],
+        [*Preventivo.* Sono state svolte 18,5 ore contro le 38 preventivate (49%). Per l'Amministratore e il Verificatore ne sono state registrate 3 su 10 e 3 su 10,5, perché il loro preventivo si calcola con parametri fissi e non con una stima per issue.],
+        [*Analisi dei Requisiti e Norme.* I requisiti sono stati scritti prima che le Norme sull'Analisi dei Requisiti (#issue(113)) fossero pronte: la struttura con Business Requirements, user story e casi d'uso è del 2026-11-29, quando le coppie avevano già cominciato (verbale interno del 2026-11-24).],
+        [*Incontri con Var Group.* Il gruppo ha avuto difficoltà a coordinare le disponibilità per gli incontri oltre agli stand-up (diario di bordo del 2026-11-30).],
+      ),
+    ),
+  ),
+  (
+    codice: "S3", numero: 3, inizio: "2026-12-01", fine: "2026-12-14", stato: "In corso",
+    file: "../../dati/ore/ore-S3.csv",
+    ruoli: (
+      "ttteo": "Responsabile", "JJ-jacopo24": "Amministratore", "Matteomarcon": "Verificatore",
+      "Ric02P": "Analista", "jeidi19": "Analista", "Kyara-Prot": "Analista", "paolopreve": "Analista",
+    ),
+    bacheca: "Sprint 3",
+    obiettivo: [Completare l'Analisi dei Requisiti con casi d'uso, diagrammi UML e requisiti, per la validazione con Var Group del 2026-12-18. Scrivere la prima bozza del #g("piano-di-qualifica", "Piano di Qualifica"). Chiudere lo sprint 2 nel Piano di Progetto e correggerlo dopo la verifica. Aggiornare le Norme di Progetto con le regole per l'Analisi dei Requisiti e per le ore produttive.],
+    attivita: (
+      (issue: 113, titolo: [Norme di Progetto: regole per l'Analisi dei Requisiti (prosecuzione dallo sprint 2)], stato: "In revisione", ruolo: "amministratore", ore: 0.5),
+      (issue: 124, titolo: [Rimozione di ruolo e stima dalle issue dei verbali], stato: "Svolta", ruolo: "amministratore", ore: 0.15),
+      (issue: 125, titolo: [Sezione delle Norme di Progetto sulle attività non produttive], stato: "Svolta", ruolo: "amministratore", ore: 0.3),
+      (issue: 129, titolo: [Domande a Var Group su dashboard FinOps e cache semantica], stato: "Svolta"),
+      (issue: 130, titolo: [Verbale interno del 2026-12-01], stato: "Svolta"),
+      (issue: 131, titolo: [Chiusura dello sprint 2 e apertura dello sprint 3 nel Piano di Progetto], stato: "In corso", ruolo: "responsabile", ore: 0.5),
+      (issue: 132, titolo: [Correzioni del Piano di Progetto dopo la verifica della #issue(106)], stato: "Da fare", ruolo: "responsabile", ore: 1),
+      (issue: 133, titolo: [Prima bozza del Piano di Qualifica], stato: "Da fare", ruolo: "responsabile", ore: 2),
+      (issue: 138, titolo: [Risposte di Var Group su Teams per l'Analisi dei Requisiti], stato: "Da fare"),
+      (issue: 139, titolo: [Norme di Progetto: ore produttive con issue o nota], stato: "Da fare", ruolo: "amministratore", ore: 0.3),
+      (issue: 13, repo: "MemoryLeakersTeam.github.io", titolo: [Modulo delle ore: issue o nota obbligatoria], stato: "Da fare"),
+      (issue: 140, titolo: [Analisi dei Requisiti: impostazione generale, attori e flusso della richiesta], stato: "Da fare", ruolo: "analista", ore: 6),
+      (issue: 141, titolo: [Analisi dei Requisiti: caching semantico e restituzione della risposta], stato: "Da fare", ruolo: "analista", ore: 6),
+      (issue: 142, titolo: [Analisi dei Requisiti: salvataggio in cache, classificatore e log], stato: "Da fare", ruolo: "analista", ore: 6),
+      (issue: 143, titolo: [Analisi dei Requisiti: dashboard FinOps, budget e previsioni], stato: "Da fare", ruolo: "analista", ore: 6),
+      (issue: 144, titolo: [Template dei documenti: funzioni e controlli dell'Analisi dei Requisiti], stato: "In revisione", ruolo: "amministratore", ore: 1),
+      (issue: 145, titolo: [Analisi dei Requisiti: struttura modulare del documento], stato: "Da fare", ruolo: "analista", ore: 1),
+    ),
+    rischi-attesi: ("RT1", "RO1", "RO2", "RO3", "RO4"),
+    nota: [Il preventivo del Verificatore deriva dal 60% delle ore stimate: nei due sprint precedenti le ore registrate sono state circa un quinto di quelle così calcolate.],
   ),
 )
 
@@ -534,12 +608,14 @@ Gli analisti si dividono il lavoro per area del prodotto, cache semantica e dash
 #tabella(
   (auto, auto, 1fr),
   ("Sprint", "Periodo", "Attività"),
-  [S2], [2026-11-17 → 2026-11-30], [Design thinking, prima stesura dei requisiti nel documento condiviso, domande allo stand-up del 2026-11-27, avvio della stesura in Typst],
+  [S2], [2026-11-17 → 2026-11-30], [Design thinking, prima stesura dei requisiti nel documento condiviso, domande allo stand-up del 2026-11-27, prima stesura in Typst (#issue(123), 2026-12-01)],
   [S3], [2026-12-01 → 2026-12-14], [Casi d'uso, completamento della stesura in Typst e verifica; chiusura entro il 2026-12-11],
   [S4], [2026-12-15 → 2026-12-28], [Validazione con Var Group entro il 2026-12-18],
 )
 
 Milestone e avvio dell'analisi dopo il design thinking: verbale interno del 2026-11-17.
+
+Le issue dei quattro blocchi dell'Analisi dei Requisiti (#issue(140), #issue(141), #issue(142) e #issue(143)) hanno scadenza 2026-12-15. Il gruppo conferma nella riunione del 2026-12-09 le date di S3 e S4.
 
 = Preventivo iniziale
 

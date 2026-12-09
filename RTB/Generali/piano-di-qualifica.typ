@@ -4,15 +4,10 @@
 // Le parti ancora da definire sono segnate «bozza»; le soglie delle metriche sono proposte
 // da confermare nella riunione interna del 2026-12-09.
 // Le misure di sprint 1 e 2 si calcolano a mano dal Responsabile (vedi «Cruscotto di valutazione»).
-// Glossario: i termini nuovi (metrica, cruscotto di valutazione, Earned Value, Indice di Gulpease,
-// verifica, analisi statica e dinamica, walkthrough, inspection, test di sistema, di regressione e di
-// accettazione, copertura del codice, complessità ciclomatica, ADR, cache hit) vanno aggiunti al sito
-// prima del merge di questo documento.
 
 #show: documento.with(
   titolo: "Piano di Qualifica",
   tipo-documento: "Documento Esterno",
-  autore: "Matteo Arcandi",
   file-nome: "piano-di-qualifica.pdf",
   // Versione, stato, verificatore, firma e registro: li scrive l'automazione dopo il merge
   dati: yaml("piano-di-qualifica.yml"),
@@ -86,9 +81,9 @@ Ogni metrica ha un codice: `MPR-n` per le metriche di processo, `MPD-n` per quel
 - *Accettabile*: rispetta la soglia minima, ma non quella migliore;
 - *Critico*: non rispetta la soglia minima. Ogni misura critica porta a una iniziativa di miglioramento (@miglioramento).
 
-Le metriche di prodotto seguono le caratteristiche della qualità del software del modello ISO/IEC 25010 (adeguatezza funzionale, efficienza prestazionale, affidabilità, sicurezza, manutenibilità). Quelle di processo seguono la divisione per processi delle #g("norme-di-progetto", "Norme di Progetto").
+Le metriche di prodotto si basano sulle caratteristiche di qualità del software definite dal modello ISO/IEC 25010 (adeguatezza funzionale, efficienza prestazionale, affidabilità, sicurezza, manutenibilità). Quelle di processo seguono la divisione per processi delle #g("norme-di-progetto", "Norme di Progetto").
 
-Le metriche sono definite in questo documento, che le aggiorna quando cambiano. Le Norme di Progetto descrivono le procedure con cui il gruppo le rispetta. Dove formalizzare le metriche (solo qui o anche nelle Norme) è da confermare nella riunione interna del 2026-12-09.
+Le metriche sono definite in questo documento, che viene aggiornato ogni volta che esse subiscono modifiche. Le Norme di Progetto descrivono le procedure con cui il gruppo le rispetta. Dove formalizzare le metriche (solo qui o anche nelle Norme) è da confermare nella riunione interna del 2026-12-09.
 
 == Glossario
 
@@ -97,12 +92,14 @@ I termini con pedice #sub[G] rimandano alla voce corrispondente del #g("glossari
 == Riferimenti
 
 === Riferimenti normativi
+// TODO: sostituire i link ai .typ con i link ai .pdf pubblicati sul sito
 - Regolamento del progetto didattico (PD1), Ingegneria del Software, A.A. 2026/2027: #link("https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/PD1.pdf") (consultato il 2026-12-07);
 - Capitolato C6 «SCSDF», Var Group S.p.A.: #link("https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C6-SCSDF.pdf") (consultato il 2026-12-07);
 - Norme di Progetto, Memory Leakers: #link("https://github.com/MemoryLeakersTeam/Documenti/blob/main/RTB/Generali/norme-di-progetto.typ");
 - #g("piano-di-progetto", "Piano di Progetto"), Memory Leakers: #link("https://github.com/MemoryLeakersTeam/Documenti/blob/main/RTB/Generali/piano-di-progetto.typ").
 
 === Riferimenti informativi
+// TODO: sostituire il link al .typ dell'Analisi dei Requisiti con il link al .pdf pubblicato sul sito
 - Slide del corso, Ingegneria del Software, A.A. 2026/2027 (consultate il 2026-12-07):
   - T07, Qualità del software: #link("https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T07.pdf")\;
   - T08, Qualità di processo: #link("https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T08.pdf")\;
@@ -119,7 +116,7 @@ Le metriche di processo misurano come il gruppo lavora: rispetto di scadenze e c
 
 == Fornitura
 
-Il Regolamento del progetto didattico chiede di controllare l'avanzamento con il #g("earned-value", "valore guadagnato") (PD1, p. 12). Le grandezze di base si calcolano dal Piano di Progetto e non hanno soglie. Le soglie sono sugli indici che ne derivano.
+Il regolamento del progetto didattico chiede di controllare l'avanzamento con il #g("earned-value", "valore guadagnato") (PD1, p. 12). Le grandezze di base sono ricavate dal Piano di Progetto e non hanno soglie di valutazione; queste ultime si applicano agli indici derivati.
 
 #tabella(
   (auto, 1.3fr, 3fr),
@@ -138,7 +135,7 @@ Il Regolamento del progetto didattico chiede di controllare l'avanzamento con il
   ([MPR-03], [Costo finale previsto], [EAC rispetto a BAC], [EAC ≤ BAC], [0,95 · BAC ≤ EAC ≤ BAC]),
 )
 
-Un CPI sopra 1 non è di per sé un buon risultato: può segnalare che le ore registrate sono molto meno di quelle preventivate. La sottospesa si controlla con MPR-05. Il limite inferiore di MPR-03 segnala che il gruppo sta spendendo molto meno del preventivo: le ore dei componenti rischiano di restare sotto il minimo di 80 ore produttive a testa (PD1).
+Un CPI sopra 1 non è di per sé un buon risultato: può segnalare che le ore registrate sono molte meno di quelle preventivate. La sottospesa si controlla con MPR-05. Il limite inferiore di MPR-03 segnala che il gruppo sta spendendo molto meno del preventivo: le ore dei componenti rischiano di restare sotto il minimo di 80 ore produttive a testa (PD1).
 
 == Gestione dei processi
 
@@ -185,7 +182,7 @@ MPR-11 si misura sull'Analisi dei Requisiti a ogni verifica. MPR-12 si misura da
   ([MPR-13], [Pull Request Cycle Time], [media, in ore, del tempo tra l'apertura e il merge delle #g("pull-request", "pull request") fuse nello sprint], [≤ 72 h], [≤ 48 h]),
 )
 
-Il tempo comprende l'attesa della verifica, le correzioni e i giorni non lavorativi. Le soglie tengono conto del fine settimana: una pull request aperta il venerdì e fusa il lunedì dura circa 72 ore. Le modifiche che fa l'automazione direttamente su `main` non sono pull request e non si contano.
+Il tempo comprende l'attesa della verifica, le correzioni e i giorni non lavorativi. Le soglie tengono conto del fine settimana: una pull request aperta il venerdì e fusa il lunedì dura circa 72 ore. Le modifiche apportate al branch `main` da automazioni non vengono conteggiate, poiché non richiedono pull request.
 
 = Qualità di prodotto <prodotto>
 
@@ -269,7 +266,7 @@ La verifica dei documenti è un'#g("analisi-statica", "analisi statica"): non ri
 
 == Verifica del codice
 
-La verifica del codice comincia con il PoC. Il prodotto è in Python (il capitolato consiglia Python 3.10+, e il gruppo estende LiteLLM). Gli strumenti si scelgono con le tecnologie.
+La verifica del codice comincia con il PoC. Il gruppo prevede di sviluppare il prodotto in Python (il capitolato consiglia Python 3.10+), estendendo le funzionalità di LiteLLM. Gli strumenti si scelgono con le tecnologie.
 
 - *Analisi statica.* Un controllo di stile e di tipi eseguito a ogni pull request. Strumenti proposti: ruff per lo stile e mypy per i tipi #proposta.
 - *Revisione.* Ogni modifica passa da una pull request verificata da un Verificatore diverso dall'autore, come per i documenti.
@@ -278,7 +275,7 @@ La verifica del codice comincia con il PoC. Il prodotto è in Python (il capitol
 
 == Test
 
-Il gruppo usa i test dell'#g("analisi-dinamica", "analisi dinamica") (slide T09 e T11). Ogni test ha un codice con il suo prefisso e un numero, una descrizione, il requisito che verifica e uno stato: non implementato, implementato, superato o non superato.
+Il gruppo adotta tecniche di #g("analisi-dinamica", "analisi dinamica") mediante test di verifica (slide T09 e T11). Ogni test ha un codice con il suo prefisso e un numero, una descrizione, il requisito che verifica e uno stato: non implementato, implementato, superato o non superato.
 
 #tabella(
   (auto, 1fr, 1.6fr, 1.6fr),
@@ -297,7 +294,7 @@ L'Analisi dei Requisiti riporta già il criterio di verifica di ogni requisito: 
 La validazione ha quattro passi:
 - *Analisi dei Requisiti.* Il gruppo concorda i requisiti con Var Group. La validazione è prevista entro il 2026-12-18 (#g("milestone", "milestone") «Validazione Analisi dei Requisiti»).
 - *PoC.* Il PoC dimostra la fattibilità delle tecnologie scelte. Il gruppo fissa i criteri di fattibilità prima di scriverlo #bozza.
-- *#g("rtb", "RTB").* Il Prof. Riccardo Cardin valuta Analisi dei Requisiti e PoC «a semaforo»; con il semaforo verde il gruppo presenta il lavoro al Prof. Tullio Vardanega. Il gruppo punta a presentarsi il 2027-01-18.
+- *#g("rtb", "RTB").* Il Prof. Riccardo Cardin valuta Analisi dei Requisiti e PoC «a semaforo»; con il semaforo verde il gruppo presenta il lavoro al Prof. Tullio Vardanega. Il gruppo prevede di presentare la propria candidatura all'RTB entro il 2027-01-18.
 - *#g("pb", "PB").* Var Group valuta il prodotto come MVP, con i test di accettazione. Poi il Prof. Cardin valuta la Specifica Tecnica e il gruppo presenta il lavoro al Prof. Vardanega.
 
 = Cruscotto di valutazione <cruscotto>
@@ -331,14 +328,14 @@ Valori cumulati alla fine dello sprint. Il preventivo dello sprint 1 è stato ri
 
 #tabella(
   (auto, 1.3fr, 1fr, 1fr, 0.8fr, 0.8fr, 1.2fr, 1.2fr),
-  ("Sprint", "PV", "EV", "AC", "CPI", "SPI", "ETC", "EAC"),
+  ("sprint", "PV", "EV", "AC", "CPI", "SPI", "ETC", "EAC"),
   [S1 (2026-11-16)], [587,50 €], [335,70 €], [240 €], [1,40], [0,57], [12.625 €], [12.865 €],
   [S2 (2026-11-30)], [1.392,50 €], [756 €], [665 €], [1,14], [0,54], [12.200 €], [12.865 €],
 )
 
 #tabella(
   (auto, 1.4fr, 1fr, 1fr),
-  ("Codice", "Metrica", "Sprint 1", "Sprint 2"),
+  ("Codice", "Metrica", "sprint 1", "sprint 2"),
   [MPR-01], [Cost Performance Index], [1,40 #giudizio("Ottimo")], [1,14 #giudizio("Ottimo")],
   [MPR-02], [Schedule Performance Index], [0,57 #giudizio("Critico")], [0,54 #giudizio("Critico")],
   [MPR-03], [Costo finale previsto], [12.865 € #giudizio("Ottimo")], [12.865 € #giudizio("Ottimo")],
@@ -354,7 +351,7 @@ Come si leggono:
 
 #tabella(
   (auto, 1.5fr, 1fr, 1fr),
-  ("Codice", "Metrica", "Sprint 1", "Sprint 2"),
+  ("Codice", "Metrica", "sprint 1", "sprint 2"),
   [MPR-04], [Puntualità delle issue], [63% (5 su 8) #giudizio("Critico")], [32% (8 su 25) #giudizio("Critico")],
   [MPR-05], [Rapporto tra le ore], [40% (11,5 su 29) #giudizio("Critico")], [49% (18,5 su 38) #giudizio("Critico")],
   [MPR-06], [Tempestività delle ore], [0% (0 su 11,5) #giudizio("Critico")], [16% (3 su 18,5) #giudizio("Critico")],
@@ -436,14 +433,14 @@ Le misure dello sprint 2 sono critiche su cinque metriche su nove. Le cause emer
 #tabella(
   (auto, 1.7fr, 1.25fr, 1.1fr, 0.9fr, 1.1fr, 1.1fr),
   ("ID", "Iniziativa", "Chi", "Origine", "Scadenza", "Obiettivo", "Stato"),
-  [AM-1], [Stimare le ore di ogni issue produttiva all'inizio dello sprint], [Amministratore], [Retrospettiva sprint 1], [Sprint 2], [Preventivo di sprint calcolabile da subito (MPR-05)], [Fatta],
-  [AM-2], [Aggiornare template e verbali: formato AAAA-MM-GG e tabella «Controllo documentale» ridotta], [Amministratore], [Retrospettiva sprint 1], [Sprint 2], [Documenti conformi alle Norme], [Fatta (#issue(79), #issue(81), #issue(93))],
+  [AM-1], [Stimare le ore di ogni issue produttiva all'inizio dello sprint], [Amministratore], [Retrospettiva sprint 1], [sprint 2], [Preventivo di sprint calcolabile da subito (MPR-05)], [Fatta],
+  [AM-2], [Aggiornare template e verbali: formato AAAA-MM-GG e tabella «Controllo documentale» ridotta], [Amministratore], [Retrospettiva sprint 1], [sprint 2], [Documenti conformi alle Norme], [Fatta (#issue(79), #issue(81), #issue(93))],
   [AM-3], [Assegnare le attività in modo più equilibrato tra i componenti], [Responsabile], [Retrospettiva sprint 1], [Ogni sprint], [MPR-08 ≤ 40%], [Decisa, in corso],
   [AM-4], [Il Responsabile segue la bacheca e sollecita gli assegnatari delle issue vicine alla scadenza non ancora prese in carico (D39, verbale interno del 2026-12-01)], [Responsabile], [Misura MPR-04 dello sprint 2], [Dallo sprint 3], [MPR-04 ≥ 80%], [Decisa, in corso],
   [AM-5], [Chiudere le issue della milestone in corso prima della rotazione dei ruoli (D38, verbale interno del 2026-12-01)], [Assegnatari e Verificatore], [Misura MPR-04 dello sprint 2], [Dallo sprint 3], [Nessuna issue di uno sprint chiusa nello sprint dopo], [Decisa, in corso],
   [AM-6], [Scrivere nelle Norme che ogni ora ha l'issue o una nota, e fare in modo che il modulo delle ore del sito rifiuti le righe senza né l'una né l'altra (#issue(139) e issue 13 del repository del sito)], [Amministratore], [Proposta di Matteo Arcandi, dalle misure MPR-07], [2026-12-14], [MPR-07 ≥ 95%], [Proposta, da confermare il 2026-12-09],
   [AM-7], [Registrare le ore al termine di ogni attività, e comunque entro il venerdì di ogni settimana], [Ogni componente], [Misura MPR-06 degli sprint 1 e 2], [Dallo sprint 4], [MPR-06 ≥ 80%], [Proposta, da confermare il 2026-12-09],
-  [AM-8], [Aggiungere a `Scripts/` uno script che calcola dall'API di GitHub, a ogni sprint, MPR-04 e MPR-13 e produce le tabelle del cruscotto. Le misure sui documenti (MPR-09 e MPR-10) si automatizzano in seguito, con la lista dei termini tecnici], [Amministratore], [Slide T08: valutazione automatica; misure oggi calcolate a mano], [Sprint 4], [MPR-04 e MPR-13 prodotte senza calcolo a mano], [Proposta, da confermare il 2026-12-09],
+  [AM-8], [Aggiungere a `Scripts/` uno script che calcola dall'API di GitHub, a ogni sprint, MPR-04 e MPR-13 e produce le tabelle del cruscotto. Le misure sui documenti (MPR-09 e MPR-10) si automatizzano in seguito, con la lista dei termini tecnici], [Amministratore], [Slide T08: valutazione automatica; misure oggi calcolate a mano], [sprint 4], [MPR-04 e MPR-13 prodotte senza calcolo a mano], [Proposta, da confermare il 2026-12-09],
 )
 ]
 

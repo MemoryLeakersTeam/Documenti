@@ -1,11 +1,16 @@
 # Dati del documento gestiti dall'automazione del registro delle modifiche
 # (Scripts/registro.py): dopo ogni merge aggiorna versione, stato,
 # verificatore e registro. Non modificare questo file a mano.
-versione: "0.3.0"
+versione: "0.4.0"
 stato: "Verificato"
 verificatore: "Matteo Marcon"
 firma-responsabile: ""
 registro:
+  - versione: "0.4.0"
+    data: "2026-12-09"
+    descrizione: "Riscritto il capitolo sull'analisi dei requisiti: una sola validazione, User Story tolte, nuovo template dei casi d'uso, regole per requisiti, fonti e identificativi."
+    autore: "Jacopo Franco"
+    verificatore: "Matteo Marcon"
   - versione: "0.3.0"
     data: "2026-12-09"
     descrizione: "Aggiunta la regola sulle parti di un documento (cartella accanto al sorgente, senza file dei dati)."

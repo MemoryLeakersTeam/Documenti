@@ -192,7 +192,7 @@ Gli #g("use-case", "Use Case") descrivono come un #g("attore", "attore") raggiun
 - Ogni scenario alternativo si aggancia a un passo dello scenario principale, con il numero del passo e una lettera (`5a`, `5b`), e indica:
   - la *condizione* che si verifica (per esempio «5a. Il pagamento è rifiutato»);
   - i *passi di gestione*, numerati (`5a1`, `5a2`);
-  - l'*esito*: si rientra nello scenario principale a un passo indicato, oppure il caso d'uso fallisce.
+  - l'*esito*: si rientra nello scenario principale a un passo indicato; oppure il caso d'uso termina con successo senza i passi successivi, perché l'obiettivo è raggiunto e valgono le postcondizioni; oppure il caso d'uso fallisce. Se lo scenario esegue un caso d'uso con «extend», l'esito indica anche cosa succede se quel caso d'uso fallisce (per esempio «se `UC2` fallisce, fallisce anche questo caso d'uso»).
 - Per trovarli, a ogni passo ci si chiede: «cosa può andare storto o essere diverso qui?».
 - Uno scenario alternativo lungo o comune a più casi d'uso diventa un caso d'uso a sé, collegato con una relazione «extend» (@uml). Il testo resta la fonte: condizione e passo di aggancio devono coincidere con quelli del diagramma.
 

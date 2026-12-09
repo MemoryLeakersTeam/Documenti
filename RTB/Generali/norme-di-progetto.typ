@@ -323,6 +323,12 @@ I documenti stanno in `<Tappa>/<Cartella>/`, per esempio `RTB/Verbali_interni/20
   [`Diario_di_bordo`], [PDF delle presentazioni], [`AAAA-MM-GG.pdf`],
 )
 
+Un documento lungo si può dividere in parti:
+- le parti stanno nella cartella `<nome>/` accanto a `<nome>.typ`, che le importa;
+- non hanno un `<nome>.yml` e non vengono compilate né pubblicate da sole;
+- ogni file della cartella, diagrammi compresi, conta come modifica del documento: la pull request ha la label `minor` o `patch` e la sezione _Registro delle modifiche_ (@pr);
+- nell'Analisi dei Requisiti ogni Analista modifica il file della sua area; le parti comuni del file principale le modifica solo chi ha l'issue corrispondente.
+
 Al passaggio a una nuova tappa (per esempio da `RTB/` a `PB/`), un documento si sposta con `git mv`, insieme al suo `<nome>.yml` e senza modificarlo: così versione e registro delle modifiche continuano. Lo spostamento conta come una modifica (@versionamento): serve la label, e dopo il merge il documento ha una nuova versione ed è «Verificato». Un documento copiato, invece, è un documento nuovo e riparte dalla versione 0.1.0.
 // TODO: oggi il sito rimuove la voce della tappa precedente di un documento spostato; si corregge con l'issue #9 del sito
 

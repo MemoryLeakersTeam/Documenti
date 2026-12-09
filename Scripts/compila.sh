@@ -2,6 +2,8 @@
 # ---------------------------------------------------------------------
 #  Compila tutti i documenti .typ del repository in PDF.
 #  - Esclude la cartella Templates/
+#  - Esclude i file delle parti di un documento, nella cartella <nome>/ accanto a
+#    <nome>.typ: li compila il documento che li importa
 #  - I PDF finiscono in pdf/ mantenendo la stessa struttura di cartelle:
 #      Candidatura/Verbali_interni/2026-10-13.typ
 #        → pdf/Candidatura/Verbali_interni/2026-10-13.pdf
@@ -47,6 +49,19 @@ aggiungi_voce() {
 errori=0
 while IFS= read -r -d '' file; do
   rel="${file#./}"
+  # File di una parte di un documento (per esempio
+  # RTB/Generali/analisi-dei-requisiti/caching-restituzione.typ): sta nella cartella che ha
+  # lo stesso nome del documento. Non è un documento a sé: lo compila il documento che lo importa
+  dir="$(dirname "$rel")"
+  parte_di=""
+  while [ "$dir" != "." ]; do
+    if [ -f "$dir.typ" ]; then parte_di="$dir.typ"; break; fi
+    dir="$(dirname "$dir")"
+  done
+  if [ -n "$parte_di" ]; then
+    echo "↷ $rel: parte di $parte_di, non compilata da sola"
+    continue
+  fi
   pdf="${rel%.typ}.pdf"
   dest="$OUT/$pdf"
   mkdir -p "$(dirname "$dest")"

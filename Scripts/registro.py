@@ -197,27 +197,43 @@ def nome(membri, login):
     return login
 
 
-def documento(percorso):
+def documento(percorso, radice=Path(".")):
     """Radice (percorso senza estensione) del documento a cui appartiene il file,
-    se è il sorgente .typ o i dati .yml di un documento gestito dal registro."""
+    se è il sorgente .typ o i dati .yml di un documento gestito dal registro,
+    oppure un file di una sua parte (vedi parte_di)."""
     p = PurePosixPath(percorso)
-    if p.suffix not in (".typ", ".yml") or len(p.parts) < 2:
+    if len(p.parts) < 2 or p.parts[0] in ESCLUSE or p.parts[0].startswith("."):
         return None
-    if p.parts[0] in ESCLUSE or p.parts[0].startswith("."):
+    if d := parte_di(p, radice):
+        return d
+    if p.suffix not in (".typ", ".yml"):
         return None
     return str(p.with_suffix(""))
 
 
-def documenti_toccati(file_pr):
+def parte_di(p, radice):
+    """Documento di cui il file è una parte: un file nella cartella <nome>/ accanto a
+    <nome>.typ (per esempio RTB/Generali/analisi-dei-requisiti/caching-restituzione.typ
+    o un suo diagramma) appartiene al documento <nome> e non è un documento a sé."""
+    for cartella in p.parents:
+        if len(cartella.parts) < 2:
+            return None
+        if (radice / f"{cartella}.typ").exists():
+            return str(cartella)
+    return None
+
+
+def documenti_toccati(file_pr, radice=Path(".")):
     """Documenti toccati dalla PR, ognuno con le voci dei suoi file.
-    Un file rinominato conta anche come eliminato dal percorso precedente."""
+    Un file rinominato conta anche come eliminato dal percorso precedente.
+    Un file di una parte conta come modifica del documento a cui appartiene."""
     documenti = {}
     for f in file_pr:
-        d = documento(f["filename"])
+        d = documento(f["filename"], radice)
         if d:
             documenti.setdefault(d, []).append(f)
         precedente = f.get("previous_filename")
-        if precedente and (dp := documento(precedente)):
+        if precedente and (dp := documento(precedente, radice)):
             documenti.setdefault(dp, []).append({"filename": precedente, "status": "removed"})
     return dict(sorted(documenti.items()))
 
@@ -357,7 +373,7 @@ def controlla(a):
     descrizione = descrizione_registro(pr.get("body"))
     correzione = correzione_registro(pr)
     errori = []
-    toccati = documenti_toccati(file_pr)
+    toccati = documenti_toccati(file_pr, radice)
 
     # Correzione del registro: solo file dei dati già su main, modificati nella forma
     # giusta e senza cambiare stato e firma. Il Verificatore ne controlla i valori
@@ -560,7 +576,7 @@ def aggiorna(a):
     radice = Path(a.radice)
     numero = pr["number"]
 
-    documenti = [d for d in documenti_toccati(file_pr) if (radice / f"{d}.typ").exists()]
+    documenti = [d for d in documenti_toccati(file_pr, radice) if (radice / f"{d}.typ").exists()]
     if correzione_registro(pr):
         riepilogo(["### Registro delle modifiche", "",
                    f"La PR #{numero} è una correzione del registro (label `{LABEL_CORREZIONE}`): nessuna versione nuova."])

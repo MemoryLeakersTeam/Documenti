@@ -312,7 +312,7 @@
       [Il sistema deve cercare solo nella sotto-cache del settore o team del richiedente, quando la cache è divisa.],
       priorita: "Opzionale",
       fonti: (fonte-verbale(ve1026, "Perimetro della cache"),), casi: ("risposta", "partizione")),
-    requisito("tracciamento-hit", "RF",
+    requisito("tracciamento-hit", "RF", n: 15,
       [Il sistema deve registrare, per ogni hit semantico, il testo della richiesta, la voce in cache restituita e il punteggio ottenuto.],
       priorita: "Desiderabile",
       fonti: (teams1130(9),), casi: ("risposta",),

@@ -110,7 +110,7 @@
       "ttteo": "Analista", "Matteomarcon": "Analista", "Ric02P": "Analista", "paolopreve": "Analista",
     ),
     bacheca: "Sprint 1",
-    obiettivo: [Organizzare il modo di lavorare del gruppo (Norme di Progetto, #g("template", "template"), modelli delle issue, automazioni del registro delle modifiche), fissare le milestone fino alla RTB e avviare i contatti con il proponente.],
+    obiettivo: [Organizzare il modo di lavorare del gruppo (Norme di Progetto, template, modelli delle issue, automazioni del registro delle modifiche), fissare le milestone fino alla RTB e avviare i contatti con il proponente.],
     attivita: (
       (issue: 53, titolo: [Verbale interno del 2026-11-03], stato: "Svolta"),
       (issue: 54, titolo: [Modifica dei template], stato: "Svolta"),
@@ -234,7 +234,7 @@
     ),
     retrospettiva: (
       bene: (
-        [La prima stesura dell'Analisi dei Requisiti è nel repository (#issue(123), 2026-12-01): attori, 9 Business Requirements e 81 user story con la fonte, con il tracciamento calcolato dal documento. La verifica l'ha letta prima dell'invio a Var Group.],
+        [La prima stesura dell'Analisi dei Requisiti è nel repository (#issue(123), 2026-12-01): attori, 9 business requirements e 81 user story con la fonte, con il tracciamento calcolato dal documento. La verifica l'ha letta prima dell'invio a Var Group.],
         [Le domande raccolte in anticipo hanno avuto risposta da Var Group il 2026-11-30 (#issue(129)) e gli incontri di formazione sono fissati (verbale esterno del 2026-11-27).],
         [Gli impegni dello sprint 1 sono stati rispettati: i template hanno il formato AAAA-MM-GG e la tabella «Controllo documentale» ridotta (#issue(79), #issue(81), #issue(93)) e ogni issue produttiva ha la sua stima.],
         [Tutti e sette i componenti hanno ore produttive registrate; nello sprint 1 alcuni non ne avevano.],
@@ -244,7 +244,7 @@
         [*Registrazione delle ore.* Solo 3 delle 18,5 ore dello sprint sono state registrate sul sito entro il 2026-11-30; le altre tra il 2026-12-01 e il 2026-12-04.],
         [*Ore e issue.* 7,5 delle 18,5 ore registrate non indicano l'issue (40%); nello sprint 1 erano 8,5 su 11,5 (74%).],
         [*Preventivo.* Sono state svolte 18,5 ore contro le 38 preventivate (49%). Per l'Amministratore e il Verificatore ne sono state registrate 3 su 10 e 3 su 10,5, perché il loro preventivo si calcola con parametri fissi e non con una stima per issue.],
-        [*Analisi dei Requisiti e Norme.* I requisiti sono stati scritti prima che le Norme sull'Analisi dei Requisiti (#issue(113)) fossero pronte: la struttura con Business Requirements, user story e casi d'uso è del 2026-11-29, quando le coppie avevano già cominciato (verbale interno del 2026-11-24).],
+        [*Analisi dei Requisiti e Norme.* I requisiti sono stati scritti prima che le Norme sull'Analisi dei Requisiti (#issue(113)) fossero pronte: la struttura con business requirements, user story e casi d'uso è del 2026-11-29, quando le coppie avevano già cominciato (verbale interno del 2026-11-24).],
         [*Incontri con Var Group.* Il gruppo ha avuto difficoltà a coordinare le disponibilità per gli incontri oltre agli stand-up (diario di bordo del 2026-11-30).],
       ),
     ),
@@ -345,7 +345,7 @@
 
 == Scopo del documento
 
-Il documento descrive come il gruppo Memory Leakers pianifica e controlla il progetto del #g("capitolato", "capitolato") C6 «SCSDF» di Var Group S.p.A.: rischi, calendario, #g("preventivo", "preventivo") e, 
+Il documento descrive come il gruppo Memory Leakers pianifica e controlla il #g("progetto", "progetto") del #g("capitolato", "capitolato") C6 «SCSDF» di Var Group S.p.A.: rischi, calendario, #g("preventivo", "preventivo") e, 
 per ogni #g("sprint", "sprint"), le ore e i costi preventivati, quelli effettivi (#g("consuntivo", "consuntivo")) e il budget che resta.
 
 Il documento si aggiorna alla fine di ogni sprint (@redazione).
@@ -354,11 +354,11 @@ Il documento si aggiorna alla fine di ogni sprint (@redazione).
 
 Il Piano si aggiorna alla fine di ogni sprint, con questa #g("procedura", "procedura"):
 + ogni componente registra le proprie #g("ore-produttive", "ore produttive") sul sito, nella pagina `/ore`, entro la fine dello sprint;
-+ il Responsabile scarica il CSV delle ore dello sprint dalla pagina `/ore` e lo salva in `dati/ore/` con il nome `ore-Sn.csv`, dove `n` è il numero dello sprint;
++ il #g("responsabile", "Responsabile") scarica il CSV delle ore dello sprint dalla pagina `/ore` e lo salva in `dati/ore/` con il nome `ore-Sn.csv`, dove `n` è il numero dello sprint;
 + nella voce dello sprint concluso imposta lo stato «Concluso» e inserisce rischi occorsi, preventivo a finire e #g("sprint-retrospective", "retrospettiva"), discussi nella riunione di fine sprint a partire dalle difficoltà riportate nei #g("diario-di-bordo", "diari di bordo") dello sprint;
 + aggiunge la voce dello sprint nuovo: date, ruoli, file delle ore, nome dello sprint sulla bacheca, rischi attesi e preventivo;
 + rivede l'analisi dei rischi (rischi nuovi, probabilità e impatto) e il calendario;
-+ segue la procedura dei documenti delle #g("norme-di-progetto", "Norme di Progetto") (#g("issues", "issue"), #g("branch", "branch"), #g("pull-request", "pull request") e verifica); dopo la verifica, il #g("responsabile", "Responsabile") approva il rilascio.
++ segue la procedura dei documenti delle #g("norme-di-progetto", "Norme di Progetto") (#g("issues", "issue"), #g("branch", "branch"), #g("pull-request", "pull request") e #g("verifica", "verifica")); dopo la verifica, il Responsabile approva il rilascio.
 
 Consuntivo e budget residuo si calcolano dai file delle ore, quindi non si scrivono a mano.
 
@@ -613,25 +613,25 @@ Per la RTB servono l'Analisi dei Requisiti, concordata con il proponente, e il P
 
 == Analisi dei Requisiti
 
-L'Analisi dei Requisiti stabilisce che cosa deve fare il prodotto, in accordo con il proponente: attori, #g("business-requirements", "Business Requirements"), casi d'uso e requisiti, ognuno con la sua fonte e il tracciamento. È la base della progettazione e della verifica del prodotto. Le regole per scriverla sono in corso di definizione nelle Norme di Progetto (#issue(113)).
+L'Analisi dei Requisiti stabilisce che cosa deve fare il prodotto, in accordo con il proponente: individua gli #g("attore", "attori"), i #g("business-requirements", "business requirements"), i casi d'uso e specifica i requisiti, ciascuno con la propria fonte e i riferimenti per il #g("tracciamento", "tracciamento"). Su questa analisi si baseranno la progettazione e la verifica del prodotto. Le regole per scriverla sono nelle Norme di Progetto (#issue(113)).
 
 Il gruppo la redige con queste attività:
 + raccolta delle informazioni dal capitolato e dagli incontri con Var Group (verbali esterni, sessione di #g("design-thinking", "design thinking") del 2026-11-18, stand-up settimanali);
-+ scrittura degli attori e dei Business Requirements, ognuno con la sua fonte;
-+ individuazione dei casi d'uso per area del prodotto, con i diagrammi #g("uml", "UML");
-+ scrittura dei requisiti funzionali, non funzionali e di vincolo, con codice, priorità, fonte e casi d'uso di origine;
++ definizione degli attori e dei business requirements, ognuno con la sua fonte;
++ individuazione dei casi d'uso per area del prodotto, con i diagrammi #g("uml", "UML")\;
++ specifica dei #g("requisiti-funzionali", "requisiti funzionali"), #g("requisiti-non-funzionali", "non funzionali") e di vincolo, con codice, priorità, fonte e casi d'uso di origine;
 + tracciamento e controllo di coerenza;
 + verifica interna;
 + una sola validazione finale con Var Group.
 
-Il gruppo non scrive user story: Var Group ha risposto su Teams che le ripetizioni non servono (2026-12-04). La prima stesura (#issue(123)) le conteneva e va corretta. Il gruppo conferma la scelta a verbale nella riunione del 2026-12-09.
+Il capitolato chiedeva di sviluppare i requisiti con lo #g("user-story-mapping", "User Story Mapping"). Analizzata questa richiesta con Var Group, che ha risposto che le ripetizioni tra user story e casi d'uso non servono (2026-12-04), il gruppo ha deciso che bastano casi d'uso e requisiti e non scrive user story (riunione interna del 2026-12-09, D60). La prima stesura (#issue(123)) le conteneva e va corretta.
 
-Gli analisti si dividono il lavoro per area del prodotto, cache semantica e dashboard FinOps (riunione interna del 2026-11-24, D29). Con la rotazione dei ruoli del 2026-12-01 proseguono l'analisi gli Analisti dello sprint 3: Chiara Protopapa, Jacopo De Donà, Riccardo Peresson e Paolo Prevedello Ramirez. Ognuno scrive un blocco: impostazione generale e flusso della richiesta (#issue(140)), caching semantico (#issue(141)), salvataggio in cache e classificatore (#issue(142)), dashboard FinOps (#issue(143)). Prima si fissano il template dei documenti (#issue(144)) e la struttura modulare dell'Analisi dei Requisiti (#issue(145)).
+Gli analisti si dividono il lavoro per area del prodotto, cache semantica e dashboard FinOps (riunione interna del 2026-11-24, D29). Con la rotazione dei ruoli del 2026-12-01 proseguono l'analisi gli Analisti dello sprint 3: Chiara Protopapa, Jacopo De Donà, Riccardo Peresson e Paolo Prevedello Ramirez. Ognuno scrive un blocco: impostazione generale e flusso della richiesta (#issue(140)), caching semantico (#issue(141)), salvataggio in cache e classificatore (#issue(142)), dashboard FinOps (#issue(143)). Prima si fissano il #g("template", "template") dei documenti (#issue(144)) e la struttura modulare dell'Analisi dei Requisiti (#issue(145)).
 
 #tabella(
   (auto, auto, 1fr, auto),
   ("Sprint", "Periodo", "Attività", "Ore da Analista"),
-  [S2], [2026-11-17 → 2026-11-30], [Design thinking, prima stesura dei requisiti nel documento condiviso, domande allo stand-up del 2026-11-27, prima stesura in Typst (#issue(123), 2026-12-01)], [11 (svolte)],
+  [S2], [2026-11-17 → 2026-11-30], [Design thinking, prima stesura dei requisiti nel documento condiviso, domande allo stand-up del 2026-11-27, prima stesura in #g("typst", "Typst") (#issue(123), 2026-12-01)], [11 (svolte)],
   [S3], [2026-12-01 → 2026-12-14], [Correzioni della prima stesura (#issue(123)), struttura modulare, attori, casi d'uso e requisiti per area], [25 (stima)],
   [S4], [2026-12-15 → 2026-12-28], [Chiusura della stesura il 2026-12-15, tracciamento finale, verifica interna e validazione con Var Group il 2026-12-18], [10 (stima provvisoria)],
 )

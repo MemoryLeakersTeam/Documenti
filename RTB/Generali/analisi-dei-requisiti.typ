@@ -97,7 +97,7 @@
 )
 
 // Nomi degli attori: i casi d'uso li citano così, e `controlla` verifica che esistano
-#let attori = ("Client conversazionale", "Amministratore", "Modello LLM", "Servizio di embedding", "Client di posta", "Microsoft Teams")
+#let attori = ("Client conversazionale", "Amministratore", "Modello LLM", "Servizio di embedding", "Servizio di notifica")
 
 // Parti degli Analisti, nell'ordine del percorso di una richiesta (issue #140-#143)
 #let parti = (
@@ -213,8 +213,7 @@ I termini seguenti hanno un significato preciso in questo documento. Le voci del
   [Amministratore], [primario], [Persona che usa la dashboard FinOps: consulta metriche e costi, gestisce le voci in cache, le segnalazioni, i prezzi, la soglia di similarità, i budget e le soglie di avviso. Non va confuso con il ruolo di progetto omonimo del glossario.],
   [Modello LLM], [secondario], [Modello del Layer 1 o del Layer 2 che genera la risposta quando la cache non ne contiene una adatta.],
   [Servizio di #g("modelli-di-embedding", "embedding")], [secondario], [Trasforma un testo in un vettore. Sarà un modello ospitabile su AWS Bedrock in Europa (risposta 3 di Var Group su Teams del 2026-11-30).],
-  [Client di posta], [secondario], [Servizio o client di posta elettronica attraverso cui il sistema invia all'Amministratore gli avvisi al raggiungimento delle soglie di budget.],
-  [Microsoft Teams], [secondario], [Canale di messaggistica aziendale su cui il sistema pubblica gli avvisi di superamento delle soglie di budget.],
+  [Servizio di notifica], [secondario], [Servizio o client attraverso cui il sistema invia all'Amministratore gli avvisi al raggiungimento delle soglie di budget.],
 )
 
 
@@ -224,7 +223,7 @@ Non sono attori:
 - LiteLLM: il prodotto è un suo fork, quindi si trova dentro il sistema;
 - il database della cache e quello delle metriche: le tecnologie con cui realizzarli sono scelte di progettazione.
 
-L'analisi distingue due sistemi. *Sistema A — Proxy con cache semantica*: il fork di LiteLLM, che riceve le richieste dai client conversazionali, risolve il contesto conversazionale (turno singolo o multi turno con finetsra di $N$ messaggi), chiama il servizio di embedding, interroga la cache, inoltra al modello, salva le risposte e registra esiti, token, tempi e costi. *Sistema B — Dashboard FinOps*: la dashboard dell'amministratore, che legge le metriche registrate dal sistema A, invia avvisi tramite client di posta o Microsoft Teams e ne modifica la configurazione (soglia, budget, voci in cache).
+L'analisi distingue due sistemi. *Sistema A — Proxy con cache semantica*: il fork di LiteLLM, che riceve le richieste dai client conversazionali, risolve il contesto conversazionale (turno singolo o multi turno con finetsra di $N$ messaggi), chiama il servizio di embedding, interroga la cache, inoltra al modello, salva le risposte e registra esiti, token, tempi e costi. *Sistema B — Dashboard FinOps*: la dashboard dell'amministratore, che legge le metriche registrate dal sistema A, invia avvisi tramite il servizio di notifica e ne modifica la configurazione (soglia, budget, voci in cache).
 
 = Business Requirements
 

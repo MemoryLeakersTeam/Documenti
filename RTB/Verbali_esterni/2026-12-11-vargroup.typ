@@ -129,7 +129,7 @@
       [Matteo Arcandi],
       [2026-12-15],
       [DE15],
-      [Da aprire], // TODO(dato): numero e link dell'issue, da far aprire all'Amministratore prima della verifica
+      [#link("https://github.com/MemoryLeakersTeam/Documenti/issues/165")[\#165]],
     ),
   ),
 )

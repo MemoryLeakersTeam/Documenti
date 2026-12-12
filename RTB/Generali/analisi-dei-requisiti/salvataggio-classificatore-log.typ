@@ -12,7 +12,7 @@
 #let parte-salvataggio-classificatore-log = parte(
   "Salvataggio in cache, classificatore e log",
   analista: 3,
-  introduzione: none,
+  introduzione: [La Sezione descrive i meccanismi interni essenziali che assicurano l'affidabilità, la conformità e l'efficienza operativa del sistema conversazionale. Questi processi, che operano in background, definiscono come il sistema gestisce la conoscenza, valida le richieste e traccia le prestazioni.],
   casi: (
     caso-d-uso(
       "rifiuto",

@@ -87,7 +87,7 @@
       pre: ([Il proxy ha ricevuto una richiesta del Client conversazionale.],),
       post: (
         [Il Client conversazionale ha ricevuto la risposta generata dal modello.],
-        [La coppia domanda-risposta è passata al salvataggio asincrono.],
+        [La coppia domanda-risposta è passata al salvataggio #g("asincrona", "asincrono").],
       ),
       trigger: [UC1 non può dare la risposta dalla cache, in una delle condizioni elencate in «Estende».],
       scenario: (
@@ -254,7 +254,7 @@
       priorita: "Obbligatorio",
       fonti: (fonte-capitolato(13), fonte-capitolato(14))),
     requisito("embedding-bedrock", "RV", n: 4,
-      [Il sistema deve calcolare gli embedding con un modello ospitabile su AWS Bedrock in una region europea.],
+      [Il sistema deve calcolare gli embedding con un modello ospitabile su AWS Bedrock in una #g("region", "region") europea.],
       priorita: "Obbligatorio",
       fonti: (teams1130(3), riunione1211)),
     requisito("ricerca-prima", "RF", n: 1,
@@ -334,7 +334,7 @@
       priorita: "Opzionale",
       fonti: (riunione1211,), casi: ("risposta", "inoltro")),
     requisito("extra-latenza", "RNF", n: 1,
-      [Il sistema deve aggiungere meno di 0,5 s al tempo di risposta, al 95° percentile, rispetto al flusso con la sola cache già presente in LiteLLM, per preparazione del testo, embedding e ricerca in cache. Il tempo si misura sul proxy, dalla ricezione della richiesta all'inoltro al modello o alla restituzione della risposta salvata.],
+      [Il sistema deve aggiungere meno di 0,5 s al tempo di risposta, al 95° #g("percentile", "percentile"), rispetto al flusso con la sola cache già presente in LiteLLM, per preparazione del testo, embedding e ricerca in cache. Il tempo si misura sul proxy, dalla ricezione della richiesta all'inoltro al modello o alla restituzione della risposta salvata.],
       priorita: "Obbligatorio",
       fonti: (fonte-decisione("DE5", ve1118), fonte-decisione("DE11", ve1127), riunione1211), casi: ("risposta",),
       da-confermare: [la proponente ha confermato che si misura il tempo aggiunto dal nostro lavoro, assumendo che l'infrastruttura di LiteLLM regga il carico; il 95° percentile e il punto di misura sono proposti dal gruppo.]),
@@ -357,7 +357,7 @@
     punto-capitolato(13, [La similarità tra embedding indica che due domande hanno lo stesso significato.], requisiti: ("embedding",)),
     punto-capitolato(14, [Uno strato di cache basato su embedding e ricerca per similarità riconosce le richieste simili e ne restituisce la risposta.], requisiti: ("ricerca-prima", "hit")),
     punto-capitolato(14, [La soglia di similarità è configurabile.], requisiti: ("soglia", "soglia-intervallo")),
-    punto-capitolato(14, [La cache è persistita su Redis o su un database vettoriale.],
+    punto-capitolato(14, [La cache è persistita su #g("redis", "Redis") o su un #g("vector-store", "database vettoriale").],
       esclusione: [è una tecnologia consigliata, non imposta: la scelta spetta alla progettazione e si documenta in una ADR.]),
   ),
 )

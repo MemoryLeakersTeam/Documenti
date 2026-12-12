@@ -10,6 +10,8 @@
 #let ve1127 = "verbale esterno del 2026-11-27"
 // Risposte di Var Group su Teams del 2026-11-30 (issue #129), da riportare nel verbale interno del 2026-12-09
 #let teams1130(n) = fonte-teams("2026-11-30", n)
+// Stand-up con Var Group del 2026-12-11: si sostituisce con le decisioni del verbale quando esiste
+#let riunione1211 = fonte-riunione("2026-12-11")
 
 // Terza forma di esito delle Norme (proposta accettata da Jacopo Franco il 2026-12-08)
 // Diagrammi esportati da draw.io (sorgenti .drawio nella stessa cartella)
@@ -21,7 +23,7 @@
   "Caching semantico e restituzione della risposta",
   analista: 2,
   introduzione: [
-    Questa sezione descrive come il sistema cerca una risposta già data a una domanda equivalente e come la restituisce. Se non la trova, oppure se la cache o il Servizio di embedding non sono disponibili, la richiesta passa al modello. Descrive anche come l'Amministratore regola la ricerca. La preparazione del testo da cercare, il salvataggio delle risposte e la consultazione delle metriche sono descritti nelle altre sezioni di questo capitolo.
+    Questa sezione descrive come il sistema cerca una risposta già data a una domanda equivalente e come la restituisce. Se non la trova, oppure se la cache o il Servizio di embedding non sono disponibili, la richiesta passa al modello. Descrive anche come l'Amministratore regola la ricerca. La segnalazione di una risposta errata (UC3) è disponibile per i client che la inviano: il client usato oggi dalla proponente, Claude Desktop, non può farlo, quindi l'utente avvisa l'Amministratore, che elimina la voce dalla dashboard. La preparazione del testo da cercare, il salvataggio delle risposte e la consultazione delle metriche sono descritti nelle altre sezioni di questo capitolo.
 
     Il criterio di privilegiare il risparmio economico rispetto alla latenza (DE5 del verbale esterno del 2026-11-18) non è un requisito, perché non si può verificare sul prodotto: guida le scelte di progettazione ed è espresso in BR.1.
   ],
@@ -95,7 +97,10 @@
         [Il sistema avvia il salvataggio asincrono della coppia domanda-risposta.],
       ),
       alternativi: (
-        alternativo("2a", [Il Modello LLM restituisce una risposta di errore.],
+        alternativo("2a", [Il Modello LLM restituisce una risposta di errore e il numero massimo di tentativi non è ancora raggiunto.],
+          passi: ([Il sistema inoltra di nuovo la richiesta al Modello LLM.],),
+          esito: [si rientra al passo 2.]),
+        alternativo("2b", [Il Modello LLM restituisce una risposta di errore all'ultimo tentativo.],
           passi: (
             [Il sistema restituisce la risposta di errore al Client conversazionale, come farebbe LiteLLM senza la cache.],
             [Il sistema non avvia il salvataggio della coppia.],
@@ -132,7 +137,6 @@
           esito: [si rientra al passo 3. Se UC3.1 fallisce, si rientra comunque al passo 3 e la segnalazione è registrata senza versione corretta.]),
       ),
       diagramma: diagramma("UC3"),
-      da-confermare: [la proponente usa oggi Claude Desktop come client, quindi va chiarito da dove l'utente può segnalare una risposta, oppure se basta che l'Amministratore elimini le voci errate.],
     ),
 
     caso-d-uso(
@@ -249,14 +253,18 @@
       [Il sistema deve riconoscere le domande equivalenti confrontando i loro embedding con una ricerca per similarità vettoriale.],
       priorita: "Obbligatorio",
       fonti: (fonte-capitolato(13), fonte-capitolato(14))),
+    requisito("embedding-bedrock", "RV", n: 4,
+      [Il sistema deve calcolare gli embedding con un modello ospitabile su AWS Bedrock in una region europea.],
+      priorita: "Obbligatorio",
+      fonti: (teams1130(3), riunione1211)),
     requisito("ricerca-prima", "RF", n: 1,
       [Il sistema deve cercare nella cache una voce equivalente prima di inoltrare al modello ogni richiesta del Client conversazionale, quando la cache semantica è abilitata e disponibile.],
       priorita: "Obbligatorio",
       fonti: (fonte-capitolato(14),), casi: ("risposta",)),
     requisito("hit", "RF", n: 2,
-      [Il sistema deve restituire la risposta salvata, senza invocare il modello, quando la ricerca produce un hit esatto o un hit semantico.],
+      [Il sistema deve restituire la risposta salvata, senza invocare il modello, quando la ricerca produce un hit esatto o un hit semantico, qualunque sia il modello che l'ha generata.],
       priorita: "Obbligatorio",
-      fonti: (fonte-capitolato(3), fonte-capitolato(14)), casi: ("risposta",)),
+      fonti: (fonte-capitolato(3), fonte-capitolato(14), riunione1211), casi: ("risposta",)),
     requisito("cache-condivisa", "RF", n: 3,
       [Il sistema deve restituire a un utente anche le risposte salvate dalle richieste di altri utenti dell'organizzazione, quando la cache non è divisa in sotto-cache.],
       priorita: "Obbligatorio",
@@ -288,18 +296,22 @@
       casi: ("risposta", "inoltro"),
       da-confermare: [il tempo massimo della ricerca (proposta del gruppo: un valore inferiore al limite di 0,5 s di DE5, perché anche una richiesta che rinuncia alla cache resti entro RNF1).]),
     requisito("errore-modello", "RF", n: 9,
-      [Il sistema deve restituire al Client conversazionale la risposta di errore del modello così come la riceve.],
+      [Il sistema deve restituire al Client conversazionale la risposta di errore del modello così come la riceve, quando l'errore si ripete anche all'ultimo tentativo.],
       priorita: "Obbligatorio",
       fonti: (fonte-dominio("è il comportamento di LiteLLM senza la cache, che il fork mantiene"),), casi: ("inoltro",)),
+    requisito("nuovo-tentativo", "RF", n: 36,
+      [Il sistema deve inoltrare di nuovo la richiesta al modello quando riceve una risposta di errore, fino al numero massimo di tentativi configurato.],
+      priorita: "Obbligatorio",
+      fonti: (riunione1211,), casi: ("inoltro",),
+      da-confermare: [il numero massimo di tentativi predefinito, scelto dal gruppo.]),
     requisito("adattamento", "RF", n: 10,
       [Il sistema deve rimuovere dalla risposta salvata i riferimenti personali all'utente che l'ha originata, come nomi, dati di contatto o rimandi a sue richieste precedenti, prima di restituirla a un altro utente.],
       priorita: "Desiderabile",
-      fonti: (fonte-riunione("2026-11-18"),), casi: ("risposta",), attivita: "adattamento",
-      da-confermare: [quali riferimenti contano come personali, e se oltre a rimuoverli vanno adattati alla nuova richiesta.]),
+      fonti: (fonte-riunione("2026-11-18"), riunione1211), casi: ("risposta",), attivita: "adattamento"),
     requisito("segnalazione", "RF", n: 11,
       [Il Client conversazionale deve poter segnalare al sistema una risposta servita dalla cache come errata o non pertinente.],
       priorita: "Desiderabile",
-      fonti: (fonte-riunione("2026-11-18"),), casi: ("segnalazione",)),
+      fonti: (fonte-riunione("2026-11-18"), riunione1211), casi: ("segnalazione",)),
     requisito("versione-corretta", "RF", n: 12,
       [Il Client conversazionale deve poter allegare alla segnalazione una versione corretta della risposta.],
       priorita: "Opzionale",
@@ -315,13 +327,17 @@
     requisito("tracciamento-hit", "RF", n: 15,
       [Il sistema deve registrare, per ogni hit semantico, il testo della richiesta, la voce in cache restituita e il punteggio ottenuto.],
       priorita: "Desiderabile",
-      fonti: (teams1130(9),), casi: ("risposta",),
-      da-confermare: [la risposta chiede di tenere traccia di cosa funziona e cosa no; il gruppo propone questa registrazione per contare gli hit sbagliati. Va valutato se il testo delle richieste si può conservare, per la privacy.]),
+      fonti: (teams1130(9), riunione1211), casi: ("risposta",),
+      da-confermare: [la risposta chiede di tenere traccia di cosa funziona e cosa no; il gruppo propone questa registrazione per contare gli hit sbagliati. La proponente ha confermato che il testo delle richieste si può conservare.]),
+    requisito("provenienza", "RF", n: 37,
+      [Il sistema deve indicare al Client conversazionale se la risposta proviene dalla cache o dal modello.],
+      priorita: "Opzionale",
+      fonti: (riunione1211,), casi: ("risposta", "inoltro")),
     requisito("extra-latenza", "RNF", n: 1,
       [Il sistema deve aggiungere meno di 0,5 s al tempo di risposta, al 95° percentile, rispetto al flusso con la sola cache già presente in LiteLLM, per preparazione del testo, embedding e ricerca in cache. Il tempo si misura sul proxy, dalla ricezione della richiesta all'inoltro al modello o alla restituzione della risposta salvata.],
       priorita: "Obbligatorio",
-      fonti: (fonte-decisione("DE5", ve1118), fonte-decisione("DE11", ve1127)), casi: ("risposta",),
-      da-confermare: [DE5 fissa il limite di 500 ms ma non dice come si misura: il 95° percentile e il punto di misura sono proposti dal gruppo.]),
+      fonti: (fonte-decisione("DE5", ve1118), fonte-decisione("DE11", ve1127), riunione1211), casi: ("risposta",),
+      da-confermare: [la proponente ha confermato che si misura il tempo aggiunto dal nostro lavoro, assumendo che l'infrastruttura di LiteLLM regga il carico; il 95° percentile e il punto di misura sono proposti dal gruppo.]),
     requisito("accuratezza", "RNF", n: 2,
       [Il sistema deve dare l'esito hit o miss atteso in almeno l'80% dei casi, su un insieme di coppie di domande etichettate come equivalenti o non equivalenti, concordato con la proponente e descritto nel Piano di Qualifica.],
       priorita: "Desiderabile",

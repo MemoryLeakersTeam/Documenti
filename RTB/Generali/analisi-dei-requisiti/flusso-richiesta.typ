@@ -115,6 +115,20 @@
       ),
       diagramma: diagramma("attività-classificazione-indipendenza"),
     ),
+    //Da valutare se questa o UC7. Nel caso si scelga questa vari cambiamenti in UC6, eliminati e altro
+    attivita(
+      "anonimizzazione-richiesta",
+      "Anonimizzazione della richiesta",
+      caso: "intercettare-richiesta",
+      passi-caso: "il passo 1 (scenario 1a)",
+      passi: (
+        [Il sistema individua i dati personali o sensibili nel testo della richiesta.],
+        [Il sistema maschera o rimuove i dati individuati.],
+        [Se l'anonimizzazione riesce, il sistema passa il testo anonimizzato alle fasi successive di preparazione.],
+        [Se l'anonimizzazione fallisce, il sistema esclude la richiesta dal salvataggio in cache.],
+      ),
+    diagramma: diagramma("attività-anonimizzazione-richiesta"),
+    ),
   ),
 
   requisiti: (
@@ -165,7 +179,8 @@
       [Il sistema deve poter mascherare o rimuovere i dati personali o sensibili della richiesta prima della ricerca e del salvataggio nella cache semantica, conservando la domanda ed evitando il salvataggio in cache dei contenuti con vincoli di privacy.],
       priorita: "Opzionale",
       fonti: (fonte-capitolato(5), fonte-riunione("2026-11-18")),
-      casi: ("anonimizzare-richiesta",)),
+      casi: ("anonimizzare-richiesta",),
+      attivita: "anonimizzazione-richiesta"),
   ),
 
 

@@ -1,0 +1,41 @@
+<mxfile host="Electron">
+  <diagram id="UC3.1" name="UC3.1">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="0" pageScale="1" pageWidth="610" pageHeight="336" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sistema" parent="1" style="rounded=0;html=0;fillColor=none;verticalAlign=top;fontStyle=1;fontFamily=Helvetica;fontSize=12;" value="Sistema A — Proxy con cache semantica" vertex="1">
+          <mxGeometry height="200" width="460" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="uc3" parent="1" style="ellipse;html=0;fontFamily=Helvetica;fontSize=12;" value="UC3&#xa;Segnalare una&#xa;risposta errata&#xa;&#xa;punti di estensione:&#xa;passo 3" vertex="1">
+          <mxGeometry height="110" width="175" x="32" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="uc3-riga" parent="1" style="line;html=0;strokeWidth=1;fillColor=none;fontFamily=Helvetica;fontSize=12;" value="" vertex="1">
+          <mxGeometry height="2" width="161" x="39" y="131" as="geometry" />
+        </mxCell>
+        <mxCell id="uc31" parent="1" style="ellipse;html=0;fontFamily=Helvetica;fontSize=12;" value="UC3.1&#xa;Allegare una&#xa;versione corretta" vertex="1">
+          <mxGeometry height="75" width="170" x="295" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="client" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=0;outlineConnect=0;fontFamily=Helvetica;fontSize=12;" value="Client&#xa;conversazionale" vertex="1">
+          <mxGeometry height="60" width="30" x="530" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="cond" parent="1" style="shape=note;html=0;size=12;align=left;verticalAlign=top;spacingLeft=6;fontFamily=Helvetica;fontSize=12;" value="Condizione dell&#39;«extend» di UC3.1: la segnalazione contiene una&#xa;versione corretta della risposta. Punto di estensione: passo 3 di UC3." vertex="1">
+          <mxGeometry height="46" width="460" x="20" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="client" style="endArrow=none;html=0;fontFamily=Helvetica;fontSize=12;" target="uc31" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="uc31" style="endArrow=open;dashed=1;html=0;endSize=10;fontFamily=Helvetica;fontSize=12;" target="uc3" value="«extend»">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="cond" style="endArrow=none;dashed=1;html=0;fontFamily=Helvetica;fontSize=12;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="250" y="125" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

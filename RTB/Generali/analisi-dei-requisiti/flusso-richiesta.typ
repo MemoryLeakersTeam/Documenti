@@ -6,7 +6,7 @@
 
 
 #import "../../../Templates/AdR.typ": *
-
+#let diagramma(nome) = "/RTB/Generali/analisi-dei-requisiti/diagrammi/" + nome + ".svg"
 
 #let parte-flusso-richiesta = parte(
   "Flusso di richiesta",
@@ -68,12 +68,12 @@
       sistema: "A",
       origine: (4,),
       primario: "Client conversazionale",
-      pre: ([Il modulo opzionale di anonimizzazione è attivo e il testo della richiesta contiene dati personali o sensibili.],),
+      pre: ([Il modulo opzionale di anonimizzazione è attivo],),
       post: (
         [I dati personali o sensibili rilevati sono mascherati o rimossi dal testo usato per la cache.],
         [La domanda anonimizzata può essere conservata, mentre i contenuti con vincoli di privacy non vengono salvati in cache.],
       ),
-      trigger: [Il sistema pre-elabora il testo della richiesta contenente dati personali o sensibili.],
+      trigger:[Il Client conversazionale invia una richiesta contenente dati sensibili al proxy],
       scenario: (
         [Il sistema individua i dati personali o sensibili nel testo della richiesta.],
         [Il sistema maschera o rimuove i dati individuati.],
@@ -84,7 +84,7 @@
           passi: ([Il sistema esclude la richiesta dal salvataggio in cache.],),
           esito: [il caso d'uso fallisce.]),
       ),
-      diagramma: none,
+      diagramma: diagramma("UC7"),
     ),
   ),
 
@@ -96,11 +96,10 @@
       passi-caso: "i passi 2 e 3",
       passi: (
         [Il sistema seleziona al più N messaggi precedenti della conversazione, i più recenti.],
-        [Il sistema estrae dal contesto selezionato gli elementi rilevanti per l'ultima domanda, scartando ciò che appartiene a un argomento diverso.],
-        [Il sistema combina il contesto rilevante con l'ultima domanda, dando a quest'ultima maggiore rilevanza.],
+        [Il sistema combina il contesto rilevante individuato con l'ultima domanda, dando a quest'ultima maggiore rilevanza.],
         [Il sistema rende disponibile la rappresentazione autonoma per la ricerca e il salvataggio in cache.],
       ),
-      diagramma: none,
+      diagramma: diagramma("attività-costruzione-rappresentazione"),
     ),
     attivita(
       "classificazione-indipendenza",
@@ -114,7 +113,7 @@
         [Se la domanda è autonoma, il sistema ne mantiene il testo originale (UC6, scenario 3a).],
         [Se la domanda dipende dal contesto, il sistema costruisce la rappresentazione autonoma (UC6, passo 3).],
       ),
-      diagramma: none,
+      diagramma: diagramma("attività-classificazione-indipendenza"),
     ),
   ),
 

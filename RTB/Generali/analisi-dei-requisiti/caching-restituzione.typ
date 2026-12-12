@@ -42,11 +42,11 @@
         [Il sistema chiede al Servizio di embedding il vettore del testo preparato.],
         [Il sistema cerca nella cache condivisa la voce valida più simile al testo.],
         [Il sistema verifica che il punteggio della voce raggiunga la soglia di similarità.],
-        [Il sistema restituisce al Client conversazionale la risposta salvata nella voce.],
+        [Il sistema restituisce al Client conversazionale la risposta salvata nella voce e, in parallelo, esegue il comportamento interno «Scrittura delle metriche di un hit».],
       ),
       alternativi: (
         alternativo("1a", [Il testo preparato coincide con quello di una voce valida (hit esatto).],
-          passi: ([Il sistema restituisce al Client conversazionale la risposta salvata nella voce.],),
+          passi: ([Il sistema restituisce al Client conversazionale la risposta salvata nella voce e, in parallelo, esegue il comportamento interno «Scrittura delle metriche di un hit».],),
           esito: [il caso d'uso termina con successo senza i passi 2-5.]),
         alternativo("2a", [Il Servizio di embedding non risponde entro il tempo massimo della ricerca.],
           estende: "inoltro", esito: esito-modello),
@@ -77,17 +77,18 @@
       pre: ([Il proxy ha ricevuto una richiesta del Client conversazionale.],),
       post: (
         [Il Client conversazionale ha ricevuto la risposta generata dal modello.],
-        [La coppia domanda-risposta è passata al salvataggio asincrono, se la risposta non contiene informazioni sensibili.],
+        [Se la risposta non contiene informazioni sensibili, la coppia domanda-risposta è in attesa di essere salvata nella cache al termine della chat.],
       ),
       trigger: [Il sistema non può rispondere dalla cache: la ricerca termina con un miss, non si completa in tempo oppure la cache non è disponibile.],
       scenario: (
-        [Il sistema esegue il comportamento interno «Controllo guardrails input» sulla richiesta del Client conversazionale.],
+        // scenario: il passo 1 diventa
+        [Il sistema avvia in parallelo il comportamento interno «Scrittura delle metriche di un miss», che prosegue fino alla scrittura dei dati, e poi esegue il comportamento interno «Controllo guardrails input» sulla richiesta del Client conversazionale.],
         [Il sistema inoltra la richiesta originale al Modello LLM configurato.],
         [Il Modello LLM genera la risposta.],
         [Il sistema esegue il comportamento interno «Controllo guardrails output» sulla risposta del modello.],
         [Il sistema restituisce la risposta al Client conversazionale.],
         [Il sistema esegue il comportamento interno «Controllo classificatore» sulla risposta del modello.],
-        [Il sistema avvia il salvataggio asincrono della coppia domanda-risposta.],
+        [Il sistema avvia il comportamento interno «Salvataggio asincrono» della coppia domanda-risposta, che si completa dopo la fine della chat.],
       ),
       alternativi: (
         alternativo("1a", [Il controllo sull'input non è superato: la richiesta contiene un tentativo di prompt injection o di jailbreak, oppure non è pertinente al dominio aziendale.],
@@ -103,9 +104,15 @@
           estende: "rifiuto",
           esito: [il caso d'uso fallisce: la risposta non viene restituita né salvata.]),
         alternativo("6a", [Il controllo del classificatore rileva informazioni sensibili nella risposta.],
-          passi: ([Il sistema non avvia il salvataggio asincrono della coppia domanda-risposta.],),
+          passi: ([Il sistema non esegue il salvataggio asincrono della coppia domanda-risposta.],),
           esito: [il caso d'uso termina con successo senza il passo 7: la risposta è già stata restituita al Client conversazionale.]),
-      ),
+        alternativo("7a", [La scrittura della coppia domanda-risposta nella cache non riesce.],
+          passi: (
+            [Il sistema scrive nei log il fallimento del salvataggio.],
+            [Il sistema non ripete il salvataggio.],
+          ),
+          esito: [il salvataggio termina con il fallimento: la coppia non è in cache. Il caso d'uso era già terminato con successo.]),
+        ),
     ),
 
     caso-d-uso(

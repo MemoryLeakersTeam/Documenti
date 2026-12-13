@@ -43,6 +43,7 @@
 #let ve1026 = "verbale esterno del 2026-10-26"
 #let ve1118 = "verbale esterno del 2026-11-18"
 #let ve1127 = "verbale esterno del 2026-11-27"
+#let ve1209 = "verbale interno del 2026-12-09"
 
 // I BR dicono quale valore deve dare il prodotto alla proponente, non come si comporta il sistema
 // (Norme, «Business Requirements»): i comportamenti sono nei casi d'uso e nei requisiti.
@@ -96,7 +97,7 @@
 )
 
 // Nomi degli attori: i casi d'uso li citano così, e `controlla` verifica che esistano
-#let attori = ("Client conversazionale", "Amministratore", "Modello LLM", "Servizio di embedding")
+#let attori = ("Client conversazionale", "Amministratore", "Modello LLM", "Servizio di embedding", "Servizio di notifica")
 
 // Parti degli Analisti, nell'ordine del percorso di una richiesta (issue #140-#143)
 #let parti = (
@@ -143,11 +144,14 @@ Gli obiettivi principali sono:
 - non esporre, attraverso una cache condivisa, dati riservati o informazioni a cui un utente non ha accesso;
 - rendere misurabile il risparmio netto e governabile la spesa.
 
+
+A supporto dell'analisi dei consumi reali e della validazione delle stime di spesa di fine mese e delle soglie di budget, la proponente ha inoltre fornito un dataset relativo ai consumi di 10 team nei mesi 2026-10 e 2026-11.
+
 == Architettura di riferimento
 
 La proponente organizza l'accesso ai modelli su due livelli, collegati da un orchestratore:
 - il *Layer 1* comprende i modelli pubblici, in particolare quelli di Anthropic;
-- il *Layer 2* è privato, su #g("aws-bedrock", "AWS Bedrock"), con modelli, agenti e connettori verso i sistemi aziendali;
+- il *Layer 2* è privato, su #g("aws-bedrock", "AWS Bedrock") in Europa, con modelli, agenti e connettori verso i sistemi aziendali;
 - l'*orchestratore* è LiteLLM, versione 1.91.2: espone un'#g("api", "API") unica verso i client e instrada ogni richiesta al modello adatto.
 
 La cache semantica si inserisce nell'orchestratore, con un #g("fork", "fork") di LiteLLM. La dashboard FinOps riusa, dove possibile, la dashboard già presente in LiteLLM, estesa con le metriche della cache semantica e con le funzioni che oggi mancano.
@@ -171,8 +175,11 @@ I dati trattati comprendono domande e risposte che possono contenere informazion
 
 === Riferimenti informativi
 - Verbali esterni con Var Group del 2026-10-26, del 2026-11-13, del 2026-11-18 (sessione di #g("design-thinking", "design thinking")) e del 2026-11-27. Il verbale del 2026-11-13 ha fissato modalità e calendario degli incontri e non contiene requisiti;
+- Verbale interno del 2026-12-09 che include le risposte alle domande fatte alla proponente tramite chat su Microsoft Teams;
 - lezione «Analisi dei requisiti», prof. Tullio Vardanega, A.A. 2026/2027;
-- documentazione di LiteLLM, versione 1.91.2.
+- documentazione di LiteLLM, versione 1.91.2.;
+- dataset fornito dalla proponente relativo ai consumi di 10 team nei mesi 2026-10 e 2026-11.
+
 
 == Termini usati nel documento <termini>
 
@@ -194,6 +201,7 @@ I termini seguenti hanno un significato preciso in questo documento. Le voci del
   [Costo evitato], [Costo che una richiesta servita dalla cache avrebbe avuto se fosse stata servita dal modello, calcolato sui token della risposta salvata e sul listino vigente.],
   [Risparmio netto], [Costo evitato meno il costo delle operazioni della cache e gli eventuali costi fissi.],
   [Layer 1, Layer 2], [I due livelli di modelli della proponente, descritti nell'architettura di riferimento.],
+  [Finestra di contesto], [Numero massimo $N$ di messaggi precedenti della conversazione considerati dal sistema per valutare e risolvere il contesto di una richiesta multi-turno. Valore proposto dal gruppo, da confermare con la proponente.],
 )
 
 = Attori e sistemi
@@ -205,16 +213,17 @@ I termini seguenti hanno un significato preciso in questo documento. Le voci del
   [Amministratore], [primario], [Persona che usa la dashboard FinOps: consulta metriche e costi, gestisce le voci in cache, le segnalazioni, i prezzi, la soglia di similarità, i budget e le soglie di avviso. Non va confuso con il ruolo di progetto omonimo del glossario.],
   [Modello LLM], [secondario], [Modello del Layer 1 o del Layer 2 che genera la risposta quando la cache non ne contiene una adatta.],
   [Servizio di #g("modelli-di-embedding", "embedding")], [secondario], [Trasforma un testo in un vettore. Sarà un modello ospitabile su AWS Bedrock in Europa (risposta 3 di Var Group su Teams del 2026-11-30).],
+  [Servizio di notifica], [secondario], [Servizio o client attraverso cui il sistema invia all'Amministratore gli avvisi al raggiungimento delle soglie di budget.],
 )
-// TODO: l'Analista della dashboard aggiunge il canale degli avvisi con il suo nome (per esempio «Client di posta»)
+
 
 Non sono attori:
 - il dipendente che pone la domanda: il sistema non lo vede direttamente, ma solo attraverso il client conversazionale;
 - il classificatore che decide se una coppia domanda-risposta si può condividere: è un comportamento interno del sistema, perché affidarlo a un servizio esterno o a un modello del gruppo è una scelta di progettazione;
-- LiteLLM: il prodotto è un suo fork, quindi sta dentro il sistema;
+- LiteLLM: il prodotto è un suo fork, quindi si trova dentro il sistema;
 - il database della cache e quello delle metriche: le tecnologie con cui realizzarli sono scelte di progettazione.
 
-L'analisi distingue due sistemi. *Sistema A — Proxy con cache semantica*: il fork di LiteLLM, che riceve le richieste, cerca in cache, inoltra al modello, salva le risposte e registra esiti, token, tempi e costi. *Sistema B — Dashboard FinOps*: la dashboard dell'Amministratore, che legge le metriche registrate dal sistema A e ne modifica la configurazione (soglia, budget, voci in cache).
+L'analisi distingue due sistemi. *Sistema A — Proxy con cache semantica*: il fork di LiteLLM, che riceve le richieste dai client conversazionali, risolve il contesto conversazionale (turno singolo o multi turno con finetsra di $N$ messaggi), chiama il servizio di embedding, interroga la cache, inoltra al modello, salva le risposte e registra esiti, token, tempi e costi. *Sistema B — Dashboard FinOps*: la dashboard dell'amministratore, che legge le metriche registrate dal sistema A, invia avvisi tramite il servizio di notifica e ne modifica la configurazione (soglia, budget, voci in cache).
 
 = Business Requirements
 

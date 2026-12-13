@@ -306,7 +306,7 @@
       da-confermare: [il numero massimo di tentativi predefinito, scelto dal gruppo.]),
     requisito("adattamento", "RF", n: 10,
       [Il sistema deve rimuovere dalla risposta salvata i riferimenti personali all'utente che l'ha originata, come nomi, dati di contatto o rimandi a sue richieste precedenti, prima di restituirla a un altro utente.],
-      priorita: "Desiderabile",
+      priorita: "Opzionale",
       fonti: (fonte-riunione("2026-11-18"), riunione1211), casi: ("risposta",), attivita: "adattamento"),
     requisito("segnalazione", "RF", n: 11,
       [Il Client conversazionale deve poter segnalare al sistema una risposta servita dalla cache come errata o non pertinente.],

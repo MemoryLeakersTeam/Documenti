@@ -1,18 +1,884 @@
-// Analisi dei Requisiti, parte dell'Analista 4: Dashboard FinOps, budget e previsioni (issue #143).
-// Contiene solo dati, scritti con le funzioni di Templates/AdR.typ: il documento
-// analisi-dei-requisiti.typ la stampa e la controlla. Si modifica solo questo file.
-// I numeri degli identificativi (n) sono quelli prenotati nel documento Google condiviso;
-// un identificativo non ancora prenotato si lascia senza n e mostra la sua chiave.
+// Analisi dei Requisiti, parte dell'Analista 4: dashboard FinOps, budget e previsioni.
+// Contiene solo dati: il documento analisi-dei-requisiti.typ la stampa e la controlla.
+//
+// Da fare prima della pull request:
+// 1. prenotare subito gli identificativi nella scheda «Elenco ID» del documento Google condiviso. I numeri `n` del
+//    file sono presi dalla scheda del 2026-12-12: UC9-UC27, RF40-RF76, RNF3-RNF4, RV5-RV8. Se nel frattempo qualcun
+//    altro ha preso uno di questi numeri, vale la prima prenotazione: scalano i numeri successivi e vanno cambiati i
+//    `n:` e i rimandi UCn nel testo (UC9-UC27). Il RNF3 è una riga vuota nella scheda: l'ho considerato libero;
+// 2. disegnare in draw.io ed esportare in SVG i diagrammi indicati da `diagramma(...)` (cartella diagrammi/);
+// 3. riscontrare con il PDF del capitolato il numero di slide dei punti di `copertura`: testo e numeri sono stati
+//    ricavati dal file markdown del capitolato contando le slide, e tornano con le citazioni dell'AdR;
+// 4. cercare nel file «TODO-VERIFICA»: sono i punti da controllare a mano e vanno tolti prima della pull request.
+//    I più importanti, in ordine:
+//    - attribuzione dei consumi tramite chiave API: è una proposta del gruppo, Var Group non l'ha confermata;
+//    - data di efficacia dei prezzi: rifiutare le date passate o ammetterle e ricalcolare (risposta 8);
+//    - isolamento dei dati per team (capitolato, slide 14 e 17): serve un secondo ruolo oltre all'Amministratore?
+//    - attore «Servizio di notifica» (aggiunto da Chiara) e possibile sovrapposizione con la sua parte;
+//    - budget e soglie impostati dalla dashboard oppure solo quelli di LiteLLM (D54 e D56);
+//    - costi fissi desiderabili (risposta 2): nessun requisito obbligatorio deve richiederli;
+//    - prenotare gli ID e comunicare UC9 (autenticazione) all'Analista 2, perché UC4 e UC5 lo usano come precondizione;
+//    - risposte di Var Group su Teams del 2026-12-04 citate dall'AdR (BR.6 e BR.8): non ho il loro testo;
+//    - scenari di errore (comunicazione del docente del 2026-12-12), vedi il punto 5.
+// 5. Il docente ha precisato (UML 2.5.1) che «extend» non modella errori, perché sovrascrive le post-condizioni dello
+//    scenario principale: gli errori vanno in una sezione di scenari di errore, collegata ai casi d'uso che li
+//    rappresentano. In questa parte «estende» è usato solo per gli avvisi opzionali di «avviso-dashboard» (email e
+//    Teams), che rientrano sempre al passo 3 e quindi alle post-condizioni dello scenario principale: non sono
+//    errori e restano. Quando le Norme di Progetto e il template AdR.typ avranno il campo per gli scenari di errore,
+//    vanno spostati lì gli alternativi che sono errori: autenticazione 3a; imposta-prezzo 3a e 3b; costo-fisso 3a;
+//    budget 3a; soglia-avviso 3a; avviso-email 2a; avviso-teams 2a. Da decidere caso per caso: budget 3b,
+//    elimina-voce 3a, previsione 1a. Il caso d'uso «blocco» è lo scenario di errore «budget esaurito» di «Ottenere la
+//    risposta a una richiesta» (Analista 2): lo collega lei nella sua sezione degli scenari di errore.
 
 #import "../../../Templates/AdR.typ": *
+
+#let ve1026 = "verbale esterno del 2026-10-26"
+#let ve1118 = "verbale esterno del 2026-11-18"
+#let ve1127 = "verbale esterno del 2026-11-27"
+// Risposte di Var Group su Teams del 2026-11-30, da riportare nel verbale interno successivo. Il testo è nel file
+// «domande e risposta»: le risposte sono dieci, nello stesso ordine delle dieci domande, e così sono numerate qui.
+// Le fonti dei BR nella sezione 3 dell'AdR tornano: BR.6 cita la risposta 8, BR.7 la 3, BR.8 la 5.
+// TODO-VERIFICA: controllare che i numeri coincidano con quelli usati nel verbale interno. Non ho il testo delle
+// risposte del 2026-12-04 che l'AdR cita per BR.6 (risposta 2) e BR.8 (risposta 5): non le ho citate.
+// La risposta 4 (chi è l'utente, da dove arrivano team e progetto) e la 6 (che cosa deve mostrare la dashboard) sono
+// state rinviate a un incontro: non sono fonti di requisiti e compaiono solo nei campi da-confermare.
+#let teams-costi-fissi = fonte-teams("2026-11-30", 2)
+#let teams-embedding = fonte-teams("2026-11-30", 3)
+#let teams-budget = fonte-teams("2026-11-30", 5)
+#let teams-esiti = fonte-teams("2026-11-30", 7)
+#let teams-listini = fonte-teams("2026-11-30", 8)
+
+// Diagrammi esportati da draw.io (sorgenti .drawio nella stessa cartella)
+#let diagramma(nome) = "/RTB/Generali/analisi-dei-requisiti/diagrammi/" + nome + ".svg"
+
+#let esito-successo = [il caso d'uso termina con successo senza i passi successivi, perché l'obiettivo è raggiunto e valgono le postcondizioni.]
 
 #let parte-dashboard-finops = parte(
   "Dashboard FinOps, budget e previsioni",
   analista: 4,
-  introduzione: none,
-  casi: (),
-  requisiti: (),
-  attivita: (),
+  introduzione: [
+    Questa sezione descrive la dashboard FinOps, che usa l'Amministratore, e i controlli di budget che il proxy applica alle richieste. La dashboard estende quella già presente in LiteLLM, che mostra i dati dei log con filtri per modello, utente, team e periodo (verbale esterno del 2026-11-18, sezione «Contesto e architettura base (LiteLLM)»). Ciò che LiteLLM offre già non si duplica: la dashboard aggiunge le metriche della cache semantica, il costo evitato e il risparmio netto, i prezzi dei modelli, la consultazione delle voci in cache e la previsione di spesa di fine mese.
+
+    Per costo effettivo si intende la spesa sostenuta nel periodo: il costo delle richieste servite dai modelli, quello delle operazioni della cache (embedding ed eventuale elaborazione del contesto) e i costi fissi di esercizio registrati, che per Var Group sono desiderabili (risposta 2 su Teams del 2026-11-30). Sono i costi effettivamente sostenuti: un cambio di prezzo vale solo dal giorno in cui ha effetto (risposta 8). Costo evitato e risparmio netto sono definiti nella sezione 1.6. Metriche, costi effettivi e risparmio netto si possono limitare a qualsiasi combinazione di esiti (hit esatti, hit semantici, miss): così l'Amministratore vede quanto darebbe la sola cache già presente e quanto aggiunge la cache semantica.
+
+    La PoC richiede una visualizzazione iniziale dei dati; l'MVP richiede la dashboard completa, con filtri, grafici e la possibilità di eliminare voci dalla cache (verbale esterno del 2026-11-18, sezione «Dashboard, perimetro PoC / MVP e funzionalità opzionali»). Budget, soglie e blocco delle richieste seguono la risposta 5 di Var Group su Teams del 2026-11-30 (issue \#138): si usa ciò che LiteLLM offre già.
+
+    Utente, team e progetto di una richiesta si ricavano, per proposta del gruppo, dalla chiave API usata: alla formazione su LiteLLM Var Group ha mostrato che ogni utente ha una sua chiave e che le chiavi si raggruppano in team e progetti dentro LiteLLM (stand-up del 2026-12-11). Var Group non l'ha ancora confermato: la risposta 4 su Teams rinvia la domanda alla formazione su LiteLLM. Anche la risposta 6, su che cosa la dashboard debba mostrare oltre ai costi, è rinviata a un incontro a voce.
+  ],
+
+  casi: (
+    caso-d-uso(
+      "autenticazione",
+      "Accedere alla dashboard FinOps",
+      n: 9,
+      sistema: "B",
+      origine: (4, 6),
+      primario: "Amministratore",
+      pre: ([L'Amministratore dispone di credenziali valide.],),
+      post: ([L'Amministratore può usare le funzioni della dashboard.],),
+      trigger: [L'Amministratore chiede di accedere alla dashboard.],
+      scenario: (
+        [Il sistema chiede le credenziali all'Amministratore.],
+        [L'Amministratore fornisce le proprie credenziali.],
+        [Il sistema verifica le credenziali.],
+        [Il sistema consente l'accesso alle funzioni della dashboard.],
+      ),
+      alternativi: (
+        alternativo("3a", [Le credenziali non sono valide.],
+          passi: ([Il sistema rifiuta l'accesso e comunica che le credenziali non sono valide.],),
+          esito: [si rientra al passo 1.]),
+      ),
+      da-confermare: [il gruppo propone di riusare l'accesso già presente nella dashboard di LiteLLM invece di crearne uno nuovo. Vanno confermati chi sono gli Amministratori e se serve un secondo ruolo, per esempio un responsabile di team che veda solo i consumi del proprio team (il verbale del 2026-10-26 chiede una dashboard «strettamente profilata per team e progetti»). Il capitolato chiede multi-tenancy e dati isolati tra team e progetto (slide 14 e 17): vedi il requisito «isolamento-dati-team». Questo caso d'uso è UC9: l'Analista 2 lo usa come precondizione di UC4 (soglia di similarità) e UC5 (sotto-cache).],
+    ),
+
+    caso-d-uso(
+      "consulta-listino",
+      "Consultare il listino prezzi",
+      n: 10,
+      sistema: "B",
+      origine: (6, 7),
+      primario: "Amministratore",
+      pre: ([L'Amministratore ha concluso UC9.],),
+      post: ([L'Amministratore ha visto i prezzi impostati, se ce ne sono.],),
+      trigger: [L'Amministratore chiede di vedere il listino prezzi.],
+      scenario: (
+        [Il sistema mostra i modelli del Layer 1 e del Layer 2 con il prezzo per token in vigore.],
+        [L'Amministratore sceglie un modello.],
+        [Il sistema mostra i prezzi precedenti del modello, ciascuno con la sua data di efficacia.],
+      ),
+      alternativi: (
+        alternativo("1a", [Nessun prezzo è stato ancora impostato.],
+          passi: ([Il sistema segnala che il listino è vuoto.],),
+          esito: esito-successo),
+      ),
+    ),
+
+    caso-d-uso(
+      "imposta-prezzo",
+      "Impostare il prezzo di un modello",
+      n: 11,
+      sistema: "B",
+      origine: (6, 7),
+      primario: "Amministratore",
+      pre: ([L'Amministratore ha concluso UC9.],),
+      post: (
+        [Il nuovo prezzo è salvato con la sua data di efficacia e vale solo per le richieste da quella data in poi.],
+        [Il prezzo precedente resta nello storico e il costo delle richieste passate non cambia.],
+      ),
+      trigger: [L'Amministratore chiede di impostare il prezzo di un modello.],
+      scenario: (
+        [Il sistema mostra i modelli con il prezzo in vigore.],
+        [L'Amministratore sceglie o indica un modello, il nuovo prezzo per token e la data di efficacia.],
+        [Il sistema verifica il prezzo e la data.],
+        [Il sistema salva il prezzo, valido dalla data di efficacia, e conserva quello precedente nello storico.],
+        [Il sistema conferma il salvataggio all'Amministratore.],
+      ),
+      alternativi: (
+        alternativo("3a", [Il prezzo non è un numero positivo.],
+          passi: ([Il sistema mostra un messaggio di errore.],),
+          esito: [si rientra al passo 2.]),
+        alternativo("3b", [La data di efficacia è anteriore alla data odierna.],
+          passi: ([Il sistema mostra un messaggio di errore che indica la prima data ammessa.],),
+          esito: [si rientra al passo 2.]),
+      ),
+      da-confermare: [il listino distingue i token in ingresso, in uscita e, per la cache di LiteLLM, i token in cache: va confermato quali prezzi servono per ogni modello. Va confermato anche se Var Group vuole poter correggere un prezzo con una data passata (oggi la data passata è rifiutata, perché la risposta 8 dice che un cambio di prezzo vale solo dal giorno in cui ha effetto): se l'Amministratore registra un cambio con ritardo, il prezzo vero non si può inserire. Il modello di embedding non è ancora noto (risposta 3: sarà uno ospitabile su AWS Bedrock in Europa, con il prezzo che il gruppo recupera da internet): finché non è noto, il suo prezzo non si può inserire.],
+    ),
+
+    caso-d-uso(
+      "costo-fisso",
+      "Registrare un costo fisso di esercizio",
+      n: 12,
+      sistema: "B",
+      origine: (7,),
+      primario: "Amministratore",
+      pre: ([L'Amministratore ha concluso UC9.],),
+      post: ([Il costo fisso è registrato con importo e periodo di validità e conta nei costi effettivi e nel risparmio netto di quel periodo.],),
+      trigger: [L'Amministratore chiede di registrare un costo fisso di esercizio.],
+      scenario: (
+        [Il sistema chiede descrizione, importo e periodo di validità del costo.],
+        [L'Amministratore indica i dati del costo.],
+        [Il sistema verifica i dati.],
+        [Il sistema registra il costo e lo conferma all'Amministratore.],
+      ),
+      alternativi: (
+        alternativo("3a", [L'importo non è un numero positivo oppure la fine del periodo precede l'inizio.],
+          passi: ([Il sistema mostra un messaggio di errore.],),
+          esito: [si rientra al passo 2.]),
+      ),
+      da-confermare: [il verbale del 2026-10-26 chiede di includere nel costo complessivo i costi infrastrutturali e le componenti fisse o variabili, ma non dice come il sistema li conosce: il gruppo propone che l'Amministratore li registri a mano. Va chiesto a Var Group se esiste una fonte da cui leggerli. La risposta 2 su Teams li classifica come desiderabili: per questo tutto ciò che li riguarda ha priorità Desiderabile.],
+    ),
+
+    caso-d-uso(
+      "metriche-cache",
+      "Esplorare le metriche della cache",
+      n: 13,
+      sistema: "B",
+      origine: (1, 7),
+      primario: "Amministratore",
+      pre: ([L'Amministratore ha concluso UC9.],),
+      post: ([L'Amministratore ha visto le metriche della cache per il periodo, il modello e gli esiti scelti.],),
+      trigger: [L'Amministratore chiede di consultare le metriche della cache.],
+      scenario: (
+        [L'Amministratore sceglie il periodo, il modello e gli esiti da includere: hit esatti, hit semantici, miss o una loro combinazione.],
+        [Il sistema mostra il numero di richieste per esito, con la quota di ciascuno sul totale.],
+        [Il sistema mostra i token consumati e quelli risparmiati dalla cache.],
+        [Il sistema mostra l'extra-latenza della cache semantica, media e al 95° percentile.],
+      ),
+      alternativi: (
+        alternativo("2a", [Nessuna richiesta corrisponde alla scelta fatta.],
+          passi: ([Il sistema segnala che non ci sono dati per il periodo e i filtri scelti.],),
+          esito: esito-successo),
+        alternativo("4a", [L'Amministratore cambia periodo, modello o esiti.],
+          passi: ([Il sistema aggiorna le metriche con i nuovi valori.],),
+          esito: [si rientra al passo 2.]),
+      ),
+    ),
+
+    caso-d-uso(
+      "costi-effettivi",
+      "Esplorare i costi effettivi",
+      n: 14,
+      sistema: "B",
+      origine: (6, 7),
+      primario: "Amministratore",
+      pre: ([L'Amministratore ha concluso UC9.],),
+      post: ([L'Amministratore ha visto il costo effettivo per il periodo, il modello e gli esiti scelti.],),
+      trigger: [L'Amministratore chiede di consultare i costi effettivi.],
+      scenario: (
+        [L'Amministratore sceglie il periodo, il modello e gli esiti da includere.],
+        [Il sistema mostra il costo effettivo complessivo del periodo.],
+        [Il sistema mostra la scomposizione del costo in richieste servite dai modelli, operazioni della cache e costi fissi di esercizio registrati.],
+        [Il sistema mostra l'andamento del costo nel tempo.],
+      ),
+      alternativi: (
+        alternativo("2a", [Nessuna richiesta corrisponde alla scelta fatta.],
+          passi: ([Il sistema segnala che non ci sono dati per il periodo e i filtri scelti.],),
+          esito: esito-successo),
+        alternativo("4a", [L'Amministratore cambia periodo, modello o esiti.],
+          passi: ([Il sistema aggiorna i costi con i nuovi valori.],),
+          esito: [si rientra al passo 2.]),
+      ),
+      da-confermare: [come si attribuiscono ai singoli esiti il costo delle operazioni della cache, che si paga anche per le richieste che finiscono in miss, e i costi fissi di esercizio. Il gruppo propone di mostrarli sempre per intero, separati dal costo delle richieste filtrate per esito.],
+    ),
+
+    caso-d-uso(
+      "risparmio-netto",
+      "Esplorare il risparmio netto",
+      n: 15,
+      sistema: "B",
+      origine: (7,),
+      primario: "Amministratore",
+      pre: ([L'Amministratore ha concluso UC9.],),
+      post: ([L'Amministratore ha visto costo evitato, costi da sottrarre e risparmio netto per il periodo, il modello e gli esiti scelti.],),
+      trigger: [L'Amministratore chiede di consultare il risparmio netto.],
+      scenario: (
+        [L'Amministratore sceglie il periodo, il modello e gli esiti da includere.],
+        [Il sistema mostra il costo evitato degli hit inclusi.],
+        [Il sistema mostra il costo delle operazioni della cache e i costi fissi di esercizio registrati per il periodo.],
+        [Il sistema mostra il risparmio netto, cioè il costo evitato meno quei costi.],
+      ),
+      alternativi: (
+        alternativo("2a", [Nessun hit corrisponde alla scelta fatta.],
+          passi: ([Il sistema segnala che non ci sono hit per il periodo e i filtri scelti.],),
+          esito: esito-successo),
+        alternativo("4a", [Il risparmio netto è negativo.],
+          passi: ([Il sistema evidenzia che nel periodo la cache è costata più di quanto ha fatto risparmiare.],),
+          esito: esito-successo),
+        alternativo("4b", [L'Amministratore cambia periodo, modello o esiti.],
+          passi: ([Il sistema aggiorna costo evitato e risparmio netto con i nuovi valori.],),
+          esito: [si rientra al passo 2.]),
+      ),
+      da-confermare: [come si attribuiscono ai singoli esiti i costi della cache e i costi fissi (vedi UC14).],
+    ),
+
+    caso-d-uso(
+      "confronto-cache",
+      "Confrontare la cache semantica con la cache già presente",
+      n: 16,
+      sistema: "B",
+      origine: (1, 7),
+      primario: "Amministratore",
+      pre: ([L'Amministratore ha concluso UC9.],),
+      post: ([L'Amministratore ha visto quanto la cache semantica aggiunge al risparmio della cache già presente in LiteLLM.],),
+      trigger: [L'Amministratore chiede di confrontare la cache semantica con la cache già presente.],
+      scenario: (
+        [L'Amministratore sceglie il periodo e il modello.],
+        [Il sistema mostra il risparmio ottenuto dai soli hit esatti.],
+        [Il sistema mostra il risparmio aggiuntivo ottenuto dagli hit semantici.],
+        [Il sistema mostra il miglioramento complessivo rispetto alla sola cache già presente.],
+      ),
+      alternativi: (
+        alternativo("2a", [Nessun hit corrisponde alla scelta fatta.],
+          passi: ([Il sistema segnala che non ci sono hit per il periodo e il modello scelti.],),
+          esito: esito-successo),
+      ),
+      da-confermare: [gli hit esatti della cache semantica rappresentano la cache già presente (prompt caching non semantico di LiteLLM) oppure il confronto va fatto con le metriche che LiteLLM già espone: va chiesto a Var Group, che il 2026-11-18 ha mostrato quelle metriche.],
+    ),
+
+    caso-d-uso(
+      "voci-cache",
+      "Consultare le voci in cache",
+      n: 17,
+      sistema: "B",
+      origine: (5,),
+      primario: "Amministratore",
+      pre: ([L'Amministratore ha concluso UC9.],),
+      post: ([L'Amministratore ha visto le voci valide della cache che corrispondono alla sua ricerca.],),
+      trigger: [L'Amministratore chiede di vedere le voci in cache.],
+      scenario: (
+        [Il sistema mostra le voci valide della cache, ciascuna con domanda, risposta, data di inserimento, scadenza e numero di hit.],
+        [L'Amministratore cerca le voci per testo o per data di inserimento.],
+        [Il sistema mostra le voci che corrispondono alla ricerca.],
+      ),
+      alternativi: (
+        alternativo("1a", [La cache non contiene voci valide.],
+          passi: ([Il sistema segnala che la cache è vuota.],),
+          esito: esito-successo),
+        alternativo("3a", [Nessuna voce corrisponde alla ricerca.],
+          passi: ([Il sistema segnala che non ci sono voci per la ricerca fatta.],),
+          esito: esito-successo),
+      ),
+    ),
+
+    caso-d-uso(
+      "elimina-voce",
+      "Eliminare una voce dalla cache",
+      n: 18,
+      sistema: "B",
+      origine: (5,),
+      primario: "Amministratore",
+      pre: ([L'Amministratore ha trovato la voce da eliminare con UC17.],),
+      post: ([La voce non è più in cache e il sistema non la restituisce più come risposta.],),
+      trigger: [L'Amministratore chiede di eliminare una voce.],
+      scenario: (
+        [Il sistema mostra domanda e risposta della voce e chiede la conferma dell'eliminazione.],
+        [L'Amministratore conferma.],
+        [Il sistema elimina la voce dalla cache.],
+        [Il sistema conferma l'eliminazione all'Amministratore.],
+      ),
+      alternativi: (
+        alternativo("2a", [L'Amministratore annulla l'eliminazione.],
+          passi: ([Il sistema lascia la voce in cache.],),
+          esito: [il caso d'uso fallisce.]),
+        alternativo("3a", [La voce non esiste più, perché è scaduta o è stata eliminata.],
+          passi: ([Il sistema comunica che la voce non esiste più.],),
+          esito: esito-successo),
+      ),
+      da-confermare: [lo stand-up del 2026-12-11 ha chiarito che Claude Desktop, il client della proponente, non può inviare segnalazioni: l'utente avvisa l'Amministratore fuori dal sistema e l'Amministratore elimina la voce errata da questo caso d'uso. L'avviso dell'utente non passa dal sistema, quindi non è un caso d'uso. Per i client che potranno inviare segnalazioni vedi UC19.],
+    ),
+
+    caso-d-uso(
+      "elenco-segnalazioni",
+      "Consultare le segnalazioni di risposte errate",
+      n: 19,
+      sistema: "B",
+      origine: (5,),
+      primario: "Amministratore",
+      pre: ([L'Amministratore ha concluso UC9.],),
+      post: ([L'Amministratore ha visto le segnalazioni registrate con UC3.],),
+      trigger: [L'Amministratore chiede di vedere le segnalazioni.],
+      scenario: (
+        [Il sistema mostra le segnalazioni registrate, dalla più recente.],
+        [L'Amministratore sceglie una segnalazione.],
+        [Il sistema mostra la risposta segnalata, la voce in cache collegata e l'eventuale versione corretta.],
+      ),
+      alternativi: (
+        alternativo("1a", [Non ci sono segnalazioni.],
+          passi: ([Il sistema segnala che non ci sono segnalazioni.],),
+          esito: esito-successo),
+        alternativo("3a", [La voce collegata non esiste più, perché è scaduta o è stata eliminata.],
+          passi: ([Il sistema mostra la segnalazione senza voce collegata.],),
+          esito: esito-successo),
+      ),
+      da-confermare: [Claude Desktop non può inviare segnalazioni (stand-up del 2026-12-11): questo caso d'uso serve ai client che potranno farlo, perché UC3 dell'Analista 2 promette che la segnalazione sia visibile all'Amministratore. Va concordato con lei che cosa l'Amministratore fa di una segnalazione: eliminare la voce con UC18, sostituire la risposta con la versione corretta, oppure chiudere la segnalazione.],
+    ),
+
+    caso-d-uso(
+      "consumi",
+      "Analizzare i consumi per team, progetto e utente",
+      n: 20,
+      sistema: "B",
+      origine: (6,),
+      primario: "Amministratore",
+      pre: ([L'Amministratore ha concluso UC9.],),
+      post: ([L'Amministratore ha visto i consumi del periodo per il raggruppamento scelto e, se l'ha chiesto, il dettaglio di un gruppo.],),
+      trigger: [L'Amministratore chiede di analizzare i consumi.],
+      scenario: (
+        [L'Amministratore sceglie il periodo e il raggruppamento: per team, per progetto o per utente.],
+        [Il sistema mostra token, costo effettivo e costo evitato di ogni gruppo, con il budget impostato e la quota consumata (comportamento interno «Calcolo e attribuzione del costo di una richiesta»).],
+        [L'Amministratore sceglie un gruppo.],
+        [Il sistema mostra i componenti del gruppo (progetti e utenti di un team, utenti di un progetto, progetti di un utente) con i loro token e costi.],
+      ),
+      alternativi: (
+        alternativo("2a", [Nessuna richiesta corrisponde al periodo scelto.],
+          passi: ([Il sistema segnala che non ci sono dati per il periodo.],),
+          esito: esito-successo),
+        alternativo("2b", [Un utente ha cambiato team o progetto nel periodo.],
+          passi: ([Il sistema attribuisce i costi dell'utente al team e al progetto in cui si trovava alla data di ogni richiesta.],),
+          esito: [si rientra al passo 3.]),
+      ),
+      da-confermare: [il verbale del 2026-10-26 chiede una dashboard «strettamente profilata per team e progetti»: va chiarito se significa solo il raggruppamento dei costi, come qui, oppure anche che un responsabile di team veda solo i propri dati. Il gruppo propone di partire dal solo raggruppamento. Utente, team e progetto di una richiesta si ricavano per proposta del gruppo dalla chiave API usata (stand-up del 2026-12-11); la risposta 4 su Teams rinvia la conferma alla formazione su LiteLLM, la risposta 6 (costi corretti al cambio di team, budget, spesa e percentuale usata) a un incontro a voce.],
+    ),
+
+    caso-d-uso(
+      "budget",
+      "Impostare il budget di un team o di un progetto",
+      n: 21,
+      sistema: "B",
+      origine: (8,),
+      primario: "Amministratore",
+      pre: ([L'Amministratore ha concluso UC9.],),
+      post: ([Il budget mensile del team o del progetto è impostato e il proxy lo applica alle richieste successive.],),
+      trigger: [L'Amministratore chiede di impostare il budget di un team o di un progetto.],
+      scenario: (
+        [Il sistema mostra team e progetti con il budget impostato, se c'è.],
+        [L'Amministratore sceglie un team o un progetto e indica l'importo del budget mensile.],
+        [Il sistema verifica l'importo.],
+        [Il sistema salva il budget.],
+        [Il sistema conferma il salvataggio all'Amministratore.],
+      ),
+      alternativi: (
+        alternativo("3a", [L'importo non è un numero positivo.],
+          passi: ([Il sistema mostra un messaggio di errore.],),
+          esito: [si rientra al passo 2.]),
+        alternativo("3b", [L'importo è inferiore alla spesa già sostenuta nel mese.],
+          passi: ([Il sistema segnala che le richieste del team o del progetto saranno bloccate subito.],),
+          esito: [si rientra al passo 4.]),
+      ),
+      da-confermare: [il periodo del budget è mensile per proposta del gruppo, in linea con la previsione di fine mese. Vanno confermati anche quale budget vale per una richiesta quando sono impostati sia quello del team sia quello del progetto, e se si può togliere un budget. Lo stand-up del 2026-12-11 ricorda che budget e soglie restano quelli di LiteLLM, senza duplicarli (D56): va deciso se questo caso d'uso descrive funzioni già presenti nella dashboard di LiteLLM, che la dashboard FinOps riusa, oppure una funzione nuova.],
+    ),
+
+    caso-d-uso(
+      "soglia-avviso",
+      "Impostare la soglia e i canali di avviso di un budget",
+      n: 22,
+      sistema: "B",
+      origine: (8,),
+      primario: "Amministratore",
+      pre: ([Il team o il progetto ha un budget impostato con UC21.],),
+      post: ([La soglia di avviso e i canali scelti valgono per le spese successive del team o del progetto.],),
+      trigger: [L'Amministratore chiede di impostare la soglia di avviso di un budget.],
+      scenario: (
+        [Il sistema mostra il budget, la soglia attuale e i canali di avviso attivi.],
+        [L'Amministratore indica la soglia, in percentuale del budget, e attiva o disattiva l'avviso per email e su Microsoft Teams; l'avviso in dashboard è sempre attivo.],
+        [Il sistema verifica la soglia.],
+        [Il sistema salva soglia e canali.],
+      ),
+      alternativi: (
+        alternativo("3a", [La soglia non è compresa tra 1% e 100%.],
+          passi: ([Il sistema mostra un messaggio di errore con l'intervallo ammesso.],),
+          esito: [si rientra al passo 2.]),
+      ),
+      da-confermare: [un budget può avere più soglie (per esempio 80% e 100%)? Il gruppo propone una sola soglia, oltre al budget esaurito. Come per il budget, va deciso se la soglia è quella che LiteLLM già offre (D56) o una funzione nuova.],
+    ),
+
+    caso-d-uso(
+      "avviso-dashboard",
+      "Essere avvisato quando un budget raggiunge la soglia",
+      n: 23,
+      sistema: "B",
+      origine: (8,),
+      primario: "Amministratore",
+      pre: ([Il team o il progetto ha un budget con una soglia di avviso, impostati con UC22.],),
+      post: ([L'avviso è visibile nella dashboard.],),
+      trigger: [La spesa di un team o di un progetto raggiunge la soglia di avviso del suo budget.],
+      scenario: (
+        [Il sistema rileva che la spesa ha raggiunto la soglia di avviso.],
+        [Il sistema registra l'avviso con team o progetto, soglia, spesa e budget.],
+        [Il sistema mostra l'avviso nella dashboard.],
+        [Il sistema evidenzia il team o il progetto interessato nelle viste dei consumi.],
+      ),
+      alternativi: (
+        alternativo("1a", [La spesa ha raggiunto il budget, non solo la soglia.],
+          passi: ([Il sistema indica nell'avviso che il budget è esaurito e che le richieste sono bloccate.],),
+          esito: [si rientra al passo 2.]),
+        alternativo("2a", [L'avviso per email è attivo per quel budget.], estende: "avviso-email",
+          esito: [si rientra al passo 3. Se UC24 fallisce, si rientra comunque al passo 3 e l'avviso è mostrato nella dashboard senza la email.]),
+        alternativo("2b", [L'avviso su Microsoft Teams è attivo per quel budget.], estende: "avviso-teams",
+          esito: [si rientra al passo 3. Se UC25 fallisce, si rientra comunque al passo 3 e l'avviso è mostrato nella dashboard senza il messaggio su Teams.]),
+      ),
+      diagramma: diagramma("UC23"),
+    ),
+
+    caso-d-uso(
+      "avviso-email",
+      "Ricevere l'avviso sul budget per email",
+      n: 24,
+      sistema: "B",
+      origine: (8,),
+      primario: "Amministratore",
+      secondari: ("Servizio di notifica",),
+      pre: ([L'avviso per email è attivo per il budget interessato.],),
+      post: ([L'Amministratore ha ricevuto l'avviso per email.],),
+      trigger: [UC23 ha registrato un avviso e l'avviso per email è attivo per quel budget.],
+      scenario: (
+        [Il sistema compone il messaggio con team o progetto, soglia, spesa e budget.],
+        [Il sistema invia il messaggio al Servizio di notifica, perché lo recapiti per email all'Amministratore.],
+        [L'Amministratore riceve il messaggio.],
+      ),
+      alternativi: (
+        alternativo("2a", [Il Servizio di notifica non accetta il messaggio.],
+          passi: ([Il sistema registra il mancato invio.],),
+          esito: [il caso d'uso fallisce.]),
+      ),
+      diagramma: diagramma("UC23"),
+      da-confermare: [a quale indirizzo si invia (uno per tutti gli Amministratori o uno per team). Il Servizio di notifica è l'attore aggiunto da Chiara per gli avvisi di budget: il suo nome e la sua descrizione nella tabella degli attori devono coincidere con quelli usati qui.],
+    ),
+
+    caso-d-uso(
+      "avviso-teams",
+      "Ricevere l'avviso sul budget su Microsoft Teams",
+      n: 25,
+      sistema: "B",
+      origine: (8,),
+      primario: "Amministratore",
+      secondari: ("Servizio di notifica",),
+      pre: ([L'avviso su Microsoft Teams è attivo per il budget interessato.],),
+      post: ([L'Amministratore ha ricevuto l'avviso su Microsoft Teams.],),
+      trigger: [UC23 ha registrato un avviso e l'avviso su Microsoft Teams è attivo per quel budget.],
+      scenario: (
+        [Il sistema compone il messaggio con team o progetto, soglia, spesa e budget.],
+        [Il sistema invia il messaggio al Servizio di notifica, perché lo recapiti su Microsoft Teams all'Amministratore.],
+        [L'Amministratore riceve il messaggio.],
+      ),
+      alternativi: (
+        alternativo("2a", [Il Servizio di notifica non accetta il messaggio.],
+          passi: ([Il sistema registra il mancato invio.],),
+          esito: [il caso d'uso fallisce.]),
+      ),
+      diagramma: diagramma("UC23"),
+      da-confermare: [in quale canale o chat di Microsoft Teams si invia, e se la proponente vuole questa funzione. Alla proposta del gruppo (avviso in dashboard obbligatorio, email e Teams desiderabili o opzionali) la risposta 5 dice «Mi torna il resto»: va controllato con Var Group che questo valga anche per la classificazione dei canali.],
+    ),
+
+    caso-d-uso(
+      "blocco",
+      "Inviare una richiesta con il budget esaurito",
+      n: 26,
+      sistema: "A",
+      origine: (8,),
+      primario: "Client conversazionale",
+      pre: ([Il team o il progetto del richiedente ha un budget impostato e la spesa del mese lo ha raggiunto.],),
+      post: (
+        [Il Client conversazionale sa che il budget è esaurito.],
+        [La richiesta non è stata inoltrata al Modello LLM e la spesa del team o del progetto non è aumentata.],
+      ),
+      trigger: [Il Client conversazionale invia una richiesta al proxy.],
+      scenario: (
+        [Il sistema individua il team e il progetto del richiedente.],
+        [Il sistema verifica che la spesa del mese abbia raggiunto il budget (comportamento interno «Verifica del budget di una richiesta»).],
+        [Il sistema rifiuta la richiesta senza inoltrarla al Modello LLM.],
+        [Il sistema comunica al Client conversazionale che il budget è esaurito.],
+      ),
+      da-confermare: [una richiesta che la cache potrebbe servire senza costo va bloccata comunque? Il gruppo propone di bloccare tutte le richieste, come farebbe il meccanismo di LiteLLM, e di chiedere a Var Group se preferisce il contrario. Il rapporto con UC1 (Analista 2) non è un'estensione: secondo il docente (2026-12-12) «extend» non modella errori, perché sovrascriverebbe le post-condizioni dello scenario principale. Questo caso d'uso rappresenta lo scenario di errore «budget esaurito» di quel caso d'uso, che l'Analista 2 collega nella sua sezione degli scenari di errore.],
+    ),
+
+    caso-d-uso(
+      "previsione",
+      "Consultare la previsione di spesa di fine mese",
+      n: 27,
+      sistema: "B",
+      origine: (8,),
+      primario: "Amministratore",
+      pre: ([L'Amministratore ha concluso UC9.],),
+      post: ([L'Amministratore ha visto la spesa prevista a fine mese per i team e i progetti.],),
+      trigger: [L'Amministratore chiede di vedere la previsione di spesa.],
+      scenario: (
+        [Il sistema calcola la spesa prevista a fine mese di ogni team e progetto (comportamento interno «Calcolo della previsione di spesa»).],
+        [Il sistema mostra, per ogni team e progetto, la spesa del mese finora e la spesa prevista a fine mese.],
+        [Il sistema confronta la spesa prevista con il budget e segnala i team e i progetti per cui lo supera.],
+      ),
+      alternativi: (
+        alternativo("1a", [I dati non bastano per stimare la spesa di un team o di un progetto.],
+          passi: ([Il sistema indica che per quel team o progetto la previsione non è disponibile.],),
+          esito: [si rientra al passo 2 con gli altri team e progetti.]),
+        alternativo("3a", [Un team o un progetto non ha un budget impostato.],
+          passi: ([Il sistema mostra la previsione senza confronto con il budget.],),
+          esito: esito-successo),
+      ),
+      da-confermare: [Var Group fornirà dati storici mensili suddivisi per team (verbale esterno del 2026-11-27): per i progetti non c'è storico, quindi per proposta del gruppo la previsione di un progetto usa solo i consumi del mese. Var Group ha il dataset, di circa due mesi, e chiede di inviarlo per email a Matteo Marcon (risposta 1): non ha ancora detto quando e in che formato. Con due mesi di storico mensile la stima si fonda su pochi punti. Va chiesto anche l'errore di stima accettabile.],
+    ),
+  ),
+
+  attivita: (
+    attivita(
+      "attribuzione-costo",
+      "Calcolo e attribuzione del costo di una richiesta",
+      caso: "consumi",
+      passi-caso: "il passo 2",
+      passi: (
+        [Il sistema riceve l'esito di una richiesta conclusa (hit esatto, hit semantico o miss) con i token, la chiave API usata e la data.],
+        [Il sistema individua l'utente titolare della chiave e il team e il progetto in cui la chiave si trovava alla data della richiesta.],
+        [Il sistema individua il prezzo in vigore alla data della richiesta per il modello usato.],
+        [Il sistema calcola il costo della richiesta: il costo del modello se è un miss, il costo evitato se è un hit.],
+        [Il sistema calcola il costo delle operazioni della cache per quella richiesta.],
+        [Il sistema registra i costi con team, progetto, utente ed esito. Non li ricalcola più, anche se in seguito cambiano un prezzo o il team dell'utente.],
+      ),
+      diagramma: diagramma("attivita-attribuzione-costo"),
+    ),
+    attivita(
+      "verifica-budget",
+      "Verifica del budget di una richiesta",
+      caso: "blocco",
+      passi-caso: "il passo 2",
+      passi: (
+        [Il sistema legge la spesa del mese del team e del progetto del richiedente.],
+        [Il sistema individua il budget impostato per il team e per il progetto. Se non ce n'è nessuno, la richiesta prosegue verso il modello.],
+        [Il sistema confronta la spesa con il budget.],
+        [Se la spesa ha raggiunto il budget, il sistema rifiuta la richiesta; altrimenti la richiesta prosegue verso il modello.],
+        [Una richiesta già avviata prima che la spesa raggiunga il budget si completa: per questo la spesa può superare il budget di poco (RNF sulla tolleranza).],
+      ),
+      diagramma: diagramma("attivita-verifica-budget"),
+    ),
+    attivita(
+      "calcolo-previsione",
+      "Calcolo della previsione di spesa",
+      caso: "previsione",
+      passi-caso: "il passo 1",
+      passi: (
+        [Il sistema legge la spesa del mese in corso fino alla data odierna e i giorni che mancano a fine mese.],
+        [Il sistema legge i dati storici mensili del team forniti dalla proponente.],
+        [Se i dati non bastano per stimare, il sistema segnala che la previsione non è disponibile e termina.],
+        [Il sistema stima la spesa di fine mese combinando i consumi del mese con i dati storici.],
+        [Il sistema confronta la stima con il budget, se è impostato.],
+        [Il sistema consegna la stima e l'esito del confronto (UC27, passo 2).],
+      ),
+      diagramma: diagramma("attivita-calcolo-previsione"),
+    ),
+  ),
+
+requisiti: (
+    // Accesso
+    requisito("accesso-admin", "RF", n: 41,
+      [Il sistema deve consentire l'accesso alla dashboard FinOps solo a chi si identifica con credenziali valide.],
+      priorita: "Obbligatorio",
+      fonti: (fonte-dominio("la dashboard mostra costi e consumi per utente e può cambiare budget e prezzi: va riservata a chi amministra il servizio"),),
+      casi: ("autenticazione",)),
+    requisito("isolamento-dati-team", "RF", n: 42,
+      [Il sistema deve mostrare a chi consulta la dashboard solo i dati dei team e dei progetti per cui è abilitato.],
+      priorita: "Obbligatorio",
+      fonti: (fonte-capitolato(14), fonte-capitolato(17), fonte-verbale(ve1026, "Profilazione multi-tenant e mobilità del personale")),
+      casi: ("autenticazione",),
+      da-confermare: [oggi l'unico ruolo è l'Amministratore, abilitato a tutti i team e progetti. Va chiesto a Var Group se serve un ruolo limitato a un team, come suggerisce il verbale del 2026-10-26 con la dashboard «strettamente profilata per team e progetti».]),
+
+    // Listini
+    requisito("listino-consulta", "RF", n: 43,
+      [L'Amministratore deve poter consultare, per ogni modello del Layer 1 e del Layer 2, il prezzo per token in vigore e i prezzi precedenti con le loro date di efficacia.],
+      priorita: "Obbligatorio",
+      fonti: (fonte-verbale(ve1127, "Costi, modelli e dati per le previsioni"), teams-listini),
+      casi: ("consulta-listino",)),
+    requisito("listino-imposta", "RF", n: 44,
+      [L'Amministratore deve poter impostare il prezzo per token di un modello, di linguaggio o di embedding, e la data di efficacia da cui il prezzo vale.],
+      priorita: "Obbligatorio",
+      fonti: (fonte-verbale(ve1026, "Calcolo dei costi complessivi e pricing"), teams-listini, teams-embedding),
+      casi: ("imposta-prezzo",),
+      da-confermare: [il modello di embedding non è ancora noto: la risposta 3 dice che sarà uno ospitabile su AWS Bedrock in Europa e che il prezzo lo recupera il gruppo da internet.]),
+    requisito("efficacia-futura", "RF", n: 45,
+      [Il sistema deve rifiutare una data di efficacia anteriore alla data odierna.],
+      priorita: "Obbligatorio",
+      fonti: (teams-listini,),
+      casi: ("imposta-prezzo",),
+      da-confermare: [se Var Group vuole poter correggere un prezzo con una data passata, che richiederebbe di ricalcolare i costi già registrati. La risposta 8 dice che i costi sono «quelli effettivamente sostenuti» e che un cambio di prezzo influenza solo i dati dal giorno in cui ha avuto effetto: non dice se l'Amministratore può registrare il cambio dopo quel giorno.]),
+    requisito("prezzo-in-vigore", "RF", n: 46,
+      [Il sistema deve calcolare il costo di ogni richiesta con il prezzo in vigore alla data della richiesta e non ricalcolare il costo delle richieste passate quando un prezzo cambia.],
+      priorita: "Obbligatorio",
+      fonti: (teams-listini,),
+      casi: ("imposta-prezzo",), attivita: "attribuzione-costo"),
+    requisito("costo-fisso-registra", "RF", n: 47,
+      [L'Amministratore deve poter registrare un costo fisso di esercizio, con importo e periodo di validità.],
+      priorita: "Desiderabile",
+      fonti: (fonte-verbale(ve1026, "Calcolo dei costi complessivi e pricing"), teams-costi-fissi),
+      casi: ("costo-fisso",)),
+
+    // Metriche, costi, risparmio
+    requisito("metriche-esiti", "RF", n: 48,
+      [Il sistema deve mostrare il numero di richieste per esito (hit esatti, hit semantici, miss) e la quota di ciascuno sul totale.],
+      priorita: "Obbligatorio",
+      fonti: (fonte-verbale(ve1118, "Dashboard, perimetro PoC / MVP e funzionalità opzionali"),),
+      casi: ("metriche-cache",)),
+    requisito("metriche-token", "RF", n: 49,
+      [Il sistema deve mostrare i token consumati e i token risparmiati dalla cache nel periodo scelto.],
+      priorita: "Obbligatorio",
+      fonti: (fonte-verbale(ve1118, "Dashboard, perimetro PoC / MVP e funzionalità opzionali"),),
+      casi: ("metriche-cache",)),
+    requisito("metriche-latenza", "RF", n: 50,
+      [Il sistema deve mostrare l'extra-latenza della cache semantica, media e al 95° percentile, nel periodo scelto.],
+      priorita: "Desiderabile",
+      fonti: (fonte-decisione("DE5", ve1118),),
+      casi: ("metriche-cache",),
+      da-confermare: [mostrare l'extra-latenza in dashboard è una proposta del gruppo, per poter verificare il limite di 0,5 s di DE5.]),
+    requisito("filtro-esiti", "RF", n: 51,
+      [L'Amministratore deve poter limitare metriche, costi effettivi e risparmio netto a una qualsiasi combinazione di hit esatti, hit semantici e miss.],
+      priorita: "Obbligatorio",
+      fonti: (fonte-verbale(ve1118, "Dashboard, perimetro PoC / MVP e funzionalità opzionali"), teams-esiti),
+      casi: ("metriche-cache", "costi-effettivi", "risparmio-netto"),
+      da-confermare: [la risposta 7 dice che deve essere possibile vedere «ogni combinazione di casistica»: il gruppo la intende come ogni combinazione di hit esatti, hit semantici e miss.]),
+    requisito("filtro-periodo-modello", "RF", n: 52,
+      [L'Amministratore deve poter limitare metriche, costi effettivi e risparmio netto a un modello e a un intervallo di date.],
+      priorita: "Obbligatorio",
+      fonti: (fonte-verbale(ve1118, "Dashboard, perimetro PoC / MVP e funzionalità opzionali"), fonte-verbale(ve1118, "Contesto e architettura base (LiteLLM)")),
+      casi: ("metriche-cache", "costi-effettivi", "risparmio-netto", "confronto-cache")),
+    requisito("esplorazione-interattiva", "RF", n: 53,
+      [Il sistema deve aggiornare le metriche, i costi effettivi e il risparmio netto mostrati ogni volta che l'Amministratore cambia periodo, modello o combinazione di esiti.],
+      priorita: "Desiderabile",
+      fonti: (teams-esiti,),
+      casi: ("metriche-cache", "costi-effettivi", "risparmio-netto"),
+      da-confermare: [la risposta 7 dice «possibilmente in modo interattivo»: il gruppo lo traduce nell'aggiornamento immediato dei valori al cambio dei filtri, già descritto dagli scenari alternativi «4a» e «4b», e lo classifica Desiderabile.]),
+    requisito("costi-effettivi", "RF", n: 54,
+      [Il sistema deve mostrare il costo effettivo del periodo, scomposto in costo delle richieste servite dai modelli e costo delle operazioni della cache.],
+      priorita: "Obbligatorio",
+      fonti: (fonte-verbale(ve1026, "Calcolo dei costi complessivi e pricing"), fonte-verbale(ve1127, "Costi, modelli e dati per le previsioni"), teams-listini),
+      casi: ("costi-effettivi",)),
+    requisito("costi-fissi-in-costi", "RF", n: 55,
+      [Il sistema deve includere nel costo effettivo del periodo i costi fissi di esercizio registrati e sottrarli al risparmio netto del periodo.],
+      priorita: "Desiderabile",
+      fonti: (fonte-verbale(ve1026, "Calcolo dei costi complessivi e pricing"), teams-costi-fissi),
+      casi: ("costi-effettivi", "risparmio-netto", "costo-fisso")),
+    requisito("costo-operazioni-cache", "RF", n: 56,
+      [Il sistema deve calcolare, per ogni richiesta sottoposta alla cache, il costo dell'embedding e delle altre operazioni della cache che usano un modello.],
+      priorita: "Obbligatorio",
+      fonti: (fonte-verbale(ve1026, "Calcolo dei costi complessivi e pricing"), fonte-verbale(ve1127, "Architettura, diagramma di flusso e gestione multi-turno"), teams-embedding),
+      casi: ("costi-effettivi", "risparmio-netto"), attivita: "attribuzione-costo"),
+    requisito("costo-evitato", "RF", n: 57,
+      [Il sistema deve calcolare, per ogni hit, il costo evitato sui token della richiesta e della risposta salvata con il prezzo in vigore alla data dell'hit.],
+      priorita: "Obbligatorio",
+      fonti: (fonte-capitolato(13), fonte-capitolato(14), fonte-verbale(ve1026, "Calcolo dei costi complessivi e pricing")),
+      casi: ("risparmio-netto", "confronto-cache"), attivita: "attribuzione-costo",
+      da-confermare: [la definizione di costo evitato nella sezione 1.6 parla dei soli token della risposta salvata: i token della richiesta, che il modello non elabora in un hit, vanno inclusi?]),
+    requisito("risparmio-netto", "RF", n: 58,
+      [Il sistema deve mostrare il risparmio netto del periodo, uguale al costo evitato meno il costo delle operazioni della cache.],
+      priorita: "Obbligatorio",
+      fonti: (fonte-capitolato(13), fonte-capitolato(14), fonte-verbale(ve1026, "Calcolo dei costi complessivi e pricing"), fonte-verbale(ve1127, "Costi, modelli e dati per le previsioni")),
+      casi: ("risparmio-netto",)),
+    requisito("confronto-cache-attuale", "RF", n: 59,
+      [Il sistema deve mostrare il risparmio dei soli hit esatti accanto a quello degli hit semantici, per misurare il miglioramento rispetto alla cache già presente in LiteLLM.],
+      priorita: "Obbligatorio",
+      fonti: (fonte-verbale(ve1118, "Funzionamento della cache semantica e similarità"), fonte-verbale(ve1118, "Dashboard, perimetro PoC / MVP e funzionalità opzionali")),
+      casi: ("confronto-cache",)),
+
+    // Voci in cache e segnalazioni
+    requisito("voci-elenco", "RF", n: 60,
+      [L'Amministratore deve poter consultare le voci valide della cache con domanda, risposta, data di inserimento, scadenza e numero di hit.],
+      priorita: "Obbligatorio",
+      fonti: (fonte-verbale(ve1118, "Dashboard, perimetro PoC / MVP e funzionalità opzionali"), fonte-decisione("DE4", ve1118)),
+      casi: ("voci-cache",)),
+    requisito("voci-ricerca", "RF", n: 61,
+      [L'Amministratore deve poter cercare le voci della cache per testo e per data di inserimento.],
+      priorita: "Desiderabile",
+      fonti: (fonte-dominio("senza una ricerca, un elenco con molte voci non è consultabile"),),
+      casi: ("voci-cache",)),
+    // TODO-VERIFICA (bassa): fonte-riunione per lo stand-up del 2026-12-11 va controllata, perché non è una riunione
+    // con verbale esterno firmato: se il verbale interno la registra come decisione, citare quella.
+    requisito("voci-elimina", "RF", n: 62,
+      [L'Amministratore deve poter eliminare una voce dalla cache, che da quel momento il sistema non restituisce più come risposta.],
+      priorita: "Obbligatorio",
+      fonti: (fonte-verbale(ve1118, "Dashboard, perimetro PoC / MVP e funzionalità opzionali"), fonte-riunione("2026-12-11")),
+      casi: ("elimina-voce",)),
+    requisito("segnalazioni-elenco", "RF", n: 63,
+      [L'Amministratore deve poter consultare le segnalazioni di risposte errate, con la voce in cache collegata e l'eventuale versione corretta.],
+      priorita: "Desiderabile",
+      fonti: (fonte-dominio("le segnalazioni registrate dal sistema servono solo se l'Amministratore può consultarle"),),
+      casi: ("elenco-segnalazioni",)),
+
+    // Consumi per team, progetto, utente
+    requisito("consumi-raggruppati", "RF", n: 64,
+      [L'Amministratore deve poter consultare token, costo effettivo e costo evitato del periodo raggruppati per team, per progetto o per utente.],
+      priorita: "Obbligatorio",
+      fonti: (fonte-capitolato(13), fonte-capitolato(14), fonte-capitolato(17), fonte-verbale(ve1026, "Profilazione multi-tenant e mobilità del personale")),
+      casi: ("consumi",),
+      da-confermare: [la risposta 4 su Teams, su chi sia l'utente a cui attribuire un consumo, è rinviata alla formazione su LiteLLM: vedi «attribuzione-chiave».]),
+    requisito("consumi-dettaglio", "RF", n: 65,
+      [L'Amministratore deve poter vedere, per un team, un progetto o un utente, i progetti e gli utenti che lo compongono con i loro token e costi.],
+      priorita: "Desiderabile",
+      fonti: (fonte-verbale(ve1026, "Profilazione multi-tenant e mobilità del personale"),),
+      casi: ("consumi",)),
+    requisito("consumi-team-storico", "RF", n: 66,
+      [Il sistema deve attribuire il costo di ogni richiesta al team e al progetto a cui l'utente apparteneva alla data della richiesta, anche se in seguito l'utente li cambia.],
+      priorita: "Obbligatorio",
+      fonti: (fonte-verbale(ve1026, "Profilazione multi-tenant e mobilità del personale"),),
+      casi: ("consumi",), attivita: "attribuzione-costo",
+      da-confermare: [la risposta 6 su Teams, che chiedeva di mostrare i costi corretti quando qualcuno cambia team, è rinviata a un incontro a voce: ora la fonte è solo il verbale del 2026-10-26.]),
+    requisito("consumi-budget-residuo", "RF", n: 67,
+      [Il sistema deve mostrare, accanto alla spesa di un team o di un progetto, il budget impostato e la quota già consumata.],
+      priorita: "Desiderabile",
+      fonti: (fonte-capitolato(14),),
+      casi: ("consumi",),
+      da-confermare: [la risposta 6 su Teams, che chiedeva di vedere per ogni team e progetto budget, spesa e percentuale usata, è rinviata a un incontro a voce: il requisito è una proposta del gruppo, tratta dal capitolato (slide 14: budget e alert).]),
+    // TODO Proposta del gruppo ripresa dallo stand-up del 2026-12-11, non confermata da Var Group.
+    requisito("attribuzione-chiave", "RV", n: 5,
+      [Il sistema deve attribuire ogni richiesta all'utente, al team e al progetto della chiave API con cui è stata inviata, secondo i gruppi di chiavi definiti in LiteLLM.],
+      priorita: "Obbligatorio",
+      fonti: (fonte-riunione("2026-12-11"),),
+      casi: ("consumi",), attivita: "attribuzione-costo",
+      da-confermare: [alla formazione su LiteLLM Var Group ha mostrato che ogni utente ha una sua chiave API e che le chiavi si raggruppano in team e progetti dentro LiteLLM. Var Group non ha confermato questo meccanismo come attribuzione dei consumi: la risposta 4 su Teams rinvia la domanda. Va chiesta la conferma su Teams.]),
+
+    // Budget, soglie, avvisi, blocco
+    requisito("budget-imposta", "RF", n: 68,
+      [L'Amministratore deve poter impostare il budget mensile di un team o di un progetto.],
+      priorita: "Obbligatorio",
+      fonti: (fonte-capitolato(13), fonte-capitolato(14), teams-budget),
+      casi: ("budget",)),
+    requisito("soglia-avviso-imposta", "RF", n: 69,
+      [L'Amministratore deve poter impostare per ogni budget una soglia di avviso, in percentuale del budget.],
+      priorita: "Obbligatorio",
+      fonti: (teams-budget,),
+      casi: ("soglia-avviso",)),
+    requisito("canali-avviso-attiva", "RF", n: 70,
+      [L'Amministratore deve poter attivare o disattivare, per ogni budget, l'avviso per email e l'avviso su Microsoft Teams.],
+      priorita: "Desiderabile",
+      fonti: (teams-budget,),
+      casi: ("soglia-avviso",)),
+    requisito("avviso-dashboard", "RF", n: 71,
+      [Il sistema deve mostrare un avviso nella dashboard quando la spesa di un team o di un progetto raggiunge la soglia di avviso o esaurisce il budget.],
+      priorita: "Obbligatorio",
+      fonti: (teams-budget,),
+      casi: ("avviso-dashboard",)),
+    requisito("avviso-email", "RF", n: 72,
+      [Il sistema deve inviare all'Amministratore un avviso per email quando la spesa di un team o di un progetto raggiunge la soglia di avviso, se l'avviso per email è attivo per quel budget.],
+      priorita: "Desiderabile",
+      fonti: (teams-budget,),
+      casi: ("avviso-email", "avviso-dashboard")),
+    requisito("avviso-teams", "RF", n: 73,
+      [Il sistema deve inviare un avviso su Microsoft Teams quando la spesa di un team o di un progetto raggiunge la soglia di avviso, se l'avviso su Teams è attivo per quel budget.],
+      priorita: "Opzionale",
+      fonti: (teams-budget,),
+      casi: ("avviso-teams", "avviso-dashboard")),
+    requisito("blocco-budget", "RF", n: 74,
+      [Il sistema deve rifiutare ogni richiesta di un team o di un progetto la cui spesa del mese ha raggiunto il budget, senza inoltrarla al modello, e comunicare al Client conversazionale che il budget è esaurito.],
+      priorita: "Obbligatorio",
+      fonti: (teams-budget,),
+      casi: ("blocco",), attivita: "verifica-budget"),
+    requisito("budget-tolleranza", "RNF", n: 4,
+      [Il sistema deve fare in modo che la spesa di un team o di un progetto non superi il suo budget di più di 5 €.],
+      priorita: "Obbligatorio",
+      fonti: (teams-budget,),
+      casi: ("blocco",), attivita: "verifica-budget",
+      da-confermare: [la risposta 5 ammette una tolleranza «di qualche euro»: il valore di 5 € è una proposta del gruppo, da confermare con Var Group.]),
+    requisito("budget-litellm", "RV", n: 6,
+      [Il sistema deve usare per budget, soglie di avviso e blocco delle richieste i meccanismi già presenti in LiteLLM, aggiungendo solo le funzioni che LiteLLM non offre.],
+      priorita: "Obbligatorio",
+      fonti: (teams-budget, fonte-riunione("2026-12-11")),
+      da-confermare: [lo stand-up del 2026-12-11 ricorda che si riusa il più possibile la dashboard di LiteLLM (D54) e che budget e soglie restano quelli di LiteLLM, senza duplicarli (D56). Quali funzioni di budget offre già LiteLLM 1.91.2 e quali mancano va riscontrato nello studio della codebase (attività A4 del verbale esterno del 2026-10-26): i casi d'uso di questa sezione descrivono ciò che l'Amministratore ottiene, non come lo si realizza.]),
+
+    // Previsione
+    requisito("previsione-spesa", "RF", n: 75,
+      [Il sistema deve calcolare e mostrare, per ogni team e progetto, la spesa prevista a fine mese a partire dai consumi del mese in corso e dai dati storici mensili forniti dalla proponente.],
+      priorita: "Obbligatorio",
+      fonti: (fonte-capitolato(13), fonte-capitolato(14), fonte-verbale(ve1127, "Costi, modelli e dati per le previsioni")),
+      casi: ("previsione",), attivita: "calcolo-previsione",
+      da-confermare: [i dati storici sono un dataset di circa due mesi che Var Group invierà per email a Matteo Marcon (risposta 1), senza ancora dire quando né in che formato. La risposta 6 sulla previsione di spesa è rinviata a un incontro a voce.]),
+    requisito("previsione-su-budget", "RF", n: 76,
+      [Il sistema deve segnalare i team e i progetti la cui spesa prevista a fine mese supera il budget.],
+      priorita: "Desiderabile",
+      fonti: (fonte-capitolato(14),),
+      casi: ("previsione",),
+      da-confermare: [il confronto con il budget è una proposta del gruppo, tratta dall'obiettivo di sapere in anticipo quando ci si avvicina al limite (BR.8).]),
+    requisito("previsione-non-disponibile", "RF", n: 77,
+      [Il sistema deve indicare che la previsione non è disponibile per un team o un progetto quando i dati non bastano per stimarla.],
+      priorita: "Desiderabile",
+      fonti: (fonte-dominio("senza dati sufficienti una stima sarebbe un numero senza fondamento"),),
+      casi: ("previsione",), attivita: "calcolo-previsione"),
+
+    // Aggiornamento dei dati
+    requisito("dashboard-ritardo", "RNF", n: 5,
+      [Il sistema deve rendere visibili nella dashboard i dati di una richiesta entro 15 minuti dal suo completamento.],
+      priorita: "Obbligatorio",
+      fonti: (fonte-verbale(ve1026, "Frequenza di aggiornamento delle metriche"), fonte-capitolato(14)),
+      casi: ("metriche-cache", "costi-effettivi", "risparmio-netto", "consumi"),
+      da-confermare: [il capitolato chiede un aggiornamento «near real-time» (slide 14); il verbale del 2026-10-26 dice che il tempo reale è ideale ma che un ritardo di 10–15 minuti è pienamente accettabile: il gruppo ha scelto il limite di 15 minuti.]),
+
+    // Listini di riferimento
+    requisito("listino-layer1", "RV", n: 7,
+      [Il sistema deve usare per i modelli del Layer 1 i prezzi del listino Claude Enterprise, a consumo di token per singolo modello.],
+      priorita: "Obbligatorio",
+      fonti: (fonte-verbale(ve1127, "Costi, modelli e dati per le previsioni"),)),
+    requisito("listino-layer2", "RV", n: 8,
+      [Il sistema deve usare per i modelli del Layer 2 i prezzi del listino pubblico di AWS Bedrock per la region Europa (Francoforte).],
+      priorita: "Obbligatorio",
+      fonti: (fonte-verbale(ve1127, "Costi, modelli e dati per le previsioni"),),
+      da-confermare: [il verbale del 2026-10-26 prevedeva un listino personalizzato per i modelli privati su AWS Bedrock, quello del 2026-11-27 indica il listino pubblico: va confermato quale vale.]),
+  ),
+
   eliminati: (),
-  copertura: (),
+
+  copertura: (
+    punto-capitolato(2, [Non ci sono ancora sistemi evoluti per fornire viste granulari sui costi, che di solito si conoscono solo con la fattura finale.], requisiti: ("consumi-raggruppati", "costi-effettivi", "previsione-spesa")),
+    punto-capitolato(6, [LiteLLM non ha una dashboard FinOps nativa né una previsione di spesa, e la sua multi-tenancy è limitata: è difficile isolare i costi per team e progetto.], requisiti: ("costi-effettivi", "consumi-raggruppati", "previsione-spesa", "isolamento-dati-team")),
+    punto-capitolato(13, [La parte FinOps attribuisce ogni costo a team, progetto e utente.], requisiti: ("consumi-raggruppati", "consumi-dettaglio", "consumi-team-storico", "attribuzione-chiave")),
+    punto-capitolato(13, [La parte FinOps prevede budget e avvisi automatici quando la spesa sfora.], requisiti: ("budget-imposta", "soglia-avviso-imposta", "avviso-dashboard", "avviso-email", "avviso-teams", "blocco-budget")),
+    punto-capitolato(13, [La parte FinOps prevede la previsione della spesa, non solo la fattura a posteriori.], requisiti: ("previsione-spesa", "previsione-su-budget")),
+    punto-capitolato(13, [La parte FinOps misura il risparmio reale prodotto dalla cache semantica.], requisiti: ("costo-evitato", "costo-operazioni-cache", "risparmio-netto", "confronto-cache-attuale")),
+    punto-capitolato(14, [La dashboard FinOps aggrega i consumi per team, progetto e utente.], requisiti: ("consumi-raggruppati", "consumi-dettaglio")),
+    punto-capitolato(14, [La dashboard FinOps calcola il risparmio reale dalla cache semantica.], requisiti: ("costo-evitato", "risparmio-netto")),
+    punto-capitolato(14, [La dashboard FinOps ha budget e avvisi e la previsione della spesa mensile.], requisiti: ("budget-imposta", "soglia-avviso-imposta", "avviso-dashboard", "blocco-budget", "previsione-spesa")),
+    punto-capitolato(14, [La dashboard FinOps si aggiorna in modo near real-time.], requisiti: ("dashboard-ritardo",)),
+    punto-capitolato(14, [La dashboard FinOps ha multi-tenancy e isola i dati per team.], requisiti: ("isolamento-dati-team",)),
+    punto-capitolato(14, [La dashboard FinOps è un servizio separato dal proxy.],
+      esclusione: [è già soddisfatto dalla divisione in Sistema A (proxy) e Sistema B (dashboard) della sezione 2: non genera un requisito di questa parte.]),
+    punto-capitolato(16, [Per la dashboard sono consigliati PostgreSQL per le metriche FinOps, React con Chart.js o Streamlit e API REST in JSON.],
+      esclusione: [sono tecnologie consigliate, non imposte: la scelta spetta alla progettazione e si documenta in una ADR.]),
+    punto-capitolato(17, [Multi-tenancy: i dati sono isolati tra team e progetto.], requisiti: ("isolamento-dati-team",)),
+    punto-capitolato(17, [LiteLLM è il proxy di base e non va reinventato.], requisiti: ("budget-litellm", "attribuzione-chiave")),
+    punto-capitolato(17, [La logica su cache semantica e FinOps deve essere originale in modo sostanziale.],
+      esclusione: [è un vincolo comune a tutto il prodotto (BR.9), coperto dalla parte dei requisiti comuni; in questa parte lo soddisfano i calcoli propri di attribuzione dei costi, costo evitato, risparmio netto e previsione di spesa.]),
+  ),
 )

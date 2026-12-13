@@ -1,11 +1,16 @@
 # Dati del documento gestiti dall'automazione del registro delle modifiche
 # (Scripts/registro.py): dopo ogni merge aggiorna versione, stato,
 # verificatore e registro. Non modificare questo file a mano.
-versione: "1.0.0"
-stato: "Approvato"
+versione: "1.0.1"
+stato: "Verificato"
 verificatore: "Matteo Marcon"
-firma-responsabile: "Matteo Arcandi"
+firma-responsabile: ""
 registro:
+  - versione: "1.0.1"
+    data: "2026-12-13"
+    descrizione: "Corretto il canale di invio dell'Analisi dei Requisiti (DE24): email invece di Microsoft Teams"
+    autore: "Jacopo De Donà"
+    verificatore: "Matteo Marcon"
   - versione: "1.0.0"
     data: "2026-12-13"
     descrizione: "Approvazione per il rilascio"

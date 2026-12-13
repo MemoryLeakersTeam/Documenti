@@ -44,7 +44,7 @@
       ),
       trigger: [Il Client conversazionale invia una richiesta al proxy.],
       scenario: (
-        [Il sistema esegue «Preparare il testo della richiesta».],
+        [Il sistema esegue «Preparare il testo della richiesta per la ricerca in cache» (UC6).],
         [Il sistema chiede al Servizio di embedding il vettore del testo preparato.],
         [Il sistema cerca nella cache condivisa le voci valide più simili al testo.],
         [Il sistema verifica che la voce con il punteggio più alto raggiunga la soglia di similarità.],
@@ -69,9 +69,9 @@
         alternativo("5b", [Durante 5a1, l'adattamento della risposta non si completa entro il tempo massimo della ricerca.],
           estende: "inoltro", esito: esito-modello),
       ),
-      // Caso d'uso della parte sulla preparazione della richiesta: si sostituisce con `inclusioni`
-      // quando ha la sua chiave
-      inclusioni-esterne: ([«Preparare il testo della richiesta», al passo 1],),
+      // UC6 è nella parte sul flusso della richiesta (#140): si sostituisce con `inclusioni` e la sua
+      // chiave quando quella parte e questa sono nello stesso branch
+      inclusioni-esterne: ([UC6 «Preparare il testo della richiesta per la ricerca in cache», al passo 1],),
       diagramma: diagramma("UC1"),
       da-confermare: [il tempo massimo della ricerca, oltre il quale il sistema rinuncia alla cache e inoltra la richiesta al modello, è una proposta del gruppo: deve essere inferiore al limite di 0,5 s di RNF1, perché anche una richiesta che rinuncia alla cache resti entro quel limite. Il gruppo propone anche di inoltrare la richiesta al modello quando l'adattamento non si completa in tempo, invece di restituire la risposta non adattata.],
     ),

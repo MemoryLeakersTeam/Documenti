@@ -19,8 +19,8 @@
         <mxCell id="uc1-riga" parent="1" style="line;html=0;strokeWidth=1;fillColor=none;fontFamily=Helvetica;fontSize=12;" value="" vertex="1">
           <mxGeometry height="2" width="226" x="187" y="126" as="geometry" />
         </mxCell>
-        <mxCell id="prep" parent="1" style="ellipse;html=0;fontFamily=Helvetica;fontSize=12;" value="Preparare il testo&#xa;della richiesta" vertex="1">
-          <mxGeometry height="70" width="160" x="140" y="270" as="geometry" />
+        <mxCell id="prep" parent="1" style="ellipse;html=0;fontFamily=Helvetica;fontSize=12;" value="UC6&#xa;Preparare il testo&#xa;della richiesta per la&#xa;ricerca in cache" vertex="1">
+          <mxGeometry height="80" width="170" x="135" y="265" as="geometry" />
         </mxCell>
         <mxCell id="uc2" parent="1" style="ellipse;html=0;fontFamily=Helvetica;fontSize=12;" value="UC2&#xa;Ottenere la&#xa;risposta dal&#xa;modello" vertex="1">
           <mxGeometry height="70" width="170" x="335" y="270" as="geometry" />

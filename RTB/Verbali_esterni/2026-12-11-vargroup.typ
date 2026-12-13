@@ -78,7 +78,7 @@
     ),
     (
       [DE24],
-      [Inviare l'Analisi dei Requisiti su Microsoft Teams ad Alessio Borgheresi, che la valida in modo asincrono]
+      [Inviare l'Analisi dei Requisiti via email ad Alessio Borgheresi, che la valida in modo asincrono]
     ),
     (
       [DE25],
@@ -170,7 +170,7 @@ Durante la formazione su LiteLLM Var Group ci ha mostrato che LiteLLM permette d
 Var Group ha indicato come opzionale mostrare all'utente se la risposta proviene dalla cache o è stata generata dal modello. Consideriamo opzionale anche la rigenerazione delle risposte alle domande più frequenti, emersa come idea durante l'incontro.
 
 == Validazione dell'Analisi dei Requisiti e accesso ad AWS
-Invieremo la bozza dell'Analisi dei Requisiti su Microsoft Teams: Alessio Borgheresi la leggerà e la validerà in modo *#g("asincrona", "asincrono")*.
+Invieremo la bozza dell'Analisi dei Requisiti via email: Alessio Borgheresi la leggerà e la validerà in modo *#g("asincrona", "asincrono")*.
 
 Var Group ci fornirà le chiavi di accesso ad #g("aws", "AWS") nei prossimi giorni; se ne occupa Laura Ferretti.
 

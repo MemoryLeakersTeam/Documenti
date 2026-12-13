@@ -1,47 +1,12 @@
 // Analisi dei Requisiti, parte dell'Analista 4: dashboard FinOps, budget e previsioni.
 // Contiene solo dati: il documento analisi-dei-requisiti.typ la stampa e la controlla.
-//
-// Da fare prima della pull request:
-// 1. prenotare subito gli identificativi nella scheda «Elenco ID» del documento Google condiviso. I numeri `n` del
-//    file sono presi dalla scheda del 2026-12-12: UC9-UC27, RF40-RF76, RNF3-RNF4, RV5-RV8. Se nel frattempo qualcun
-//    altro ha preso uno di questi numeri, vale la prima prenotazione: scalano i numeri successivi e vanno cambiati i
-//    `n:` e i rimandi UCn nel testo (UC9-UC27). Il RNF3 è una riga vuota nella scheda: l'ho considerato libero;
-// 2. disegnare in draw.io ed esportare in SVG i diagrammi indicati da `diagramma(...)` (cartella diagrammi/);
-// 3. riscontrare con il PDF del capitolato il numero di slide dei punti di `copertura`: testo e numeri sono stati
-//    ricavati dal file markdown del capitolato contando le slide, e tornano con le citazioni dell'AdR;
-// 4. cercare nel file «TODO-VERIFICA»: sono i punti da controllare a mano e vanno tolti prima della pull request.
-//    I più importanti, in ordine:
-//    - attribuzione dei consumi tramite chiave API: è una proposta del gruppo, Var Group non l'ha confermata;
-//    - data di efficacia dei prezzi: rifiutare le date passate o ammetterle e ricalcolare (risposta 8);
-//    - isolamento dei dati per team (capitolato, slide 14 e 17): serve un secondo ruolo oltre all'Amministratore?
-//    - attore «Servizio di notifica» (aggiunto da Chiara) e possibile sovrapposizione con la sua parte;
-//    - budget e soglie impostati dalla dashboard oppure solo quelli di LiteLLM (D54 e D56);
-//    - costi fissi desiderabili (risposta 2): nessun requisito obbligatorio deve richiederli;
-//    - prenotare gli ID e comunicare UC9 (autenticazione) all'Analista 2, perché UC4 e UC5 lo usano come precondizione;
-//    - risposte di Var Group su Teams del 2026-12-04 citate dall'AdR (BR.6 e BR.8): non ho il loro testo;
-//    - scenari di errore (comunicazione del docente del 2026-12-12), vedi il punto 5.
-// 5. Il docente ha precisato (UML 2.5.1) che «extend» non modella errori, perché sovrascrive le post-condizioni dello
-//    scenario principale: gli errori vanno in una sezione di scenari di errore, collegata ai casi d'uso che li
-//    rappresentano. In questa parte «estende» è usato solo per gli avvisi opzionali di «avviso-dashboard» (email e
-//    Teams), che rientrano sempre al passo 3 e quindi alle post-condizioni dello scenario principale: non sono
-//    errori e restano. Quando le Norme di Progetto e il template AdR.typ avranno il campo per gli scenari di errore,
-//    vanno spostati lì gli alternativi che sono errori: autenticazione 3a; imposta-prezzo 3a e 3b; costo-fisso 3a;
-//    budget 3a; soglia-avviso 3a; avviso-email 2a; avviso-teams 2a. Da decidere caso per caso: budget 3b,
-//    elimina-voce 3a, previsione 1a. Il caso d'uso «blocco» è lo scenario di errore «budget esaurito» di «Ottenere la
-//    risposta a una richiesta» (Analista 2): lo collega lei nella sua sezione degli scenari di errore.
+// I numeri degli identificativi (n) sono quelli prenotati nel documento Google condiviso
 
 #import "../../../Templates/AdR.typ": *
 
 #let ve1026 = "verbale esterno del 2026-10-26"
 #let ve1118 = "verbale esterno del 2026-11-18"
 #let ve1127 = "verbale esterno del 2026-11-27"
-// Risposte di Var Group su Teams del 2026-11-30, da riportare nel verbale interno successivo. Il testo è nel file
-// «domande e risposta»: le risposte sono dieci, nello stesso ordine delle dieci domande, e così sono numerate qui.
-// Le fonti dei BR nella sezione 3 dell'AdR tornano: BR.6 cita la risposta 8, BR.7 la 3, BR.8 la 5.
-// TODO-VERIFICA: controllare che i numeri coincidano con quelli usati nel verbale interno. Non ho il testo delle
-// risposte del 2026-12-04 che l'AdR cita per BR.6 (risposta 2) e BR.8 (risposta 5): non le ho citate.
-// La risposta 4 (chi è l'utente, da dove arrivano team e progetto) e la 6 (che cosa deve mostrare la dashboard) sono
-// state rinviate a un incontro: non sono fonti di requisiti e compaiono solo nei campi da-confermare.
 #let teams-costi-fissi = fonte-teams("2026-11-30", 2)
 #let teams-embedding = fonte-teams("2026-11-30", 3)
 #let teams-budget = fonte-teams("2026-11-30", 5)

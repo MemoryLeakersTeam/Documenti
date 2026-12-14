@@ -202,7 +202,6 @@ I termini seguenti hanno un significato preciso in questo documento. Le voci del
   [Costo evitato], [Costo che una richiesta servita dalla cache avrebbe avuto se fosse stata servita dal modello, calcolato sui token della risposta salvata e sul listino vigente.],
   [Risparmio netto], [Costo evitato meno il costo delle operazioni della cache e gli eventuali costi fissi.],
   [Layer 1, Layer 2], [I due livelli di modelli della proponente, descritti nell'architettura di riferimento.],
-  [Finestra di contesto], [Numero massimo $N$ di messaggi precedenti della conversazione considerati dal sistema per valutare e risolvere il contesto di una richiesta multi-turno. Valore proposto dal gruppo, da confermare con la proponente.],
 )
 
 = Attori e sistemi
@@ -225,7 +224,7 @@ Non sono attori:
 - LiteLLM: il prodotto è un suo fork, quindi si trova dentro il sistema;
 - il database della cache e quello delle metriche: le tecnologie con cui realizzarli sono scelte di progettazione.
 
-L'analisi distingue due sistemi. *Sistema A — Proxy con cache semantica*: il fork di LiteLLM, che riceve le richieste dai client conversazionali, risolve il contesto conversazionale (turno singolo o multi turno con finetsra di $N$ messaggi), chiama il servizio di embedding, interroga la cache, inoltra al modello, salva le risposte e registra esiti, token, tempi e costi. *Sistema B — Dashboard FinOps*: la dashboard dell'amministratore, che legge le metriche registrate dal sistema A, invia avvisi tramite il servizio di notifica e ne modifica la configurazione (soglia, budget, voci in cache).
+L'analisi distingue due sistemi. *Sistema A — Proxy con cache semantica*: il fork di LiteLLM, che riceve le richieste dai client conversazionali, risolve il contesto conversazionale (turno singolo o multi turno con #g("finestra-contesto-conversazionale", "finestra") di $N$ turni), chiama il servizio di embedding, interroga la cache, inoltra al modello, salva le risposte e registra esiti, token, tempi e costi. *Sistema B — Dashboard FinOps*: la dashboard dell'Amministratore, che legge le metriche registrate dal sistema A, invia avvisi tramite il servizio di notifica e ne modifica la configurazione (soglia, budget, voci in cache).
 
 = Business Requirements
 

@@ -21,11 +21,11 @@
       "Preparare il testo della richiesta per la ricerca in cache",
       n: 6,
       sistema: "A",
-      origine: (1, 2, 3),
+      origine: (1, 2, 3, 4),
       primario: "Client conversazionale",
       pre: (
         [Il proxy è attivo e raggiungibile.],
-        [La finestra massima di contesto N è configurata nel sistema.],
+        [La finestra massima di contesto conversazionale N è configurata nel sistema.],
       ),
       post: (
         [Il sistema ha estratto i soli messaggi dell'utente, senza il system prompt.],
@@ -34,21 +34,21 @@
       trigger: [Il Client conversazionale invia una richiesta al proxy.],
       scenario: (
         [Il sistema estrae i messaggi dell'utente ed esclude il system prompt.],
-        [Il sistema recupera fino a N messaggi precedenti della conversazione.],
+        [Il sistema recupera fino a N turni precedenti della conversazione.],
         [Il sistema costruisce la rappresentazione autonoma della domanda dando priorità all'ultima domanda dell'utente.],
       ),
       alternativi: (
         alternativo("1a", [La richiesta contiene dati personali o sensibili e il modulo opzionale di anonimizzazione è attivo.],
-          estende: "anonimizzare-richiesta",
-          esito: [si rientra al passo 2, anche se l'anonimizzazione fallisce.]),
+          passi: ([Il sistema anonimizza la richiesta (comportamento interno «Anonimizzazione della richiesta»).],),
+          esito: [si rientra al passo 2; se l'anonimizzazione fallisce, la richiesta non viene salvata in cache.]),
         alternativo("2a", [La conversazione non ha messaggi precedenti (turno singolo).],
           passi: (
             [Il sistema tratta la finestra dei messaggi precedenti come vuota.],
             [Il sistema usa il testo della domanda come rappresentazione autonoma.],
           ),
           esito: [il caso d'uso termina con successo.]),
-        alternativo("2b", [La conversazione ha più di N messaggi precedenti.],
-          passi: ([Il sistema seleziona soltanto gli N messaggi più recenti.],),
+        alternativo("2b", [La conversazione ha più di N turni precedenti.],
+          passi: ([Il sistema seleziona soltanto gli N turni più recenti.],),
           esito: [si rientra al passo 3.]),
         alternativo("3a", [L'ultima domanda è già autonoma rispetto alla finestra di contesto.],
           passi: ([Il sistema mantiene l'ultima domanda senza aggiungere il contesto dei turni precedenti.],),
@@ -60,32 +60,6 @@
         [UC1 deve includere questo caso d'uso],
       ),
     ),
-
-    caso-d-uso(
-      "anonimizzare-richiesta",
-      "Anonimizzare i dati sensibili della richiesta",
-      n: 7,
-      sistema: "A",
-      origine: (4,),
-      primario: "Client conversazionale",
-      pre: ([Il modulo opzionale di anonimizzazione è attivo],),
-      post: (
-        [I dati personali o sensibili rilevati sono mascherati o rimossi dal testo usato per la cache.],
-        [La domanda anonimizzata può essere conservata, mentre i contenuti con vincoli di privacy non vengono salvati in cache.],
-      ),
-      trigger:[Il Client conversazionale invia una richiesta contenente dati sensibili al proxy],
-      scenario: (
-        [Il sistema individua i dati personali o sensibili nel testo della richiesta.],
-        [Il sistema maschera o rimuove i dati individuati.],
-        [Il sistema passa il testo anonimizzato alle fasi successive di preparazione.],
-      ),
-      alternativi: (
-        alternativo("2a", [L'anonimizzazione fallisce.],
-          passi: ([Il sistema esclude la richiesta dal salvataggio in cache.],),
-          esito: [il caso d'uso fallisce.]),
-      ),
-      diagramma: diagramma("UC7"),
-    ),
   ),
 
   attivita: (
@@ -95,11 +69,11 @@
       caso: "preparazione-richiesta",
       passi-caso: "i passi 2 e 3",
       passi: (
-        [Il sistema seleziona al più N messaggi precedenti della conversazione, i più recenti.],
+        [Il sistema seleziona al più N turni precedenti della conversazione, i più recenti.],
         [Il sistema combina il contesto rilevante individuato con l'ultima domanda, dando a quest'ultima maggiore rilevanza.],
         [Il sistema rende disponibile la rappresentazione autonoma per la ricerca e il salvataggio in cache.],
       ),
-      diagramma: diagramma("attività-costruzione-rappresentazione"),
+      diagramma: diagramma("attivita-costruzione-rappresentazione"),
     ),
     attivita(
       "classificazione-indipendenza",
@@ -107,13 +81,13 @@
       caso: "preparazione-richiesta",
       passi-caso: "il passo 3 e lo scenario 3a",
       passi: (
-        [Il sistema analizza l'ultima domanda rispetto ai messaggi della finestra di contesto.],
-        [Se la finestra è vuota, il sistema classifica la domanda come autonoma.],
+        [Il sistema analizza l'ultima domanda rispetto ai messaggi della finestra di contesto conversazionale.],
+        [Se la finestra conversazionale è vuota, il sistema classifica la domanda come autonoma.],
         [Altrimenti il sistema verifica se la domanda è comprensibile senza i messaggi precedenti.],
         [Se la domanda è autonoma, il sistema ne mantiene il testo originale (UC6, scenario 3a).],
         [Se la domanda dipende dal contesto, il sistema costruisce la rappresentazione autonoma (UC6, passo 3).],
       ),
-      diagramma: diagramma("attività-classificazione-indipendenza"),
+      diagramma: diagramma("attivita-classificazione-indipendenza"),
     ),
     //Da valutare se questa o UC7. Nel caso si scelga questa vari cambiamenti in UC6, eliminati e altro
     attivita(
@@ -127,7 +101,7 @@
         [Se l'anonimizzazione riesce, il sistema passa il testo anonimizzato alle fasi successive di preparazione.],
         [Se l'anonimizzazione fallisce, il sistema esclude la richiesta dal salvataggio in cache.],
       ),
-    diagramma: diagramma("attività-anonimizzazione-richiesta"),
+    diagramma: diagramma("attivita-anonimizzazione-richiesta"),
     ),
   ),
 
@@ -138,6 +112,7 @@
       fonti: (
         fonte-capitolato(14), fonte-capitolato(17),
         fonte-verbale("verbale esterno del 2026-10-26", "Versione di LiteLLM in produzione"),
+        fonte-verbale("verbale esterno del 2026-10-26", "Modalità di integrazione con LiteLLM"),
         fonte-riunione("2026-11-18"),
       ),
       casi: ("preparazione-richiesta",)),
@@ -157,8 +132,8 @@
       fonti: (fonte-riunione("2026-11-18"),),
       casi: ("preparazione-richiesta",),
       attivita: "costruzione-rappresentazione"),
-    requisito("finestra-contesto", "RF", n: 19,
-      [Il sistema deve considerare al più N messaggi precedenti di una conversazione, con N configurabile e valore iniziale 10.],
+    requisito("finestra-contesto-conversazionale", "RF", n: 19,
+      [Il sistema deve considerare al più N turni precedenti di una conversazione, con N configurabile e valore iniziale 10.],
       priorita: "Obbligatorio",
       fonti: (fonte-riunione("2026-11-18"),),
       casi: ("preparazione-richiesta",),
@@ -179,13 +154,15 @@
       [Il sistema deve poter mascherare o rimuovere i dati personali o sensibili della richiesta prima della ricerca e del salvataggio nella cache semantica, conservando la domanda ed evitando il salvataggio in cache dei contenuti con vincoli di privacy.],
       priorita: "Opzionale",
       fonti: (fonte-capitolato(5), fonte-riunione("2026-11-18")),
-      casi: ("anonimizzare-richiesta",),
+      casi: ("preparazione-richiesta",),
       attivita: "anonimizzazione-richiesta"),
   ),
 
 
 
-  eliminati: (),
+  eliminati: (
+    eliminato("UC", 7, "Anonimizzazione ricondotta a comportamento interno, descritto con un diagramma di attività."),
+  ),
 
   copertura: (
     punto-capitolato(17, [Vincolo di architettura: LiteLLM come proxy base, da non reinventare.],

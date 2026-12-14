@@ -607,7 +607,7 @@ Se alla rotazione l'autore di una pull request ancora aperta diventa Verificator
 
 === Sprint e riunioni
 
-- Il gruppo adotta una metodologia #g("agile", "agile") e lavora a sprint di due settimane: ogni sprint va da un martedì al lunedì di due settimane dopo (D65, verbale interno del 2026-12-09).
+- Il gruppo adotta una metodologia #g("agile", "agile") e lavora a sprint di due settimane: ogni sprint va da un martedì al lunedì di due settimane dopo (D64, verbale interno del 2026-12-09).
 - La #g("sprint-retrospective", "Sprint Retrospective") si tiene il martedì dalle 14:00 alle 15:00, su #g("discord", "Discord"). All'inizio la cadenza è bisettimanale; diventerà settimanale da una data che il gruppo fisserà.
   - 14:00–14:30: discussione dello sprint concluso;
   - 14:30–15:00: rotazione dei ruoli, discussione dello sprint successivo e assegnazione delle attività.

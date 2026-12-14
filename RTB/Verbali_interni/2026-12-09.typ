@@ -40,10 +40,10 @@
   decisioni: (
     // --- Risposte di Var Group su Teams del 2026-11-30 (Alessio Borgheresi, issue #129) ---
     ([D46], [Var Group ha fornito via mail il dataset CSV con gli storici di consumo (domanda 1 del 2026-11-30).]),
-    ([D47], [Nella dashboard i costi fissi e di infrastruttura sono desiderabili (domanda 2 del 2026-11-30).]),
+    ([D47], [Nella #g("dashboard", "dashboard") i costi fissi e di infrastruttura sono desiderabili (domanda 2 del 2026-11-30).]),
     (
       [D48],
-      [Il prezzo del modello di embedding lo ricava il gruppo dai listini pubblici; il modello non è ancora scelto, ma sarà ospitabile su AWS Bedrock in Europa (domanda 3 del 2026-11-30).],
+      [Il prezzo del modello di embedding lo ricava il gruppo dai listini pubblici; il modello non è ancora scelto, ma sarà ospitabile su #g("aws-bedrock", "AWS Bedrock") in Europa (domanda 3 del 2026-11-30).],
     ),
     (
       [D49],
@@ -55,7 +55,7 @@
     ),
     (
       [D51],
-      [I costi registrati sono quelli effettivamente sostenuti: una variazione del prezzo per token vale solo dal giorno in cui ha effetto, senza ricalcolare i costi passati (domanda 8 del 2026-11-30).],
+      [I costi registrati sono quelli effettivamente sostenuti: una variazione del prezzo per #g("token", "token") vale solo dal giorno in cui ha effetto, senza ricalcolare i costi passati (domanda 8 del 2026-11-30).],
     ),
     (
       [D52],
@@ -72,7 +72,7 @@
     ),
     (
       [D55],
-      [Per gli Architecture Decision Records non serve un documento a parte: bastano le decisioni tracciate come il gruppo sta già facendo (domanda 3 del 2026-12-04).],
+      [Per gli #g("adr", "Architecture Decision Records") non serve un documento a parte: bastano le decisioni tracciate come il gruppo sta già facendo (domanda 3 del 2026-12-04).],
     ),
     (
       [D56],
@@ -254,7 +254,7 @@ Su #g("github", "GitHub"), le issue della #g("milestone", "milestone") *Base ana
 Abbiamo deciso di creare una #g("repository", "repository") dedicata al #g("poc", "PoC"), che prevediamo di iniziare a realizzare dallo sprint 4, a partire da un #g("fork", "fork") di #g("litellm", "LiteLLM").
 
 == Comunicazioni, formazione e calendario
-Resta da completare l'invito alla cartella condivisa su Drive con l'altro gruppo Bitcrusher, per centralizzare i materiali.
+Resta da completare l'invito alla cartella condivisa su Drive con l'altro gruppo Bit Crusher, per centralizzare i materiali.
 
 Il responsabile è incaricato di completare la creazione della cartella condivisa su #g("google-drive", "Google Drive") e di darne l'accesso a Var Group e al gruppo Bit Crusher.
 

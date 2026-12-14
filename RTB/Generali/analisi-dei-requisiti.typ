@@ -43,6 +43,7 @@
 #let ve1026 = "verbale esterno del 2026-10-26"
 #let ve1118 = "verbale esterno del 2026-11-18"
 #let ve1127 = "verbale esterno del 2026-11-27"
+#let ve1209 = "verbale interno del 2026-12-09"
 
 // I BR dicono quale valore deve dare il prodotto alla proponente, non come si comporta il sistema
 // (Norme, «Business Requirements»): i comportamenti sono nei casi d'uso e nei requisiti.
@@ -74,7 +75,7 @@
     fonti: (
       fonte-capitolato(13), fonte-capitolato(14), fonte-capitolato(17),
       fonte-verbale(ve1026, "Profilazione multi-tenant e mobilità del personale"),
-      fonte-teams("2026-11-30", 8), fonte-teams("2026-12-04", 2),
+      fonte-decisione("D51", ve1209), fonte-decisione("D54", ve1209),
     )),
   business-requirement(7, "Misurazione del risparmio netto",
     [Sapere quanto si risparmia davvero con la cache semantica, al netto dei suoi costi e degli eventuali costi fissi, sui listini dei modelli del Layer 1 e del Layer 2.],
@@ -82,11 +83,11 @@
       fonte-capitolato(13), fonte-capitolato(14),
       fonte-verbale(ve1026, "Calcolo dei costi complessivi e pricing"),
       fonte-verbale(ve1127, "Costi, modelli e dati per le previsioni"),
-      fonte-teams("2026-11-30", 3),
+      fonte-decisione("D48", ve1209),
     )),
   business-requirement(8, "Governo di budget, avvisi e previsione di spesa",
     [Tenere la spesa di ogni team e progetto entro il suo budget, sapendo in anticipo quando ci si avvicina al limite e quanto si spenderà a fine mese, senza aspettare la fattura.],
-    fonti: (fonte-capitolato(13), fonte-capitolato(14), fonte-teams("2026-11-30", 5), fonte-teams("2026-12-04", 5))),
+    fonti: (fonte-capitolato(13), fonte-capitolato(14), fonte-decisione("D49", ve1209), fonte-decisione("D56", ve1209))),
   business-requirement(9, "Rispetto dei vincoli di architettura, qualità e licenza",
     [Ricevere un prodotto che la proponente possa mantenere ed estendere: logica originale, librerie e licenza open source, scelte di architettura documentate, struttura modulare e codice coperto da test per almeno il 70%.],
     fonti: (

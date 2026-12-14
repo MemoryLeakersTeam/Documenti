@@ -115,7 +115,6 @@ La fornitura comprende i rapporti con il proponente, Var Group S.p.A., e con le 
 
 === Analisi dei requisiti <analisi>
 
-// TODO: regole proposte con la #113, da confermare a verbale nella prossima riunione interna
 L'analisi dei requisiti trasforma le informazioni raccolte dalle varie fonti (@fonti) in requisiti verificabili. Si chiude con un'unica #g("validazione", "validazione") della proponente sul documento completo.
 
 Il documento di Analisi dei Requisiti contiene, in quest'ordine, i Business Requirements (@br), i casi d'uso con i loro diagrammi (@uc) e i requisiti (@requisiti). Non contiene User Story: i casi d'uso descrivono già le interazioni con il sistema.
@@ -608,7 +607,7 @@ Se alla rotazione l'autore di una pull request ancora aperta diventa Verificator
 
 === Sprint e riunioni
 
-- Il gruppo adotta una metodologia #g("agile", "agile") e lavora a sprint di due settimane: ogni sprint va da un martedì al martedì di due settimane dopo.
+- Il gruppo adotta una metodologia #g("agile", "agile") e lavora a sprint di due settimane: ogni sprint va da un martedì al lunedì di due settimane dopo (D64, verbale interno del 2026-12-09).
 - La #g("sprint-retrospective", "Sprint Retrospective") si tiene il martedì dalle 14:00 alle 15:00, su #g("discord", "Discord"). All'inizio la cadenza è bisettimanale; diventerà settimanale da una data che il gruppo fisserà.
   - 14:00–14:30: discussione dello sprint concluso;
   - 14:30–15:00: rotazione dei ruoli, discussione dello sprint successivo e assegnazione delle attività.

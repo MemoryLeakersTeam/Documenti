@@ -16,7 +16,7 @@
   file-nome: "2026-12-09.pdf",
   gruppo: "Memory Leakers",
   ordine-del-giorno: (
-    [Gestione delle risposte ricevute su Teams e delle fonti nei buisness requirements],
+    [Gestione delle risposte ricevute su Teams e delle fonti nei business requirements],
     [Eliminazione delle user story],
     [Ruolo del responsabile e aggiornamento delle Norme di Progetto],
     [Registrazione delle ore produttive e collegamento alle issue],
@@ -84,7 +84,7 @@
     ),
     (
       [D58],
-      [Nei buisness requirements le citazioni temporanee delle risposte su Teams vengono sostituite con i riferimenti alle decisioni dei verbali interni, non appena il presente verbale sarà disponibile.],
+      [Nei business requirements le citazioni temporanee delle risposte su Teams vengono sostituite con i riferimenti alle decisioni dei verbali interni, non appena il presente verbale sarà disponibile.],
     ),
     ([D59], [Eliminazione delle user story dall'Analisi dei Requisiti.]),
     (
@@ -127,7 +127,7 @@
     ([D69], [Stesura del verbale interno relativo all'odierna riunione.]),
     (
       [D70],
-      [Si conferma l'utilizzo delle regole dell'Adr #link("https://github.com/MemoryLeakersTeam/Documenti/issues/113")[\#113]],
+      [Si conferma l'utilizzo delle norme di stesura dell'Analisi dei Requisiti definite nella issue#link("https://github.com/MemoryLeakersTeam/Documenti/issues/113")[\#113]],
     ),
   ),
 
@@ -144,7 +144,7 @@
     ),
     (
       [A38],
-      [Aggiornamento buisness requirements],
+      [Aggiornamento business requirements],
       [Sostituzione delle citazioni delle risposte su Teams con i riferimenti alle decisioni dei verbali interni.],
       [Chiara Protopapa],
       [2026-12-11],
@@ -222,14 +222,14 @@
 = Introduzione
 Il presente documento attesta che, in data *2026-12-09* dalle ore 14:00 alle ore 15:40, abbiamo tenuto, in modalità virtuale tramite la piattaforma #g("discord", "Discord"), la tredicesima riunione interna del gruppo *Memory Leakers*.
 
-Con questo incontro abbiamo formalizzato le risposte ricevute dalla #g("proponente", "proponente") su Teams, definito alcune norme sulla gestione di documenti e ore produttive e pianificato le attività dello #g("sprint", "sprint") 3 e definito in linea di massima un calendario delle attività ancora da svolgere fino all'#g("rtb", "RTB").
+Con questo incontro abbiamo formalizzato le risposte ricevute dalla #g("proponente", "proponente") su Teams, definito alcune norme sulla gestione di documenti e ore produttive, pianificato ulteriori attività dello #g("sprint", "sprint") 3 e definito in linea di massima un calendario delle attività ancora da svolgere fino all'#g("rtb", "RTB").
 
 = Resoconto
 
-== Gestione delle risposte su Teams e fonti dei buisness requirements
+== Gestione delle risposte su Teams e fonti dei business requirements
 Le risposte ricevute da Var Group su Teams non valgono di per sé come decisioni ufficiali, lo diventano quando vengono riportate come decisioni in un verbale interno successivo: abbiamo quindi deciso di riportarle come decisioni nel #g("verbale", "verbale") interno successivo. A tale scopo è stata preparata la lista delle decisioni pregresse (D46–D57), che comprende le risposte del 2026-11-30 (issue \#129), quelle del 2026-12-04 (issue \#138) e una proposta del gruppo sugli hit semantici della cache, da confermare con la proponente.
 
-Nei #g("business-requirements", "buisness requirements"), in particolare ai punti BR.6, BR.7 e BR.8 sono citate temporaneamente le risposte su Teams: tali riferimenti verranno aggiornati con quelli alle decisioni dei verbali interni non appena il presente verbale sarà disponibile.
+Nei #g("business-requirements", "business requirements"), in particolare ai punti BR.6, BR.7 e BR.8 sono citate temporaneamente le risposte su Teams: tali riferimenti verranno aggiornati con quelli alle decisioni dei verbali interni non appena il presente verbale sarà disponibile.
 
 == Eliminazione delle user story
 Abbiamo deciso di eliminare le #g("user-story-mapping", "user story") dall'#g("analisi-dei-requisiti", "Analisi dei Requisiti"). Sebbene il #g("capitolato", "capitolato") prevedesse inizialmente l'adozione dello user story mapping, a seguito di un confronto e dell'analisi di questa richiesta con Var Group, il gruppo ha concordato che per questo #g("progetto", "progetto") è sufficiente redigere i casi d'uso e i requisiti.
@@ -254,9 +254,7 @@ Su #g("github", "GitHub"), le issue della #g("milestone", "milestone") *Base ana
 Abbiamo deciso di creare una #g("repository", "repository") dedicata al #g("poc", "PoC"), che prevediamo di iniziare a realizzare dallo sprint 4, a partire da un #g("fork", "fork") di #g("litellm", "LiteLLM").
 
 == Comunicazioni, formazione e calendario
-Resta da completare l'invito alla cartella condivisa su Teams/Drive con l'altro gruppo (ad esempio Bitcrusher), per centralizzare i materiali.
-
-Var Group ha chiesto le disponibilità settimanali (lun-ven) e un confronto con l'altro gruppo per fissare la formazione front-end su React, coerente con LiteLLM. Sono state proposte fasce orarie indicative per la settimana del 14 dicembre, prima delle chiusure natalizie, da verificare in base agli incastri di ciascuno.
+Resta da completare l'invito alla cartella condivisa su Drive con l'altro gruppo (ad esempio Bitcrusher), per centralizzare i materiali.
 
 Il responsabile è incaricato di completare la creazione della cartella condivisa su #g("google-drive", "Google Drive") e di darne l'accesso a Var Group e al gruppo Bit Crusher.
 

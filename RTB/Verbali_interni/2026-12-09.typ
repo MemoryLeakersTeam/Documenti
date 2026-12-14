@@ -127,7 +127,7 @@
     ([D69], [Stesura del verbale interno relativo all'odierna riunione.]),
     (
       [D70],
-      [Si conferma l'utilizzo delle norme di stesura dell'Analisi dei Requisiti definite nella issue#link("https://github.com/MemoryLeakersTeam/Documenti/issues/113")[\#113]],
+      [Si conferma l'utilizzo delle norme di stesura dell'Analisi dei Requisiti definite nella issue #link("https://github.com/MemoryLeakersTeam/Documenti/issues/113")[\#113]],
     ),
   ),
 
@@ -254,7 +254,7 @@ Su #g("github", "GitHub"), le issue della #g("milestone", "milestone") *Base ana
 Abbiamo deciso di creare una #g("repository", "repository") dedicata al #g("poc", "PoC"), che prevediamo di iniziare a realizzare dallo sprint 4, a partire da un #g("fork", "fork") di #g("litellm", "LiteLLM").
 
 == Comunicazioni, formazione e calendario
-Resta da completare l'invito alla cartella condivisa su Drive con l'altro gruppo (ad esempio Bitcrusher), per centralizzare i materiali.
+Resta da completare l'invito alla cartella condivisa su Drive con l'altro gruppo Bitcrusher, per centralizzare i materiali.
 
 Il responsabile è incaricato di completare la creazione della cartella condivisa su #g("google-drive", "Google Drive") e di darne l'accesso a Var Group e al gruppo Bit Crusher.
 

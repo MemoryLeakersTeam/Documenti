@@ -12,7 +12,7 @@
   "Flusso di richiesta",
   analista: "Analista Flusso Richiesta",
   introduzione: [
-    Questa sezione descrive come il sistema prepara una richiesta prima della ricerca in cache: esclude il #g("system-prompt", "system prompt") e considera fino a $N$ messaggi precedenti della conversazione, dando priorità all'ultima domanda dell'utente. Il turno singolo è un caso del multiturno, con storico vuoto. Descrive inoltre la classificazione dell'autonomia della domanda rispetto al contesto (desiderabile) e l'#g("anonimizzazione", "anonimizzazione") della richiesta (opzionale).
+    Questa sezione descrive come il sistema prepara una richiesta prima della ricerca in cache: esclude il #g("system-prompt", "system prompt") e considera fino a $N$ turni precedenti della conversazione, dando priorità all'ultima domanda dell'utente. Il turno singolo è un caso del multiturno, con storico vuoto. Descrive inoltre la classificazione dell'autonomia della domanda rispetto al contesto (desiderabile) e l'#g("anonimizzazione", "anonimizzazione") della richiesta (opzionale).
   ],
 
   casi: (
@@ -41,9 +41,9 @@
         alternativo("1a", [La richiesta contiene dati personali o sensibili e il modulo opzionale di anonimizzazione è attivo.],
           passi: ([Il sistema anonimizza la richiesta (comportamento interno «Anonimizzazione della richiesta»).],),
           esito: [si rientra al passo 2; se l'anonimizzazione fallisce, la richiesta non viene salvata in cache.]),
-        alternativo("2a", [La conversazione non ha messaggi precedenti (turno singolo).],
+        alternativo("2a", [La conversazione non ha turni precedenti (turno singolo).],
           passi: (
-            [Il sistema tratta la finestra dei messaggi precedenti come vuota.],
+            [Il sistema tratta la finestra dei turni precedenti come vuota.],
             [Il sistema usa il testo della domanda come rappresentazione autonoma.],
           ),
           esito: [il caso d'uso termina con successo.]),
@@ -81,15 +81,14 @@
       caso: "preparazione-richiesta",
       passi-caso: "il passo 3 e lo scenario 3a",
       passi: (
-        [Il sistema analizza l'ultima domanda rispetto ai messaggi della finestra di contesto conversazionale.],
+        [Il sistema analizza l'ultima domanda rispetto ai turni della finestra di contesto conversazionale.],
         [Se la finestra conversazionale è vuota, il sistema classifica la domanda come autonoma.],
-        [Altrimenti il sistema verifica se la domanda è comprensibile senza i messaggi precedenti.],
+        [Altrimenti il sistema verifica se la domanda è comprensibile senza i turni precedenti.],
         [Se la domanda è autonoma, il sistema ne mantiene il testo originale (UC6, scenario 3a).],
         [Se la domanda dipende dal contesto, il sistema costruisce la rappresentazione autonoma (UC6, passo 3).],
       ),
       diagramma: diagramma("attivita-classificazione-indipendenza"),
     ),
-    //Da valutare se questa o UC7. Nel caso si scelga questa vari cambiamenti in UC6, eliminati e altro
     attivita(
       "anonimizzazione-richiesta",
       "Anonimizzazione della richiesta",
@@ -139,7 +138,7 @@
       casi: ("preparazione-richiesta",),
       attivita: "costruzione-rappresentazione"),
     requisito("priorita-ultima-domanda", "RF", n: 20,
-      [Il sistema deve dare all'ultima domanda dell'utente più rilevanza che ai messaggi precedenti nella rappresentazione autonoma.],
+      [Il sistema deve dare all'ultima domanda dell'utente più rilevanza che ai turni precedenti nella rappresentazione autonoma.],
       priorita: "Obbligatorio",
       fonti: (fonte-riunione("2026-11-18"),),
       casi: ("preparazione-richiesta",),

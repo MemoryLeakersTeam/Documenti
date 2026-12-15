@@ -637,6 +637,8 @@ Si apre un'issue per ogni attività che:
 
 Lo studio individuale su strumenti e metodi non ha un'issue (@non-produttive).
 
+La gestione del Responsabile non ha un'issue propria: le sue ore si registrano con una nota che descrive l'attività. La verifica che riguarda più issue si registra indicando tutte le issue (@ore).
+
 #tabella(
   (auto, 1fr),
   ("Modulo", "Quando usarlo"),
@@ -675,7 +677,7 @@ Le ore produttive si consuntivano sul sito del gruppo, nella pagina `/ore` (deci
   strumenti: [Pannello di amministrazione del sito (`/admin`), scheda _Ore_],
 )[
   + Registra solo le ore produttive svolte dal 2026-11-03, data dell'aggiudicazione. Non registra le attività non produttive (@non-produttive).
-  + Registra le proprie ore entro la fine dello sprint, a passi di 0,5 ore, con il ruolo ricoperto in quel momento e, se c'è, l'issue su cui ha lavorato (`Repository#numero`).
+  + Registra le proprie ore entro la fine dello sprint, a passi di 0,5 ore, con il ruolo ricoperto in quel momento e l'issue su cui ha lavorato (`Repository#numero`). Se l'attività riguarda più issue, le indica tutte, separate da virgole, senza dividere le ore tra le issue. Se un'issue ha richiesto da sola una parte importante del tempo, conviene registrarla a parte, così se ne conoscono le ore. Se l'attività non ha un'issue, scrive una nota che la descrive.
   + Ogni registrazione o eliminazione è un commit sul repository del sito e si pubblica subito.
 ]
 

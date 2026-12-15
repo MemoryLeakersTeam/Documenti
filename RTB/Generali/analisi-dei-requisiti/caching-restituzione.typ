@@ -8,8 +8,7 @@
 #let ve1026 = "verbale esterno del 2026-10-26"
 #let ve1118 = "verbale esterno del 2026-11-18"
 #let ve1127 = "verbale esterno del 2026-11-27"
-// Risposte di Var Group su Teams del 2026-11-30 (issue #129), da riportare nel verbale interno del 2026-12-09
-#let teams1130(n) = fonte-teams("2026-11-30", n)
+#let ve1209 = "verbale interno del 2026-12-09"
 #let ve1211 = "verbale esterno del 2026-12-11"
 
 // Terza forma di esito delle Norme (proposta accettata da Jacopo Franco il 2026-12-08)
@@ -68,9 +67,7 @@
         alternativo("5b", [Durante 5a1, l'adattamento della risposta non si completa entro il tempo massimo della ricerca.],
           estende: "inoltro", esito: esito-modello),
       ),
-      // UC6 è nella parte sul flusso della richiesta (#140): si sostituisce con `inclusioni` e la sua
-      // chiave quando quella parte e questa sono nello stesso branch
-      inclusioni-esterne: ([UC6 «Preparare il testo della richiesta per la ricerca in cache», al passo 1],),
+      inclusioni: ("preparazione-richiesta",),
       diagramma: diagramma("UC1"),
       da-confermare: [il tempo massimo della ricerca, oltre il quale il sistema rinuncia alla cache e inoltra la richiesta al modello, è una proposta del gruppo: deve essere inferiore al limite di 0,5 s di RNF1, perché anche una richiesta che rinuncia alla cache resti entro quel limite. Il gruppo propone anche di inoltrare la richiesta al modello quando l'adattamento non si completa in tempo, invece di restituire la risposta non adattata.],
     ),
@@ -337,8 +334,8 @@
     requisito("accuratezza", "RNF", n: 2,
       [Il sistema deve dare l'esito hit o miss atteso in almeno l'80% dei casi, su un insieme di coppie di domande etichettate come equivalenti o non equivalenti, concordato con la proponente e descritto nel Piano di Qualifica.],
       priorita: "Desiderabile",
-      fonti: (teams1130(9),), casi: ("risposta",),
-      da-confermare: [la risposta fissa l'80% per il classificatore dei dati sensibili; il gruppo propone lo stesso valore per la correttezza degli hit semantici. Vanno concordati anche la dimensione dell'insieme di coppie e chi lo prepara.]),
+      fonti: (fonte-decisione("D52", ve1209), fonte-decisione("D57", ve1209)), casi: ("risposta",),
+      da-confermare: [D52 indica l'80% per il classificatore dei dati sensibili; con D57 il gruppo propone lo stesso valore per la correttezza degli hit semantici. Vanno concordati anche la dimensione dell'insieme di coppie e chi lo prepara.]),
   ),
 
   // UC3 «Adattare la risposta salvata» (diventato comportamento interno) e RNF3 «Soglia scelta sulla

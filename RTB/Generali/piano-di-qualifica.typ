@@ -135,7 +135,7 @@ Il regolamento del progetto didattico chiede di controllare l'avanzamento con il
   ([MPR-03], [Costo finale previsto], [EAC rispetto a BAC], [EAC ≤ BAC], [0,95 · BAC ≤ EAC ≤ BAC]),
 )
 
-Un CPI sopra 1 non è di per sé un buon risultato: può segnalare che le ore registrate sono molte meno di quelle preventivate. La sottospesa si controlla con MPR-05. Il limite inferiore di MPR-03 segnala che il gruppo sta spendendo molto meno del preventivo: le ore dei componenti rischiano di restare sotto il minimo di 80 ore produttive a testa (PD1).
+Il giudizio di MPR-01 si legge sempre insieme a MPR-05. Un CPI sopra 1 non è di per sé un buon risultato: può segnalare che le ore registrate sono molte meno di quelle preventivate. Se MPR-05 è sotto la soglia accettabile, il CPI segnala una sottospesa e non un'efficienza. Il limite inferiore di MPR-03 segnala che il gruppo sta spendendo molto meno del preventivo: le ore dei componenti rischiano di restare sotto il minimo di 80 ore produttive a testa (PD1).
 
 == Gestione dei processi
 
@@ -199,7 +199,7 @@ Le metriche di prodotto misurano il prodotto software secondo le caratteristiche
   ([MPD-06], [Scostamento dal budget #bozza], [spesa oltre il budget di un team o progetto dopo il blocco delle richieste], [scarto di «qualche euro» (Var Group): valore da concordare], [0 €]),
 )
 
-Un requisito è soddisfatto se il test del suo criterio di verifica è superato. L'Analisi dei Requisiti riporta il criterio di verifica di ogni requisito.
+Un requisito è soddisfatto se almeno un test di sistema (`TS`) che lo verifica è superato (@test). L'Analisi dei Requisiti riporta il criterio di verifica di ogni requisito, da cui nascono i test di sistema.
 
 MPD-04, MPD-05 e MPD-06 misurano funzioni il cui risultato dipende dai dati: le soglie si fissano dopo le prove sui dataset di Var Group. Per MPD-05 Var Group non ha ancora indicato il valore di $X$, che il gruppo propone sulla base delle prove. Per MPD-06 Var Group ha risposto che il budget non va superato e che sono ammessi scarti di qualche euro.
 
@@ -273,7 +273,7 @@ La verifica del codice comincia con il PoC. Il gruppo prevede di sviluppare il p
 - *Pipeline.* Le #g("github-actions", "GitHub Actions") eseguono i test e misurano la copertura (MPD-10 e MPD-11) a ogni pull request. Una pull request con test non superati non si fonde.
 - *Separazione dei test.* I test deterministici sono separati dalle valutazioni probabilistiche, in cartelle e job diversi (capitolato, p. 17). Le valutazioni probabilistiche sono quelle su dataset etichettati: precisione dei cache hit, accuratezza del classificatore, errore della previsione di spesa (MPD-04, MPD-05, MPD-12).
 
-== Test
+== Test <test>
 
 Il gruppo adotta tecniche di #g("analisi-dinamica", "analisi dinamica") mediante test di verifica (slide T09 e T11). Ogni test ha un codice con il suo prefisso e un numero, una descrizione, il requisito che verifica e uno stato: non implementato, implementato, superato o non superato.
 
@@ -336,7 +336,7 @@ Valori cumulati alla fine dello sprint. Il preventivo dello sprint 1 è stato ri
 #tabella(
   (auto, 1.4fr, 1fr, 1fr),
   ("Codice", "Metrica", "sprint 1", "sprint 2"),
-  [MPR-01], [Cost Performance Index], [1,40 #giudizio("Ottimo")], [1,14 #giudizio("Ottimo")],
+  [MPR-01], [Cost Performance Index (da leggere con MPR-05)], [1,40 #giudizio("Ottimo")], [1,14 #giudizio("Ottimo")],
   [MPR-02], [Schedule Performance Index], [0,57 #giudizio("Critico")], [0,54 #giudizio("Critico")],
   [MPR-03], [Costo finale previsto], [12.865 € #giudizio("Ottimo")], [12.865 € #giudizio("Ottimo")],
 )

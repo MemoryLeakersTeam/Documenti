@@ -1,11 +1,21 @@
 # Dati del documento gestiti dall'automazione del registro delle modifiche
 # (Scripts/registro.py): dopo ogni merge aggiorna versione, stato,
 # verificatore e registro. Non modificare questo file a mano.
-versione: "0.2.0"
+versione: "0.3.0"
 stato: "Verificato"
 verificatore: "Matteo Marcon"
 firma-responsabile: ""
 registro:
+  - versione: "0.3.0"
+    data: "2026-12-14"
+    descrizione: "Modifica impostazioni generali, attori  e aggiunta sezione flusso richiesta"
+    autore: "Chiara Protopapa"
+    verificatore: "Matteo Marcon"
+  - versione: "0.2.1"
+    data: "2026-12-14"
+    descrizione: "Aggiornamento fonti per BR.6, BR.7, BR.8"
+    autore: "Chiara Protopapa"
+    verificatore: "Matteo Marcon"
   - versione: "0.2.0"
     data: "2026-12-09"
     descrizione: "Divisione del file in parti modulari e riscrittura dei Business Requirements"

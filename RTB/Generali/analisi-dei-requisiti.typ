@@ -43,6 +43,7 @@
 #let ve1026 = "verbale esterno del 2026-10-26"
 #let ve1118 = "verbale esterno del 2026-11-18"
 #let ve1127 = "verbale esterno del 2026-11-27"
+#let ve1209 = "verbale interno del 2026-12-09"
 
 // I BR dicono quale valore deve dare il prodotto alla proponente, non come si comporta il sistema
 // (Norme, «Business Requirements»): i comportamenti sono nei casi d'uso e nei requisiti.
@@ -74,7 +75,7 @@
     fonti: (
       fonte-capitolato(13), fonte-capitolato(14), fonte-capitolato(17),
       fonte-verbale(ve1026, "Profilazione multi-tenant e mobilità del personale"),
-      fonte-teams("2026-11-30", 8), fonte-teams("2026-12-04", 2),
+      fonte-decisione("D51", ve1209), fonte-decisione("D54", ve1209),
     )),
   business-requirement(7, "Misurazione del risparmio netto",
     [Sapere quanto si risparmia davvero con la cache semantica, al netto dei suoi costi e degli eventuali costi fissi, sui listini dei modelli del Layer 1 e del Layer 2.],
@@ -82,11 +83,11 @@
       fonte-capitolato(13), fonte-capitolato(14),
       fonte-verbale(ve1026, "Calcolo dei costi complessivi e pricing"),
       fonte-verbale(ve1127, "Costi, modelli e dati per le previsioni"),
-      fonte-teams("2026-11-30", 3),
+      fonte-decisione("D48", ve1209),
     )),
   business-requirement(8, "Governo di budget, avvisi e previsione di spesa",
     [Tenere la spesa di ogni team e progetto entro il suo budget, sapendo in anticipo quando ci si avvicina al limite e quanto si spenderà a fine mese, senza aspettare la fattura.],
-    fonti: (fonte-capitolato(13), fonte-capitolato(14), fonte-teams("2026-11-30", 5), fonte-teams("2026-12-04", 5))),
+    fonti: (fonte-capitolato(13), fonte-capitolato(14), fonte-decisione("D49", ve1209), fonte-decisione("D56", ve1209))),
   business-requirement(9, "Rispetto dei vincoli di architettura, qualità e licenza",
     [Ricevere un prodotto che la proponente possa mantenere ed estendere: logica originale, librerie e licenza open source, scelte di architettura documentate, struttura modulare e codice coperto da test per almeno il 70%.],
     fonti: (
@@ -96,7 +97,7 @@
 )
 
 // Nomi degli attori: i casi d'uso li citano così, e `controlla` verifica che esistano
-#let attori = ("Client conversazionale", "Amministratore", "Modello LLM", "Servizio di embedding")
+#let attori = ("Client conversazionale", "Amministratore", "Modello LLM", "Servizio di embedding", "Servizio di notifica")
 
 // Parti degli Analisti, nell'ordine del percorso di una richiesta (issue #140-#143)
 #let parti = (
@@ -143,15 +144,19 @@ Gli obiettivi principali sono:
 - non esporre, attraverso una cache condivisa, dati riservati o informazioni a cui un utente non ha accesso;
 - rendere misurabile il risparmio netto e governabile la spesa.
 
+
+A supporto dell'analisi dei consumi reali e della validazione delle stime di spesa di fine mese e delle soglie di budget, la proponente ha inoltre fornito un dataset relativo ai consumi di 10 team nei mesi 2026-10 e 2026-11.
+Il modello di embedding della cache semantica sarà ospitato su #g("aws-bedrock", "AWS Bedrock") in Europa.
+
 == Architettura di riferimento
 
 La proponente organizza l'accesso ai modelli su due livelli, collegati da un orchestratore:
 - il *Layer 1* comprende i modelli pubblici, in particolare quelli di Anthropic;
-- il *Layer 2* è privato, su #g("aws-bedrock", "AWS Bedrock"), con modelli, agenti e connettori verso i sistemi aziendali;
+- il *Layer 2* è privato, su AWS Bedrock in Europa, con modelli, agenti e connettori verso i sistemi aziendali;
 - l'*orchestratore* è LiteLLM, versione 1.91.2: espone un'#g("api", "API") unica verso i client e instrada ogni richiesta al modello adatto.
 
 La cache semantica si inserisce nell'orchestratore, con un #g("fork", "fork") di LiteLLM. La dashboard FinOps riusa, dove possibile, la dashboard già presente in LiteLLM, estesa con le metriche della cache semantica e con le funzioni che oggi mancano.
-// Fonte: risposta di Var Group su Teams del 2026-12-04 (#138), da citare con la decisione del verbale interno
+// Fonte: risposta di Var Group su Teams del 2026-12-04 (#138), da citare con la decisione del verbale interno appena 153 mergiata
 
 == Analisi dell'utenza
 
@@ -171,8 +176,11 @@ I dati trattati comprendono domande e risposte che possono contenere informazion
 
 === Riferimenti informativi
 - Verbali esterni con Var Group del 2026-10-26, del 2026-11-13, del 2026-11-18 (sessione di #g("design-thinking", "design thinking")) e del 2026-11-27. Il verbale del 2026-11-13 ha fissato modalità e calendario degli incontri e non contiene requisiti;
+- Verbale interno del 2026-12-09 che include le risposte alle domande fatte alla proponente tramite chat su Microsoft Teams;
 - lezione «Analisi dei requisiti», prof. Tullio Vardanega, A.A. 2026/2027;
-- documentazione di LiteLLM, versione 1.91.2.
+- documentazione di LiteLLM, versione 1.91.2.;
+- dataset fornito dalla proponente relativo ai consumi di 10 team nei mesi 2026-10 e 2026-11.
+
 
 == Termini usati nel documento <termini>
 
@@ -189,7 +197,7 @@ I termini seguenti hanno un significato preciso in questo documento. Le voci del
   [Punteggio], [Valore che il sistema assegna a una voce trovata dalla ricerca: misura la similarità tra la voce e la richiesta e, se previsto, la confidenza della ricerca.],
   [Soglia di similarità], [Punteggio minimo che una voce valida deve raggiungere perché la ricerca dia un hit semantico. La imposta l'Amministratore.],
   [Tempo massimo della ricerca], [Tempo oltre il quale il sistema rinuncia alla cache e inoltra la richiesta al modello. Valore proposto dal gruppo, da confermare con la proponente.],
-  [Risposta di errore], [Risposta del modello con un codice di stato HTTP di errore. Definizione proposta dal gruppo, da confermare con la proponente.],
+  [Risposta di errore], [Risposta del modello con un codice di stato HTTP di errore. Definizione proposta dal gruppo.],
   [Extra-latenza], [Differenza tra il tempo di risposta con la cache semantica e quello del flusso con la sola cache già presente in LiteLLM.],
   [Costo evitato], [Costo che una richiesta servita dalla cache avrebbe avuto se fosse stata servita dal modello, calcolato sui token della risposta salvata e sul listino vigente.],
   [Risparmio netto], [Costo evitato meno il costo delle operazioni della cache e gli eventuali costi fissi.],
@@ -204,17 +212,19 @@ I termini seguenti hanno un significato preciso in questo documento. Le voci del
   [Client conversazionale], [primario], [Applicazione con cui i dipendenti pongono domande ai modelli (Capitolato C6, slide 4); la proponente oggi usa Claude Desktop collegato a LiteLLM (Riunione con la proponente del 2026-12-02). Invia al proxy le richieste e, se previsto, le segnalazioni delle risposte errate.],
   [Amministratore], [primario], [Persona che usa la dashboard FinOps: consulta metriche e costi, gestisce le voci in cache, le segnalazioni, i prezzi, la soglia di similarità, i budget e le soglie di avviso. Non va confuso con il ruolo di progetto omonimo del glossario.],
   [Modello LLM], [secondario], [Modello del Layer 1 o del Layer 2 che genera la risposta quando la cache non ne contiene una adatta.],
-  [Servizio di #g("modelli-di-embedding", "embedding")], [secondario], [Trasforma un testo in un vettore. Sarà un modello ospitabile su AWS Bedrock in Europa (risposta 3 di Var Group su Teams del 2026-11-30).],
+  //da sistemare appena viene integrata la issue 153
+  [Servizio di #g("modelli-di-embedding", "embedding")], [secondario], [Trasforma un testo in un vettore. Deve essere un modello ospitabile su AWS Bedrock in Europa (decisione D48 del 2026-12-09; vincolo RV4).],
+  [Servizio di notifica], [secondario], [Servizio o client attraverso cui il sistema invia all'Amministratore gli avvisi al raggiungimento delle soglie di budget.],
 )
-// TODO: l'Analista della dashboard aggiunge il canale degli avvisi con il suo nome (per esempio «Client di posta»)
+
 
 Non sono attori:
 - il dipendente che pone la domanda: il sistema non lo vede direttamente, ma solo attraverso il client conversazionale;
 - il classificatore che decide se una coppia domanda-risposta si può condividere: è un comportamento interno del sistema, perché affidarlo a un servizio esterno o a un modello del gruppo è una scelta di progettazione;
-- LiteLLM: il prodotto è un suo fork, quindi sta dentro il sistema;
+- LiteLLM: il prodotto è un suo fork, quindi si trova dentro il sistema;
 - il database della cache e quello delle metriche: le tecnologie con cui realizzarli sono scelte di progettazione.
 
-L'analisi distingue due sistemi. *Sistema A — Proxy con cache semantica*: il fork di LiteLLM, che riceve le richieste, cerca in cache, inoltra al modello, salva le risposte e registra esiti, token, tempi e costi. *Sistema B — Dashboard FinOps*: la dashboard dell'Amministratore, che legge le metriche registrate dal sistema A e ne modifica la configurazione (soglia, budget, voci in cache).
+L'analisi distingue due sistemi. *Sistema A — Proxy con cache semantica*: il fork di LiteLLM, che riceve le richieste dai client conversazionali, risolve il contesto conversazionale (turno singolo o multi turno con #g("finestra-contesto-conversazionale", "finestra") di $N$ turni), chiama il servizio di embedding, interroga la cache, inoltra al modello, salva le risposte e registra esiti, token, tempi e costi. *Sistema B — Dashboard FinOps*: la dashboard dell'Amministratore, che legge le metriche registrate dal sistema A, invia avvisi tramite il servizio di notifica e ne modifica la configurazione (soglia, budget, voci in cache).
 
 = Business Requirements
 

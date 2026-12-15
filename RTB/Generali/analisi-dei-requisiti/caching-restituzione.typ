@@ -22,7 +22,7 @@
   "Caching semantico e restituzione della risposta",
   analista: 2,
   introduzione: [
-    Questa sezione descrive come il sistema cerca una risposta già data a una domanda equivalente e come la restituisce. Se non la trova, oppure se la cache o il Servizio di embedding non sono disponibili, la richiesta passa al modello. Descrive anche come l'Amministratore regola la ricerca. La segnalazione di una risposta errata (UC3) è disponibile per i client che la inviano: il client usato oggi dalla proponente, Claude Desktop, non può farlo, quindi l'utente avvisa l'Amministratore, che elimina la voce dalla dashboard (UC18 «Eliminare una voce dalla cache»). La preparazione del testo da cercare, il salvataggio delle risposte e la consultazione delle metriche sono descritti nelle altre sezioni di questo capitolo.
+    Questa sezione descrive come il sistema cerca una risposta già data a una domanda ritenuta semanticamente equivalente e come la restituisce. Se non la trova, oppure se la cache o il Servizio di embedding non sono disponibili, la richiesta passa al modello. Descrive anche come l'Amministratore regola la ricerca. La segnalazione di una risposta errata (UC3) è disponibile per i client che la inviano: il client usato oggi dalla proponente, Claude Desktop, non può farlo, quindi l'utente avvisa l'Amministratore, che elimina la voce dalla dashboard (UC18 «Eliminare una voce dalla cache»). La preparazione del testo da cercare, il salvataggio delle risposte e la consultazione delle metriche sono descritti nelle altre sezioni di questo capitolo.
 
     Il criterio di privilegiare il risparmio economico rispetto alla latenza (DE5 del verbale esterno del 2026-11-18) non è un requisito, perché non si può verificare sul prodotto: guida le scelte di progettazione ed è espresso in BR.1.
   ],
@@ -45,23 +45,23 @@
       scenario: (
         [Il sistema esegue «Preparare il testo della richiesta per la ricerca in cache» (UC6).],
         [Il sistema chiede al Servizio di embedding il vettore del testo preparato.],
-        [Il sistema cerca nella cache condivisa le voci valide più simili al testo.],
+        [Il sistema cerca nella cache condivisa le voci più simili al testo.],
         [Il sistema verifica che la voce con il punteggio più alto raggiunga la soglia di similarità.],
-        [Il sistema restituisce al Client conversazionale la risposta salvata nella voce.],
+        [Il sistema restituisce al Client conversazionale la risposta corrispondente a quella voce.],
       ),
       alternativi: (
-        alternativo("1a", [Il testo preparato coincide con quello di una voce valida della cache in cui il sistema cerca per il richiedente: la cache condivisa oppure, se la cache è divisa, la sotto-cache del suo settore o team (hit esatto).],
-          passi: ([Il sistema sceglie quella voce, senza calcolare l'embedding.],),
-          esito: [si rientra al passo 5.]),
         alternativo("2a", [Il Servizio di embedding restituisce un errore oppure non risponde entro il tempo massimo della ricerca.],
           estende: "inoltro", esito: esito-modello),
         alternativo("3a", [La cache non è disponibile oppure non risponde entro il tempo massimo della ricerca.],
           estende: "inoltro", esito: esito-modello),
         alternativo("3b", [L'Amministratore ha diviso la cache in sotto-cache (UC5).],
-          passi: ([Il sistema cerca le voci valide più simili al testo solo nella sotto-cache del settore o team del richiedente.],),
+          passi: ([Il sistema cerca le voci più simili al testo solo nella sotto-cache del settore o team del richiedente.],),
           esito: [si rientra al passo 4.]),
         alternativo("4a", [Nessuna voce raggiunge la soglia (miss).],
           estende: "inoltro", esito: esito-modello),
+        // TODO: gli scenari 5a e 5b e il comportamento interno «Adattamento della risposta salvata» si
+        // rivedono con un'issue a parte (review della #160). Da chiarire: la condizione di 5a non dice che
+        // il richiedente è un altro utente (RF10) e nessun passo cerca i riferimenti personali prima di 5a
         alternativo("5a", [La risposta salvata contiene riferimenti personali all'utente che l'ha originata.],
           passi: ([Il sistema adatta la risposta salvata (comportamento interno «Adattamento della risposta salvata»).],),
           esito: [si rientra al passo 5 con la risposta adattata.]),
@@ -116,11 +116,11 @@
       sistema: "A",
       origine: (5,),
       primario: "Client conversazionale",
-      pre: ([UC1 si è concluso con una risposta presa dalla cache (scenario principale o scenario 1a).],),
+      pre: ([UC1 si è concluso con una risposta presa dalla cache.],),
       post: ([La segnalazione è registrata, collegata alla voce in cache che ha prodotto la risposta se la voce esiste ancora, ed è visibile all'Amministratore.],),
       trigger: [Il Client conversazionale invia la segnalazione di una risposta servita dalla cache, errata o non pertinente.],
       scenario: (
-        [Il sistema individua la risposta segnalata e la voce in cache che l'ha prodotta.],
+        [Il sistema individua la risposta segnalata dal Client conversazionale e la voce in cache che l'ha prodotta.],
         [Il sistema collega la segnalazione alla voce.],
         [Il sistema registra la segnalazione.],
         [Il sistema conferma la registrazione al Client conversazionale.],
@@ -222,14 +222,14 @@
       caso: "risposta",
       passi-caso: "i passi 3 e 4",
       passi: (
-        [Il sistema prende dalla cache le voci più simili al vettore del testo.],
-        [Il sistema scarta le voci non valide, perché scadute o invalidate. Se non ne resta nessuna, la ricerca dà un miss.],
-        [Il sistema calcola il punteggio di ogni voce rimasta.],
+        [Il sistema prende dalla cache le voci più simili al vettore del testo. Se non ne trova nessuna, la ricerca dà un miss.],
+        [Il sistema calcola il punteggio di ogni voce trovata.],
         [Il sistema sceglie la voce con il punteggio più alto.],
         [Il sistema decide un hit se il punteggio raggiunge la soglia, altrimenti un miss.],
       ),
       diagramma: diagramma("attivita-punteggio"),
     ),
+    // TODO: si rivede insieme agli scenari 5a e 5b di UC1, con la stessa issue
     attivita(
       "adattamento",
       "Adattamento della risposta salvata",

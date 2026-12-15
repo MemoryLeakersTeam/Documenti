@@ -1,11 +1,16 @@
 # Dati del documento gestiti dall'automazione del registro delle modifiche
 # (Scripts/registro.py): dopo ogni merge aggiorna versione, stato,
 # verificatore e registro. Non modificare questo file a mano.
-versione: "0.3.0"
+versione: "0.4.0"
 stato: "Verificato"
 verificatore: "Matteo Marcon"
 firma-responsabile: ""
 registro:
+  - versione: "0.4.0"
+    data: "2026-12-15"
+    descrizione: "Aggiunta la parte sul caching semantico e sulla restituzione della risposta"
+    autore: "Jacopo De Donà"
+    verificatore: "Matteo Marcon"
   - versione: "0.3.0"
     data: "2026-12-14"
     descrizione: "Modifica impostazioni generali, attori  e aggiunta sezione flusso richiesta"

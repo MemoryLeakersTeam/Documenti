@@ -56,9 +56,6 @@
       ),
       diagramma: none,
       da-confermare: none,
-      da-completare: (
-        [UC1 deve includere questo caso d'uso],
-      ),
     ),
   ),
 

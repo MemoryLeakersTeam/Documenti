@@ -9,7 +9,7 @@
   versione: "1.0.0",
   autore: "",
   verificatore: "",
-  stato: "In Approvazione",
+  stato: "In approvazione",
   data: datetime.today(),
   file-nome: "",
   registro-modifiche: (),
@@ -50,5 +50,5 @@
   )
 
   con-spazio-firma(body)
-  place(bottom, firme((firma-responsabile, "Firma del Responsabile di Progetto")))
+  place(bottom, firme((firma-responsabile, "Firma del responsabile di progetto")))
 }

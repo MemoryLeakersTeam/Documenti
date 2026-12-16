@@ -203,18 +203,18 @@
   )))
 
   #place(top, dy: 230pt, pad(x: 57pt)[
-    // Il tipo non si ripete se è già il titolo, come nei verbali
-    #if tipo-in-chiaro(tipo-documento) != titolo {
-      text(font: sans-medio, size: 15pt, fill: verde-testo, tipo-in-chiaro(tipo-documento))
-    }
     // Il titolo è intero, così com'è nel documento: quelli lunghi hanno un corpo minore
-    #block(above: 22pt, below: 0pt, {
+    #block(below: 0pt, {
       set par(leading: 0.42em)
       text(
         font: sans-grassetto, size: if titolo.len() > 32 { 33pt } else { 45pt }, tracking: -0.03em, fill: verde, titolo,
       )
     })
-    #if sottotitolo != "" { block(above: 20pt, below: 0pt, text(size: 15pt, sottotitolo)) }
+    // Sotto il titolo: il tipo, se non è già il titolo come nei verbali, e il sottotitolo
+    #let tipo = tipo-in-chiaro(tipo-documento)
+    #for riga in (if tipo != titolo { tipo }, sottotitolo) {
+      if riga not in (none, "") { block(above: 20pt, below: 0pt, text(size: 15pt, riga)) }
+    }
     #block(above: 36pt, grid(
       columns: dettagli.len(), column-gutter: 42pt, row-gutter: 8pt,
       ..dettagli.map(((nome, _)) => text(size: 9.75pt, fill: grigio, nome)),

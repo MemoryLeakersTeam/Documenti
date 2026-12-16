@@ -17,7 +17,7 @@
   ordine-del-giorno: (),
   partecipanti: (),
   distribuzione: (
-    "Membri del Gruppo",
+    "Membri del gruppo",
     "Committente / Docente"
   ),
   decisioni: (),
@@ -68,6 +68,13 @@
   )
 
   set heading(numbering: "1.1")
+
+  // Il verbale del 2026-12-01, già approvato, cerca la tabella dei ruoli con il vecchio titolo e lo
+  // usa nel link. Il vecchio titolo resta solo per quella ricerca: nel PDF compare sempre il nuovo
+  let vecchio-titolo-ruoli = [Tabella Ruoli per la Prossima Settimana]
+  let titolo-ruoli = "Tabella ruoli della prossima settimana"
+  show heading.where(body: vecchio-titolo-ruoli): heading(level: 2, titolo-ruoli)
+  show "Tabella Ruoli per la Prossima Settimana": titolo-ruoli
 
   // Dettagli della riunione e ordine del giorno
   block(width: 100%, fill: menta, inset: (x: 15pt, y: 17pt), {
@@ -138,9 +145,8 @@
       else [ Prossima riunione: *#quando*.]
     }
 
-    // Titolo da non cambiare: il verbale del 2026-12-01 cerca questa sezione con il titolo esatto
     if ruoli-prossima-settimana.len() > 0 [
-      == Tabella Ruoli per la Prossima Settimana
+      #heading(level: 2, numbering: none, outlined: false, bookmarked: false, vecchio-titolo-ruoli)
       #tabella((1fr, 2fr), ("Ruolo", "Membro assegnato"), ..ruoli-prossima-settimana.flatten())
     ]
   }
@@ -152,7 +158,7 @@
     block(breakable: false, width: 100%, above: 32pt, chiusura + block(height: spazio-firma - 18pt))
   }
   place(bottom, firme(
-    (firma-responsabile, "Firma del Responsabile di Progetto"),
-    ..if tipo-documento == "Verbale Esterno" { ((firma-esterna, "Firma del Revisore Esterno"),) },
+    (firma-responsabile, "Firma del responsabile di progetto"),
+    ..if tipo-documento == "Verbale Esterno" { ((firma-esterna, "Firma del revisore esterno"),) },
   ))
 }

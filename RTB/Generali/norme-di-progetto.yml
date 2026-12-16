@@ -1,11 +1,21 @@
 # Dati del documento gestiti dall'automazione del registro delle modifiche
 # (Scripts/registro.py): dopo ogni merge aggiorna versione, stato,
 # verificatore e registro. Non modificare questo file a mano.
-versione: "0.4.0"
+versione: "0.4.2"
 stato: "Verificato"
 verificatore: "Matteo Marcon"
 firma-responsabile: ""
 registro:
+  - versione: "0.4.2"
+    data: "2026-12-15"
+    descrizione: "Il consuntivo delle ore chiede l'issue oppure una nota (D61) e ammette più issue nella stessa registrazione"
+    autore: "Jacopo Franco"
+    verificatore: "Matteo Marcon"
+  - versione: "0.4.1"
+    data: "2026-12-14"
+    descrizione: "Sprint da martedì a lunedì (D64); tolto il TODO sulle regole dell'Analisi dei requisiti, confermate nella riunione del 2026-12-09 (D70)"
+    autore: "Jacopo Franco"
+    verificatore: "Matteo Marcon"
   - versione: "0.4.0"
     data: "2026-12-09"
     descrizione: "Riscritto il capitolo sull'analisi dei requisiti: una sola validazione, User Story tolte, nuovo template dei casi d'uso, regole per requisiti, fonti e identificativi."

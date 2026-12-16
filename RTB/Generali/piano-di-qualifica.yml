@@ -1,11 +1,16 @@
 # Dati del documento gestiti dall'automazione del registro delle modifiche
 # (Scripts/registro.py): dopo ogni merge aggiorna versione, stato,
 # verificatore e registro. Non modificare questo file a mano.
-versione: "0.1.0"
+versione: "0.1.1"
 stato: "Verificato"
 verificatore: "Matteo Marcon"
 firma-responsabile: ""
 registro:
+  - versione: "0.1.1"
+    data: "2026-12-15"
+    descrizione: "Correzioni dopo la riapertura: il giudizio di MPR-01 (CPI) si legge insieme a MPR-05, anche nella tabella del cruscotto; MPD-01 considera soddisfatto un requisito se almeno un test di sistema che lo verifica è superato"
+    autore: "Matteo Arcandi"
+    verificatore: "Matteo Marcon"
   - versione: "0.1.0"
     data: "2026-12-09"
     descrizione: "Prima bozza del Piano di Qualifica: metriche di processo e di prodotto, strategia di verifica e validazione, cruscotto con le misure degli sprint 1 e 2, retrospettive e iniziative di miglioramento"

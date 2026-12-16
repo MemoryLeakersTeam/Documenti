@@ -89,7 +89,8 @@
 // - passi: passi di gestione, cioè che cosa fa il sistema (per esempio restituisce un errore)
 // - caso: chiave del caso d'uso che rappresenta l'errore; in stampa diventa un passo «Il sistema
 //   esegue UCn». Non è un «extend» e non compare nel diagramma
-// - esito: che cosa resta vero dopo il fallimento, se serve (per esempio «nessun ordine è registrato»)
+// - esito: che cosa resta vero dopo il fallimento, se serve; in stampa segue «il caso d'uso fallisce:»,
+//   quindi comincia in minuscolo e finisce con il punto (per esempio «nessun ordine è registrato.»)
 #let errore(id, condizione, passi: (), caso: none, esito: none) = (
   id: id, condizione: condizione, passi: passi, caso: caso, esito: esito,
 )
@@ -445,7 +446,7 @@
       pad(left: 1.2em)[
         #for (i, p) in e.passi.enumerate() [*#e.id#(i + 1).* #p \ ]
         #if e.caso != none [*#(e.id + str(e.passi.len() + 1)).* Il sistema esegue #rif-uc(casi, e.caso). \ ]
-        _Esito:_ il caso d'uso fallisce.#if e.esito != none [ #e.esito]
+        _Esito:_ il caso d'uso fallisce#if e.esito != none [: #e.esito] else [.]
       ]
     }
   }

@@ -450,7 +450,7 @@ Dopo il merge l'automazione non crea una versione nuova. Il PDF si ricompila, ma
 
 Il Responsabile approva il rilascio di un documento senza ulteriore verifica. Il rilascio non ha una pull request: il documento è già verificato e non c'è nulla da modificare.
 
-Il Responsabile non rilascia un documento se è autore di modifiche fatte dopo l'ultimo rilascio. Il caso normale è il #g("piano-di-progetto", "Piano di Progetto"), che il Responsabile redige durante il suo sprint: lo approva il Responsabile dello sprint successivo.
+Il Responsabile in carica approva anche il rilascio del #g("piano-di-progetto", "Piano di Progetto"), di cui è autore. È l'unica eccezione al principio di indipendenza (@verifica): è ammessa perché un Verificatore ha già controllato ogni modifica prima del merge.
 
 #procedura(
   chi: [Responsabile],
@@ -462,7 +462,7 @@ Il Responsabile non rilascia un documento se è autore di modifiche fatte dopo l
   + Il workflow controlla che chi lo avvia sia il Responsabile secondo `.github/ruoli.yml` e che ogni documento indicato sia da `RTB/` in poi, esista, abbia il suo `<nome>.yml`, sia nello stato «Verificato» e ne mostri i dati. Se un controllo fallisce, non modifica nessun documento e scrive tutti i motivi nel riepilogo dell'esecuzione.
   + Per ogni documento, il workflow porta la versione a (X+1).0.0, aggiunge in cima al registro la riga «Approvazione per il rilascio» con la data del rilascio, il Responsabile come autore e nessun Verificatore, imposta lo stato «Approvato» e la firma del Responsabile.
   + Il workflow fa un solo commit su `main` per tutti i documenti indicati. Il commit avvia la pubblicazione sul sito.
-  + Il Responsabile controlla nel riepilogo dell'esecuzione che il rilascio sia riuscito e che i documenti compaiano sul sito con la nuova versione. Il riepilogo segnala anche se il Responsabile risulta autore di modifiche incluse nel rilascio, per esempio scritte in uno sprint precedente con un altro ruolo: il workflow non blocca il rilascio.
+  + Il Responsabile controlla nel riepilogo dell'esecuzione che il rilascio sia riuscito e che i documenti compaiano sul sito con la nuova versione. Il riepilogo segnala anche se il Responsabile risulta autore di modifiche incluse nel rilascio, per esempio scritte in uno sprint precedente con un altro ruolo: il workflow non blocca il rilascio. Per il Piano di Progetto la segnalazione è prevista.
 ]
 
 Se il workflow fallisce dopo i controlli (per esempio per un push rifiutato), il Responsabile lo riesegue dalla pagina dell'esecuzione: una riesecuzione di un rilascio già riuscito non rilascia di nuovo. In una riesecuzione il controllo del ruolo vale per chi la avvia.
@@ -549,7 +549,7 @@ Il Verificatore approva l'integrazione di una pull request in `main` o `develop`
 
 === Principi
 
-- *Indipendenza*: il Verificatore indicato nell'issue è chi ha il ruolo di Verificatore nello sprint in `.github/ruoli.yml` (@ruoli). Il controllo *Registro delle modifiche* accetta solo la sua approvazione (@pr). L'autore di un'attività non ne è mai il Verificatore, né il Responsabile che ne approva il rilascio (decisione della riunione interna del 2026-11-17). La regola vale anche per i due piani: solo il Responsabile in carica modifica il Piano di Progetto (D35, verbale interno del 2026-12-01) e un Verificatore redige il Piano di Qualifica (decisione della riunione interna del 2026-12-15). Il Piano di Qualifica lo verifica un altro Verificatore dello sprint; il Piano di Progetto lo rilascia un Responsabile diverso da chi lo ha scritto (@rilascio).
+- *Indipendenza*: il Verificatore indicato nell'issue è chi ha il ruolo di Verificatore nello sprint in `.github/ruoli.yml` (@ruoli). Il controllo *Registro delle modifiche* accetta solo la sua approvazione (@pr). L'autore di un'attività non ne è mai il Verificatore, né il Responsabile che ne approva il rilascio (decisione della riunione interna del 2026-11-17). Solo il Responsabile in carica modifica il Piano di Progetto (D35, verbale interno del 2026-12-01): ne approva anche il rilascio, unica eccezione alla regola (@rilascio). Un Verificatore redige il Piano di Qualifica (decisione della riunione interna del 2026-12-15) e un altro Verificatore dello sprint lo verifica: negli sprint in cui il Piano di Qualifica si modifica, i Verificatori sono almeno due.
   // TODO: citare il codice della decisione sul Piano di Qualifica quando il verbale interno del 2026-12-15 (#179) è in main
 - *Sola lettura*: il Verificatore non modifica il prodotto che verifica. Segnala i problemi con un commento e li corregge l'autore.
 - *Checklist scritte prima*: ogni classe di attività ha la sua checklist di verifica, scritta nel modulo dell'issue (`.github/ISSUE_TEMPLATE/`). L'Amministratore abbozza la Definition of Done della singola issue quando la apre; l'assegnatario la completa prima di cominciare.

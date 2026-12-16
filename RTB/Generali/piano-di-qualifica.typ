@@ -15,26 +15,11 @@
 
 #set heading(numbering: "1.1.1")
 
-#let colore-primario = rgb("#305b57")
-#let colore-sfondo = rgb("#eaf7f2")
-#let colore-bordo = rgb("#49736a")
-
 // Collegamento a una voce del glossario sul sito
 #let g(id, termine) = gloss(url: "https://memoryleakersteam.github.io/glossario#" + id)[#termine]
 
 // Collegamento a una issue del repository Documenti: issue(133) -> "#133"
 #let issue(n) = link("https://github.com/MemoryLeakersTeam/Documenti/issues/" + str(n), "#" + str(n))
-
-// Tabella con intestazione colorata, come nel resto della documentazione
-#let tabella(colonne, intestazione, ..celle) = table(
-  columns: colonne,
-  inset: 7pt,
-  stroke: 0.5pt + colore-bordo,
-  align: left + horizon,
-  fill: (x, y) => if y == 0 { colore-primario } else if calc.even(y) { colore-sfondo } else { none },
-  table.header(..intestazione.map(t => [*#text(fill: white)[#t]*])),
-  ..celle,
-)
 
 // Parte ancora da definire
 #let bozza = text(fill: rgb("#8a3b12"))[_(bozza)_]

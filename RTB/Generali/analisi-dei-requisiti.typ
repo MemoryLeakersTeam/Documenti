@@ -25,17 +25,6 @@
 
 #set heading(numbering: "1.1.1")
 
-// Tabella con intestazione colorata, come nel resto della documentazione
-#let tabella(colonne, intestazione, ..celle) = table(
-  columns: colonne,
-  inset: 7pt,
-  stroke: 0.5pt + rgb("#49736a"),
-  align: left + horizon,
-  fill: (x, y) => if y == 0 { rgb("#305b57") } else if calc.even(y) { rgb("#eaf7f2") } else { none },
-  table.header(..intestazione.map(t => [*#text(fill: white)[#t]*])),
-  ..celle,
-)
-
 // ---------------------------------------------------------------------------
 // Dati comuni
 // ---------------------------------------------------------------------------

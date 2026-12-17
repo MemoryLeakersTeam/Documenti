@@ -144,6 +144,14 @@
       [D96],
       [Spostamento della prossima riunione interna al 2026-12-23 (in sostituzione del 2026-12-22).],
     ),
+    (
+      [D97],
+      [Vengono approvate le proposte descritte nella issue #link("https://github.com/MemoryLeakersTeam/Documenti/issues/158")[\#158]],
+    ),
+    (
+      [D98],
+      [La rendicontazione delle ore dedicate da Matteo Arcandi alla redazione del Piano di Qualifica deve essere effettuata nel ruolo di verificatore, in coerenza con quanto stabilito dalla D74.],
+    ),
   ),
 
   // Ogni riga: (ID, Nome attività, Descrizione, Responsabile, Scadenza, ID Decisione, Issue GitHub)
@@ -364,6 +372,15 @@
       [D72],
       [#link("https://github.com/MemoryLeakersTeam/Documenti/issues/206")[\#206]],
     ),
+    (
+      [A69],
+      [Pianificazione],
+      [Introdurre il modulo obiettivo per le issue padre e aggiornare le Norme di Progetto con le regole per issue padre, data di inizio, dipendenze e milestone.],
+      [Riccardo Peresson],
+      [2026-12-22],
+      [D97],
+      [#link("https://github.com/MemoryLeakersTeam/Documenti/issues/158")[\#158]],
+    ),
   ),
   ora-fine-riunione: "16:15",
   data-prossima-riunione: "2026-12-23",
@@ -382,30 +399,30 @@
 = Introduzione
 Il presente documento attesta che, in data *2026-12-15* dalle ore 14:00 alle ore 16:15, abbiamo svolto, in modalità virtuale tramite la piattaforma #g("discord", "Discord"), la quattordicesima riunione interna del gruppo *Memory Leakers*.
 
-Questo incontro lo abbiamo dedicato alla consueta #g("sprint-retrospective", "retrospettiva") sulle attività svolte, alla rendicontazione delle ore produttive, alla rotazione dei ruoli e alla pianificazione delle attività per il prossimo sprint. Inoltre, abbiamo affrontato vari temi, tra cui l'utilizzo dell'intelligenza artificiale come strumento di supporto alle attività, lo stato di avanzamento dell'Analisi dei Requisiti, l'organizzazione del PoC e alcune proposte di miglioramento dei processi di pianificazione e verifica.
+Questo incontro lo abbiamo dedicato alla consueta #g("sprint-retrospective", "retrospettiva") sulle attività svolte, alla rendicontazione delle #g("ore-produttive", "ore produttive"), alla rotazione dei ruoli e alla pianificazione delle attività per il prossimo #g("sprint", "sprint"). Inoltre, abbiamo affrontato vari temi, tra cui l'utilizzo dell'intelligenza artificiale come strumento di supporto alle attività, lo stato di avanzamento dell'#g("analisi-dei-requisiti", "Analisi dei Requisiti"), l'organizzazione del #g("poc", "PoC") e alcune proposte di miglioramento dei processi di pianificazione e #g("verifica", "verifica").
 
 = Resoconto
 
 == Retrospettiva dello sprint 3
-Durante il terzo sprint abbiamo aggiornato le Norme di Progetto con la formalizzazione delle attività non produttive, l'aggiornamento di alcuni template e le modalità di stesura dell'Analisi dei Requisiti.
+Durante il terzo sprint abbiamo aggiornato le #g("norme-di-progetto", "Norme di Progetto") con la formalizzazione delle attività non produttive, l'aggiornamento di alcuni #g("template", "template") e le modalità di stesura dell'Analisi dei Requisiti.
 
-Abbiamo reso modulare il documento di Analisi dei Requisiti e completato la stesura della parte sul flusso della richiesta e sulla parte di caching semantico e restituzione della risposta. Rimangono in attesa di verifica la parte di salvataggio asincrono, classificatore e log e la parte di dashboard finops, budget e previsioni.
+Abbiamo reso modulare il documento di Analisi dei Requisiti e completato la stesura della parte sul flusso della richiesta e sulla parte di #g("cache-semantica", "caching semantico") e restituzione della risposta. Rimangono in attesa di verifica la parte di salvataggio #g("asincrona", "asincrono"), #g("classificatore", "classificatore") e log e la parte di #g("dashboard-finops", "dashboard finops"), budget e previsioni.
 
-Inoltre, abbiamo redatto la prima versione del Piano di Qualifica e  aggiornato il Piano di Progetto a seguito della chiusura dello sprint 2.
+Inoltre, abbiamo redatto la prima versione del #g("piano-di-qualifica", "Piano di Qualifica") e  aggiornato il #g("piano-di-progetto", "Piano di Progetto") a seguito della chiusura dello sprint 2.
 
-Infine, nel corso di questo sprint si sono svolti due incontri formativi con Var Group, su LiteLLM e sull'embedding, tuttavia per un'incomprensione con la proponente non si è svolto lo stand-up del 2026-12-04. 
+Infine, nel corso di questo sprint si sono svolti due incontri formativi con Var Group, su #g("litellm", "LiteLLM") e sull'#g("modelli-di-embedding", "embedding"), tuttavia per un'incomprensione con la #g("proponente", "proponente") non si è svolto lo #g("stand-up", "stand-up") del 2026-12-04. 
 
 Dall'andamento dei lavori, il gruppo rileva una concentrazione delle integrazioni e delle verifiche nella parte finale degli sprint e quindi la necessità di distribuire più uniformemente il lavoro, gestire con maggiore anticipo le attività e riservare più tempo alle attività di verifica.
 
 == Rendicontazione delle ore produttive
 Nel corso della riunione abbiamo discusso del #g("consuntivo", "consuntivo") delle ore produttive effettivamente erogate da ciascun membro nel corso dello sprint 3, confrontandole con i #g("preventivo", "preventivi"). Il nuovo #g("responsabile", "responsabile") integrerà i dati raccolti all'interno del Piano di Progetto durante la chiusura dello sprint 3 e l'apertura dello sprint 4.
 
-L'amministratore uscente ha illustrato le modifiche apportate al sistema di rendicontazione delle ore produttive del sito che permettono ora di associare a una registrazione più issue, separate da virgole, oppure di inserire una nota descrittiva dell'attività svolta.
+L'#g("amministratore", "amministratore") uscente ha illustrato le modifiche apportate al sistema di rendicontazione delle ore produttive del sito che permettono ora di associare a una registrazione più issue, separate da virgole, oppure di inserire una nota descrittiva dell'attività svolta.
 
 È stato ribadito che la registrazione delle ore deve avvenire sempre indicando le issue di riferimento oppure una nota. Durante la discussione abbiamo deciso di provvedere anche alla sostituzione del campo *data* con un nuovo campo *sprint*. 
 
 == Ruoli dello sprint 4
-Abbiamo analizzato le disponibilità di ogni componente del gruppo e, sulla base dello stato di avanzamento dei lavori, abbiamo deciso per questo nuovo sprint di avere un responsabile, un amministratore, due analisti, due verificatori e un programmatore.
+Abbiamo analizzato le disponibilità di ogni componente del gruppo e, sulla base dello stato di avanzamento dei lavori, abbiamo deciso per questo nuovo sprint di avere un responsabile, un amministratore, due #g("analista", "analisti"), due #g("verificatore", "verificatori") e un #g("programmatore", "programmatore").
 I dettagli delle assegnazioni sono riportati nella #context {
   let target = query(heading.where(body: [Tabella Ruoli per la Prossima Settimana])).first()
   link(target.location())[Tabella Ruoli per la Prossima Settimana]
@@ -420,7 +437,7 @@ Inoltre, si rende necessario integrare in tutte le sezioni gli scenari di errore
 
 Abbiamo discusso anche della possibilità di richiedere un incontro con il Prof. Cardin per eventuali dubbi o domande sull'Analisi dei Requisiti e sugli aspetti tecnici. Valuteremo se e quando richiedere l'incontro al termine dell'integrazione completa della bozza dell'Analisi dei Requisiti.
 
-Tale richiesta non la consideriamo bloccante rispetto alla prosecuzione della validazione con Var Group.
+Tale richiesta non la consideriamo bloccante rispetto alla prosecuzione della #g("validazione", "validazione") con Var Group.
 
 == Strumenti di intelligenza artificiale
 A seguito della prima lezione sullo sviluppo agentico, durante la riunione abbiamo affrontato il tema dell'utilizzo degli strumenti di intelligenza artificiale a supporto delle attività del gruppo. 
@@ -430,11 +447,11 @@ Concordiamo sull'opportunità di inserire nelle Norme di Progetto le linee guida
 Abbiamo ribadito che l'intelligenza artificiale deve rimanere uno strumento di supporto: le decisioni e la responsabilità del lavoro prodotto restano in capo ai membri del gruppo, che devono essere sempre in grado di comprendere e verificare quanto realizzato.
 
 == Roadmap, milestone e avvio del PoC
-Per il diario di bordo del 2026-12-21 ogni gruppo dovrà presentare un piano delle attività che copra almeno il periodo fino al 2027-01-31, indicando gli obiettivi da raggiungere e l'intensità di impegno prevista.
+Per il #g("diario-di-bordo", "diario di bordo") del 2026-12-21 ogni gruppo dovrà presentare un piano delle attività che copra almeno il periodo fino al 2027-01-31, indicando gli obiettivi da raggiungere e l'intensità di impegno prevista.
 
 A tal fine, abbiamo concordato che il responsabile dovrà preparare una prima bozza della roadmap da condividere con il gruppo, che potrà discuterla e proporre eventuali modifiche anche in modalità asincrona.
 
-Inoltre, in vista dell'avvio del PoC, abbiamo discusso della necessità di migliorare la visione complessiva dell'avanzamento del progetto, in quanto GitHub permette di creare milestone associate a singoli repository. L'amministratore è incaricato di valutare possibili soluzioni che consentano di rappresentare in modo immediato avanzamenti che comprendano documentazione, sito web e PoC. 
+Inoltre, in vista dell'avvio del PoC, abbiamo discusso della necessità di migliorare la visione complessiva dell'avanzamento del progetto, in quanto #g("github", "GitHub") permette di creare #g("milestone", "milestone") associate a singoli #g("repository", "repository"). L'amministratore è incaricato di valutare possibili soluzioni che consentano di rappresentare in modo immediato avanzamenti che comprendano documentazione, sito web e PoC. 
 
 Infine, il responsabile è incaricato di aggiornare il Piano di Progetto inserendo le date delle milestone PB e MVP. 
 

@@ -134,7 +134,7 @@
     ),
     (
       [D94],
-      [Accuratezza degli hit semantici: misurare almeno l'80% di hit corretti sul totale degli hit (domanda 1 su Teams del 2026-12-14).],
+      [Accuratezza degli hit semantici: misurare almeno l'80% di hit corretti sul totale degli hit (domanda 1 su #g("microsoft-teams", "Teams") del 2026-12-14).],
     ),
     (
       [D95],

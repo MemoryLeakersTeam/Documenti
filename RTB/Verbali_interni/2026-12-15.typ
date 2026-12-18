@@ -58,7 +58,7 @@
     ),
     (
       [D75],
-      [È consentito l'utilizzo di strumenti di intelligenza artificiale, purchè sia normato.],
+      [È consentito l'utilizzo di strumenti di intelligenza artificiale, purché sia normato.],
     ),
     (
       [D76],
@@ -106,7 +106,7 @@
     ),
     (
       [D87],
-      [Il programmatore deve avviare localmente proxy, database e dashboard del PoC e documentare i passaggi.],
+      [Il programmatore deve avviare localmente #g("proxy", "proxy"), #g("database", "database") e dashboard del PoC e documentare i passaggi.],
     ),
     (
       [D88],
@@ -134,11 +134,11 @@
     ),
     (
       [D94],
-      [Accuratezza degli hit semantici: misurare almeno l'80% di hit corretti sul totale degli hit (domanda 1 del 2026-12-14).],
+      [Accuratezza degli hit semantici: misurare almeno l'80% di hit corretti sul totale degli hit (domanda 1 su Teams del 2026-12-14).],
     ),
     (
       [D95],
-      [Il gruppo si occupa delle conversazioni a più turni, compreso il primo messaggio. È facoltativo valutare se riutilizzare il reasoning di una singola chiamata LLM senza riutilizzarne direttamente la risposta finale (domanda 2 del 2026-12-14).],
+      [Il gruppo si occupa delle conversazioni a più turni, compreso il primo messaggio. È facoltativo valutare se riutilizzare il #g("reasoning", "reasoning") di una singola chiamata #g("llm", "LLM") senza riutilizzarne direttamente la risposta finale (domanda 2 su Teams del 2026-12-14).],
     ),
     (
       [D96],
@@ -151,6 +151,10 @@
     (
       [D98],
       [La rendicontazione delle ore dedicate da Matteo Arcandi alla redazione del Piano di Qualifica deve essere effettuata nel ruolo di verificatore, in coerenza con quanto stabilito dalla D74.],
+    ),
+    (
+      [D99],
+      [Tutte le issue devono essere aperte nel repository documenti. I programmatori possono aprire issue per segnalare bug, che l'amministratore completa.],
     ),
   ),
 
@@ -305,7 +309,7 @@
       [Template],
       [Definire colori, caratteri e tabelle in un solo file, usato dai due template.],
       [Jacopo De Donà],
-      [2026-12-22],
+      [2026-12-19],
       [D93],
       [#link("https://github.com/MemoryLeakersTeam/Documenti/issues/199")[\#199]],
     ),
@@ -322,7 +326,7 @@
       [A63],
       [Norme di Progetto: stesura documenti],
       [Riportare nelle norme che il Piano di Qualifica lo scrive il verificatore e il Piano di Progetto lo scrive il responsabile.],
-      [Jacopo de Donà],
+      [Jacopo De Donà],
       [2026-12-18],
       [D35, D74],
       [#link("https://github.com/MemoryLeakersTeam/Documenti/issues/201")[\#201]],
@@ -339,7 +343,7 @@
     (
       [A65],
       [Issue: organizzazione],
-      [Valutare come indicare dipendenze, priorità, scadenze, tempo di verifica],
+      [Valutare come indicare dipendenze, priorità, scadenze, tempo di verifica.],
       [Riccardo Peresson],
       [2026-12-22],
       [D92],
@@ -381,6 +385,15 @@
       [D97],
       [#link("https://github.com/MemoryLeakersTeam/Documenti/issues/158")[\#158]],
     ),
+    (
+      [A70],
+      [Norme di Progetto: apertura delle issue],
+      [Aggiornare le Norme di Progetto specificando che tutte le issue vanno aperte nel repository documenti e che i programmatori possono aprire issue di bug.],
+      [Riccardo Peresson],
+      [2026-12-28],
+      [D99],
+      [#link("https://github.com/MemoryLeakersTeam/Documenti/issues/159")[\#159]],
+    ),
   ),
   ora-fine-riunione: "16:15",
   data-prossima-riunione: "2026-12-23",
@@ -399,7 +412,7 @@
 = Introduzione
 Il presente documento attesta che, in data *2026-12-15* dalle ore 14:00 alle ore 16:15, abbiamo svolto, in modalità virtuale tramite la piattaforma #g("discord", "Discord"), la quattordicesima riunione interna del gruppo *Memory Leakers*.
 
-Questo incontro lo abbiamo dedicato alla consueta #g("sprint-retrospective", "retrospettiva") sulle attività svolte, alla rendicontazione delle #g("ore-produttive", "ore produttive"), alla rotazione dei ruoli e alla pianificazione delle attività per il prossimo #g("sprint", "sprint"). Inoltre, abbiamo affrontato vari temi, tra cui l'utilizzo dell'intelligenza artificiale come strumento di supporto alle attività, lo stato di avanzamento dell'#g("analisi-dei-requisiti", "Analisi dei Requisiti"), l'organizzazione del #g("poc", "PoC") e alcune proposte di miglioramento dei processi di pianificazione e #g("verifica", "verifica").
+Questo incontro lo abbiamo dedicato alla consueta #g("sprint-retrospective", "retrospettiva") sulle attività svolte, alla rendicontazione delle #g("ore-produttive", "ore produttive"), alla rotazione dei ruoli e alla pianificazione delle attività per il prossimo #g("sprint", "sprint"). Inoltre, abbiamo affrontato vari temi, tra cui l'utilizzo dell'#g("intelligenza-artificiale", "intelligenza artificiale") come strumento di supporto alle attività, lo stato di avanzamento dell'#g("analisi-dei-requisiti", "Analisi dei Requisiti"), l'organizzazione del #g("poc", "PoC") e alcune proposte di miglioramento dei processi di pianificazione e #g("verifica", "verifica").
 
 = Resoconto
 
@@ -417,7 +430,7 @@ Dall'andamento dei lavori, il gruppo rileva una concentrazione delle integrazion
 == Rendicontazione delle ore produttive
 Nel corso della riunione abbiamo discusso del #g("consuntivo", "consuntivo") delle ore produttive effettivamente erogate da ciascun membro nel corso dello sprint 3, confrontandole con i #g("preventivo", "preventivi"). Il nuovo #g("responsabile", "responsabile") integrerà i dati raccolti all'interno del Piano di Progetto durante la chiusura dello sprint 3 e l'apertura dello sprint 4.
 
-L'#g("amministratore", "amministratore") uscente ha illustrato le modifiche apportate al sistema di rendicontazione delle ore produttive del sito che permettono ora di associare a una registrazione più issue, separate da virgole, oppure di inserire una nota descrittiva dell'attività svolta.
+L'#g("amministratore", "amministratore") uscente ha illustrato le modifiche apportate al sistema di rendicontazione delle ore produttive del sito che permettono ora di associare a una registrazione più #g("issues", "issue"), separate da virgole, oppure di inserire una nota descrittiva dell'attività svolta.
 
 È stato ribadito che la registrazione delle ore deve avvenire sempre indicando le issue di riferimento oppure una nota. Durante la discussione abbiamo deciso di provvedere anche alla sostituzione del campo *data* con un nuovo campo *sprint*. 
 
@@ -449,11 +462,11 @@ Abbiamo ribadito che l'intelligenza artificiale deve rimanere uno strumento di s
 == Roadmap, milestone e avvio del PoC
 Per il #g("diario-di-bordo", "diario di bordo") del 2026-12-21 ogni gruppo dovrà presentare un piano delle attività che copra almeno il periodo fino al 2027-01-31, indicando gli obiettivi da raggiungere e l'intensità di impegno prevista.
 
-A tal fine, abbiamo concordato che il responsabile dovrà preparare una prima bozza della roadmap da condividere con il gruppo, che potrà discuterla e proporre eventuali modifiche anche in modalità asincrona.
+A tal fine, abbiamo concordato che il responsabile dovrà preparare una prima bozza della #g("roadmap", "roadmap") da condividere con il gruppo, che potrà discuterla e proporre eventuali modifiche anche in modalità asincrona.
 
 Inoltre, in vista dell'avvio del PoC, abbiamo discusso della necessità di migliorare la visione complessiva dell'avanzamento del progetto, in quanto #g("github", "GitHub") permette di creare #g("milestone", "milestone") associate a singoli #g("repository", "repository"). L'amministratore è incaricato di valutare possibili soluzioni che consentano di rappresentare in modo immediato avanzamenti che comprendano documentazione, sito web e PoC. 
 
-Infine, il responsabile è incaricato di aggiornare il Piano di Progetto inserendo le date delle milestone PB e MVP. 
+Infine, il responsabile è incaricato di aggiornare il Piano di Progetto inserendo le date delle milestone #g("pb", "PB") e #g("mvp", "MVP"). 
 
 == Competenze di responsabili e verificatori
 A seguito del diario di bordo del 2026-12-14 abbiamo stabilito che il Piano di Qualifica è competenza esclusiva dei verificatori, pertanto il responsabile continuerà ad occuparsi esclusivamente del Piano di Progetto. Tale regola dovrà essere recepita nelle Norme di Progetto.
@@ -461,7 +474,7 @@ A seguito del diario di bordo del 2026-12-14 abbiamo stabilito che il Piano di Q
 == Pianificazione delle prossime attività e revisione delle stime
 La pianificazione deve tenere conto non soltanto del tempo necessario all'autore per completare un'attività, ma anche del tempo richiesto al verificatore per esaminarla, richiedere eventuali modifiche e completare una seconda verifica.
 
-A tal fine, il gruppo ha discusso della possibilità di distinguere, nella pianificazione delle issue, le ore previste per la realizzazione e quelle previste per la verifica, nonchè di fissare le scadenze in modo da evitare che le attività di integrazione e verifica si concentrino alla fine dello sprint.
+A tal fine, il gruppo ha discusso della possibilità di distinguere, nella pianificazione delle issue, le ore previste per la realizzazione e quelle previste per la verifica, nonché di fissare le scadenze in modo da evitare che le attività di integrazione e verifica si concentrino alla fine dello sprint.
 
 Inoltre, riteniamo opportuno rivedere la formula per stimare le ore in modo da tenere conto anche della complessità e della tipologia di lavoro richiesta. La formula fissa attualmente in uso potrà eventualmente essere mantenuta come riferimento indicativo. 
 

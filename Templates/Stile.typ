@@ -331,32 +331,44 @@
 // Titolo messo dal template prima del testo: senza numero e fuori dall'indice
 #let titolo-iniziale(livello, testo) = heading(level: livello, numbering: none, outlined: false, testo)
 
+// Ogni livello rientra rispetto a quello sopra; i puntini portano al numero di pagina
 #let indice() = {
-  show outline.entry: it => {
-    let primo = it.level == 1
-    let numerato = it.element.numbering != none
-    // Larghezza del numero più lungo, la stessa per tutte le righe
-    let numeri = query(heading.where(outlined: true)).filter(t => t.numbering != none).map(t => {
-      measure(codice(numbering(t.numbering, ..counter(heading).at(t.location())))).width
-    })
-    let riga = grid(
-      columns: (if numerato { calc.max(25.5pt, ..numeri) } else { 12pt * (it.level - 1) }, 1fr, auto),
-      column-gutter: if numerato or not primo { 10.5pt } else { 0pt },
-      if numerato { text(fill: verde-testo, codice(it.prefix())) },
-      it.body(),
-      codice(it.page()),
-    )
-    let aspetto = if primo { (font: sans-grassetto, size: 11.25pt) } else { (size: 10.5pt) }
-    block(
-      above: if primo { 20pt } else if it.level == 2 { 15pt } else { 10.5pt },
-      below: 0pt,
-      sticky: primo,
-      link(it.element.location(), text(fill: inchiostro, ..aspetto, riga)),
-    )
-  }
   titolo-iniziale(1)[Indice]
   v(8pt)
-  outline(title: none, indent: 0pt)
+  context {
+    let titoli = query(heading.where(outlined: true))
+    let larghezza(contenuto) = measure(codice(contenuto)).width
+    // Il numero più lungo di ogni livello: così i titoli dello stesso livello sono allineati
+    let larghezza-numero(livello) = calc.max(..titoli.filter(t => t.level == livello and t.numbering != none).map(t => {
+      larghezza(numbering(t.numbering, ..counter(heading).at(t.location())))
+    }))
+    let larghezza-pagina = calc.max(0pt, ..titoli.map(t => larghezza(str(counter(page).at(t.location()).first()))))
+    let puntini = box(width: 1fr, align(right, text(
+      font: sans, fill: grigio, repeat(justify: false, gap: 2.5pt)[.],
+    )))
+
+    show outline.entry: it => {
+      let primo = it.level == 1
+      let numerato = it.element.numbering != none
+      let riga = grid(
+        columns: (..if numerato { (larghezza-numero(it.level),) }, 1fr, larghezza-pagina),
+        column-gutter: (..if numerato { (9pt,) }, 5pt),
+        ..if numerato { (text(fill: verde-testo, codice(it.prefix())),) },
+        it.body() + h(5pt, weak: true) + puntini,
+        // In basso: se il titolo va a capo, il numero di pagina sta in fondo ai puntini
+        align(right + bottom, codice(it.page())),
+      )
+      let aspetto = if primo { (font: sans-grassetto, size: 11.25pt) } else { (size: 10.5pt) }
+      block(
+        above: if primo { 16pt } else { 9.5pt },
+        below: 0pt,
+        sticky: primo,
+        inset: (left: 16pt * (it.level - 1)),
+        link(it.element.location(), text(fill: inchiostro, ..aspetto, riga)),
+      )
+    }
+    outline(title: none, indent: 0pt)
+  }
 }
 
 // Tutto ciò che i due template hanno in comune: stile del testo, copertina, intestazione e piè di

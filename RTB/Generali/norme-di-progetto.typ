@@ -692,8 +692,7 @@ Sono ore produttive tutte le ore di lavoro svolte per il progetto, tranne quelle
 
 === Uso dell'intelligenza artificiale <ia>
 
-Il gruppo usa strumenti di intelligenza artificiale nel progetto, lo dichiara e ne regola l'uso in questa sezione (decisione della riunione interna del 2026-12-15). Le regole valgono per i documenti e per il codice. Un _agente_ è uno strumento di intelligenza artificiale che, oltre a rispondere, legge e modifica file ed esegue comandi.
-// TODO: citare il codice della decisione sull'uso dell'intelligenza artificiale quando il verbale interno del 2026-12-15 (#179) è in main
+Il gruppo usa strumenti di intelligenza artificiale nel progetto, lo dichiara e ne regola l'uso in questa sezione (D75, verbale interno del 2026-12-15). Le regole valgono per i documenti e per il codice. Un _agente_ è uno strumento di intelligenza artificiale che, oltre a rispondere, legge e modifica file ed esegue comandi.
 
 Nessuno strumento è imposto, e nessun passaggio obbligatorio di queste norme richiede un abbonamento.
 

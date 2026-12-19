@@ -7,7 +7,7 @@
         <mxCell id="s" parent="1" style="ellipse;html=0;shape=startState;fillColor=#000000;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;" value="" vertex="1">
           <mxGeometry height="20" width="20" x="10" y="50" as="geometry" />
         </mxCell>
-        <mxCell id="a1" parent="1" style="rounded=1;html=0;arcSize=40;fontFamily=Helvetica;fontSize=12;" value="Individuare le voci frequenti&#10;senza una versione corretta&#10;manualmente" vertex="1">
+        <mxCell id="a1" parent="1" style="rounded=1;html=0;arcSize=40;fontFamily=Helvetica;fontSize=12;" value="Individuare le voci frequenti&#10;senza una versione corretta&#10;nelle segnalazioni" vertex="1">
           <mxGeometry height="63" width="190" x="50" y="28.5" as="geometry" />
         </mxCell>
         <mxCell id="ml" parent="1" style="rhombus;html=0;fontFamily=Helvetica;fontSize=12;" value="" vertex="1">

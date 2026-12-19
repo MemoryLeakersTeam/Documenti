@@ -325,7 +325,7 @@
       priorita: "Opzionale",
       fonti: (fonte-verbale(ve1026, "Perimetro della cache"),), casi: ("risposta", "partizione")),
     requisito("tracciamento-hit", "RF", n: 15,
-      [Il sistema deve registrare, per ogni hit semantico, il testo della richiesta, la voce in cache restituita e il punteggio ottenuto.],
+      [Il sistema deve registrare, per ogni hit semantico, il testo della richiesta.],
       priorita: "Desiderabile",
       fonti: (fonte-decisione("DE21", ve1211),), casi: ("risposta",), attivita: "registrazione-dati"),
     requisito("provenienza", "RF", n: 37,

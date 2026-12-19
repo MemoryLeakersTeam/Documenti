@@ -1,11 +1,16 @@
 # Dati del documento gestiti dall'automazione del registro delle modifiche
 # (Scripts/registro.py): dopo ogni merge aggiorna versione, stato,
 # verificatore e registro. Non modificare questo file a mano.
-versione: "0.4.3"
+versione: "0.5.0"
 stato: "Verificato"
 verificatore: "Chiara Protopapa"
 firma-responsabile: ""
 registro:
+  - versione: "0.5.0"
+    data: "2026-12-19"
+    descrizione: "Piano di Progetto redatto e rilasciato dal Responsabile in carica; Piano di Qualifica redatto da un Verificatore e verificato da un altro; nuova regola per le pull request ancora aperte alla rotazione dei ruoli"
+    autore: "Jacopo De Donà"
+    verificatore: "Chiara Protopapa"
   - versione: "0.4.3"
     data: "2026-12-19"
     descrizione: "Nuova grafica comune dei documenti, con la regola d'uso nelle Norme di Progetto"

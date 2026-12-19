@@ -402,14 +402,19 @@
   set par(leading: 0.8em)
   set grid.cell(breakable: false)
   let righe = campi.flatten()
-  let stampa(righe) = voci(
-    93pt,
-    linea: false,
+  let stampa(righe, dopo: 0pt) = voci(
+    96pt,
+    dopo: dopo,
     distanza: righe.slice(1).map(r => r.distanza),
     ..righe.map(r => (r.etichetta, r.valore)),
   )
-  block(breakable: false, sticky: righe.len() > unite, stampa(righe.slice(0, unite)))
-  if righe.len() > unite { block(above: righe.at(unite).distanza, stampa(righe.slice(unite))) }
+  let continua = righe.len() > unite
+  // I due blocchi si toccano, così la linea continua dall'uno all'altro
+  block(breakable: false, sticky: continua, below: if continua { 0pt } else { auto }, stampa(
+    righe.slice(0, unite),
+    dopo: if continua { righe.at(unite).distanza } else { 0pt },
+  ))
+  if continua { block(above: 0pt, stampa(righe.slice(unite))) }
 }
 
 // Passo numerato, di uno scenario o di un comportamento interno
@@ -671,7 +676,7 @@
   corpo
   set par(leading: 0.8em)
   set grid.cell(breakable: false)
-  voci(112.5pt, linea: false, ..gruppi.values().map(g => (
+  voci(115.5pt, ..gruppi.values().map(g => (
     // Solo gli identificativi hanno la larghezza fissa, non «Comportamento interno «...»»
     if g.ids.all(id => not id.contains(" ")) { codici(g.ids) } else { g.ids.join(", ") },
     g.contenuto,

@@ -103,23 +103,24 @@
 }
 
 // Coppie etichetta e valore, divise da una linea verticale: lo spazio tra le righe è dentro le
-// celle, perché la linea non si interrompa. Senza `linea`, `distanza` è lo spazio tra le righe, uno
-// solo o uno per ogni coppia di righe vicine
-#let voci(larghezza, linea: true, distanza: 1.35em, ..coppie) = grid(
-  columns: (larghezza, 1fr),
-  ..if linea {
-    (
-      inset: (x, y) => (
-        left: if x == 0 { 0pt } else { 12pt },
-        right: 0pt,
-        top: if y == 0 { 0pt } else { 0.675em },
-        bottom: if y == coppie.pos().len() - 1 { 0pt } else { 0.675em },
-      ),
-      stroke: (x, _) => if x == 1 { (left: 0.75pt + salvia) },
-    )
-  } else { (column-gutter: 15pt, row-gutter: distanza) },
-  ..coppie.pos().map(((etichetta, valore)) => (text(fill: grigio, etichetta), valore)).flatten(),
-)
+// celle, perché la linea non si interrompa. `distanza` è questo spazio, uno solo o uno per ogni coppia
+// di righe vicine; `dopo` è quello sotto l'ultima riga, quando le voci continuano in un altro blocco
+#let voci(larghezza, distanza: 1.35em, dopo: 0pt, ..coppie) = {
+  let righe = coppie.pos()
+  // Spazio sotto la riga `y`
+  let sotto(y) = if type(distanza) == array { distanza.at(y) } else { distanza }
+  grid(
+    columns: (larghezza, 1fr),
+    inset: (x, y) => (
+      left: if x == 0 { 0pt } else { 12pt },
+      right: if x == 0 { 6pt } else { 0pt },
+      top: if y == 0 { 0pt } else { sotto(y - 1) / 2 },
+      bottom: if y == righe.len() - 1 { dopo } else { sotto(y) / 2 },
+    ),
+    stroke: (x, _) => if x == 1 { (left: 0.75pt + salvia) },
+    ..righe.map(((etichetta, valore)) => (text(fill: grigio, etichetta), valore)).flatten(),
+  )
+}
 
 // ---------------------------------------------------------------------------
 // Fasce, riquadri e figure

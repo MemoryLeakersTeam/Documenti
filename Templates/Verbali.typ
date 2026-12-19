@@ -81,7 +81,7 @@
     set text(size: 9.75pt)
     set par(leading: 0.8em)
     let dettagli = voci(
-      66pt,
+      69pt,
       ("Data e ora", [#data-str#if ora != "" [, #ora]]),
       ("Luogo", luogo),
       ("Partecipanti", partecipanti.join(", ")),

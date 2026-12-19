@@ -515,6 +515,7 @@ I messaggi di commit seguono i #g("conventional-commits", "Conventional Commits"
     - chiude la sua issue con `Closes #n`; le altre issue si citano con `Refs #n`;
     - se la pull request modifica un documento da `RTB/` in poi, scrive nella sezione _Registro delle modifiche_ cosa cambia, in una frase: diventa la descrizione della riga del registro. Più voci di un elenco diventano una riga sola, separate da «;». Se continua l'attività di un altro membro, scrive anche chi l'ha iniziata (@ruoli).
   + Se la pull request modifica un documento da `RTB/` in poi, mette esattamente una label: `minor` per una modifica sostanziale, `patch` per una correzione minore (@versionamento). Una pull request che corregge solo i dati di un documento ha invece la label `correzione-registro` (@correzione).
+  + Non imposta la milestone sulla pull request: la milestone sta solo sull'issue (@pianificazione), a cui la pull request è già collegata con `Closes #n` o `Refs #n`.
   + Chiede la review al Verificatore dello sprint, che riceve così la notifica.
   + Attende che la CI compili i documenti senza errori e che il controllo *Registro delle modifiche* passi.
   + Se il Verificatore chiede modifiche, le applica con nuovi commit e chiede di nuovo la review.
@@ -587,14 +588,16 @@ Se alla rotazione l'autore di una pull request ancora aperta diventa Verificator
 
 Il Piano di Progetto e il Piano di Qualifica passano a chi entra in carica. Per il Piano di Qualifica il nuovo Verificatore chiude la pull request e la riapre a suo nome dallo stesso branch, così la approva un altro Verificatore.
 
+Le issue Obiettivo (@obiettivi) sono assegnate al Responsabile. Alla rotazione dei ruoli, quelle ancora aperte passano al nuovo Responsabile: l'Amministratore cambia l'assegnatario, nello stesso momento in cui aggiorna `.github/ruoli.yml`. Le sotto-issue non cambiano assegnatario: restano alla persona che le ha in carico, secondo le regole sulle pull request aperte alla rotazione.
+
 Quando un membro continua la pull request di un altro, la sezione _Registro delle modifiche_ deve dire chi ha iniziato l'attività e chi l'ha completata, per esempio: «Aggiunti gli scenari di errore (attività iniziata da Nome Cognome, completata da Nome Cognome)». Così nel registro compaiono entrambi, anche se come autore risulta solo chi ha aperto la pull request.
 // TODO: il passaggio delle pull request alla rotazione va confermato nella riunione interna del 2026-12-23; poi si cita il codice della decisione
 
 #tabella(
   (auto, 1fr),
   ("Ruolo", "Responsabilità"),
-  [Responsabile], [Coordina il gruppo, pianifica le attività e le scadenze, rappresenta il gruppo verso l'esterno, approva il rilascio dei prodotti (@rilascio), redige il Piano di Progetto],
-  [Amministratore], [Mantiene l'ambiente di lavoro: strumenti, procedure, automazioni e queste norme; apre le issue delle attività; aggiorna `.github/ruoli.yml` a ogni rotazione],
+  [Responsabile], [Coordina il gruppo, pianifica le attività e le scadenze, rappresenta il gruppo verso l'esterno, approva il rilascio dei prodotti (@rilascio), redige il Piano di Progetto; è l'assegnatario delle issue Obiettivo delle milestone (@obiettivi)],
+  [Amministratore], [Mantiene l'ambiente di lavoro: strumenti, procedure, automazioni e queste norme; apre le issue delle attività, ne compila inizio e scadenza e ne segna le dipendenze (@apertura); aggiorna `.github/ruoli.yml` a ogni rotazione],
   [#g("analista", "Analista")], [Analizza il problema e definisce i requisiti],
   [#g("progettista", "Progettista")], [Definisce l'architettura e le scelte realizzative del prodotto],
   [#g("programmatore", "Programmatore")], [Scrive il codice del prodotto e i suoi test],
@@ -638,6 +641,7 @@ La gestione del Responsabile non ha un'issue propria: le sue ore si registrano c
 #tabella(
   (auto, 1fr),
   ("Modulo", "Quando usarlo"),
+  [Obiettivo], [Macro-attività di una milestone, che raggruppa le issue di lavoro come sotto-issue (@obiettivi)],
   [Documento], [Stesura o modifica di un documento],
   [Verbale interno], [Verbale di una riunione del gruppo],
   [Verbale esterno], [Verbale di una riunione con un'azienda],
@@ -645,20 +649,43 @@ La gestione del Responsabile non ha un'issue propria: le sue ore si registrano c
   [Analisi (senza PR)], [Studio di un tema o preparazione di una riunione, che si chiude con un output collegato nell'issue],
 )
 
+==== Issue Obiettivo <obiettivi>
+
+Un'issue *Obiettivo* è l'issue padre di una macro-attività della milestone. Di norma ci sono da una a tre issue Obiettivo per milestone.
+- Il lavoro si fa nelle issue degli altri moduli, collegate all'Obiettivo come *sotto-issue* di GitHub. Ogni sotto-issue ha una persona, una scadenza e un Verificatore propri.
+- L'issue Obiettivo è assegnata al Responsabile in carica. Alla rotazione dei ruoli passa al nuovo Responsabile (@ruoli).
+- Non ha stima delle ore, branch né pull request.
+- Si chiude quando sono chiuse tutte le sue sotto-issue. Prima di chiuderla, il Responsabile spunta il controllo di chiusura del modulo.
+- Non ha un Verificatore: la verifica avviene sulle sotto-issue (@verifica).
+- Sull'issue Obiettivo non si registrano ore produttive (@ore). Il coordinamento del Responsabile si registra con una nota, come per ogni altra attività di gestione.
+
+==== Date, dipendenze e milestone <pianificazione>
+
+Ogni issue ha un inizio e una fine, *Start date* e *Target date*. La vista *Roadmap* della bacheca li usa e diventa un diagramma di Gantt.
+- Lo *Start date* è il giorno in cui l'attività può cominciare. Se non si sa, è il giorno di inizio dello sprint.
+- La *Target date* è quella scritta nell'issue, in formato `AAAA-MM-GG`.
+- Se un'attività non può cominciare prima della fine di un'altra, lo si segna sull'issue con *Relationships → Blocked by*, indicando l'issue che blocca. Le dipendenze si vedono nella Roadmap.
+- Il campo *Note e dipendenze* del modulo resta per spiegare il motivo di una dipendenza, non per elencarla.
+
+La milestone si imposta solo sulle issue, non sulle pull request: la pull request è già collegata alla sua issue con `Closes #n` o `Refs #n` (@pr).
+
+Nella bacheca c'è la vista *Pianificazione RTB*: mostra le issue aperte raggruppate per milestone, con le scadenze delle milestone come riferimento.
+
 === Apertura di un'issue <apertura>
 
 #procedura(
   chi: [Amministratore],
   input: [Attività decisa in riunione, oppure proposta da un membro del gruppo],
-  output: [Issue assegnata e pianificata nello sprint],
+  output: [Issue assegnata e pianificata nello sprint, con inizio e scadenza],
   strumenti: [GitHub, GitHub Projects],
 )[
-  + Apre l'issue con il modulo della classe di attività: le issue senza modulo sono disattivate.
+  + Apre l'issue con il modulo della classe di attività: le issue senza modulo sono disattivate. Per una macro-attività della milestone usa il modulo *Obiettivo* (@obiettivi); per il lavoro che ne fa parte, il modulo della sua classe.
   + Nel campo *Origine* scrive la riunione in cui è stata decisa l'attività («Riunione interna del AAAA-MM-GG»), oppure «Proposta di \@nome». Gli identificativi delle decisioni e delle attività li assegna il verbale.
-  + Compila scadenza (`AAAA-MM-GG`), ruolo, stima delle ore, Verificatore e una prima versione della Definition of Done, che l'assegnatario completa prima di cominciare.
-  + Assegna l'issue a una sola persona e imposta la #g("milestone", "milestone").
-  // TODO: le milestone non sono ancora definite; si decidono con l'issue #62
-  + Inserisce l'issue nello sprint corrente della bacheca.
+  + Compila ruolo, stima delle ore, Verificatore e una prima versione della Definition of Done, che l'assegnatario completa prima di cominciare.
+  + Assegna l'issue a una sola persona e imposta la #g("milestone", "milestone"). L'issue Obiettivo si assegna al Responsabile in carica.
+  + Se l'issue fa parte di un Obiettivo, la collega come sotto-issue dell'issue Obiettivo.
+  + Inserisce l'issue nello sprint corrente della bacheca e compila il campo *Start date*, insieme alla scadenza. Se non sa quando l'attività può cominciare, scrive il giorno di inizio dello sprint.
+  + Se l'attività dipende da un'altra, segna la dipendenza con *Relationships → Blocked by*.
   + Se l'issue nasce da una proposta, la porta alla riunione successiva perché il gruppo la confermi a verbale. Il lavoro può cominciare anche prima della conferma.
 ]
 

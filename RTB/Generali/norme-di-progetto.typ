@@ -686,6 +686,52 @@ Sono ore produttive tutte le ore di lavoro svolte per il progetto, tranne quelle
 - la stesura dei verbali;
 - lo studio individuale su strumenti e metodi.
 
+=== Uso dell'intelligenza artificiale <ia>
+
+Il gruppo usa strumenti di intelligenza artificiale nel progetto, lo dichiara e ne regola l'uso in questa sezione (D75, verbale interno del 2026-12-15). Le regole valgono per i documenti e per il codice. Un _agente_ è uno strumento di intelligenza artificiale che, oltre a rispondere, legge e modifica file ed esegue comandi.
+
+Nessuno strumento è imposto, e nessun passaggio obbligatorio di queste norme richiede un abbonamento.
+
+==== Usi ammessi
+
+#tabella(
+  (1fr, 1fr),
+  ("Si può chiedere all'intelligenza artificiale", "Resta alle persone"),
+  [Scrivere codice del PoC e i suoi test], [Definire i requisiti],
+  [Preparare la bozza di un verbale], [Stimare ore e costi],
+  [Preparare la bozza di un documento], [Prendere le decisioni del gruppo],
+  [Aiutare il Verificatore a trovare problemi], [Approvare pull request e rilasci],
+)
+
+Non si delega un'attività che non si saprebbe svolgere o verificare da soli.
+
+==== Responsabilità dell'autore
+
+- L'autore risponde di ciò che consegna, anche quando lo ha scritto un agente.
+- Prima di ogni commit legge tutte le modifiche, e le sa spiegare senza l'aiuto dell'agente. Se non le sa spiegare, il Verificatore respinge la pull request.
+- L'agente può fare commit e push solo sul branch di lavoro dell'autore, e solo dopo che l'autore ha letto le modifiche.
+- L'agente non apre, non approva e non integra pull request: lo fanno le persone, con le procedure di @pr e @verifica.
+
+==== Verifica con un agente
+
+Il Verificatore può farsi aiutare da un agente, in una sessione nuova che non contiene la conversazione dell'autore. Legge comunque tutto il prodotto, e l'esito lo decide lui.
+
+==== Dati da non fornire
+
+A uno strumento di intelligenza artificiale non si forniscono:
+- chiavi di accesso, password e altre credenziali;
+- dati personali;
+- materiale non pubblico di Var Group;
+- registrazioni e trascrizioni delle riunioni. Le trascrizioni sono ammesse solo per scrivere il verbale, e solo con il consenso di tutti i presenti.
+
+==== Istruzioni e controlli per gli agenti
+
+Nel repository del codice, il file `AGENTS.md` contiene le istruzioni per gli agenti, e il _gate_ è l'insieme dei controlli automatici che una pull request deve superare. Li modifica solo l'Amministratore, con una pull request dedicata. Chi vuole cambiarli lo chiede all'Amministratore.
+
+==== Dichiarazione dell'uso
+
+L'uso dell'intelligenza artificiale è dichiarato solo in questa sezione: non si ripete nelle singole pull request. La prova del controllo svolto dalle persone sono le checklist «Definition of Done» e «Verifica» di ogni issue (@verifica).
+
 == Gestione delle infrastrutture
 
 L'Amministratore mantiene gli strumenti del gruppo e le automazioni del repository, e ne aggiorna la descrizione in questo documento.

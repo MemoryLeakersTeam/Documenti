@@ -189,6 +189,7 @@ I termini seguenti hanno un significato preciso in questo documento. Le voci del
   [Risposta di errore], [Risposta del modello con un codice di stato HTTP di errore. Definizione proposta dal gruppo.],
   [Extra-latenza], [Differenza tra il tempo di risposta con la cache semantica e quello del flusso con la sola cache già presente in LiteLLM.],
   [Costo evitato], [Costo che una richiesta servita dalla cache avrebbe avuto se fosse stata servita dal modello, calcolato sui token della risposta salvata e sul listino vigente.],
+  [Costo effettivo], [Costo effettivamente sostenuto che comprende il costo delle richieste servite dai modelli, quello delle operazioni della cache (embedding ed eventuale elaborazione del contesto) e i costi fissi di esercizio.],
   [Risparmio netto], [Costo evitato meno il costo delle operazioni della cache e gli eventuali costi fissi.],
   [Layer 1, Layer 2], [I due livelli di modelli della proponente, descritti nell'architettura di riferimento.],
 )
@@ -201,7 +202,6 @@ I termini seguenti hanno un significato preciso in questo documento. Le voci del
   [Client conversazionale], [primario], [Applicazione con cui i dipendenti pongono domande ai modelli (Capitolato C6, slide 4); la proponente oggi usa Claude Desktop collegato a LiteLLM (Riunione con la proponente del 2026-12-02). Invia al proxy le richieste e, se previsto, le segnalazioni delle risposte errate.],
   [Amministratore], [primario], [Persona che usa la dashboard FinOps: consulta metriche e costi, gestisce le voci in cache, le segnalazioni, i prezzi, la soglia di similarità, i budget e le soglie di avviso. Non va confuso con il ruolo di progetto omonimo del glossario.],
   [Modello LLM], [secondario], [Modello del Layer 1 o del Layer 2 che genera la risposta quando la cache non ne contiene una adatta.],
-  //da sistemare appena viene integrata la issue 153
   [Servizio di #g("modelli-di-embedding", "embedding")], [secondario], [Trasforma un testo in un vettore. Deve essere un modello ospitabile su AWS Bedrock in Europa (decisione D48 del 2026-12-09; vincolo RV4).],
   [Servizio di notifica], [secondario], [Servizio o client attraverso cui il sistema invia all'Amministratore gli avvisi al raggiungimento delle soglie di budget.],
 )

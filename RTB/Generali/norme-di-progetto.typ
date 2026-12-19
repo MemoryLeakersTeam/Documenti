@@ -439,6 +439,8 @@ Dopo il merge l'automazione non crea una versione nuova. Il PDF si ricompila, ma
 
 Il Responsabile approva il rilascio di un documento senza ulteriore verifica. Il rilascio non ha una pull request: il documento è già verificato e non c'è nulla da modificare.
 
+Il Responsabile in carica approva anche il rilascio del #g("piano-di-progetto", "Piano di Progetto"), di cui è autore. È l'unica eccezione al principio di indipendenza (@verifica): è ammessa perché un Verificatore ha già controllato ogni modifica prima del merge.
+
 #procedura(
   chi: [Responsabile],
   input: [Uno o più documenti in `main` con stato «Verificato»],
@@ -449,7 +451,7 @@ Il Responsabile approva il rilascio di un documento senza ulteriore verifica. Il
   + Il workflow controlla che chi lo avvia sia il Responsabile secondo `.github/ruoli.yml` e che ogni documento indicato sia da `RTB/` in poi, esista, abbia il suo `<nome>.yml`, sia nello stato «Verificato» e ne mostri i dati. Se un controllo fallisce, non modifica nessun documento e scrive tutti i motivi nel riepilogo dell'esecuzione.
   + Per ogni documento, il workflow porta la versione a (X+1).0.0, aggiunge in cima al registro la riga «Approvazione per il rilascio» con la data del rilascio, il Responsabile come autore e nessun Verificatore, imposta lo stato «Approvato» e la firma del Responsabile.
   + Il workflow fa un solo commit su `main` per tutti i documenti indicati. Il commit avvia la pubblicazione sul sito.
-  + Il Responsabile controlla nel riepilogo dell'esecuzione che il rilascio sia riuscito e che i documenti compaiano sul sito con la nuova versione. Il riepilogo segnala anche se il Responsabile risulta autore di modifiche incluse nel rilascio, per esempio scritte in uno sprint precedente con un altro ruolo: il workflow non blocca il rilascio.
+  + Il Responsabile controlla nel riepilogo dell'esecuzione che il rilascio sia riuscito e che i documenti compaiano sul sito con la nuova versione. Il riepilogo segnala anche se il Responsabile risulta autore di modifiche incluse nel rilascio, per esempio scritte in uno sprint precedente con un altro ruolo: il workflow non blocca il rilascio. Per il Piano di Progetto questo avviso è normale, perché lo redige il Responsabile: non è un errore e non richiede correzioni.
 ]
 
 Se il workflow fallisce dopo i controlli (per esempio per un push rifiutato), il Responsabile lo riesegue dalla pagina dell'esecuzione: una riesecuzione di un rilascio già riuscito non rilascia di nuovo. In una riesecuzione il controllo del ruolo vale per chi la avvia.
@@ -511,7 +513,7 @@ I messaggi di commit seguono i #g("conventional-commits", "Conventional Commits"
   + Apre la pull request verso `main`. Il titolo segue il formato dei Conventional Commits: la CI lo controlla.
   + Compila la descrizione con il template `.github/pull_request_template.md`:
     - chiude la sua issue con `Closes #n`; le altre issue si citano con `Refs #n`;
-    - se la pull request modifica un documento da `RTB/` in poi, scrive nella sezione _Registro delle modifiche_ cosa cambia, in una frase: diventa la descrizione della riga del registro. Più voci di un elenco diventano una riga sola, separate da «;».
+    - se la pull request modifica un documento da `RTB/` in poi, scrive nella sezione _Registro delle modifiche_ cosa cambia, in una frase: diventa la descrizione della riga del registro. Più voci di un elenco diventano una riga sola, separate da «;». Se continua l'attività di un altro membro, scrive anche chi l'ha iniziata (@ruoli).
   + Se la pull request modifica un documento da `RTB/` in poi, mette esattamente una label: `minor` per una modifica sostanziale, `patch` per una correzione minore (@versionamento). Una pull request che corregge solo i dati di un documento ha invece la label `correzione-registro` (@correzione).
   + Chiede la review al Verificatore dello sprint, che riceve così la notifica.
   + Attende che la CI compili i documenti senza errori e che il controllo *Registro delle modifiche* passi.
@@ -536,8 +538,8 @@ Il Verificatore approva l'integrazione di una pull request in `main` o `develop`
 
 === Principi
 
-- *Indipendenza*: il Verificatore indicato nell'issue è chi ha il ruolo di Verificatore nello sprint in `.github/ruoli.yml` (@ruoli). Il controllo *Registro delle modifiche* accetta solo la sua approvazione (@pr). L'autore di un'attività non ne è mai il Verificatore, né il Responsabile che ne approva il rilascio: il Responsabile non redige documenti, quindi non è mai autore delle modifiche che rilascia (decisione della riunione interna del 2026-11-17).
-- *Sola lettura*: il Verificatore non modifica il prodotto che verifica. Segnala i problemi con un commento e li corregge l'autore.
+- *Indipendenza*: il Verificatore indicato nell'issue è chi ha il ruolo di Verificatore nello sprint in `.github/ruoli.yml` (@ruoli). Il controllo *Registro delle modifiche* accetta solo la sua approvazione (@pr). L'autore di un'attività non ne è mai il Verificatore, né il Responsabile che ne approva il rilascio (decisione della riunione interna del 2026-11-17). Solo il Responsabile in carica modifica il Piano di Progetto (D35, verbale interno del 2026-12-01): ne approva anche il rilascio, unica eccezione alla regola (@rilascio). Un Verificatore redige il Piano di Qualifica (D74, verbale interno del 2026-12-15) e un altro Verificatore dello sprint lo verifica: negli sprint in cui il Piano di Qualifica si modifica, i Verificatori sono almeno due.
+- *Sola lettura*: il Verificatore non modifica il prodotto che verifica. Segnala i problemi con un commento e li corregge l'autore. L'unico documento che un Verificatore redige è il Piano di Qualifica, e non verifica mai le modifiche che ha scritto.
 - *Checklist scritte prima*: ogni classe di attività ha la sua checklist di verifica, scritta nel modulo dell'issue (`.github/ISSUE_TEMPLATE/`). L'Amministratore abbozza la Definition of Done della singola issue quando la apre; l'assegnatario la completa prima di cominciare.
 
 === Chi spunta cosa
@@ -581,17 +583,22 @@ I ruoli dello sprint in corso sono nel file `.github/ruoli.yml`: per ogni membro
 - il workflow di rilascio si avvia solo dal Responsabile (@rilascio);
 - nel registro delle modifiche, autore e Verificatore compaiono con il nome corrispondente al login.
 
-Se alla rotazione l'autore di una pull request ancora aperta diventa Verificatore, il lavoro passa al membro che entra nel ruolo che l'autore lasciava: chiude la pull request e ne apre una nuova dallo stesso branch. Il controllo considera autore chi ha aperto la pull request, e il registro riporta lui come autore.
+Se alla rotazione l'autore di una pull request ancora aperta diventa Verificatore, da quel momento non la modifica e non la verifica. La pull request resta aperta a suo nome: la completa, sullo stesso branch, il membro che entra nel ruolo che l'autore lasciava, e la approva un altro Verificatore dello sprint. Chi ha pull request che non si chiudono prima della rotazione non può essere l'unico Verificatore.
+
+Il Piano di Progetto e il Piano di Qualifica passano a chi entra in carica. Per il Piano di Qualifica il nuovo Verificatore chiude la pull request e la riapre a suo nome dallo stesso branch, così la approva un altro Verificatore.
+
+Quando un membro continua la pull request di un altro, la sezione _Registro delle modifiche_ deve dire chi ha iniziato l'attività e chi l'ha completata, per esempio: «Aggiunti gli scenari di errore (attività iniziata da Nome Cognome, completata da Nome Cognome)». Così nel registro compaiono entrambi, anche se come autore risulta solo chi ha aperto la pull request.
+// TODO: il passaggio delle pull request alla rotazione va confermato nella riunione interna del 2026-12-23; poi si cita il codice della decisione
 
 #tabella(
   (auto, 1fr),
   ("Ruolo", "Responsabilità"),
-  [Responsabile], [Coordina il gruppo, pianifica le attività e le scadenze, rappresenta il gruppo verso l'esterno, approva il rilascio dei prodotti (@rilascio)],
+  [Responsabile], [Coordina il gruppo, pianifica le attività e le scadenze, rappresenta il gruppo verso l'esterno, approva il rilascio dei prodotti (@rilascio), redige il Piano di Progetto],
   [Amministratore], [Mantiene l'ambiente di lavoro: strumenti, procedure, automazioni e queste norme; apre le issue delle attività; aggiorna `.github/ruoli.yml` a ogni rotazione],
   [#g("analista", "Analista")], [Analizza il problema e definisce i requisiti],
   [#g("progettista", "Progettista")], [Definisce l'architettura e le scelte realizzative del prodotto],
   [#g("programmatore", "Programmatore")], [Scrive il codice del prodotto e i suoi test],
-  [Verificatore], [Verifica i prodotti secondo le checklist di queste norme],
+  [Verificatore], [Verifica i prodotti secondo le checklist di queste norme; un Verificatore redige il Piano di Qualifica],
 )
 
 === Sprint e riunioni

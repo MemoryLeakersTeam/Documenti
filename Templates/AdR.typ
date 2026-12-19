@@ -404,6 +404,7 @@
   let righe = campi.flatten()
   let stampa(righe) = voci(
     93pt,
+    linea: false,
     distanza: righe.slice(1).map(r => r.distanza),
     ..righe.map(r => (r.etichetta, r.valore)),
   )
@@ -670,7 +671,7 @@
   corpo
   set par(leading: 0.8em)
   set grid.cell(breakable: false)
-  voci(112.5pt, ..gruppi.values().map(g => (
+  voci(112.5pt, linea: false, ..gruppi.values().map(g => (
     // Solo gli identificativi hanno la larghezza fissa, non «Comportamento interno «...»»
     if g.ids.all(id => not id.contains(" ")) { codici(g.ids) } else { g.ids.join(", ") },
     g.contenuto,

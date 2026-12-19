@@ -14,7 +14,8 @@
 #let grigio = rgb("#4a6063") // etichette, intestazione e piè di pagina
 #let menta = rgb("#eaf7f2") // fondo dei riquadri
 #let linee = rgb("#d3e0dc") // linee sottili
-// Verde medio #41837b e salvia #a9c8c1 sono solo nei due SVG (marchio e motivo della copertina)
+#let salvia = rgb("#a9c8c1") // linea tra etichette e valori
+// Verde medio #41837b è solo nei due SVG (logo e motivo della copertina)
 
 // Typst vede i pesi di IBM Plex come famiglie separate e con `weight` non li trova:
 // `impianto` le imposta per *testo*, titoli e `weight: "bold"`
@@ -101,12 +102,22 @@
   contenuto
 }
 
-// Coppie etichetta e valore, senza linee. `distanza` è lo spazio tra le righe, uno solo o uno
-// per ogni coppia di righe vicine
-#let voci(larghezza, distanza: 1.35em, ..coppie) = grid(
+// Coppie etichetta e valore, divise da una linea verticale: lo spazio tra le righe è dentro le
+// celle, perché la linea non si interrompa. Senza `linea`, `distanza` è lo spazio tra le righe, uno
+// solo o uno per ogni coppia di righe vicine
+#let voci(larghezza, linea: true, distanza: 1.35em, ..coppie) = grid(
   columns: (larghezza, 1fr),
-  column-gutter: 15pt,
-  row-gutter: distanza,
+  ..if linea {
+    (
+      inset: (x, y) => (
+        left: if x == 0 { 0pt } else { 12pt },
+        right: 0pt,
+        top: if y == 0 { 0pt } else { 0.675em },
+        bottom: if y == coppie.pos().len() - 1 { 0pt } else { 0.675em },
+      ),
+      stroke: (x, _) => if x == 1 { (left: 0.75pt + salvia) },
+    )
+  } else { (column-gutter: 15pt, row-gutter: distanza) },
   ..coppie.pos().map(((etichetta, valore)) => (text(fill: grigio, etichetta), valore)).flatten(),
 )
 
@@ -280,18 +291,15 @@
 // "Verbale Esterno" -> "Verbale esterno", come nelle tavole
 #let tipo-in-chiaro(tipo) = tipo.replace("Esterno", "esterno").replace("Interno", "interno")
 
-#let marchio(gruppo, lato, corpo-testo, distanza) = grid(
-  columns: 2, column-gutter: distanza, align: horizon,
-  image("Immagini/Marchio.svg", width: lato),
-  text(font: sans-grassetto, size: corpo-testo, fill: verde, gruppo),
-)
+// Chip e nome del gruppo in un solo disegno: il carattere della scritta non serve per compilare
+#let logo(gruppo, altezza) = image("Immagini/Logo_gruppo.svg", height: altezza, alt: gruppo)
 
 #let copertina(titolo, sottotitolo, gruppo, tipo-documento, dettagli) = page(
   margin: 0pt, header: none, footer: none,
 )[
   #place(top, dy: 48pt, pad(x: 57pt, grid(
     columns: (1fr, auto), align: horizon,
-    marchio(gruppo, 34.5pt, 16.5pt, 10.5pt),
+    logo(gruppo, 34.5pt),
     image("Immagini/Logo_unipd.jpeg", width: 57pt),
   )))
 
@@ -398,7 +406,7 @@
     header-ascent: 24pt,
     header: block(width: 100%, stroke: (bottom: 0.75pt + linee), inset: (bottom: 9pt), grid(
       columns: (auto, 1fr), column-gutter: 18pt, align: (left + horizon, right + horizon),
-      marchio(gruppo, 16.5pt, 9pt, 6pt),
+      logo(gruppo, 16.5pt),
       text(size: 9pt, fill: grigio, destra),
     )),
     footer-descent: 22pt,

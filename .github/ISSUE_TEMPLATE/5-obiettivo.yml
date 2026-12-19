@@ -54,7 +54,7 @@ body:
     id: controllo
     attributes:
       label: Controllo di chiusura
-      description: Nessun verificatore: ogni sotto-issue è già stata verificata. Il Responsabile controlla solo che il quadro sia completo.
+      description: Nessun verificatore, ogni sotto-issue è già stata verificata. Il Responsabile controlla solo che il quadro sia completo.
       value: |
         _Il Responsabile spunta le voci prima di chiudere._
 

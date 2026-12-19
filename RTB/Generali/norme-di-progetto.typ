@@ -322,8 +322,8 @@ Il verificatore che controlla la specifica può essere lo stesso che poi approva
 Ogni comportamento nuovo ha un test che prima fallisce e poi passa. L'autore lo dimostra nella sezione «Come è stato provato» della pull request, dove riporta i comandi eseguiti e i loro esiti, compreso quello del test che falliva. Non serve un commit separato.
 
 Tre casi hanno una regola propria:
-- *correzione di un errore*: il test nuovo riproduce l'errore;
-- *ristrutturazione del codice*: il comportamento non cambia, quindi bastano i test esistenti;
+- *correzione di un bug*: il test nuovo riproduce il bug;
+- *refactoring*: il comportamento non cambia, quindi bastano i test esistenti;
 - *test esistente sbagliato, o non più valido perché la specifica è cambiata*: si può correggere. L'autore dichiara nella pull request quale test ha corretto e perché, e il verificatore lo controlla.
 
 Nessun test esistente si indebolisce, si salta o si cancella per far passare il gate.

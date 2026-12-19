@@ -18,11 +18,8 @@
 
 // Scheda di una procedura: chi la esegue, cosa serve, cosa produce, con quali strumenti
 #let procedura(chi: [], input: [], output: [], strumenti: [], passi) = {
-  table(
-    columns: (auto, 1fr),
-    inset: 7pt,
-    stroke: 0.5pt + rgb("#49736a"),
-    fill: (x, y) => if x == 0 { rgb("#eaf7f2") } else { none },
+  scheda(
+    (auto, 1fr),
     [*Chi*], chi,
     [*Input*], input,
     [*Output*], output,
@@ -30,16 +27,6 @@
   )
   passi
 }
-
-// Tabella con intestazione colorata, come nel resto della documentazione
-#let tabella(colonne, intestazione, ..celle) = table(
-  columns: colonne,
-  inset: 7pt,
-  stroke: 0.5pt + rgb("#49736a"),
-  fill: (x, y) => if y == 0 { rgb("#305b57") } else if calc.even(y) { rgb("#eaf7f2") } else { none },
-  table.header(..intestazione.map(t => [*#text(fill: white)[#t]*])),
-  ..celle,
-)
 
 = Introduzione
 
@@ -309,6 +296,8 @@ Il diagramma dei casi d'uso segue queste regole:
   [#g("diario-di-bordo", "Diari di bordo")], [#g("google-presentazioni", "Google Presentazioni") con il template del gruppo; il PDF si carica nel repository],
 )
 
+Colori, caratteri e tabelle dei documenti stanno in `Templates/Stile.typ`: non si riscrivono nei singoli documenti. Le tabelle si fanno con la funzione `tabella`, come indicato nel `README.md` del repository.
+
 === Struttura del repository dei documenti
 
 I documenti stanno in `<Tappa>/<Cartella>/`, per esempio `RTB/Verbali_interni/2026-11-10.typ`. Il sito riconosce queste cartelle:
@@ -371,7 +360,7 @@ Ogni riunione ha un verbale, scritto da una sola persona, il redattore, con la s
   output: [Verbale verificato e integrato in `main`],
   strumenti: [Typst con `Templates/Verbali.typ`, GitHub],
 )[
-  + Scrive il verbale con il template dei verbali. Dopo il registro delle modifiche e l'indice, il template riporta l'ordine del giorno e poi data, ora, luogo e partecipanti: il redattore compila i campi corrispondenti.
+  + Scrive il verbale con il template dei verbali. Dopo l'indice e il registro delle modifiche, il template riporta in un riquadro data, ora, luogo, partecipanti, distribuzione e ordine del giorno: il redattore compila i campi corrispondenti.
   + Riporta ogni decisione con la sua motivazione, nel testo della decisione: «Deciso X perché Y».
   + Riporta ogni attività decisa con:
     - una sola persona assegnata;

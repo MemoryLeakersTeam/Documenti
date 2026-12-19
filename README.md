@@ -19,6 +19,19 @@ Tutti i PDF, anche quelli non ancora approvati, sono nell'artifact `pdf` dell'[u
 ### Struttura
 I documenti stanno in `<Tappa>/<Cartella>/` (per esempio `Candidatura/Verbali_interni/2026-10-13.typ`). Le cartelle riconosciute dal sito sono `Verbali_interni`, `Verbali_esterni`, `Generali` e `Diario_di_bordo` (PDF committati delle presentazioni). Nei verbali esterni va indicata l'`azienda`, usata per il nome sul sito.
 
+### Stile
+Colori, caratteri e tabelle dei documenti stanno in `Templates/Stile.typ` e si cambiano solo lì: nei documenti non si riscrivono. I template `Verbali.typ` e `DocumentiGenerici.typ` lo usano già. Le tabelle nel testo si fanno con le sue funzioni `tabella` e `scheda`. La riga `#import` non serve se il documento importa già tutto il template (`#import "../../Templates/DocumentiGenerici.typ": *`):
+
+```typst
+#import "../../Templates/Stile.typ": tabella, scheda
+
+#tabella((auto, 1fr), ("Codice", "Descrizione"), [R1], [Primo], [R2], [Secondo])
+#scheda((auto, 1fr), [*Chi*], [Responsabile], [*Input*], [Ordine del giorno])
+```
+
+- `tabella` riceve le larghezze delle colonne, i titoli dell'intestazione e poi le celle, riga per riga. L'intestazione si ripete su ogni pagina.
+- `scheda` è una tabella senza intestazione: riceve le larghezze e poi le celle.
+
 ### Versione e registro delle modifiche
 Da `RTB/` in poi, versione, stato, verificatore, firma e registro delle modifiche di un documento stanno nel file dei dati `<nome>.yml`, accanto a `<nome>.typ`. Li scrive un'automazione **dopo il merge**: chi scrive il documento non li tocca, e chi verifica non modifica nulla. I documenti di `Candidatura/` restano come sono.
 

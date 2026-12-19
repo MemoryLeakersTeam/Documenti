@@ -18,11 +18,8 @@
 
 // Scheda di una procedura: chi la esegue, cosa serve, cosa produce, con quali strumenti
 #let procedura(chi: [], input: [], output: [], strumenti: [], passi) = {
-  table(
-    columns: (auto, 1fr),
-    inset: 7pt,
-    stroke: 0.5pt + rgb("#49736a"),
-    fill: (x, y) => if x == 0 { rgb("#eaf7f2") } else { none },
+  scheda(
+    (auto, 1fr),
     [*Chi*], chi,
     [*Input*], input,
     [*Output*], output,
@@ -30,16 +27,6 @@
   )
   passi
 }
-
-// Tabella con intestazione colorata, come nel resto della documentazione
-#let tabella(colonne, intestazione, ..celle) = table(
-  columns: colonne,
-  inset: 7pt,
-  stroke: 0.5pt + rgb("#49736a"),
-  fill: (x, y) => if y == 0 { rgb("#305b57") } else if calc.even(y) { rgb("#eaf7f2") } else { none },
-  table.header(..intestazione.map(t => [*#text(fill: white)[#t]*])),
-  ..celle,
-)
 
 = Introduzione
 
@@ -115,7 +102,6 @@ La fornitura comprende i rapporti con il proponente, Var Group S.p.A., e con le 
 
 === Analisi dei requisiti <analisi>
 
-// TODO: regole proposte con la #113, da confermare a verbale nella prossima riunione interna
 L'analisi dei requisiti trasforma le informazioni raccolte dalle varie fonti (@fonti) in requisiti verificabili. Si chiude con un'unica #g("validazione", "validazione") della proponente sul documento completo.
 
 Il documento di Analisi dei Requisiti contiene, in quest'ordine, i Business Requirements (@br), i casi d'uso con i loro diagrammi (@uc) e i requisiti (@requisiti). Non contiene User Story: i casi d'uso descrivono già le interazioni con il sistema.
@@ -310,6 +296,8 @@ Il diagramma dei casi d'uso segue queste regole:
   [#g("diario-di-bordo", "Diari di bordo")], [#g("google-presentazioni", "Google Presentazioni") con il template del gruppo; il PDF si carica nel repository],
 )
 
+Colori, caratteri e tabelle dei documenti stanno in `Templates/Stile.typ`: non si riscrivono nei singoli documenti. Le tabelle si fanno con la funzione `tabella`, come indicato nel `README.md` del repository.
+
 === Struttura del repository dei documenti
 
 I documenti stanno in `<Tappa>/<Cartella>/`, per esempio `RTB/Verbali_interni/2026-11-10.typ`. Il sito riconosce queste cartelle:
@@ -372,7 +360,7 @@ Ogni riunione ha un verbale, scritto da una sola persona, il redattore, con la s
   output: [Verbale verificato e integrato in `main`],
   strumenti: [Typst con `Templates/Verbali.typ`, GitHub],
 )[
-  + Scrive il verbale con il template dei verbali. Dopo il registro delle modifiche e l'indice, il template riporta l'ordine del giorno e poi data, ora, luogo e partecipanti: il redattore compila i campi corrispondenti.
+  + Scrive il verbale con il template dei verbali. Dopo l'indice e il registro delle modifiche, il template riporta in un riquadro data, ora, luogo, partecipanti, distribuzione e ordine del giorno: il redattore compila i campi corrispondenti.
   + Riporta ogni decisione con la sua motivazione, nel testo della decisione: «Deciso X perché Y».
   + Riporta ogni attività decisa con:
     - una sola persona assegnata;
@@ -451,6 +439,8 @@ Dopo il merge l'automazione non crea una versione nuova. Il PDF si ricompila, ma
 
 Il Responsabile approva il rilascio di un documento senza ulteriore verifica. Il rilascio non ha una pull request: il documento è già verificato e non c'è nulla da modificare.
 
+Il Responsabile in carica approva anche il rilascio del #g("piano-di-progetto", "Piano di Progetto"), di cui è autore. È l'unica eccezione al principio di indipendenza (@verifica): è ammessa perché un Verificatore ha già controllato ogni modifica prima del merge.
+
 #procedura(
   chi: [Responsabile],
   input: [Uno o più documenti in `main` con stato «Verificato»],
@@ -461,7 +451,7 @@ Il Responsabile approva il rilascio di un documento senza ulteriore verifica. Il
   + Il workflow controlla che chi lo avvia sia il Responsabile secondo `.github/ruoli.yml` e che ogni documento indicato sia da `RTB/` in poi, esista, abbia il suo `<nome>.yml`, sia nello stato «Verificato» e ne mostri i dati. Se un controllo fallisce, non modifica nessun documento e scrive tutti i motivi nel riepilogo dell'esecuzione.
   + Per ogni documento, il workflow porta la versione a (X+1).0.0, aggiunge in cima al registro la riga «Approvazione per il rilascio» con la data del rilascio, il Responsabile come autore e nessun Verificatore, imposta lo stato «Approvato» e la firma del Responsabile.
   + Il workflow fa un solo commit su `main` per tutti i documenti indicati. Il commit avvia la pubblicazione sul sito.
-  + Il Responsabile controlla nel riepilogo dell'esecuzione che il rilascio sia riuscito e che i documenti compaiano sul sito con la nuova versione. Il riepilogo segnala anche se il Responsabile risulta autore di modifiche incluse nel rilascio, per esempio scritte in uno sprint precedente con un altro ruolo: il workflow non blocca il rilascio.
+  + Il Responsabile controlla nel riepilogo dell'esecuzione che il rilascio sia riuscito e che i documenti compaiano sul sito con la nuova versione. Il riepilogo segnala anche se il Responsabile risulta autore di modifiche incluse nel rilascio, per esempio scritte in uno sprint precedente con un altro ruolo: il workflow non blocca il rilascio. Per il Piano di Progetto questo avviso è normale, perché lo redige il Responsabile: non è un errore e non richiede correzioni.
 ]
 
 Se il workflow fallisce dopo i controlli (per esempio per un push rifiutato), il Responsabile lo riesegue dalla pagina dell'esecuzione: una riesecuzione di un rilascio già riuscito non rilascia di nuovo. In una riesecuzione il controllo del ruolo vale per chi la avvia.
@@ -523,7 +513,7 @@ I messaggi di commit seguono i #g("conventional-commits", "Conventional Commits"
   + Apre la pull request verso `main`. Il titolo segue il formato dei Conventional Commits: la CI lo controlla.
   + Compila la descrizione con il template `.github/pull_request_template.md`:
     - chiude la sua issue con `Closes #n`; le altre issue si citano con `Refs #n`;
-    - se la pull request modifica un documento da `RTB/` in poi, scrive nella sezione _Registro delle modifiche_ cosa cambia, in una frase: diventa la descrizione della riga del registro. Più voci di un elenco diventano una riga sola, separate da «;».
+    - se la pull request modifica un documento da `RTB/` in poi, scrive nella sezione _Registro delle modifiche_ cosa cambia, in una frase: diventa la descrizione della riga del registro. Più voci di un elenco diventano una riga sola, separate da «;». Se continua l'attività di un altro membro, scrive anche chi l'ha iniziata (@ruoli).
   + Se la pull request modifica un documento da `RTB/` in poi, mette esattamente una label: `minor` per una modifica sostanziale, `patch` per una correzione minore (@versionamento). Una pull request che corregge solo i dati di un documento ha invece la label `correzione-registro` (@correzione).
   + Chiede la review al Verificatore dello sprint, che riceve così la notifica.
   + Attende che la CI compili i documenti senza errori e che il controllo *Registro delle modifiche* passi.
@@ -548,8 +538,8 @@ Il Verificatore approva l'integrazione di una pull request in `main` o `develop`
 
 === Principi
 
-- *Indipendenza*: il Verificatore indicato nell'issue è chi ha il ruolo di Verificatore nello sprint in `.github/ruoli.yml` (@ruoli). Il controllo *Registro delle modifiche* accetta solo la sua approvazione (@pr). L'autore di un'attività non ne è mai il Verificatore, né il Responsabile che ne approva il rilascio: il Responsabile non redige documenti, quindi non è mai autore delle modifiche che rilascia (decisione della riunione interna del 2026-11-17).
-- *Sola lettura*: il Verificatore non modifica il prodotto che verifica. Segnala i problemi con un commento e li corregge l'autore.
+- *Indipendenza*: il Verificatore indicato nell'issue è chi ha il ruolo di Verificatore nello sprint in `.github/ruoli.yml` (@ruoli). Il controllo *Registro delle modifiche* accetta solo la sua approvazione (@pr). L'autore di un'attività non ne è mai il Verificatore, né il Responsabile che ne approva il rilascio (decisione della riunione interna del 2026-11-17). Solo il Responsabile in carica modifica il Piano di Progetto (D35, verbale interno del 2026-12-01): ne approva anche il rilascio, unica eccezione alla regola (@rilascio). Un Verificatore redige il Piano di Qualifica (D74, verbale interno del 2026-12-15) e un altro Verificatore dello sprint lo verifica: negli sprint in cui il Piano di Qualifica si modifica, i Verificatori sono almeno due.
+- *Sola lettura*: il Verificatore non modifica il prodotto che verifica. Segnala i problemi con un commento e li corregge l'autore. L'unico documento che un Verificatore redige è il Piano di Qualifica, e non verifica mai le modifiche che ha scritto.
 - *Checklist scritte prima*: ogni classe di attività ha la sua checklist di verifica, scritta nel modulo dell'issue (`.github/ISSUE_TEMPLATE/`). L'Amministratore abbozza la Definition of Done della singola issue quando la apre; l'assegnatario la completa prima di cominciare.
 
 === Chi spunta cosa
@@ -593,22 +583,27 @@ I ruoli dello sprint in corso sono nel file `.github/ruoli.yml`: per ogni membro
 - il workflow di rilascio si avvia solo dal Responsabile (@rilascio);
 - nel registro delle modifiche, autore e Verificatore compaiono con il nome corrispondente al login.
 
-Se alla rotazione l'autore di una pull request ancora aperta diventa Verificatore, il lavoro passa al membro che entra nel ruolo che l'autore lasciava: chiude la pull request e ne apre una nuova dallo stesso branch. Il controllo considera autore chi ha aperto la pull request, e il registro riporta lui come autore.
+Se alla rotazione l'autore di una pull request ancora aperta diventa Verificatore, da quel momento non la modifica e non la verifica. La pull request resta aperta a suo nome: la completa, sullo stesso branch, il membro che entra nel ruolo che l'autore lasciava, e la approva un altro Verificatore dello sprint. Chi ha pull request che non si chiudono prima della rotazione non può essere l'unico Verificatore.
+
+Il Piano di Progetto e il Piano di Qualifica passano a chi entra in carica. Per il Piano di Qualifica il nuovo Verificatore chiude la pull request e la riapre a suo nome dallo stesso branch, così la approva un altro Verificatore.
+
+Quando un membro continua la pull request di un altro, la sezione _Registro delle modifiche_ deve dire chi ha iniziato l'attività e chi l'ha completata, per esempio: «Aggiunti gli scenari di errore (attività iniziata da Nome Cognome, completata da Nome Cognome)». Così nel registro compaiono entrambi, anche se come autore risulta solo chi ha aperto la pull request.
+// TODO: il passaggio delle pull request alla rotazione va confermato nella riunione interna del 2026-12-23; poi si cita il codice della decisione
 
 #tabella(
   (auto, 1fr),
   ("Ruolo", "Responsabilità"),
-  [Responsabile], [Coordina il gruppo, pianifica le attività e le scadenze, rappresenta il gruppo verso l'esterno, approva il rilascio dei prodotti (@rilascio)],
+  [Responsabile], [Coordina il gruppo, pianifica le attività e le scadenze, rappresenta il gruppo verso l'esterno, approva il rilascio dei prodotti (@rilascio), redige il Piano di Progetto],
   [Amministratore], [Mantiene l'ambiente di lavoro: strumenti, procedure, automazioni e queste norme; apre le issue delle attività; aggiorna `.github/ruoli.yml` a ogni rotazione],
   [#g("analista", "Analista")], [Analizza il problema e definisce i requisiti],
   [#g("progettista", "Progettista")], [Definisce l'architettura e le scelte realizzative del prodotto],
   [#g("programmatore", "Programmatore")], [Scrive il codice del prodotto e i suoi test],
-  [Verificatore], [Verifica i prodotti secondo le checklist di queste norme],
+  [Verificatore], [Verifica i prodotti secondo le checklist di queste norme; un Verificatore redige il Piano di Qualifica],
 )
 
 === Sprint e riunioni
 
-- Il gruppo adotta una metodologia #g("agile", "agile") e lavora a sprint di due settimane: ogni sprint va da un martedì al martedì di due settimane dopo.
+- Il gruppo adotta una metodologia #g("agile", "agile") e lavora a sprint di due settimane: ogni sprint va da un martedì al lunedì di due settimane dopo (D64, verbale interno del 2026-12-09).
 - La #g("sprint-retrospective", "Sprint Retrospective") si tiene il martedì dalle 14:00 alle 15:00, su #g("discord", "Discord"). All'inizio la cadenza è bisettimanale; diventerà settimanale da una data che il gruppo fisserà.
   - 14:00–14:30: discussione dello sprint concluso;
   - 14:30–15:00: rotazione dei ruoli, discussione dello sprint successivo e assegnazione delle attività.
@@ -637,6 +632,8 @@ Si apre un'issue per ogni attività che:
 - modifica il contenuto di un repository.
 
 Lo studio individuale su strumenti e metodi non ha un'issue (@non-produttive).
+
+La gestione del Responsabile non ha un'issue propria: le sue ore si registrano con una nota che descrive l'attività. La verifica che riguarda più issue si registra indicando tutte le issue (@ore).
 
 #tabella(
   (auto, 1fr),
@@ -676,7 +673,7 @@ Le ore produttive si consuntivano sul sito del gruppo, nella pagina `/ore` (deci
   strumenti: [Pannello di amministrazione del sito (`/admin`), scheda _Ore_],
 )[
   + Registra solo le ore produttive svolte dal 2026-11-03, data dell'aggiudicazione. Non registra le attività non produttive (@non-produttive).
-  + Registra le proprie ore entro la fine dello sprint, a passi di 0,5 ore, con il ruolo ricoperto in quel momento e, se c'è, l'issue su cui ha lavorato (`Repository#numero`).
+  + Registra le proprie ore entro la fine dello sprint, a passi di 0,5 ore, con il ruolo ricoperto in quel momento e l'issue su cui ha lavorato (`Repository#numero`). Se l'attività riguarda più issue, le indica tutte, separate da virgole, senza dividere le ore tra le issue. Se un'issue ha richiesto da sola una parte importante del tempo, conviene registrarla a parte, così se ne conoscono le ore. Se l'attività non ha un'issue, scrive una nota che la descrive.
   + Ogni registrazione o eliminazione è un commit sul repository del sito e si pubblica subito.
 ]
 

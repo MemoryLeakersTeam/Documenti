@@ -1,6 +1,7 @@
 // Stile comune dei documenti: colori, caratteri, tabelle, pagine e firma.
-// Verbali.typ e DocumentiGenerici.typ lo usano con `impianto`; i documenti ne usano `tabella`
-// e `scheda`. Colori e caratteri si cambiano solo qui.
+// Verbali.typ e DocumentiGenerici.typ lo usano con `impianto`, AdR.typ per le schede dell'Analisi
+// dei Requisiti; i documenti ne usano `tabella`, `scheda` e `riquadri`. Colori e caratteri si
+// cambiano solo qui.
 // Le misure vengono dalle tavole approvate (issue #199), in px: 1 px = 0,75 pt.
 
 // ---------------------------------------------------------------------------
@@ -40,7 +41,7 @@
 
 // Aspetto comune di `tabella` e `scheda`: testo più piccolo e solo linee orizzontali.
 // `bordo` dà le linee di una cella a partire dalla riga
-#let stile-tabella(colonne, bordo, ..celle) = {
+#let stile-tabella(colonne, bordo, allineamento: left, ..celle) = {
   set text(size: 0.92em)
   set par(leading: 0.75em, spacing: 0.9em, linebreaks: "simple")
   // Solo le parole lunghe vanno a capo con il trattino: in una colonna stretta uscirebbero dalla cella
@@ -49,7 +50,7 @@
   table(
     columns: colonne,
     inset: (left: 0pt, right: 9pt, y: 9.4pt),
-    align: left + top,
+    align: if type(allineamento) == array { allineamento.map(a => a + top) } else { allineamento + top },
     stroke: (_, y) => bordo(y),
     ..celle,
   )
@@ -57,16 +58,34 @@
 
 // Tabella con intestazione, ripetuta su ogni pagina:
 // #tabella((auto, 1fr), ("Codice", "Descrizione"), [R1], [Primo], [R2], [Secondo])
-#let tabella(colonne, intestazione, ..celle) = stile-tabella(
+// - allineamento: di tutte le colonne, oppure una voce per colonna (right per i numeri)
+// - prima-in-grassetto: la prima colonna dice di che cosa parla la riga
+// - totale: celle dell'ultima riga, staccata dalle altre con una linea verde
+#let tabella(
   colonne,
-  y => (bottom: if y == 0 { 1.5pt + verde } else { 0.75pt + linee }),
-  table.header(..intestazione.map(t => table.cell(
-    align: bottom,
-    inset: (top: 2pt),
-    text(font: sans-grassetto, size: 0.94em, fill: verde, t),
-  ))),
+  intestazione,
+  allineamento: left,
+  prima-in-grassetto: false,
+  totale: (),
   ..celle,
-)
+) = {
+  show table.cell.where(x: 0): set text(..if prima-in-grassetto { (font: sans-grassetto) })
+  stile-tabella(
+    colonne,
+    y => (bottom: if y == 0 { 1.5pt + verde } else { 0.75pt + linee }),
+    allineamento: allineamento,
+    table.header(..intestazione.enumerate().map(((i, t)) => table.cell(
+      align: bottom + if type(allineamento) == array { allineamento.at(i) } else { allineamento },
+      inset: (top: 2pt),
+      text(font: sans-grassetto, size: 0.94em, fill: verde, t),
+    ))),
+    ..celle,
+    ..totale.map(t => table.cell(
+      stroke: (top: 1.5pt + verde, bottom: none),
+      text(font: sans-grassetto, t),
+    )),
+  )
+}
 
 // Tabella senza intestazione, con un'etichetta e il suo contenuto su ogni riga:
 // #scheda((auto, 1fr), [*Chi*], [Responsabile], [*Input*], [Ordine del giorno])
@@ -83,19 +102,98 @@
   contenuto
 }
 
-// Coppie etichetta e valore, divise da una linea verticale. Lo spazio tra le righe è dentro le
-// celle, perché la linea non si interrompa
-#let voci(larghezza, ..coppie) = grid(
-  columns: (larghezza, 1fr),
-  inset: (x, y) => (
-    left: if x == 0 { 0pt } else { 12pt },
-    right: 0pt,
-    top: if y == 0 { 0pt } else { 0.675em },
-    bottom: if y == coppie.pos().len() - 1 { 0pt } else { 0.675em },
-  ),
-  stroke: (x, _) => if x == 1 { (left: 0.75pt + salvia) },
-  ..coppie.pos().map(((etichetta, valore)) => (text(fill: grigio, etichetta), valore)).flatten(),
+// Coppie etichetta e valore, divise da una linea verticale: lo spazio tra le righe è dentro le
+// celle, perché la linea non si interrompa. `distanza` è questo spazio, uno solo o uno per ogni coppia
+// di righe vicine; `dopo` è quello sotto l'ultima riga, quando le voci continuano in un altro blocco
+#let voci(larghezza, distanza: 1.35em, dopo: 0pt, ..coppie) = {
+  let righe = coppie.pos()
+  // Spazio sotto la riga `y`
+  let sotto(y) = if type(distanza) == array { distanza.at(y) } else { distanza }
+  grid(
+    columns: (larghezza, 1fr),
+    inset: (x, y) => (
+      left: if x == 0 { 0pt } else { 12pt },
+      right: if x == 0 { 6pt } else { 0pt },
+      top: if y == 0 { 0pt } else { sotto(y - 1) / 2 },
+      bottom: if y == righe.len() - 1 { dopo } else { sotto(y) / 2 },
+    ),
+    stroke: (x, _) => if x == 1 { (left: 0.75pt + salvia) },
+    ..righe.map(((etichetta, valore)) => (text(fill: grigio, etichetta), valore)).flatten(),
+  )
+}
+
+// ---------------------------------------------------------------------------
+// Fasce, riquadri e figure
+// ---------------------------------------------------------------------------
+
+// Fascia con il titolo di una scheda, mai da sola a fondo pagina. Tre aspetti: "piena" (verde),
+// "chiara" (menta) e "bordo" (bianca, con una scritta sopra il titolo al posto del codice)
+#let fascia(aspetto, titolo, codice: none, sopra: none) = {
+  let (corpo, alto, sfondo, colore) = (
+    piena: (12.75pt, 15pt, verde, white),
+    chiara: (11.25pt, 12.6pt, menta, verde),
+    bordo: (12pt, 11pt, white, verde),
+  ).at(aspetto)
+  block(
+    width: 100%, above: 27pt, below: 14.5pt, sticky: true, breakable: false,
+    fill: sfondo,
+    stroke: if aspetto == "bordo" { 1.125pt + verde },
+    inset: (x: 13.5pt, y: alto),
+    {
+      set text(size: corpo, fill: colore)
+      if sopra != none {
+        block(below: 0pt, text(font: sans-medio, size: 9pt, fill: grigio, sopra))
+      }
+      block(above: 8.4pt, below: 0pt, grid(
+        columns: if codice == none { 1fr } else { (auto, 1fr) },
+        column-gutter: 12pt,
+        ..if codice != none { (text(font: mono-medio, codice),) },
+        text(font: sans-grassetto, titolo),
+      ))
+    },
+  )
+}
+
+// Riquadro menta
+#let riquadro(corpo) = block(width: 100%, fill: menta, inset: (x: 16.5pt, y: 16pt), above: 22pt, corpo)
+
+// Riquadri menta affiancati, alti uguali, uno per ogni terna (nome, titolo, testo)
+#let riquadri(..terne) = block(breakable: false, above: 15pt, grid(
+  columns: (1fr,) * terne.pos().len(),
+  column-gutter: 12pt,
+  fill: menta,
+  inset: (x: 15pt, y: 15pt),
+  ..terne.pos().map(((nome, titolo, testo)) => {
+    block(below: 11pt, {
+      set par(leading: 0.6em)
+      text(font: sans-grassetto, size: 10.9pt, fill: verde)[#nome \ #titolo]
+    })
+    set text(size: 9.75pt)
+    set par(leading: 0.8em)
+    testo
+  }),
+))
+
+// Etichetta breve nel testo, per esempio «da confermare»
+#let etichetta(t) = box(
+  fill: menta, inset: (x: 4.5pt), outset: (y: 3pt), text(font: sans-medio, size: 8.25pt, fill: verde, t),
 )
+
+// Immagine in una cornice sottile, con la didascalia. È grande come è stata esportata, o meno se
+// non c'è posto; il percorso parte dalla radice del repository
+#let figura(percorso, didascalia) = {
+  show figure.caption: it => align(left, text(size: 9pt, fill: grigio, it))
+  show figure: set block(above: 20pt, below: 20pt)
+  figure(
+    block(width: 100%, stroke: 0.75pt + linee, inset: 10.5pt, layout(spazio => {
+      let naturale = measure(image(percorso))
+      let scala = calc.min(1, spazio.width / naturale.width, 560pt / naturale.height)
+      align(center, image(percorso, width: naturale.width * scala))
+    })),
+    gap: 9pt,
+    caption: didascalia,
+  )
+}
 
 // ---------------------------------------------------------------------------
 // Firma

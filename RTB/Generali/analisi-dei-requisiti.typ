@@ -178,6 +178,7 @@ I termini seguenti hanno un significato preciso in questo documento. Le voci del
 #tabella(
   (auto, 1fr),
   ("Termine", "Significato"),
+  prima-in-grassetto: true,
   [Richiesta sottoposta alla cache], [Richiesta per la quale il sistema cerca una risposta in cache. Non lo è, per esempio, una richiesta ricevuta mentre la cache non è disponibile.],
   [Voce in cache], [Una domanda salvata con la sua risposta. È _valida_ finché non scade, non viene invalidata e non viene eliminata.],
   [Hit esatto], [Il testo usato per la ricerca coincide con quello di una voce valida in cache.],
@@ -198,6 +199,7 @@ I termini seguenti hanno un significato preciso in questo documento. Le voci del
 #tabella(
   (auto, auto, 1fr),
   ("Attore", "Tipo", "Descrizione"),
+  prima-in-grassetto: true,
   [Client conversazionale], [primario], [Applicazione con cui i dipendenti pongono domande ai modelli (Capitolato C6, slide 4); la proponente oggi usa Claude Desktop collegato a LiteLLM (Riunione con la proponente del 2026-12-02). Invia al proxy le richieste e, se previsto, le segnalazioni delle risposte errate.],
   [Amministratore], [primario], [Persona che usa la dashboard FinOps: consulta metriche e costi, gestisce le voci in cache, le segnalazioni, i prezzi, la soglia di similarità, i budget e le soglie di avviso. Non va confuso con il ruolo di progetto omonimo del glossario.],
   [Modello LLM], [secondario], [Modello del Layer 1 o del Layer 2 che genera la risposta quando la cache non ne contiene una adatta.],
@@ -213,13 +215,18 @@ Non sono attori:
 - LiteLLM: il prodotto è un suo fork, quindi si trova dentro il sistema;
 - il database della cache e quello delle metriche: le tecnologie con cui realizzarli sono scelte di progettazione.
 
-L'analisi distingue due sistemi. *Sistema A — Proxy con cache semantica*: il fork di LiteLLM, che riceve le richieste dai client conversazionali, risolve il contesto conversazionale (turno singolo o multi turno con #g("finestra-contesto-conversazionale", "finestra") di $N$ turni), chiama il servizio di embedding, interroga la cache, inoltra al modello, salva le risposte e registra esiti, token, tempi e costi. *Sistema B — Dashboard FinOps*: la dashboard dell'Amministratore, che legge le metriche registrate dal sistema A, invia avvisi tramite il servizio di notifica e ne modifica la configurazione (soglia, budget, voci in cache).
+#block(sticky: true)[L'analisi distingue due sistemi.]
+
+#riquadri(
+  ("Sistema A", "Proxy con cache semantica", [Il fork di LiteLLM, che riceve le richieste dai client conversazionali, risolve il contesto conversazionale (turno singolo o multi turno con #g("finestra-contesto-conversazionale", "finestra") di $N$ turni), chiama il servizio di embedding, interroga la cache, inoltra al modello, salva le risposte e registra esiti, token, tempi e costi.]),
+  ("Sistema B", "Dashboard FinOps", [La dashboard dell'Amministratore, che legge le metriche registrate dal sistema A, invia avvisi tramite il servizio di notifica e ne modifica la configurazione (soglia, budget, voci in cache).]),
+)
 
 = Business Requirements
 
 I Business Requirements (`BR.n`) descrivono perché il prodotto esiste e quale valore deve dare alla proponente, senza dire come si comporta il sistema: i comportamenti sono descritti dai casi d'uso e dai requisiti. Ogni BR è richiamato da almeno un caso d'uso, nel campo Origine.
 
-#list(spacing: 1.1em, ..brs.map(b => [*BR.#b.n — #b.titolo.* #b.testo \ _Fonti:_ #fonti-str(b.fonti)]))
+#mostra-br(brs)
 
 = Casi d'uso <casi-d-uso>
 
@@ -279,13 +286,12 @@ Un identificativo eliminato non si riusa.
 
 I punti seguenti sono interpretazioni o proposte del gruppo, segnate nel documento come _da confermare_. Si portano ai prossimi incontri con la proponente; dopo la risposta, la fonte del requisito diventa la decisione del verbale.
 
-#let confermare = punti-da-confermare(parti)
-#if confermare.len() == 0 [Nessuno.] else { list(..confermare) }
+#tabella-da-confermare(tabella, parti)
 
-#if da-completare.len() > 0 [
-  = Punti da completare
+#if da-completare.len() > 0 {
+  riquadro-da-completare(da-completare)[
+    = Punti da completare
 
-  _Sezione di lavoro: elenca ciò che manca perché il documento sia completo, ed è vuota nella versione da validare._
-
-  #list(..da-completare)
-]
+    Sezione di lavoro: elenca ciò che manca perché il documento sia completo, ed è vuota nella versione da validare.
+  ]
+}

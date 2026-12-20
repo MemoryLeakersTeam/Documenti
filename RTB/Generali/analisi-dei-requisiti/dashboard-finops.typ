@@ -299,6 +299,7 @@
           passi: ([Il sistema segnala che la cache non contiene voci valide.],),
           esito: esito-successo),
       ),
+      diagramma: diagramma("UC17.2"),
     ),
 
     caso-d-uso(
@@ -374,6 +375,7 @@
           passi: ([Il sistema comunica che la segnalazione è già stata chiusa.],),
           esito: esito-successo),
       ),
+      diagramma: diagramma("UC19.1"),
     ),
 
     caso-d-uso(
@@ -413,6 +415,7 @@
         [Il sistema calcola i dati con il comportamento interno «Calcolo e attribuzione del costo di una richiesta».],
         [Il sistema mostra token, costo effettivo, costo evitato, budget impostato e quota consumata per ogni componente del team.],
       ),
+      diagramma: diagramma("UC20.1"),
     ),
 
     caso-d-uso(

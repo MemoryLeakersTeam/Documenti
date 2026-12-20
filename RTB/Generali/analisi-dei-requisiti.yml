@@ -1,11 +1,16 @@
 # Dati del documento gestiti dall'automazione del registro delle modifiche
 # (Scripts/registro.py): dopo ogni merge aggiorna versione, stato,
 # verificatore e registro. Non modificare questo file a mano.
-versione: "0.4.2"
+versione: "0.5.0"
 stato: "Verificato"
 verificatore: "Jacopo Franco"
 firma-responsabile: ""
 registro:
+  - versione: "0.5.0"
+    data: "2026-12-20"
+    descrizione: "Aggiunta la parte su salvataggio in cache, classificatore e log, con i diagrammi di attività (attività iniziata da Riccardo Peresson, completata da Jacopo De Donà)"
+    autore: "Riccardo Peresson"
+    verificatore: "Jacopo Franco"
   - versione: "0.4.2"
     data: "2026-12-20"
     descrizione: "Nuova grafica di casi d'uso, comportamenti interni, requisiti e tracciamento"

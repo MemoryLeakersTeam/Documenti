@@ -1,0 +1,25 @@
+<mxfile><diagram name="attivita-attribuzione-costo"><mxGraphModel grid="0" page="0"><root>
+<mxCell id="0"/><mxCell id="1" parent="0"/>
+<mxCell id="s" style="ellipse;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1"><mxGeometry x="20" y="110" width="30" height="30" as="geometry"/></mxCell>
+<mxCell id="a1" value="Riceve l'esito della richiesta (hit o miss) con token, chiave API e data" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="80" y="90" width="190" height="70" as="geometry"/></mxCell>
+<mxCell id="a2" value="Individua l'utente titolare della chiave e il team alla data della richiesta" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="320" y="90" width="190" height="70" as="geometry"/></mxCell>
+<mxCell id="a3" value="Individua il prezzo del modello in vigore alla data della richiesta" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="560" y="90" width="190" height="70" as="geometry"/></mxCell>
+<mxCell id="d" style="rhombus;html=1;" vertex="1" parent="1"><mxGeometry x="800" y="105" width="40" height="40" as="geometry"/></mxCell>
+<mxCell id="a4m" value="Calcola il costo del modello" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="900" y="95" width="180" height="60" as="geometry"/></mxCell>
+<mxCell id="a4h" value="Calcola il costo evitato" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="900" y="225" width="180" height="60" as="geometry"/></mxCell>
+<mxCell id="m" style="rhombus;html=1;" vertex="1" parent="1"><mxGeometry x="1130" y="105" width="40" height="40" as="geometry"/></mxCell>
+<mxCell id="a5" value="Calcola il costo delle operazioni della cache relativo alla richiesta" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="1220" y="90" width="190" height="70" as="geometry"/></mxCell>
+<mxCell id="a6" value="Registra i costi con team, utente ed esito (non più ricalcolati)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="1460" y="90" width="190" height="70" as="geometry"/></mxCell>
+<mxCell id="f" style="ellipse;shape=endState;fillColor=#000000;strokeColor=#000000;html=1;" vertex="1" parent="1"><mxGeometry x="1700" y="110" width="30" height="30" as="geometry"/></mxCell>
+<mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" edge="1" parent="1" source="s" target="a1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" edge="1" parent="1" source="a1" target="a2"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" edge="1" parent="1" source="a2" target="a3"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" edge="1" parent="1" source="a3" target="d"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e5" value="[miss]" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;align=left;verticalAlign=bottom;labelBackgroundColor=none;" edge="1" parent="1" source="d" target="a4m"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e6" value="[hit]" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;align=left;labelBackgroundColor=none;exitX=0.5;exitY=1;" edge="1" parent="1" source="d" target="a4h"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" edge="1" parent="1" source="a4m" target="m"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="a4h" target="m"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" edge="1" parent="1" source="m" target="a5"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" edge="1" parent="1" source="a5" target="a6"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" edge="1" parent="1" source="a6" target="f"><mxGeometry relative="1" as="geometry"/></mxCell>
+</root></mxGraphModel></diagram></mxfile>

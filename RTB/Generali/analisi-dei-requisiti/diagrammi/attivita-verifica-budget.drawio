@@ -1,0 +1,73 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="attivita-attribuzione-costo" name="attivita-attribuzione-costo">
+    <mxGraphModel dx="1981" dy="1079" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="0" pageScale="1" pageWidth="830" pageHeight="350" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-49" parent="1" style="ellipse;fillColor=#000000;strokeColor=#000000;" vertex="1">
+          <mxGeometry height="30" width="30" x="70.45454542745233" y="34.636335893110754" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-50" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" value="Legge la spesa del mese corrente del team del richiedente" vertex="1">
+          <mxGeometry height="70" width="190" x="130.45454542745233" y="14.636335893110754" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-51" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" value="Individua il budget impostato per il team" vertex="1">
+          <mxGeometry height="70" width="190" x="370.45454542745233" y="14.636335893110754" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-52" parent="1" style="rhombus;html=1;" vertex="1">
+          <mxGeometry height="40" width="40" x="610.4545454274523" y="29.636335893110754" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-53" parent="1" style="rhombus;html=1;" vertex="1">
+          <mxGeometry height="40" width="40" x="807.0045454274523" y="29.636335893110754" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-54" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" value="Inoltra la richiesta al modello (si completa anche oltre il budget, entro la tolleranza RNF4)" vertex="1">
+          <mxGeometry height="80" width="220" x="897.0045454274523" y="9.636335893110754" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-55" parent="1" style="ellipse;shape=endState;fillColor=#000000;strokeColor=#000000;html=1;" vertex="1">
+          <mxGeometry height="30" width="30" x="1177.0045454274523" y="34.636335893110754" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-56" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" value="Confronta la spesa con il budget" vertex="1">
+          <mxGeometry height="60" width="180" x="540.4545454274523" y="149.63633589311075" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-57" parent="1" style="rhombus;html=1;" vertex="1">
+          <mxGeometry height="40" width="40" x="610.4545454274523" y="269.63633589311075" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-58" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" value="Rifiuta la richiesta" vertex="1">
+          <mxGeometry height="60" width="180" x="540.4545454274523" y="389.63633589311075" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-59" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-49" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" target="4OiP_ZHqAdpfAFbv4cUp-50">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-60" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-50" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" target="4OiP_ZHqAdpfAFbv4cUp-51">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-61" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-51" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" target="4OiP_ZHqAdpfAFbv4cUp-52">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-62" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-52" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;align=left;verticalAlign=bottom;labelBackgroundColor=none;" target="4OiP_ZHqAdpfAFbv4cUp-53" value="[budget non impostato]">
+          <mxGeometry relative="1" x="-0.9" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-63" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-52" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;align=left;labelBackgroundColor=none;" target="4OiP_ZHqAdpfAFbv4cUp-56" value="[budget impostato]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-64" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-56" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" target="4OiP_ZHqAdpfAFbv4cUp-57">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-65" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-57" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;align=left;verticalAlign=bottom;labelBackgroundColor=none;exitX=1;exitY=0.5;entryX=0.5;entryY=1;" target="4OiP_ZHqAdpfAFbv4cUp-53" value="[spesa &amp;lt; budget]">
+          <mxGeometry relative="1" x="-0.8" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-66" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-57" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;align=left;labelBackgroundColor=none;" target="4OiP_ZHqAdpfAFbv4cUp-58" value="[spesa&amp;nbsp;≥ budget]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-67" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-53" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" target="4OiP_ZHqAdpfAFbv4cUp-54">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-68" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-54" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" target="4OiP_ZHqAdpfAFbv4cUp-55">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-69" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-58" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;exitX=1;exitY=0.5;entryX=0.5;entryY=1;" target="4OiP_ZHqAdpfAFbv4cUp-55">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

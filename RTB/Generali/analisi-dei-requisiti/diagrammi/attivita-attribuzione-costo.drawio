@@ -1,25 +1,80 @@
-<mxfile><diagram name="attivita-attribuzione-costo"><mxGraphModel grid="0" page="0"><root>
-<mxCell id="0"/><mxCell id="1" parent="0"/>
-<mxCell id="s" style="ellipse;fillColor=#000000;strokeColor=#000000;" vertex="1" parent="1"><mxGeometry x="20" y="110" width="30" height="30" as="geometry"/></mxCell>
-<mxCell id="a1" value="Riceve l'esito della richiesta (hit o miss) con token, chiave API e data" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="80" y="90" width="190" height="70" as="geometry"/></mxCell>
-<mxCell id="a2" value="Individua l'utente titolare della chiave e il team alla data della richiesta" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="320" y="90" width="190" height="70" as="geometry"/></mxCell>
-<mxCell id="a3" value="Individua il prezzo del modello in vigore alla data della richiesta" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="560" y="90" width="190" height="70" as="geometry"/></mxCell>
-<mxCell id="d" style="rhombus;html=1;" vertex="1" parent="1"><mxGeometry x="800" y="105" width="40" height="40" as="geometry"/></mxCell>
-<mxCell id="a4m" value="Calcola il costo del modello" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="900" y="95" width="180" height="60" as="geometry"/></mxCell>
-<mxCell id="a4h" value="Calcola il costo evitato" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="900" y="225" width="180" height="60" as="geometry"/></mxCell>
-<mxCell id="m" style="rhombus;html=1;" vertex="1" parent="1"><mxGeometry x="1130" y="105" width="40" height="40" as="geometry"/></mxCell>
-<mxCell id="a5" value="Calcola il costo delle operazioni della cache relativo alla richiesta" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="1220" y="90" width="190" height="70" as="geometry"/></mxCell>
-<mxCell id="a6" value="Registra i costi con team, utente ed esito (non più ricalcolati)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1"><mxGeometry x="1460" y="90" width="190" height="70" as="geometry"/></mxCell>
-<mxCell id="f" style="ellipse;shape=endState;fillColor=#000000;strokeColor=#000000;html=1;" vertex="1" parent="1"><mxGeometry x="1700" y="110" width="30" height="30" as="geometry"/></mxCell>
-<mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" edge="1" parent="1" source="s" target="a1"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" edge="1" parent="1" source="a1" target="a2"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" edge="1" parent="1" source="a2" target="a3"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" edge="1" parent="1" source="a3" target="d"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="e5" value="[miss]" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;align=left;verticalAlign=bottom;labelBackgroundColor=none;" edge="1" parent="1" source="d" target="a4m"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="e6" value="[hit]" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;align=left;labelBackgroundColor=none;exitX=0.5;exitY=1;" edge="1" parent="1" source="d" target="a4h"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" edge="1" parent="1" source="a4m" target="m"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="a4h" target="m"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" edge="1" parent="1" source="m" target="a5"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" edge="1" parent="1" source="a5" target="a6"><mxGeometry relative="1" as="geometry"/></mxCell>
-<mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" edge="1" parent="1" source="a6" target="f"><mxGeometry relative="1" as="geometry"/></mxCell>
-</root></mxGraphModel></diagram></mxfile>
+<mxfile host="app.diagrams.net">
+  <diagram name="attivita-attribuzione-costo" id="0">
+    <mxGraphModel dx="725" dy="1606" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="830" pageHeight="350" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="s" parent="1" style="ellipse;fillColor=#000000;strokeColor=#000000;" vertex="1">
+          <mxGeometry height="30" width="30" x="1700" y="-25" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" value="Riceve l&#39;esito della richiesta (hit o miss) con token, chiave API e data" vertex="1">
+          <mxGeometry height="70" width="190" x="1460" y="-45" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" value="Individua l&#39;utente titolare della chiave e il team alla data della richiesta" vertex="1">
+          <mxGeometry height="70" width="190" x="1220" y="-45" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" value="Individua il prezzo del modello in vigore alla data della richiesta" vertex="1">
+          <mxGeometry height="70" width="190" x="900" y="-45" as="geometry" />
+        </mxCell>
+        <mxCell id="d" parent="1" style="rhombus;html=1;" vertex="1">
+          <mxGeometry height="40" width="40" x="800" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="a4m" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" value="Calcola il costo del modello" vertex="1">
+          <mxGeometry height="60" width="180" x="900" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="a4h" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" value="Calcola il costo evitato" vertex="1">
+          <mxGeometry height="60" width="180" x="900" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="m" parent="1" style="rhombus;html=1;" vertex="1">
+          <mxGeometry height="40" width="40" x="1130" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="a5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" value="Calcola il costo delle operazioni della cache relativo alla richiesta" vertex="1">
+          <mxGeometry height="70" width="190" x="1220" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="a6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" value="Registra i costi con team, utente ed esito (non più ricalcolati)" vertex="1">
+          <mxGeometry height="70" width="190" x="1460" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="f" parent="1" style="ellipse;shape=endState;fillColor=#000000;strokeColor=#000000;html=1;" vertex="1">
+          <mxGeometry height="30" width="30" x="1700" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="s" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" target="a1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="a1" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" target="a2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="a2" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" target="a3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="a3" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" target="d">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="d" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;align=left;verticalAlign=bottom;labelBackgroundColor=none;" target="a4m" value="[miss]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="d" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;align=left;labelBackgroundColor=none;exitX=0.5;exitY=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="a4h" value="[hit]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="820" y="255" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="a4m" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" target="m">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="a4h" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;entryX=0.5;entryY=1;" target="m">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="m" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" target="a5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="a5" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" target="a6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="a6" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" target="f">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

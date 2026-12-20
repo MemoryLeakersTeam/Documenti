@@ -277,6 +277,7 @@
           passi: ([Il sistema segnala che la cache non contiene voci valide.],),
           esito: esito-successo),
       ),
+      diagramma: diagramma("UC17.1"),
     ),
 
     caso-d-uso(

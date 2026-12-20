@@ -19,7 +19,7 @@
   "Dashboard FinOps, budget e previsioni",
   analista: 4,
   introduzione: [
-    Questa sezione descrive la dashboard FinOps, utilizzata dall'Amministratore, e i controlli di budget che il proxy applica alle richieste. La dashboard estende quella già presente in LiteLLM, senza duplicarne le funzioni esistenti, aggiungendo le metriche della cache semantica, il calcolo del costo evitato e del risparmio netto, la gestione dei listini di prezzo dei modelli, la consultazione delle voci in cache e la previsione di spesa di fine mese. (verbale esterno del 2026-11-18, sezione «Contesto e architettura base (LiteLLM)»)
+    Questa sezione descrive la dashboard FinOps, utilizzata dall'Amministratore, e i controlli di #g("budget", "budget") che il proxy applica alle richieste. La dashboard estende quella già presente in LiteLLM, senza duplicarne le funzioni esistenti, aggiungendo le metriche della cache semantica, il calcolo del costo evitato e del risparmio netto, la gestione dei listini di prezzo dei modelli, la consultazione delle voci in cache e la #g("previsione-di-spesa", "previsione di spesa") di fine mese. (verbale esterno del 2026-11-18, sezione «Contesto e architettura base (LiteLLM)»)
   ],
 
   casi: (
@@ -44,7 +44,7 @@
           passi: ([Il sistema rifiuta l'accesso e comunica che le credenziali non sono valide.],),
           esito: [si rientra al passo 1.]),
       ),
-      da-confermare: [il gruppo propone di riusare l'accesso già presente nella dashboard di LiteLLM invece di crearne uno nuovo. Vanno confermati chi sono gli Amministratori e se serve un secondo ruolo, per esempio un responsabile di team che veda solo i consumi del proprio team (il verbale del 2026-10-26 chiede una dashboard «strettamente profilata per team e progetti»). Il capitolato chiede multi-tenancy e dati isolati tra team (slide 14 e 17): vedi il requisito «isolamento-dati-team». Questo caso d'uso è UC9: l'Analista 2 lo usa come precondizione di UC4 (soglia di similarità) e UC5 (sotto-cache).],
+      da-confermare: [il gruppo propone di riusare l'accesso già presente nella dashboard di LiteLLM invece di crearne uno nuovo. Vanno confermati chi sono gli Amministratori e se serve un secondo ruolo, per esempio un responsabile di team che veda solo i consumi del proprio team (il verbale del 2026-10-26 chiede una dashboard «strettamente profilata per team»). Il capitolato chiede multi-tenancy e dati isolati tra team (slide 14 e 17): vedi il requisito «isolamento-dati-team». Questo caso d'uso è UC9: l'Analista 2 lo usa come precondizione di UC4 (soglia di similarità) e UC5 (sotto-cache).],
     ),
 
     caso-d-uso(
@@ -108,7 +108,7 @@
       origine: (7,),
       primario: "Amministratore",
       pre: ([L'Amministratore ha concluso UC9.],),
-      post: ([Il costo fisso è registrato con importo e periodo di validità e conta nei costi effettivi e nel risparmio netto di quel periodo.],),
+      post: ([Il #g("costo-fisso-di-esercizio", "costo fisso di esercizio") è registrato con importo e periodo di validità e conta nei costi effettivi e nel risparmio netto di quel periodo.],),
       trigger: [L'Amministratore chiede di registrare un costo fisso di esercizio.],
       scenario: (
         [Il sistema chiede descrizione, importo e periodo di validità del costo.],
@@ -162,7 +162,7 @@
       origine: (6, 7),
       primario: "Amministratore",
       pre: ([L'Amministratore ha concluso UC9.],),
-      post: ([L'Amministratore ha visto il costo effettivo per il periodo, il modello e gli esiti scelti.],),
+      post: ([L'Amministratore ha visto il #g("costo-effettivo", "costo effettivo") per il periodo, il modello e gli esiti scelti.],),
       trigger: [L'Amministratore chiede di consultare i costi effettivi.],
       scenario: (
         [L'Amministratore sceglie il periodo, il modello e gli esiti da includere.],
@@ -421,8 +421,8 @@
       sistema: "B",
       origine: (8,),
       primario: "Amministratore",
-      pre: ([Il team o il progetto ha un budget impostato con UC21.],),
-      post: ([La soglia di avviso e i canali scelti valgono per le spese successive del team o del progetto.],),
+      pre: ([Il team ha un budget impostato con UC21.],),
+      post: ([La #g("soglia-di-avviso", "soglia di avviso") e i canali scelti valgono per le spese successive del team.],),
       trigger: [L'Amministratore chiede di impostare la soglia di avviso di un budget.],
       scenario: (
         [Il sistema mostra il budget, la soglia attuale e i canali di avviso attivi.],
@@ -430,6 +430,7 @@
         [Il sistema verifica la soglia.],
         [Il sistema salva soglia e canali.],
         [Il sistema conferma il salvataggio all'Amministratore.],
+        [A ogni aggiornamento della spesa del team, il sistema esegue il comportamento interno «Rilevazione del superamento della soglia e invio dell'avviso"».],
       ),
       alternativi: (
         alternativo("3a", [La soglia non è compresa tra 1% e 100%.],
@@ -438,87 +439,6 @@
       ),
       da-confermare: [un budget può avere più soglie (per esempio 80% e 100%)? Il gruppo propone una sola soglia, oltre al budget esaurito. Come per il budget, va deciso se la soglia è quella che LiteLLM già offre (D56) o una funzione nuova.],
     ),
-
-    // Diventano comportamento interno
-
-    /*caso-d-uso(
-      "avviso-dashboard",
-      "Essere avvisato quando un budget raggiunge la soglia",
-      n: 23,
-      sistema: "B",
-      origine: (8,),
-      primario: "Amministratore",
-      pre: ([Il team o il progetto ha un budget con una soglia di avviso, impostati con UC22.],),
-      post: ([L'avviso è visibile nella dashboard.],),
-      trigger: [La spesa di un team o di un progetto raggiunge la soglia di avviso del suo budget.],
-      scenario: (
-        [Il sistema rileva che la spesa ha raggiunto la soglia di avviso.],
-        [Il sistema registra l'avviso con team o progetto, soglia, spesa e budget.],
-        [Il sistema mostra l'avviso nella dashboard.],
-        [Il sistema evidenzia il team o il progetto interessato nelle viste dei consumi.],
-      ),
-      alternativi: (
-        alternativo("1a", [La spesa ha raggiunto il budget, non solo la soglia.],
-          passi: ([Il sistema indica nell'avviso che il budget è esaurito e che le richieste sono bloccate.],),
-          esito: [si rientra al passo 2.]),
-        alternativo("2a", [L'avviso per email è attivo per quel budget.], estende: "avviso-email",
-          esito: [si rientra al passo 3. Se UC24 fallisce, si rientra comunque al passo 3 e l'avviso è mostrato nella dashboard senza la email.]),
-        alternativo("2b", [L'avviso su Microsoft Teams è attivo per quel budget.], estende: "avviso-teams",
-          esito: [si rientra al passo 3. Se UC25 fallisce, si rientra comunque al passo 3 e l'avviso è mostrato nella dashboard senza il messaggio su Teams.]),
-      ),
-      diagramma: diagramma("UC23"),
-    ),
-
-    caso-d-uso(
-      "avviso-email",
-      "Ricevere l'avviso sul budget per email",
-      n: 24,
-      sistema: "B",
-      origine: (8,),
-      primario: "Amministratore",
-      secondari: ("Servizio di notifica",),
-      pre: ([L'avviso per email è attivo per il budget interessato.],),
-      post: ([L'Amministratore ha ricevuto l'avviso per email.],),
-      trigger: [UC23 ha registrato un avviso e l'avviso per email è attivo per quel budget.],
-      scenario: (
-        [Il sistema compone il messaggio con team o progetto, soglia, spesa e budget.],
-        [Il sistema invia il messaggio al Servizio di notifica, perché lo recapiti per email all'Amministratore.],
-        [L'Amministratore riceve il messaggio.],
-      ),
-      alternativi: (
-        alternativo("2a", [Il Servizio di notifica non accetta il messaggio.],
-          passi: ([Il sistema registra il mancato invio.],),
-          esito: [il caso d'uso fallisce.]),
-      ),
-      diagramma: diagramma("UC23"),
-      da-confermare: [a quale indirizzo si invia (uno per tutti gli Amministratori o uno per team). Il Servizio di notifica è l'attore aggiunto da Chiara per gli avvisi di budget: il suo nome e la sua descrizione nella tabella degli attori devono coincidere con quelli usati qui.],
-    ),
-
-    caso-d-uso(
-      "avviso-teams",
-      "Ricevere l'avviso sul budget su Microsoft Teams",
-      n: 25,
-      sistema: "B",
-      origine: (8,),
-      primario: "Amministratore",
-      secondari: ("Servizio di notifica",),
-      pre: ([L'avviso su Microsoft Teams è attivo per il budget interessato.],),
-      post: ([L'Amministratore ha ricevuto l'avviso su Microsoft Teams.],),
-      trigger: [UC23 ha registrato un avviso e l'avviso su Microsoft Teams è attivo per quel budget.],
-      scenario: (
-        [Il sistema compone il messaggio con team o progetto, soglia, spesa e budget.],
-        [Il sistema invia il messaggio al Servizio di notifica, perché lo recapiti su Microsoft Teams all'Amministratore.],
-        [L'Amministratore riceve il messaggio.],
-      ),
-      alternativi: (
-        alternativo("2a", [Il Servizio di notifica non accetta il messaggio.],
-          passi: ([Il sistema registra il mancato invio.],),
-          esito: [il caso d'uso fallisce.]),
-      ),
-      diagramma: diagramma("UC23"),
-      da-confermare: [in quale canale o chat di Microsoft Teams si invia, e se la proponente vuole questa funzione. Alla proposta del gruppo (avviso in dashboard obbligatorio, email e Teams desiderabili o opzionali) la risposta 5 dice «Mi torna il resto»: va controllato con Var Group che questo valga anche per la classificazione dei canali.],
-    ),
-    */
 
     //Diventa scenario di errore di UC1
     //Manca scenario alternativo su cosa fa il sistema se il dato di budget non è disponibile o modellarlo in modo più chiaro nel comportamento interno
@@ -530,14 +450,14 @@
       sistema: "A",
       origine: (8,),
       primario: "Client conversazionale",
-      pre: ([Il team o il progetto del richiedente ha un budget impostato e la spesa del mese lo ha raggiunto.],),
+      pre: ([Il team del richiedente ha un budget impostato e la spesa del mese lo ha raggiunto.],),
       post: (
         [Il Client conversazionale ha ricevuto la comunicazione di budget esaurito.],
-        [La richiesta non è stata inoltrata al Modello LLM e la spesa del team o del progetto non è aumentata.],
+        [La richiesta non è stata inoltrata al Modello LLM e la spesa del team non è aumentata.],
       ),
       trigger: [Il Client conversazionale invia una richiesta al proxy.],
       scenario: (
-        [Il sistema individua il team e il progetto del richiedente.],
+        [Il sistema individua il team del richiedente.],
         [Il sistema verifica che la spesa del mese abbia raggiunto il budget (comportamento interno «Verifica del budget di una richiesta»).],
         [Il sistema rifiuta la richiesta senza inoltrarla al Modello LLM.],
         [Il sistema comunica al Client conversazionale che il budget è esaurito.],
@@ -603,7 +523,7 @@
       caso: "consumi",
       passi-caso: "il passo 2",
       passi: (
-        [Il sistema riceve l'esito di una richiesta conclusa (hit o o miss) con i token, la chiave API usata e la data.],
+        [Il sistema riceve l'esito di una richiesta conclusa (hit o o miss) con i token, la #g("chiave-api", "chiave API") usata e la data.],
         [Il sistema individua l'utente titolare della chiave e il team in cui la chiave si trovava alla data della richiesta.],
         [Il sistema individua il prezzo in vigore alla data della richiesta per il modello usato.],
         [Il sistema calcola il costo della richiesta: il costo del modello se è un miss, il costo evitato se è un hit.],
@@ -619,7 +539,7 @@
         [Il sistema legge la spesa del mese corrente del team del richiedente.],
         [Il sistema individua il budget impostato per il team. Se non è impostato, la richiesta prosegue verso il modello.],
         [Il sistema confronta la spesa con il budget.],
-        [Se la spesa è maggiore del budget, il sistema rifiuta la richiesta; altrimenti la richiesta prosegue verso il modello e si completa anche se si superato il budget, con una tolleranza definita in RNF4.],
+        [Se la spesa è maggiore del budget, il sistema rifiuta la richiesta; altrimenti la richiesta prosegue verso il modello e si completa anche se si superato il budget, con una #g("tolleranza-di-budget", "tolleranza") definita in RNF4.],
       ),
       diagramma: diagramma("attivita-verifica-budget"),
     ),
@@ -637,6 +557,21 @@
       ),
       diagramma: diagramma("attivita-calcolo-previsione"),
     ),
+    attivita(
+      "avviso-soglia",
+      "Rilevazione del superamento della soglia e invio dell'avviso",
+      caso: "soglia-avviso",
+      passi-caso: "il passo 6",
+      passi: (
+        [Il sistema legge la spesa del team, il budget, la soglia di avviso e i canali di notifica],
+        [Il sistema verifica se la spesa ha raggiunto o superato la soglia di avviso. Se la soglia non è stata raggiunta, termina senza generare un avviso.],
+        [Il sistema registra l'avviso associando il team, la soglia, la spesa rilevata e il budget, e lo rende visibile nella dashboard.],
+        [Se il Servizio di notifica non accetta l'invio per email o su Microsoft Teams, il sistema registra il mancato invio e termina; l'avviso resta comunque visibile nella dashboard.],
+        [Se l'avviso per email è attivo, il sistema invia la notifica al Servizio di notifica perché la recapiti all'Amministratore.],
+        [Se l'avviso su Microsoft Teams è attivo, il sistema invia la notifica al Servizio di notifica perché la recapiti all'Amministratore.],
+      ),
+      diagramma: diagramma("attivita-avviso-soglia"),
+    ),
   ),
 
 requisiti: (
@@ -647,11 +582,11 @@ requisiti: (
       fonti: (fonte-dominio("la dashboard mostra costi e consumi per utente e può cambiare budget e prezzi: va riservata a chi amministra il servizio"),),
       casi: ("autenticazione",)),
     requisito("isolamento-dati-team", "RF", n: 42,
-      [Il sistema deve mostrare a chi consulta la dashboard solo i dati dei team e dei progetti per cui è abilitato.],
+      [Il sistema deve mostrare a chi consulta la dashboard solo i dati dei team per cui è abilitato.],
       priorita: "Obbligatorio",
       fonti: (fonte-capitolato(14), fonte-capitolato(17), fonte-verbale(ve1026, "Profilazione multi-tenant e mobilità del personale")),
       casi: ("autenticazione",),
-      da-confermare: [oggi l'unico ruolo è l'Amministratore, abilitato a tutti i team e progetti. Va chiesto a Var Group se serve un ruolo limitato a un team, come suggerisce il verbale del 2026-10-26 con la dashboard «strettamente profilata per team e progetti».]),
+      da-confermare: [oggi l'unico ruolo è l'Amministratore, abilitato a tutti i team. Va chiesto a Var Group se serve un ruolo limitato a un team, come suggerisce il verbale del 2026-10-26 con la dashboard «strettamente profilata per team».]),
 
     // Listini
     requisito("listino-consulta", "RF", n: 43,
@@ -782,7 +717,7 @@ requisiti: (
       fonti: (fonte-dominio("le segnalazioni devono poter essere chiuse."),),
       casi: ("chiusura-segnalazione",)),
 
-    // Consumi per team, progetto, utente
+    // Consumi per team e utenti
     requisito("consumi-raggruppati", "RF", n: 64,
       [L'Amministratore deve poter consultare token, costo effettivo e costo evitato del periodo raggruppati per team o per utente.],
       priorita: "Obbligatorio",
@@ -790,29 +725,29 @@ requisiti: (
       casi: ("consumi",),
       da-confermare: [la risposta 4 su Teams, su chi sia l'utente a cui attribuire un consumo, è rinviata alla formazione su LiteLLM: vedi «attribuzione-chiave».]),
     requisito("consumi-dettaglio", "RF", n: 65,
-      [L'Amministratore deve poter vedere, per un team, un progetto o un utente, i progetti e gli utenti che lo compongono con i loro token e costi.],
+      [L'Amministratore deve poter vedere per ogni team gli utenti che lo compongono con i loro token e costi.],
       priorita: "Desiderabile",
       fonti: (fonte-verbale(ve1026, "Profilazione multi-tenant e mobilità del personale"),),
       casi: ("dettaglio-consumi",)),
     requisito("consumi-team-storico", "RF", n: 66,
-      [Il sistema deve attribuire il costo di ogni richiesta al team e al progetto a cui l'utente apparteneva alla data della richiesta, anche se in seguito l'utente li cambia.],
+      [Il sistema deve attribuire il costo di ogni richiesta al team a cui l'utente apparteneva alla data della richiesta, anche se in seguito l'utente li cambia.],
       priorita: "Obbligatorio",
       fonti: (fonte-verbale(ve1026, "Profilazione multi-tenant e mobilità del personale"),),
       casi: ("consumi",), attivita: "attribuzione-costo",
       da-confermare: [la risposta 6 su Teams, che chiedeva di mostrare i costi corretti quando qualcuno cambia team, è rinviata a un incontro a voce: ora la fonte è solo il verbale del 2026-10-26.]),
     requisito("consumi-budget-residuo", "RF", n: 67,
-      [Il sistema deve mostrare, accanto alla spesa di un team o di un progetto, il budget impostato e la quota già consumata.],
+      [Il sistema deve mostrare, accanto alla spesa di un team, il budget impostato e la quota già consumata.],
       priorita: "Desiderabile",
       fonti: (fonte-capitolato(14),),
       casi: ("consumi",),
-      da-confermare: [la risposta 6 su Teams, che chiedeva di vedere per ogni team e progetto budget, spesa e percentuale usata, è rinviata a un incontro a voce: il requisito è una proposta del gruppo, tratta dal capitolato (slide 14: budget e alert).]),
+      da-confermare: [la risposta 6 su Teams, che chiedeva di vedere per ogni team budget, spesa e percentuale usata, è rinviata a un incontro a voce: il requisito è una proposta del gruppo, tratta dal capitolato (slide 14: budget e alert).]),
     // TODO Proposta del gruppo ripresa dallo stand-up del 2026-12-11, non confermata da Var Group.
     requisito("attribuzione-chiave", "RV", n: 5,
-      [Il sistema deve attribuire ogni richiesta all'utente, al team e al progetto della chiave API con cui è stata inviata, secondo i gruppi di chiavi definiti in LiteLLM.],
+      [Il sistema deve attribuire ogni richiesta all'utente e al team della chiave API con cui è stata inviata, secondo i gruppi di chiavi definiti in LiteLLM.],
       priorita: "Obbligatorio",
       fonti: (fonte-verbale(ve1026, "Profilazione multi-tenant e mobilità del personale"),),
       casi: ("consumi",), attivita: "attribuzione-costo",
-      da-confermare: [alla formazione su LiteLLM Var Group ha mostrato che ogni utente ha una sua chiave API e che le chiavi si raggruppano in team e progetti dentro LiteLLM. Var Group non ha confermato questo meccanismo come attribuzione dei consumi: la risposta 4 su Teams rinvia la domanda. Va chiesta la conferma su Teams.]),
+      da-confermare: [alla formazione su LiteLLM Var Group ha mostrato che ogni utente ha una sua chiave API e che le chiavi si raggruppano in team dentro LiteLLM. Var Group non ha confermato questo meccanismo come attribuzione dei consumi: la risposta 4 su Teams rinvia la domanda. Va chiesta la conferma su Teams.]),
 
     // Budget, soglie, avvisi, blocco
     requisito("soglia-avviso-imposta", "RF", n: 69,
@@ -821,7 +756,7 @@ requisiti: (
       fonti: (fonte-decisione("D49", ve1209),),
       casi: ("soglia-avviso",)),
     requisito("canali-avviso-attiva", "RF", n: 70,
-      [L'Amministratore deve poter attivare o disattivare, per ogni budget, il canale di avviso.],
+      [L'Amministratore deve poter attivare o disattivare, per ogni budget, il Servizio di notifica.],
       priorita: "Desiderabile",
       fonti: (fonte-decisione("D49", ve1209),),
       casi: ("soglia-avviso",)),
@@ -829,22 +764,22 @@ requisiti: (
     //Rivedere RF71, RF72, RF73 in seguito alla rimozione di UC23,24,25
 
     requisito("avviso-dashboard", "RF", n: 71,
-      [Il sistema deve mostrare un avviso nella dashboard quando la spesa di un team o di un progetto raggiunge la soglia di avviso o esaurisce il budget.],
+      [Il sistema deve mostrare un avviso nella dashboard quando la spesa di un team raggiunge la soglia di avviso o esaurisce il budget.],
       priorita: "Obbligatorio",
       fonti: (fonte-decisione("D49", ve1209),),
-      casi: ("soglia-avviso",)),
+      attivita: "avviso-soglia"),
     requisito("avviso-email", "RF", n: 72,
-      [Il sistema deve inviare all'Amministratore un avviso per email quando la spesa di un team o di un progetto raggiunge la soglia di avviso, se l'avviso per email è attivo per quel budget.],
+      [Il sistema deve inviare all'Amministratore un avviso per email quando la spesa di un team raggiunge la soglia di avviso, se l'avviso per email è attivo per quella soglia.],
       priorita: "Desiderabile",
       fonti: (fonte-decisione("D49", ve1209),),
-      casi: ("soglia-avviso",)),
+      attivita: "avviso-soglia"),
     requisito("avviso-teams", "RF", n: 73,
-      [Il sistema deve inviare un avviso su Microsoft Teams quando la spesa di un team o di un progetto raggiunge la soglia di avviso, se l'avviso su Teams è attivo per quel budget.],
+      [Il sistema deve inviare un avviso su Microsoft Teams quando la spesa di un team raggiunge la soglia di avviso, se l'avviso su Teams è attivo per quella soglia.],
       priorita: "Opzionale",
       fonti: (fonte-decisione("D49", ve1209),),
-      casi: ("soglia-avviso",)),
+      attivita: "avviso-soglia"),
     requisito("blocco-budget", "RF", n: 74,
-      [Il sistema deve rifiutare ogni richiesta di un team o di un progetto la cui spesa del mese ha raggiunto il budget, senza inoltrarla al modello, e comunicare al Client conversazionale che il budget è esaurito.],
+      [Il sistema deve rifiutare ogni richiesta di un utente la cui spesa del mese ha raggiunto il budget, senza inoltrarla al modello, e comunicare al Client conversazionale che il budget è esaurito.],
       priorita: "Obbligatorio",
       fonti: (fonte-decisione("D49", ve1209),),
       attivita: "verifica-budget"),
@@ -861,19 +796,19 @@ requisiti: (
 
     // Previsione
     requisito("previsione-spesa", "RF", n: 75,
-      [Il sistema deve calcolare e mostrare, per ogni team e progetto, la spesa prevista a fine mese a partire dai consumi del mese in corso e dai dati storici mensili forniti dalla proponente.],
+      [Il sistema deve calcolare e mostrare, per ogni team, la spesa prevista a fine mese a partire dai consumi del mese in corso e dai dati storici mensili.],
       priorita: "Obbligatorio",
       fonti: (fonte-capitolato(13), fonte-capitolato(14), fonte-verbale(ve1127, "Costi, modelli e dati per le previsioni")),
       casi: ("previsione",), attivita: "calcolo-previsione",
       da-confermare: [i dati storici sono un dataset di circa due mesi che Var Group invierà per email a Matteo Marcon (risposta 1), senza ancora dire quando né in che formato. La risposta 6 sulla previsione di spesa è rinviata a un incontro a voce.]),
     requisito("previsione-su-budget", "RF", n: 76,
-      [Il sistema deve segnalare i team e i progetti la cui spesa prevista a fine mese supera il budget.],
+      [Il sistema deve segnalare i team e i la cui spesa prevista a fine mese supera il budget.],
       priorita: "Desiderabile",
       fonti: (fonte-capitolato(14),),
       casi: ("previsione",),
       da-confermare: [il confronto con il budget è una proposta del gruppo, tratta dall'obiettivo di sapere in anticipo quando ci si avvicina al limite (BR.8).]),
     requisito("previsione-non-disponibile", "RF", n: 77,
-      [Il sistema deve indicare che la previsione non è disponibile per un team o un progetto quando i dati non bastano per stimarla.],
+      [Il sistema deve indicare che la previsione non è disponibile per un team quando i dati storici non bastano per stimarla.],
       priorita: "Desiderabile",
       fonti: (fonte-dominio("senza dati sufficienti una stima sarebbe un numero senza fondamento"),),
       casi: ("previsione",), attivita: "calcolo-previsione"),
@@ -900,16 +835,20 @@ requisiti: (
 
   eliminati: (
     eliminato("UC", 21, "Impostare il budget è una funzione già implementata in LiteLLM."),
+    eliminato("UC", 23, "Rappresenta un comportamento interno, non uno use case."),
+    eliminato("UC", 24, "Rappresenta un comportamento interno, non uno use case."),
+    eliminato("UC", 25, "Rappresenta un comportamento interno, non uno use case."),
+    eliminato("UC", 26, "Diventa scenario di errore di UC1."),
   ),
 
   copertura: (
     punto-capitolato(2, [Non ci sono ancora sistemi evoluti per fornire viste granulari sui costi, che di solito si conoscono solo con la fattura finale.], requisiti: ("consumi-raggruppati", "costi-effettivi", "previsione-spesa")),
-    punto-capitolato(6, [LiteLLM non ha una dashboard FinOps nativa né una previsione di spesa, e la sua multi-tenancy è limitata: è difficile isolare i costi per team e progetto.], requisiti: ("costi-effettivi", "consumi-raggruppati", "previsione-spesa", "isolamento-dati-team")),
-    punto-capitolato(13, [La parte FinOps attribuisce ogni costo a team, progetto e utente.], requisiti: ("consumi-raggruppati", "consumi-dettaglio", "consumi-team-storico", "attribuzione-chiave")),
+    punto-capitolato(6, [LiteLLM non ha una dashboard FinOps nativa né una previsione di spesa, e la sua #g("multi-tenancy", "multi-tenancy") è limitata: è difficile isolare i costi per team.], requisiti: ("costi-effettivi", "consumi-raggruppati", "previsione-spesa", "isolamento-dati-team")),
+    punto-capitolato(13, [La parte FinOps attribuisce ogni costo a team e utente.], requisiti: ("consumi-raggruppati", "consumi-dettaglio", "consumi-team-storico", "attribuzione-chiave")),
     punto-capitolato(13, [La parte FinOps prevede budget e avvisi automatici quando la spesa sfora.], requisiti: ("soglia-avviso-imposta", "avviso-dashboard", "avviso-email", "avviso-teams", "blocco-budget")),
     punto-capitolato(13, [La parte FinOps prevede la previsione della spesa, non solo la fattura a posteriori.], requisiti: ("previsione-spesa", "previsione-su-budget")),
     punto-capitolato(13, [La parte FinOps misura il risparmio reale prodotto dalla cache semantica.], requisiti: ("costo-evitato", "costo-operazioni-cache", "risparmio-netto", "confronto-cache-attuale")),
-    punto-capitolato(14, [La dashboard FinOps aggrega i consumi per team, progetto e utente.], requisiti: ("consumi-raggruppati", "consumi-dettaglio")),
+    punto-capitolato(14, [La dashboard FinOps aggrega i consumi per team e utente.], requisiti: ("consumi-raggruppati", "consumi-dettaglio")),
     punto-capitolato(14, [La dashboard FinOps calcola il risparmio reale dalla cache semantica.], requisiti: ("costo-evitato", "risparmio-netto")),
     punto-capitolato(14, [La dashboard FinOps ha budget e avvisi e la previsione della spesa mensile.], requisiti: ("soglia-avviso-imposta", "avviso-dashboard", "blocco-budget", "previsione-spesa")),
     punto-capitolato(14, [La dashboard FinOps si aggiorna in modo near real-time.], requisiti: ("dashboard-ritardo",)),
@@ -918,7 +857,7 @@ requisiti: (
       esclusione: [è già soddisfatto dalla divisione in Sistema A (proxy) e Sistema B (dashboard) della sezione 2: non genera un requisito di questa parte.]),
     punto-capitolato(16, [Per la dashboard sono consigliati PostgreSQL per le metriche FinOps, React con Chart.js o Streamlit e API REST in JSON.],
       esclusione: [sono tecnologie consigliate, non imposte: la scelta spetta alla progettazione e si documenta in una ADR.]),
-    punto-capitolato(17, [Multi-tenancy: i dati sono isolati tra team e progetto.], requisiti: ("isolamento-dati-team",)),
+    punto-capitolato(17, [Multi-tenancy: i dati sono isolati tra team.], requisiti: ("isolamento-dati-team",)),
     punto-capitolato(17, [LiteLLM è il proxy di base e non va reinventato.], requisiti: ("budget-litellm", "attribuzione-chiave")),
     punto-capitolato(17, [La logica su cache semantica e FinOps deve essere originale in modo sostanziale.],
       esclusione: [è un vincolo comune a tutto il prodotto (BR.9), coperto dalla parte dei requisiti comuni; in questa parte lo soddisfano i calcoli propri di attribuzione dei costi, costo evitato, risparmio netto e previsione di spesa.]),

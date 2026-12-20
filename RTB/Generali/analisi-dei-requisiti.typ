@@ -200,7 +200,6 @@ I termini seguenti hanno un significato preciso in questo documento. Le voci del
   [Risposta di errore], [Risposta del modello con un codice di stato HTTP di errore. Definizione proposta dal gruppo.],
   [Extra-latenza], [Differenza tra il tempo di risposta con la cache semantica e quello del flusso con la sola cache già presente in LiteLLM.],
   [Costo evitato], [Costo che una richiesta servita dalla cache avrebbe avuto se fosse stata servita dal modello, calcolato sui token della risposta salvata e sul listino vigente.],
-  [Costo effettivo], [Costo effettivamente sostenuto che comprende il costo delle richieste servite dai modelli, quello delle operazioni della cache (embedding ed eventuale elaborazione del contesto) e i costi fissi di esercizio.],
   [Risparmio netto], [Costo evitato meno il costo delle operazioni della cache e gli eventuali costi fissi.],
   [Layer 1, Layer 2], [I due livelli di modelli della proponente, descritti nell'architettura di riferimento.],
 )

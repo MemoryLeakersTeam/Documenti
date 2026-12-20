@@ -718,7 +718,7 @@ Non si delega un'attività che non si saprebbe svolgere o verificare da soli.
 
 ==== Verifica con un agente
 
-Il verificatore può farsi aiutare da un agente nello svoglimento della verifica, attraverso una sessione nuova che non contiene la conversazione dell'autore, per evitare assunzioni erronee e rendere la verifica il più indipendente possibile. Il verificatore legge comunque tutto il prodotto, e l'esito della verifica rimane una decisione umana.
+Il verificatore può farsi aiutare da un agente nello svolgimento della verifica, attraverso una sessione nuova che non contiene la conversazione dell'autore, per evitare assunzioni erronee e rendere la verifica il più indipendente possibile. Il verificatore legge comunque tutto il prodotto, e l'esito della verifica rimane una decisione umana.
 
 ==== Dati da non fornire
 

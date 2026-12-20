@@ -692,7 +692,7 @@ Sono ore produttive tutte le ore di lavoro svolte per il progetto, tranne quelle
 
 === Uso dell'intelligenza artificiale <ia>
 
-Il gruppo usa strumenti di intelligenza artificiale nel progetto, lo dichiara e ne regola l'uso in questa sezione (D75, verbale interno del 2026-12-15). Le regole valgono per i documenti e per il codice. Un _agente_ è uno strumento di intelligenza artificiale che, oltre a rispondere, legge e modifica file ed esegue comandi.
+Il gruppo usa strumenti di #g("intelligenza-artificiale", "intelligenza-artificiale") nel progetto, lo dichiara e ne regola l'uso in questa sezione (D75, verbale interno del 2026-12-15). Le regole valgono per i documenti e per il codice: viene dunque ammesso l'utilizzo degli _#g("agente", "agenti")_.
 
 Nessuno strumento è imposto, e nessun passaggio obbligatorio di queste norme richiede un abbonamento.
 
@@ -718,7 +718,7 @@ Non si delega un'attività che non si saprebbe svolgere o verificare da soli.
 
 ==== Verifica con un agente
 
-Il Verificatore può farsi aiutare da un agente, in una sessione nuova che non contiene la conversazione dell'autore. Legge comunque tutto il prodotto, e l'esito lo decide lui.
+Il verificatore può farsi aiutare da un agente nello svoglimento della verifica, attraverso una sessione nuova che non contiene la conversazione dell'autore, per evitare assunzioni erronee e rendere la verifica il più indipendente possibile. Il verificatore legge comunque tutto il prodotto, e l'esito della verifica rimane una decisione umana.
 
 ==== Dati da non fornire
 
@@ -730,7 +730,7 @@ A uno strumento di intelligenza artificiale non si forniscono:
 
 ==== Istruzioni e controlli per gli agenti
 
-Nel repository del codice, il file `AGENTS.md` contiene le istruzioni per gli agenti, e il _gate_ è l'insieme dei controlli automatici che una pull request deve superare. Li modifica solo l'Amministratore, con una pull request dedicata. Chi vuole cambiarli lo chiede all'Amministratore.
+Nel repository del codice, il file `AGENTS.md` contiene le istruzioni per gli agenti, e il _#g("gate","gate")_ è l'insieme dei controlli automatici che una pull request deve superare. Li modifica solo l'amministratore, con una pull request dedicata. Chi vuole cambiarli lo chiede all'amministratore.
 
 ==== Dichiarazione dell'uso
 

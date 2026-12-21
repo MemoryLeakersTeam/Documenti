@@ -4,8 +4,8 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="s" parent="1" style="ellipse;html=0;shape=startState;fillColor=#000000;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;" value="" vertex="1">
-          <mxGeometry height="20" width="20" x="10" y="50" as="geometry" />
+        <mxCell id="t" parent="1" style="shape=collate;html=0;fillColor=#FFFFFF;strokeColor=#000000;verticalLabelPosition=bottom;verticalAlign=top;fontFamily=Helvetica;fontSize=12;" value="A intervalli&#10;regolari" vertex="1">
+          <mxGeometry height="40" width="32" x="-42" y="40" as="geometry" />
         </mxCell>
         <mxCell id="a1" parent="1" style="rounded=1;html=0;arcSize=40;fontFamily=Helvetica;fontSize=12;" value="Individuare le voci frequenti&#10;senza una versione corretta&#10;nelle segnalazioni" vertex="1">
           <mxGeometry height="63" width="190" x="50" y="28.5" as="geometry" />
@@ -16,7 +16,7 @@
         <mxCell id="d0" parent="1" style="rhombus;html=0;fontFamily=Helvetica;fontSize=12;" value="" vertex="1">
           <mxGeometry height="36" width="36" x="337" y="42" as="geometry" />
         </mxCell>
-        <mxCell id="f" parent="1" style="ellipse;html=0;shape=endState;fillColor=#000000;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;" value="" vertex="1">
+        <mxCell id="f" parent="1" style="shape=sumEllipse;perimeter=ellipsePerimeter;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;" value="" vertex="1">
           <mxGeometry height="24" width="24" x="343" y="138" as="geometry" />
         </mxCell>
         <mxCell id="a2" parent="1" style="rounded=1;html=0;arcSize=40;fontFamily=Helvetica;fontSize=12;" value="Inviare il testo della&#10;domanda al modello&#10;più potente" vertex="1">
@@ -43,7 +43,7 @@
         <mxCell id="mb" parent="1" style="rhombus;html=0;fontFamily=Helvetica;fontSize=12;" value="" vertex="1">
           <mxGeometry height="30" width="30" x="270" y="255" as="geometry" />
         </mxCell>
-        <mxCell id="e0" edge="1" parent="1" source="s" style="endArrow=open;endSize=10;html=0;fontFamily=Helvetica;fontSize=12;" target="a1" value="">
+        <mxCell id="e0" edge="1" parent="1" source="t" style="endArrow=open;endSize=10;html=0;fontFamily=Helvetica;fontSize=12;" target="a1" value="">
           <mxGeometry relative="1" x="0" as="geometry">
             <mxPoint x="0" y="0" as="offset" />
           </mxGeometry>

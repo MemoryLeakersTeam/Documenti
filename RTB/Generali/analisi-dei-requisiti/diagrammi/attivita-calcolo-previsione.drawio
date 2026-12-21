@@ -1,0 +1,114 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="attivita-attribuzione-costo" name="attivita-attribuzione-costo">
+    <mxGraphModel dx="904" dy="1510" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="0" pageScale="1" pageWidth="830" pageHeight="350" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-125" parent="1" style="ellipse;fillColor=#000000;strokeColor=#000000;" vertex="1">
+          <mxGeometry height="30" width="30" x="1392.9966829268137" y="-419.00333740234373" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-126" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" value="Legge la spesa del team, il budget, la soglia di avviso e i canali di notifica" vertex="1">
+          <mxGeometry height="80" width="200" x="1122.9966829268137" y="-444.00333740234373" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-127" parent="1" style="rhombus;html=1;" vertex="1">
+          <mxGeometry height="40" width="40" x="945.9966829268137" y="-424.00333740234373" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-129" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" value="Registra l&#39;avviso (team, soglia, spesa, budget) e lo rende visibile nella dashboard" vertex="1">
+          <mxGeometry height="80" width="210" x="556.9966829268137" y="-444.00333740234373" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-130" parent="1" style="rhombus;html=1;" vertex="1">
+          <mxGeometry height="40" width="40" x="641.8666829268137" y="-257.73333740234375" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-131" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" value="Invia la notifica email al Servizio di notifica" vertex="1">
+          <mxGeometry height="60" width="180" x="571.8666829268137" y="-137.73333740234375" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-132" parent="1" style="rhombus;html=1;" vertex="1">
+          <mxGeometry height="40" width="40" x="820.9966829268137" y="-257.73333740234375" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-133" parent="1" style="rhombus;html=1;" vertex="1">
+          <mxGeometry height="40" width="40" x="951.8666829268137" y="-257.73333740234375" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-134" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" value="Invia la notifica Microsoft Teams al Servizio di notifica" vertex="1">
+          <mxGeometry height="60" width="180" x="881.8666829268137" y="-137.73333740234375" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-135" parent="1" style="rhombus;html=1;" vertex="1">
+          <mxGeometry height="40" width="40" x="1114.9966829268137" y="-257.73333740234375" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-136" parent="1" style="rhombus;html=1;" vertex="1">
+          <mxGeometry height="40" width="40" x="1261.8666829268136" y="-257.73333740234375" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-137" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fontFamily=Helvetica;fontSize=12;" value="Registra il mancato invio (l&#39;avviso resta visibile nella dashboard)" vertex="1">
+          <mxGeometry height="70" width="180" x="1191.8666829268136" y="-137.73333740234375" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-138" parent="1" style="ellipse;shape=endState;fillColor=#000000;strokeColor=#000000;html=1;" vertex="1">
+          <mxGeometry height="30" width="30" x="1585.9966829268137" y="-252.73333740234375" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-139" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-125" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" target="4OiP_ZHqAdpfAFbv4cUp-126">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-140" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-126" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" target="4OiP_ZHqAdpfAFbv4cUp-127">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-141" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-127" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;align=left;verticalAlign=bottom;labelBackgroundColor=none;" target="4OiP_ZHqAdpfAFbv4cUp-129" value="[spesa ≥ soglia]">
+          <mxGeometry relative="1" x="0.405" y="-5" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-142" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-127" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;align=left;labelBackgroundColor=none;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="4OiP_ZHqAdpfAFbv4cUp-157" value="[spesa &lt; soglia]">
+          <mxGeometry relative="1" x="-0.8517" y="18" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="966" y="-476.7" />
+              <mxPoint x="1554" y="-476.7" />
+            </Array>
+            <mxPoint x="965.9966829999998" y="-620.0033369999999" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-143" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-129" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" target="4OiP_ZHqAdpfAFbv4cUp-130">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-144" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-130" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;align=left;verticalAlign=bottom;labelBackgroundColor=none;" target="4OiP_ZHqAdpfAFbv4cUp-132" value="[email non attiva]">
+          <mxGeometry relative="1" x="-0.9" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-145" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-130" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;align=left;labelBackgroundColor=none;" target="4OiP_ZHqAdpfAFbv4cUp-131" value="[email attiva]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-146" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-131" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;exitX=1;exitY=0.5;entryX=0.5;entryY=1;" target="4OiP_ZHqAdpfAFbv4cUp-132">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-147" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-132" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" target="4OiP_ZHqAdpfAFbv4cUp-133">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-148" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-133" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;align=left;verticalAlign=bottom;labelBackgroundColor=none;" target="4OiP_ZHqAdpfAFbv4cUp-135" value="[Teams non attivo]">
+          <mxGeometry relative="1" x="-0.9" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-149" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-133" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;align=left;labelBackgroundColor=none;" target="4OiP_ZHqAdpfAFbv4cUp-134" value="[Teams attivo]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-150" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-134" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;exitX=1;exitY=0.5;entryX=0.5;entryY=1;" target="4OiP_ZHqAdpfAFbv4cUp-135">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-151" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-135" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" target="4OiP_ZHqAdpfAFbv4cUp-136">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-152" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-136" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;align=left;verticalAlign=bottom;labelBackgroundColor=none;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="4OiP_ZHqAdpfAFbv4cUp-157" value="[invio accettato o nessun canale attivo]">
+          <mxGeometry relative="1" x="-0.8796" as="geometry">
+            <mxPoint x="1522.64" y="-315.76" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-153" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-136" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;align=left;labelBackgroundColor=none;" target="4OiP_ZHqAdpfAFbv4cUp-137" value="[invio non accettato]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-154" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-137" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;exitX=1;exitY=0.5;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="4OiP_ZHqAdpfAFbv4cUp-157">
+          <mxGeometry relative="1" x="0.1778" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-158" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-157" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="4OiP_ZHqAdpfAFbv4cUp-138">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-157" parent="1" style="rhombus;html=1;" vertex="1">
+          <mxGeometry height="40" width="40" x="1534" y="-257.73" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

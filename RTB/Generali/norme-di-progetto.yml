@@ -1,11 +1,16 @@
 # Dati del documento gestiti dall'automazione del registro delle modifiche
 # (Scripts/registro.py): dopo ogni merge aggiorna versione, stato,
 # verificatore e registro. Non modificare questo file a mano.
-versione: "0.5.1"
+versione: "0.6.0"
 stato: "Verificato"
-verificatore: "Jacopo Franco"
+verificatore: "Chiara Protopapa"
 firma-responsabile: ""
 registro:
+  - versione: "0.6.0"
+    data: "2026-12-21"
+    descrizione: "Nuova sezione sull'uso dell'intelligenza artificiale: usi ammessi, responsabilità dell'autore, verifica con un agente, dati da non fornire, istruzioni e controlli per gli agenti, dichiarazione dell'uso. Attività iniziata da Jacopo De Donà, completata da Riccardo Peresson"
+    autore: "Jacopo De Donà"
+    verificatore: "Chiara Protopapa"
   - versione: "0.5.1"
     data: "2026-12-20"
     descrizione: "Nuova grafica di casi d'uso, comportamenti interni, requisiti e tracciamento"

@@ -189,7 +189,7 @@ I termini seguenti hanno un significato preciso in questo documento. Le voci del
   [Tempo massimo della ricerca], [Tempo oltre il quale il sistema rinuncia alla cache e inoltra la richiesta al modello. Valore proposto dal gruppo, da confermare con la proponente.],
   [Risposta di errore], [Risposta del modello con un codice di stato HTTP di errore. Definizione proposta dal gruppo.],
   [Extra-latenza], [Differenza tra il tempo di risposta con la cache semantica e quello del flusso con la sola cache già presente in LiteLLM.],
-  [Costo evitato], [Costo che una richiesta servita dalla cache avrebbe avuto se fosse stata servita dal modello, calcolato sui token della risposta salvata e sul listino vigente.],
+  [Costo evitato], [Costo che una richiesta servita dalla cache avrebbe avuto se fosse stata servita dal modello, calcolato sui token della richiesta e della risposta salvata e sul listino vigente alla data dell'hit (RF57).],
   [Risparmio netto], [Costo evitato meno il costo delle operazioni della cache e gli eventuali costi fissi.],
   [Layer 1, Layer 2], [I due livelli di modelli della proponente, descritti nell'architettura di riferimento.],
 )

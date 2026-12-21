@@ -19,7 +19,7 @@
         <mxCell id="4OiP_ZHqAdpfAFbv4cUp-53" parent="1" style="rhombus;html=0;" vertex="1">
           <mxGeometry height="40" width="40" x="807.0045454274523" y="29.636335893110754" as="geometry" />
         </mxCell>
-        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-54" parent="1" style="rounded=1;html=0;arcSize=20;fontFamily=Helvetica;fontSize=12;" value="Inoltra la richiesta al modello (si&#xa;completa anche oltre il budget, entro la&#xa;tolleranza RNF4)" vertex="1">
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-54" parent="1" style="rounded=1;html=0;arcSize=20;fontFamily=Helvetica;fontSize=12;" value="Fa proseguire la richiesta verso la&#xa;ricerca in cache (una risposta in corso&#xa;si completa anche oltre il budget,&#xa;entro la tolleranza RNF4)" vertex="1">
           <mxGeometry height="80" width="220" x="897.0045454274523" y="9.636335893110754" as="geometry" />
         </mxCell>
         <mxCell id="4OiP_ZHqAdpfAFbv4cUp-55" parent="1" style="ellipse;shape=endState;fillColor=#000000;strokeColor=#000000;html=0;" vertex="1">

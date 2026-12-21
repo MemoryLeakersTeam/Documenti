@@ -54,7 +54,8 @@
           passi: ([Il sistema mantiene l'ultima domanda senza aggiungere il contesto dei turni precedenti.],),
           esito: [il caso d'uso termina con successo.]),
       ),
-      diagramma: none,
+      // Diagramma condiviso con UC1, che lo include
+      diagramma: diagramma("UC1"),
       da-confermare: none,
     ),
   ),

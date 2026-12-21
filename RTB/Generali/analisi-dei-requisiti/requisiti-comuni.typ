@@ -1,0 +1,56 @@
+// Analisi dei Requisiti, requisiti comuni a tutto il prodotto (issue #185).
+// Contiene solo dati, scritti con le funzioni di Templates/AdR.typ: il documento
+// analisi-dei-requisiti.typ la stampa e la controlla. Si modifica solo questo file.
+// Non ha casi d'uso: i suoi requisiti sono vincoli e qualità che valgono per tutto il prodotto (BR.9).
+// I numeri degli identificativi (n) sono quelli prenotati nel documento Google condiviso.
+
+#import "../../../Templates/AdR.typ": *
+
+#let ve1026 = "verbale esterno del 2026-10-26"
+
+#let parte-requisiti-comuni = parte(
+  "Requisiti comuni",
+  introduzione: [
+    Questa parte raccoglie i requisiti che non nascono da un caso d'uso ma valgono per tutto il prodotto: i vincoli di architettura, di qualità e di licenza posti dal capitolato e dalla proponente (BR.9).
+  ],
+
+  requisiti: (
+    requisito("logica-originale", "RV", n: 9,
+      [Il sistema deve contenere una logica originale sostanziale per la cache semantica e per la dashboard FinOps, sviluppata dal gruppo e non ripresa da prodotti esistenti.],
+      priorita: "Obbligatorio",
+      fonti: (fonte-capitolato(17),)),
+    requisito("librerie-open-source", "RV", n: 10,
+      [Il sistema deve usare, per la ricerca vettoriale e il calcolo della similarità, solo librerie open source consolidate, il cui funzionamento è documentato e verificabile.],
+      priorita: "Obbligatorio",
+      fonti: (fonte-verbale(ve1026, "Riuso di librerie vettoriali"),)),
+    requisito("licenza-open-source", "RV", n: 11,
+      [Il sistema deve essere rilasciato con una licenza open source.],
+      priorita: "Obbligatorio",
+      fonti: (fonte-verbale(ve1026, "Licenza di rilascio"),)),
+    requisito("git-adr", "RV", n: 12,
+      [Il sistema deve essere sviluppato in un repository Git, con le scelte di architettura documentate in Architecture Decision Records (ADR).],
+      priorita: "Obbligatorio",
+      fonti: (fonte-capitolato(15),)),
+    requisito("test-separati", "RV", n: 13,
+      [Il sistema deve avere i test deterministici separati dalla valutazione probabilistica della cache semantica, come stabilisce il Piano di Qualifica nella sezione «Test».],
+      priorita: "Obbligatorio",
+      fonti: (fonte-capitolato(17),)),
+    requisito("copertura-test", "RNF", n: 6,
+      [Il sistema deve avere test automatici che coprono almeno il 70% delle istruzioni del codice prodotto, misurate con la metrica MPD-10 del Piano di Qualifica.],
+      priorita: "Obbligatorio",
+      fonti: (fonte-capitolato(15), fonte-capitolato(17))),
+  ),
+
+  copertura: (
+    punto-capitolato(15, [Le scelte di architettura sono documentate con diagrammi e Architecture Decision Records (ADR).], requisiti: ("git-adr",)),
+    punto-capitolato(15, [Il codice è coperto da test automatici di unità e di integrazione, con almeno il 70% di copertura e il report di copertura.], requisiti: ("copertura-test",)),
+    punto-capitolato(15, [Il codice sorgente è versionato in un repository Git.], requisiti: ("git-adr",)),
+    punto-capitolato(15, [Dopo il collaudo si consegnano i bug report.],
+      esclusione: [è un prodotto del processo di collaudo, non una caratteristica del sistema: lo regolano le Norme di Progetto e il Piano di Qualifica.]),
+    punto-capitolato(17, [La logica su cache semantica e FinOps deve essere originale in modo sostanziale.], requisiti: ("logica-originale",)),
+    punto-capitolato(17, [Il design è modulare ed estendibile per funzioni future.],
+      esclusione: [è una qualità della progettazione, non un comportamento osservabile del sistema: si verifica nella Specifica Tecnica, sulle scelte di architettura e sulle ADR (RV12).]),
+    punto-capitolato(17, [I test coprono almeno il 70% del codice prodotto.], requisiti: ("copertura-test",)),
+    punto-capitolato(17, [I test deterministici sono separati dalla valutazione probabilistica.], requisiti: ("test-separati",)),
+  ),
+)

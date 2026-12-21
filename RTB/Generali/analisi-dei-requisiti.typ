@@ -13,6 +13,7 @@
 #import "analisi-dei-requisiti/caching-restituzione.typ": parte-caching-restituzione
 #import "analisi-dei-requisiti/salvataggio-classificatore-log.typ": parte-salvataggio-classificatore-log
 #import "analisi-dei-requisiti/dashboard-finops.typ": parte-dashboard-finops
+#import "analisi-dei-requisiti/requisiti-comuni.typ": parte-requisiti-comuni
 
 #show: documento.with(
   titolo: "Analisi dei Requisiti",
@@ -97,6 +98,7 @@
   parte-caching-restituzione,
   parte-salvataggio-classificatore-log,
   parte-dashboard-finops,
+  parte-requisiti-comuni,
 )
 
 #let casi = parti.map(p => p.casi).flatten()
@@ -255,10 +257,11 @@ Ogni caso d'uso ha questi campi:
 
 I casi d'uso che hanno relazioni con altri casi d'uso sono rappresentati anche con un diagramma #g("uml", "UML"). Le parti del sistema che nessun attore avvia né vede non sono casi d'uso: sono descritte come comportamenti interni, con un diagramma di attività, in fondo alla parte a cui appartengono.
 
+// Una parte con soli requisiti (i requisiti comuni) non ha casi d'uso: compare solo nel capitolo dei requisiti
 #for p in parti {
   if p.casi.len() > 0 or p.attivita.len() > 0 {
     mostra-parte(p, casi, reqs)
-  } else {
+  } else if p.requisiti.len() == 0 {
     heading(level: 2, p.titolo)
     [_Parte in stesura._]
   }
@@ -271,7 +274,7 @@ I requisiti sono di tre tipi: funzionali (`RF`), che dicono cosa il sistema fa; 
 Ogni requisito esprime una sola capacità e ha questi campi:
 - *Descrizione e fonti*: una frase verificabile e, sotto, le fonti da cui il requisito è stato ricavato (capitolato, verbali, decisioni, dominio);
 - *Priorità*: una sola, tra le tre seguenti;
-- *Casi d'uso*: i casi d'uso da cui il requisito deriva. Un requisito funzionale che non deriva da un caso d'uso descrive un comportamento interno del sistema, con il suo diagramma di attività; un requisito non funzionale o di vincolo può non derivare da nessun caso d'uso.
+- *Casi d'uso*: i casi d'uso da cui il requisito deriva. Un requisito funzionale che non deriva da un caso d'uso descrive un comportamento interno del sistema, con il suo diagramma di attività; un requisito non funzionale o di vincolo può non derivare da nessun caso d'uso. È il caso dei requisiti comuni a tutto il prodotto, i vincoli di architettura, qualità e licenza di BR.9 (da RV9 a RV13 e RNF6).
 
 #tabella(
   (auto, 1fr),

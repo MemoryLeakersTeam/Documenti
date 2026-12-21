@@ -458,7 +458,6 @@
       da-confermare: [il budget è assegnato a ogni utente (riunione del 2026-12-18), ma all'Amministratore un avviso per ogni utente servirebbe poco, perché i budget li gestiscono i responsabili dei team: il gruppo propone una soglia sul budget del team, cioè sulla somma dei budget assegnati ai componenti, e va confermato che gli avvisi automatici del capitolato (slide 13) intendono questo. Un team può avere più soglie (per esempio 80% e 100%)? Il gruppo propone una sola soglia, oltre al budget esaurito. Come per il budget, va deciso se la soglia è quella che LiteLLM già offre (D56) o una funzione nuova.],
     ),
 
-    //Diventa scenario di errore di UC1
     //Manca scenario alternativo su cosa fa il sistema se il dato di budget non è disponibile o modellarlo in modo più chiaro nel comportamento interno
 
     /*caso-d-uso(
@@ -554,6 +553,8 @@
     attivita(
       "verifica-budget",
       "Verifica del budget di una richiesta",
+      caso: "risposta",
+      passi-caso: "lo scenario 1a",
       passi: (
         [Il sistema legge la spesa del mese corrente dell'utente richiedente.],
         [Il sistema individua il budget assegnato all'utente. Se non è impostato, la richiesta prosegue verso la ricerca in cache.],
@@ -801,15 +802,15 @@ requisiti: (
       attivita: "avviso-soglia",
       da-confermare: [la soglia sul budget del team è una proposta del gruppo (UC22).]),
     requisito("blocco-budget", "RF", n: 74,
-      [Il sistema deve rifiutare ogni richiesta di un utente la cui spesa del mese ha raggiunto il suo budget, anche se la risposta si potrebbe prendere dalla cache, senza inoltrarla al modello, e comunicare al Client conversazionale che il budget è esaurito.],
+      [Il sistema deve rifiutare ogni richiesta di un utente la cui spesa del mese ha raggiunto il suo budget, anche se la risposta si potrebbe prendere dalla cache, senza inoltrarla al modello.],
       priorita: "Obbligatorio",
       fonti: (fonte-decisione("D49", ve1209), su1218),
-      attivita: "verifica-budget"),
+      casi: ("risposta",), attivita: "verifica-budget"),
     requisito("budget-tolleranza", "RNF", n: 4,
       [Il sistema deve fare in modo che la spesa di un utente non superi il suo budget di più di 5 €.],
       priorita: "Obbligatorio",
       fonti: (fonte-decisione("D49", ve1209), su1218),
-      attivita: "verifica-budget",
+      casi: ("risposta",), attivita: "verifica-budget",
       da-confermare: [la proponente ha accettato i 5 € dicendo che di solito i budget sono più alti, anche 50 €: va confermato se i 5 € valgono come tolleranza anche fuori dai test.]),
     requisito("budget-litellm", "RV", n: 6,
       [Il sistema deve usare per budget, soglie di avviso e blocco delle richieste i meccanismi già presenti in LiteLLM, aggiungendo solo le funzioni che LiteLLM non offre.],
@@ -862,7 +863,7 @@ requisiti: (
     eliminato("UC", 23, "Rappresenta un comportamento interno, non uno use case."),
     eliminato("UC", 24, "Rappresenta un comportamento interno, non uno use case."),
     eliminato("UC", 25, "Rappresenta un comportamento interno, non uno use case."),
-    eliminato("UC", 26, "Diventa scenario di errore di UC1."),
+    eliminato("UC", 26, "Diventa lo scenario alternativo 1a di UC1 (budget esaurito)."),
     eliminato("RF", 68, "Derivava da UC21, eliminato per lo stesso motivo."),
   ),
 

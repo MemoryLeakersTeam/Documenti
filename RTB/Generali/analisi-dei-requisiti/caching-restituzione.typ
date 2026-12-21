@@ -35,7 +35,7 @@
       "Ottenere la risposta a una richiesta",
       n: 1,
       sistema: "A",
-      origine: (1, 2, 4),
+      origine: (1, 2, 4, 8),
       primario: "Client conversazionale",
       secondari: ("Servizio di embedding",),
       pre: ([La cache semantica è abilitata e ha una soglia di similarità, impostata dall'Amministratore o predefinita.],),
@@ -52,6 +52,10 @@
         [Il sistema restituisce al Client conversazionale la risposta corrispondente a quella voce.],
       ),
       alternativi: (
+        // Diventa uno scenario di errore con la #184, con la stessa lettera
+        alternativo("1a", [La spesa dell'utente richiedente ha raggiunto il suo budget.],
+          passi: ([Il sistema rifiuta la richiesta, anche se la risposta è in cache, e comunica al Client conversazionale che il budget è esaurito (comportamento interno «Verifica del budget di una richiesta»).],),
+          esito: [il caso d'uso fallisce.]),
         alternativo("2a", [Il Servizio di embedding restituisce un errore oppure non risponde entro il tempo massimo della ricerca.],
           estende: "inoltro", esito: esito-modello),
         alternativo("3a", [La cache non è disponibile oppure non risponde entro il tempo massimo della ricerca.],

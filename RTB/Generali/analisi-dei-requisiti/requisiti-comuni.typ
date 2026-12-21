@@ -1,7 +1,7 @@
 // Analisi dei Requisiti, requisiti comuni a tutto il prodotto (issue #185).
 // Contiene solo dati, scritti con le funzioni di Templates/AdR.typ: il documento
 // analisi-dei-requisiti.typ la stampa e la controlla. Si modifica solo questo file.
-// Non ha casi d'uso: i suoi requisiti sono vincoli e qualità che valgono per tutto il prodotto (BR.9).
+// Non ha casi d'uso né BR: i suoi requisiti sono vincoli e qualità che valgono per tutto il prodotto.
 // I numeri degli identificativi (n) sono quelli prenotati nel documento Google condiviso.
 
 #import "../../../Templates/AdR.typ": *
@@ -11,7 +11,7 @@
 #let parte-requisiti-comuni = parte(
   "Requisiti comuni",
   introduzione: [
-    Questa parte raccoglie i requisiti che non nascono da un caso d'uso ma valgono per tutto il prodotto: i vincoli di architettura, di qualità e di licenza posti dal capitolato e dalla proponente (BR.9).
+    Questa parte raccoglie i requisiti che non nascono da un caso d'uso ma valgono per tutto il prodotto: i vincoli di architettura, di qualità e di licenza posti dal capitolato e dalla proponente. Non derivano da un Business Requirement, perché non dicono perché il prodotto esiste: si tracciano alle loro fonti e alla tabella di copertura.
   ],
 
   requisiti: (
@@ -39,6 +39,10 @@
       [Il sistema deve avere test automatici che coprono almeno il 70% delle istruzioni del codice prodotto, misurate con la metrica MPD-10 del Piano di Qualifica.],
       priorita: "Obbligatorio",
       fonti: (fonte-capitolato(15), fonte-capitolato(17))),
+  ),
+
+  eliminati: (
+    eliminato("BR", 9, "I vincoli di architettura, qualità e licenza non dicono perché il prodotto esiste, come vuole un BR: sono i requisiti comuni RV9-RV13 e RNF6."),
   ),
 
   copertura: (

@@ -81,12 +81,6 @@
   business-requirement(8, "Governo di budget, avvisi e previsione di spesa",
     [Tenere la spesa di ogni utente entro il budget che gli è stato assegnato e la spesa di ogni team sotto controllo, sapendo in anticipo quando un team si avvicina al suo budget e quanto spenderà a fine mese, senza aspettare la fattura.],
     fonti: (fonte-capitolato(13), fonte-capitolato(14), fonte-decisione("D49", ve1209), fonte-decisione("D56", ve1209), su1218)),
-  business-requirement(9, "Rispetto dei vincoli di architettura, qualità e licenza",
-    [Ricevere un prodotto che la proponente possa mantenere ed estendere: logica originale, librerie e licenza open source, scelte di architettura documentate, struttura modulare e codice coperto da test per almeno il 70%.],
-    fonti: (
-      fonte-capitolato(15), fonte-capitolato(17),
-      fonte-verbale(ve1026, "Riuso di librerie vettoriali"), fonte-verbale(ve1026, "Licenza di rilascio"),
-    )),
 )
 
 // Nomi degli attori: i casi d'uso li citano così, e `controlla` verifica che esistano
@@ -120,8 +114,8 @@ Il presente documento raccoglie i requisiti di un sistema di #g("cache-semantica
 
 È rivolto a:
 - la #g("proponente", "proponente") Var Group, che verifica che i requisiti siano stati rilevati in modo corretto e completo e ne dà la #g("validazione", "validazione")\;
-- i #g("progettista", "Progettisti") e i #g("programmatore", "Programmatori") del gruppo, che lo usano come riferimento per l'architettura, per le #g("adr", "ADR") (_Architecture Decision Record_, brevi documenti che registrano una scelta di architettura e i suoi motivi) e per lo sviluppo del #g("poc", "PoC") e dell'#g("mvp", "MVP")\;
-- i #g("verificatore", "Verificatori"), che ne ricavano i #g("test-di-sistema", "test di sistema") e i #g("test-di-accettazione", "test di accettazione").
+- i #g("progettista", "progettisti") e i #g("programmatore", "programmatori") del gruppo, che lo usano come riferimento per l'architettura, per le #g("adr", "ADR") (_Architecture Decision Record_, brevi documenti che registrano una scelta di architettura e i suoi motivi) e per lo sviluppo del #g("poc", "PoC") e dell'#g("mvp", "MVP")\;
+- i #g("verificatore", "verificatori"), che ne ricavano i #g("test-di-sistema", "test di sistema") e i #g("test-di-accettazione", "test di accettazione").
 
 Il documento segue la #g("procedura", "procedura") di analisi delle #g("norme-di-progetto", "Norme di Progetto"). Contiene, in quest'ordine, i #g("business-requirements", "Business Requirements") (BR), che dicono perché il prodotto esiste; i casi d'uso (#g("use-case", "Use Case")), che descrivono come gli #g("attore", "attori") raggiungono i loro obiettivi con il sistema, con i diagrammi #g("uml", "UML") dove servono; i #g("requisiti-funzionali", "requisiti funzionali") (RF), i #g("requisiti-non-funzionali", "requisiti non funzionali") (RNF) e i #g("requisiti-di-vincolo", "requisiti di vincolo") (RV), ricavati dai casi d'uso e dalle fonti. In fondo, le tabelle di #g("tracciamento", "tracciamento") collegano fonti, BR, casi d'uso e requisiti, e la tabella di copertura mostra come è trattato ogni punto del capitolato.
 
@@ -275,7 +269,7 @@ I requisiti sono di tre tipi: funzionali (`RF`), che dicono cosa il sistema fa; 
 Ogni requisito esprime una sola capacità e ha questi campi:
 - *Descrizione e fonti*: una frase verificabile e, sotto, le fonti da cui il requisito è stato ricavato (capitolato, verbali, decisioni, dominio);
 - *Priorità*: una sola, tra le tre seguenti;
-- *Casi d'uso*: i casi d'uso da cui il requisito deriva. Un requisito funzionale che non deriva da un caso d'uso descrive un comportamento interno del sistema, con il suo diagramma di attività; un requisito non funzionale o di vincolo può non derivare da nessun caso d'uso. È il caso dei requisiti comuni a tutto il prodotto, i vincoli di architettura, qualità e licenza di BR.9 (da RV9 a RV13 e RNF6).
+- *Casi d'uso*: i casi d'uso da cui il requisito deriva. Un requisito funzionale che non deriva da un caso d'uso descrive un comportamento interno del sistema, con il suo diagramma di attività; un requisito non funzionale o di vincolo può non derivare da nessun caso d'uso. È il caso dei requisiti comuni a tutto il prodotto (da RV9 a RV13 e RNF6): i vincoli di architettura, qualità e licenza posti dal capitolato, che si tracciano alle loro fonti e alla tabella di copertura.
 
 #tabella(
   (auto, 1fr),

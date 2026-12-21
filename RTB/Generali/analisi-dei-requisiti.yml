@@ -1,11 +1,16 @@
 # Dati del documento gestiti dall'automazione del registro delle modifiche
 # (Scripts/registro.py): dopo ogni merge aggiorna versione, stato,
 # verificatore e registro. Non modificare questo file a mano.
-versione: "0.5.0"
+versione: "0.6.0"
 stato: "Verificato"
-verificatore: "Jacopo Franco"
+verificatore: "Chiara Protopapa"
 firma-responsabile: ""
 registro:
+  - versione: "0.6.0"
+    data: "2026-12-21"
+    descrizione: "Aggiunta la parte su dashboard finops budget e previsioni (Iniziato da Paolo nello sprint precedente)"
+    autore: "Matteo Marcon"
+    verificatore: "Chiara Protopapa"
   - versione: "0.5.0"
     data: "2026-12-20"
     descrizione: "Aggiunta la parte su salvataggio in cache, classificatore e log, con i diagrammi di attività (attività iniziata da Riccardo Peresson, completata da Jacopo De Donà)"

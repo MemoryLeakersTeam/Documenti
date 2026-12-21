@@ -9,6 +9,9 @@
 #let ve1127 = "verbale esterno del 2026-11-27"
 #let ve1218 = "verbale esterno del 2026-12-18"
 #let ve1209 = "verbale interno del 2026-12-09"
+// Risposte dello stand-up del 2026-12-18, non ancora a verbale.
+// TODO(verbale #180): sostituire su1218 con fonte-decisione("DEn", "verbale esterno del 2026-12-18")
+#let su1218 = fonte-riunione("2026-12-18")
 
 // Diagrammi esportati da draw.io (sorgenti .drawio nella stessa cartella)
 #let diagramma(nome) = "/RTB/Generali/analisi-dei-requisiti/diagrammi/" + nome + ".svg"
@@ -142,7 +145,7 @@
         [L'Amministratore sceglie il periodo, il modello e gli esiti da includere: hit esatti, hit semantici, miss o una loro combinazione.],
         [Il sistema mostra il numero di richieste per esito, con la quota di ciascuno sul totale.],
         [Il sistema mostra i token consumati e quelli risparmiati dalla cache.],
-        [Il sistema mostra l'extra-latenza della cache semantica, media e al 95° percentile.],
+        [Il sistema mostra l'extra-latenza della cache semantica, media e al 90° percentile.],
       ),
       alternativi: (
         alternativo("2a", [Nessuna richiesta corrisponde alla scelta fatta.],
@@ -548,10 +551,10 @@
       "verifica-budget",
       "Verifica del budget di una richiesta",
       passi: (
-        [Il sistema legge la spesa del mese corrente del team del richiedente.],
-        [Il sistema individua il budget impostato per il team. Se non è impostato, la richiesta prosegue verso il modello.],
+        [Il sistema legge la spesa del mese corrente dell'utente richiedente.],
+        [Il sistema individua il budget assegnato all'utente. Se non è impostato, la richiesta prosegue verso il modello.],
         [Il sistema confronta la spesa con il budget.],
-        [Se la spesa è maggiore del budget, il sistema rifiuta la richiesta; altrimenti la richiesta prosegue verso il modello e si completa anche se si superato il budget, con una #g("tolleranza-di-budget", "tolleranza") definita in RNF4.],
+        [Se la spesa ha raggiunto il budget, il sistema rifiuta la richiesta, anche se la risposta si potrebbe prendere dalla cache; altrimenti la richiesta prosegue verso il modello. Una risposta già in corso si completa anche se nel frattempo la spesa supera il budget, entro la #g("tolleranza-di-budget", "tolleranza") di RNF4.],
       ),
       diagramma: diagramma("attivita-verifica-budget"),
     ),
@@ -641,9 +644,9 @@ requisiti: (
       fonti: (fonte-verbale(ve1118, "Dashboard, perimetro PoC / MVP e funzionalità opzionali"),),
       casi: ("metriche-cache",)),
     requisito("metriche-latenza", "RF", n: 50,
-      [Il sistema deve mostrare l'extra-latenza della cache semantica, media e al 95° percentile, nel periodo scelto.],
+      [Il sistema deve mostrare l'extra-latenza della cache semantica, media e al 90° percentile, nel periodo scelto.],
       priorita: "Desiderabile",
-      fonti: (fonte-decisione("DE5", ve1118),),
+      fonti: (fonte-decisione("DE5", ve1118), su1218),
       casi: ("metriche-cache",),
       da-confermare: [mostrare l'extra-latenza in dashboard è una proposta del gruppo, per poter verificare il limite di 0,5 s di DE5.]),
     requisito("filtro-esiti", "RF", n: 51,
@@ -791,15 +794,16 @@ requisiti: (
       fonti: (fonte-decisione("D49", ve1209),),
       attivita: "avviso-soglia"),
     requisito("blocco-budget", "RF", n: 74,
-      [Il sistema deve rifiutare ogni richiesta di un utente la cui spesa del mese ha raggiunto il budget, senza inoltrarla al modello, e comunicare al Client conversazionale che il budget è esaurito.],
+      [Il sistema deve rifiutare ogni richiesta di un utente la cui spesa del mese ha raggiunto il suo budget, anche se la risposta si potrebbe prendere dalla cache, senza inoltrarla al modello, e comunicare al Client conversazionale che il budget è esaurito.],
       priorita: "Obbligatorio",
-      fonti: (fonte-decisione("D49", ve1209),),
+      fonti: (fonte-decisione("D49", ve1209), su1218),
       attivita: "verifica-budget"),
     requisito("budget-tolleranza", "RNF", n: 4,
-      [Il sistema deve fare in modo che la spesa di un team non superi il suo budget di più di 5 €.],
+      [Il sistema deve fare in modo che la spesa di un utente non superi il suo budget di più di 5 €.],
       priorita: "Obbligatorio",
-      fonti: (fonte-decisione("D49", ve1209),),
-      attivita: "verifica-budget"),
+      fonti: (fonte-decisione("D49", ve1209), su1218),
+      attivita: "verifica-budget",
+      da-confermare: [la proponente ha accettato i 5 € dicendo che di solito i budget sono più alti, anche 50 €: va confermato se i 5 € valgono come tolleranza anche fuori dai test.]),
     requisito("budget-litellm", "RV", n: 6,
       [Il sistema deve usare per budget, soglie di avviso e blocco delle richieste i meccanismi già presenti in LiteLLM, aggiungendo solo le funzioni che LiteLLM non offre.],
       priorita: "Obbligatorio",

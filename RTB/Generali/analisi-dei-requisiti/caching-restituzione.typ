@@ -10,6 +10,9 @@
 #let ve1127 = "verbale esterno del 2026-11-27"
 #let ve1209 = "verbale interno del 2026-12-09"
 #let ve1211 = "verbale esterno del 2026-12-11"
+// Risposte dello stand-up del 2026-12-18, non ancora a verbale.
+// TODO(verbale #180): sostituire su1218 con fonte-decisione("DEn", "verbale esterno del 2026-12-18")
+#let su1218 = fonte-riunione("2026-12-18")
 
 // Terza forma di esito delle Norme (proposta accettata da Jacopo Franco il 2026-12-08)
 // Diagrammi esportati da draw.io (sorgenti .drawio nella stessa cartella)
@@ -333,10 +336,10 @@
       priorita: "Opzionale",
       fonti: (fonte-decisione("DE25", ve1211),), casi: ("risposta", "inoltro")),
     requisito("extra-latenza", "RNF", n: 1,
-      [Il sistema deve aggiungere meno di 0,5 s al tempo di risposta, al 95° #g("percentile", "percentile"), rispetto al flusso con la sola cache già presente in LiteLLM, per preparazione del testo, embedding e ricerca in cache. Il tempo si misura sul proxy, dalla ricezione della richiesta all'inoltro al modello o alla restituzione della risposta salvata.],
+      [Il sistema deve aggiungere meno di 0,5 s al tempo di risposta, al 90° #g("percentile", "percentile"), rispetto al flusso con la sola cache già presente in LiteLLM, per preparazione del testo, embedding e ricerca in cache. Il tempo si misura sul proxy, dalla ricezione della richiesta all'inoltro al modello o alla restituzione della risposta salvata, escluso il tempo del controllo dell'input dei guardrail (RF23).],
       priorita: "Obbligatorio",
-      fonti: (fonte-decisione("DE5", ve1118), fonte-decisione("DE11", ve1127), fonte-decisione("DE22", ve1211)), casi: ("risposta",),
-      da-confermare: [la proponente ha confermato che si misura il tempo aggiunto dal nostro lavoro, assumendo che l'infrastruttura di LiteLLM regga il carico; il 95° percentile e il punto di misura sono proposti dal gruppo.]),
+      fonti: (fonte-decisione("DE5", ve1118), fonte-decisione("DE11", ve1127), fonte-decisione("DE22", ve1211), su1218), casi: ("risposta",),
+      da-confermare: [la proponente ha confermato che si misura il tempo aggiunto dal nostro lavoro, assumendo che l'infrastruttura di LiteLLM regga il carico; il punto di misura è proposto dal gruppo.]),
     requisito("accuratezza", "RNF", n: 2,
       [Il sistema deve dare l'esito hit o miss atteso in almeno l'80% dei casi, su un insieme di coppie di domande etichettate come equivalenti o non equivalenti, concordato con la proponente e descritto nel Piano di Qualifica.],
       priorita: "Desiderabile",

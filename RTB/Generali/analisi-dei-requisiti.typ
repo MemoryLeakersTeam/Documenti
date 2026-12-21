@@ -33,6 +33,9 @@
 #let ve1118 = "verbale esterno del 2026-11-18"
 #let ve1127 = "verbale esterno del 2026-11-27"
 #let ve1209 = "verbale interno del 2026-12-09"
+// Risposte dello stand-up del 2026-12-18, non ancora a verbale.
+// TODO(verbale #180): sostituire su1218 con fonte-decisione("DEn", "verbale esterno del 2026-12-18")
+#let su1218 = fonte-riunione("2026-12-18")
 
 // I BR dicono quale valore deve dare il prodotto alla proponente, non come si comporta il sistema
 // (Norme, «Business Requirements»): i comportamenti sono nei casi d'uso e nei requisiti.
@@ -75,8 +78,8 @@
       fonte-decisione("D48", ve1209),
     )),
   business-requirement(8, "Governo di budget, avvisi e previsione di spesa",
-    [Tenere la spesa di ogni team e progetto entro il suo budget, sapendo in anticipo quando ci si avvicina al limite e quanto si spenderà a fine mese, senza aspettare la fattura.],
-    fonti: (fonte-capitolato(13), fonte-capitolato(14), fonte-decisione("D49", ve1209), fonte-decisione("D56", ve1209))),
+    [Tenere la spesa di ogni utente entro il budget che gli è stato assegnato e la spesa di ogni team sotto controllo, sapendo in anticipo quando un team si avvicina al suo budget e quanto spenderà a fine mese, senza aspettare la fattura.],
+    fonti: (fonte-capitolato(13), fonte-capitolato(14), fonte-decisione("D49", ve1209), fonte-decisione("D56", ve1209), su1218)),
   business-requirement(9, "Rispetto dei vincoli di architettura, qualità e licenza",
     [Ricevere un prodotto che la proponente possa mantenere ed estendere: logica originale, librerie e licenza open source, scelte di architettura documentate, struttura modulare e codice coperto da test per almeno il 70%.],
     fonti: (
@@ -191,6 +194,8 @@ I termini seguenti hanno un significato preciso in questo documento. Le voci del
   [Extra-latenza], [Differenza tra il tempo di risposta con la cache semantica e quello del flusso con la sola cache già presente in LiteLLM.],
   [Costo evitato], [Costo che una richiesta servita dalla cache avrebbe avuto se fosse stata servita dal modello, calcolato sui token della richiesta e della risposta salvata e sul listino vigente alla data dell'hit (RF57).],
   [Risparmio netto], [Costo evitato meno il costo delle operazioni della cache e gli eventuali costi fissi.],
+  [Budget di un utente], [Spesa mensile massima di un utente: la somma degli importi che i responsabili dei suoi team gli assegnano in ciascun team. I budget li assegna la proponente, fuori dal sistema.],
+  [Budget del team], [Somma degli importi che i responsabili di un team assegnano ai suoi componenti. Definizione proposta dal gruppo.],
   [Layer 1, Layer 2], [I due livelli di modelli della proponente, descritti nell'architettura di riferimento.],
 )
 
@@ -204,7 +209,7 @@ I termini seguenti hanno un significato preciso in questo documento. Le voci del
   [Amministratore], [primario], [Persona che usa la dashboard FinOps: consulta metriche e costi, gestisce le voci in cache, le segnalazioni, i prezzi, la soglia di similarità, i budget e le soglie di avviso. Non va confuso con il ruolo di progetto omonimo del glossario.],
   [Modello LLM], [secondario], [Modello del Layer 1 o del Layer 2 che genera la risposta quando la cache non ne contiene una adatta.],
   [Servizio di #g("modelli-di-embedding", "embedding")], [secondario], [Trasforma un testo in un vettore. Deve essere un modello ospitabile su AWS Bedrock in Europa (decisione D48 del 2026-12-09; vincolo RV4).],
-  [Servizio di notifica], [secondario], [Servizio o client attraverso cui il sistema invia all'Amministratore gli avvisi al raggiungimento delle soglie di budget.],
+  [Servizio di notifica], [secondario], [Servizio o client attraverso cui il sistema invia all'Amministratore, per email o su Microsoft Teams, gli avvisi sulla spesa dei team.],
 )
 
 

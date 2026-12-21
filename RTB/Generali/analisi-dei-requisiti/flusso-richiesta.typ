@@ -104,7 +104,7 @@
 
   requisiti: (
     requisito("fork-litellm", "RV", n: 2,
-      [Il sistema deve estendere LiteLLM tramite fork dalla versione 1.91.2 senza reimplementare il proxy né introdurre middleware esterni non necessari.],
+      [Il sistema deve estendere LiteLLM tramite fork dalla versione 1.91.2 senza reimplementare il proxy né introdurre middleware esterni.],
       priorita: "Obbligatorio",
       fonti: (
         fonte-capitolato(14), fonte-capitolato(17),

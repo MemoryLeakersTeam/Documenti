@@ -23,7 +23,7 @@
   "Salvataggio in cache, classificatore e log",
   analista: 3,
   introduzione: [
-    Questa sezione descrive che cosa succede a una richiesta inoltrata al modello e quali dati il sistema registra. Stabilisce quali coppie domanda-risposta un #g("classificatore", "classificatore") esclude dalla cache, quando e come si salvano le altre, quando una voce scade e quali dati finiscono nei log letti dalla dashboard FinOps. Comprende anche due funzionalità opzionali: il controllo dell'input con i guardrail e la rigenerazione delle risposte più richieste.
+    Questa sezione descrive che cosa succede a una richiesta inoltrata al modello e quali dati il sistema registra. Stabilisce quali coppie domanda-risposta un classificatore esclude dalla cache, quando e come si salvano le altre, quando una voce scade e quali dati finiscono nei log letti dalla dashboard FinOps. Comprende anche due funzionalità opzionali: il controllo dell'input con i guardrail e la rigenerazione delle risposte più richieste.
 
     Sono tutti comportamenti interni del sistema: per questo la sezione non contiene casi d'uso. I requisiti derivano da UC1 e UC2, oppure da un diagramma di attività.
   ],
@@ -64,9 +64,9 @@
     attivita(
       "scadenza-voci",
       "Scadenza delle voci",
-      descrizione: [Comincia per ogni voce al suo salvataggio e attende 7 giorni. Un hit non rinnova la scadenza; una rigenerazione della risposta (RF39, opzionale) sì, perché il contenuto è nuovo.],
+      descrizione: [Comincia per ogni voce al suo salvataggio e attende 7 giorni. Un hit non rinnova la scadenza; la sostituzione della risposta con una rigenerata (RF86, opzionale) sì, perché il contenuto è nuovo.],
       passi: (
-        [Il sistema attende che siano passati 7 giorni dal salvataggio della voce o dalla sua ultima rigenerazione.],
+        [Il sistema attende che siano passati 7 giorni dal salvataggio della voce o dall'ultima sostituzione della sua risposta con una rigenerata.],
         [Il sistema esclude la voce dalla ricerca, che da quel momento non la restituisce più.],
         [Il sistema elimina la voce dalla cache.],
       ),
@@ -169,7 +169,7 @@
       priorita: "Obbligatorio",
       fonti: (fonte-decisione("DE18", ve1211),), casi: ("inoltro",), attivita: "controllo-salvataggio"),
     requisito("scadenza-voci", "RF", n: 31,
-      [Il sistema deve far scadere una voce della cache, cioè non restituirla più ed eliminarla, quando sono passati 7 giorni dal suo salvataggio o dalla sua ultima rigenerazione (RF86), qualunque sia il numero di hit ottenuti.],
+      [Il sistema deve far scadere una voce della cache, cioè non restituirla più ed eliminarla, quando sono passati 7 giorni dal suo salvataggio o dall'ultima sostituzione della sua risposta con una rigenerata (RF86), qualunque sia il numero di hit ottenuti.],
       priorita: "Obbligatorio",
       fonti: (fonte-decisione("DE4", ve1118),), attivita: "scadenza-voci"),
     requisito("versioning-embedding", "RF", n: 80,

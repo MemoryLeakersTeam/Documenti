@@ -54,7 +54,10 @@
       alternativi: (
         // Diventa uno scenario di errore con la #184, con la stessa lettera
         alternativo("1a", [La spesa dell'utente richiedente ha raggiunto il suo budget.],
-          passi: ([Il sistema rifiuta la richiesta, anche se la risposta è in cache, e comunica al Client conversazionale che il budget è esaurito (comportamento interno «Verifica del budget di una richiesta»).],),
+          passi: (
+            [Il sistema rifiuta la richiesta senza cercare la risposta in cache e senza inoltrarla al modello (comportamento interno «Verifica del budget di una richiesta»).],
+            [Il sistema comunica al Client conversazionale che il budget è esaurito.],
+          ),
           esito: [il caso d'uso fallisce.]),
         alternativo("2a", [Il Servizio di embedding restituisce un errore oppure non risponde entro il tempo massimo della ricerca.],
           estende: "inoltro", esito: esito-modello),
@@ -345,7 +348,7 @@
       fonti: (fonte-decisione("DE5", ve1118), fonte-decisione("DE11", ve1127), fonte-decisione("DE22", ve1211), su1218), casi: ("risposta",),
       da-confermare: [la proponente ha confermato che si misura il tempo aggiunto dal nostro lavoro, assumendo che l'infrastruttura di LiteLLM regga il carico; il punto di misura è proposto dal gruppo.]),
     requisito("accuratezza", "RNF", n: 2,
-      [Il sistema deve dare l'esito hit o miss atteso in almeno l'80% dei casi, su un insieme di coppie di domande etichettate come equivalenti o non equivalenti, concordato con la proponente e descritto nel Piano di Qualifica.],
+      [Il sistema deve dare l'esito hit o miss atteso in almeno l'80% dei casi, su un insieme di coppie di domande etichettate come equivalenti o non equivalenti, concordato con la proponente e descritto nel #g("piano-di-qualifica", "Piano di Qualifica").],
       priorita: "Desiderabile",
       fonti: (fonte-decisione("D52", ve1209), fonte-decisione("D57", ve1209)), casi: ("risposta",),
       da-confermare: [D52 indica l'80% per il classificatore dei dati sensibili; con D57 il gruppo propone lo stesso valore per la correttezza degli hit semantici. Vanno concordati anche la dimensione dell'insieme di coppie e chi lo prepara.]),

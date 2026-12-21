@@ -116,14 +116,14 @@
 
 == Scopo del documento
 
-Il presente documento raccoglie i requisiti di un sistema di #g("cache-semantica", "caching semantico") e di una dashboard FinOps, concepiti come estensioni del #g("proxy", "proxy") #g("open-source", "open source") #g("litellm", "LiteLLM"), secondo quanto richiesto da Var Group S.p.A. nel #g("capitolato", "capitolato") C6.
+Il presente documento raccoglie i requisiti di un sistema di #g("cache-semantica", "caching semantico") e di una #g("dashboard-finops", "dashboard FinOps"), concepiti come estensioni del #g("proxy", "proxy") #g("open-source", "open source") #g("litellm", "LiteLLM"), secondo quanto richiesto da Var Group S.p.A. nel #g("capitolato", "capitolato") C6.
 
 È rivolto a:
 - la #g("proponente", "proponente") Var Group, che verifica che i requisiti siano stati rilevati in modo corretto e completo e ne dà la #g("validazione", "validazione")\;
-- i Progettisti e i Programmatori del gruppo, che lo usano come riferimento per l'architettura, per le #g("adr", "ADR") (_Architecture Decision Record_, brevi documenti che registrano una scelta di architettura e i suoi motivi) e per lo sviluppo del #g("poc", "PoC") e dell'#g("mvp", "MVP")\;
-- i Verificatori, che ne ricavano i test di sistema e di accettazione.
+- i #g("progettista", "Progettisti") e i #g("programmatore", "Programmatori") del gruppo, che lo usano come riferimento per l'architettura, per le #g("adr", "ADR") (_Architecture Decision Record_, brevi documenti che registrano una scelta di architettura e i suoi motivi) e per lo sviluppo del #g("poc", "PoC") e dell'#g("mvp", "MVP")\;
+- i #g("verificatore", "Verificatori"), che ne ricavano i #g("test-di-sistema", "test di sistema") e i #g("test-di-accettazione", "test di accettazione").
 
-Il documento segue la procedura di analisi delle #g("norme-di-progetto", "Norme di Progetto"). Contiene, in quest'ordine, i #g("business-requirements", "Business Requirements") (BR), che dicono perché il prodotto esiste; i casi d'uso (#g("use-case", "Use Case")), che descrivono come gli #g("attore", "attori") raggiungono i loro obiettivi con il sistema, con i diagrammi #g("uml", "UML") dove servono; i #g("requisiti-funzionali", "requisiti funzionali") (RF), i #g("requisiti-non-funzionali", "requisiti non funzionali") (RNF) e i #g("requisiti-di-vincolo", "requisiti di vincolo") (RV), ricavati dai casi d'uso e dalle fonti. In fondo, le tabelle di #g("tracciamento", "tracciamento") collegano fonti, BR, casi d'uso e requisiti, e la tabella di copertura mostra come è trattato ogni punto del capitolato.
+Il documento segue la #g("procedura", "procedura") di analisi delle #g("norme-di-progetto", "Norme di Progetto"). Contiene, in quest'ordine, i #g("business-requirements", "Business Requirements") (BR), che dicono perché il prodotto esiste; i casi d'uso (#g("use-case", "Use Case")), che descrivono come gli #g("attore", "attori") raggiungono i loro obiettivi con il sistema, con i diagrammi #g("uml", "UML") dove servono; i #g("requisiti-funzionali", "requisiti funzionali") (RF), i #g("requisiti-non-funzionali", "requisiti non funzionali") (RNF) e i #g("requisiti-di-vincolo", "requisiti di vincolo") (RV), ricavati dai casi d'uso e dalle fonti. In fondo, le tabelle di #g("tracciamento", "tracciamento") collegano fonti, BR, casi d'uso e requisiti, e la tabella di copertura mostra come è trattato ogni punto del capitolato.
 
 == Panoramica del prodotto
 
@@ -131,7 +131,7 @@ Nelle aziende l'uso dei modelli linguistici (#g("llm", "LLM")) si paga a #g("tok
 
 Il prodotto affronta i due problemi con due componenti originali, costruite sopra LiteLLM, il proxy che la proponente usa già per instradare le richieste verso i modelli:
 - una cache semantica, che riconosce le domande equivalenti a quelle già servite e ne restituisce la risposta senza interrogare il modello;
-- una #g("dashboard-finops", "dashboard FinOps"), che mostra consumi, costi e risparmi per team e utente, confronta la spesa con i #g("budget", "budget"), invia gli avvisi e fa la #g("previsione-di-spesa", "previsione di spesa") di fine mese.
+- una dashboard FinOps, che mostra consumi, costi e risparmi per team e utente, confronta la spesa con i #g("budget", "budget"), invia gli avvisi e fa la #g("previsione-di-spesa", "previsione di spesa") di fine mese.
 
 Gli obiettivi principali sono:
 - ridurre il costo delle richieste ai modelli senza peggiorare in modo percepibile i tempi di risposta;
@@ -140,16 +140,16 @@ Gli obiettivi principali sono:
 
 
 A supporto dell'analisi dei consumi reali e della validazione delle stime di spesa di fine mese e delle soglie di budget, la proponente ha inoltre fornito un dataset relativo ai consumi di 10 team nei mesi 2026-10 e 2026-11.
-Il modello di embedding della cache semantica sarà ospitato su #g("aws-bedrock", "AWS Bedrock") in Europa.
+Il #g("modelli-di-embedding", "modello di embedding") della cache semantica sarà ospitato su #g("aws-bedrock", "AWS Bedrock") in Europa.
 
 == Architettura di riferimento
 
 La proponente organizza l'accesso ai modelli su due livelli, collegati da un orchestratore:
 - il *Layer 1* comprende i modelli pubblici, in particolare quelli di Anthropic;
-- il *Layer 2* è privato, su AWS Bedrock in Europa, con modelli, agenti e connettori verso i sistemi aziendali;
+- il *Layer 2* è privato, su AWS Bedrock in Europa, con modelli, #g("agente", "agenti") e connettori verso i sistemi aziendali;
 - l'*orchestratore* è LiteLLM, versione 1.91.2: espone un'#g("api", "API") unica verso i client e instrada ogni richiesta al modello adatto.
 
-La cache semantica si inserisce nell'orchestratore, con un #g("fork", "fork") di LiteLLM. La dashboard FinOps riusa, dove possibile, la dashboard già presente in LiteLLM, estesa con le metriche della cache semantica e con le funzioni che oggi mancano.
+La cache semantica si inserisce nell'orchestratore, con un #g("fork", "fork") di LiteLLM. La dashboard FinOps riusa, dove possibile, la dashboard già presente in LiteLLM, estesa con le #g("metrica", "metriche") della cache semantica e con le funzioni che oggi mancano.
 // Fonte: risposta di Var Group su Teams del 2026-12-04 (#138), da citare con la decisione del verbale interno appena 153 mergiata
 
 == Analisi dell'utenza
@@ -215,16 +215,16 @@ I termini seguenti hanno un significato preciso in questo documento. Le voci del
   ("Attore", "Tipo", "Descrizione"),
   prima-in-grassetto: true,
   [Client conversazionale], [primario], [Applicazione con cui i dipendenti pongono domande ai modelli (Capitolato C6, slide 4); la proponente oggi usa Claude Desktop collegato a LiteLLM (Riunione con la proponente del 2026-12-02). Invia al proxy le richieste e, se previsto, le segnalazioni delle risposte errate.],
-  [Amministratore], [primario], [Persona che usa la dashboard FinOps: consulta metriche e costi, gestisce le voci in cache, le segnalazioni, i prezzi, la soglia di similarità e le soglie di avviso; consulta budget, consumi e avvisi. Non assegna i budget, che assegnano i responsabili dei team fuori dal sistema. Non va confuso con il ruolo di progetto omonimo del glossario.],
+  [Amministratore], [primario], [Persona che usa la dashboard FinOps: consulta metriche e costi, gestisce le voci in cache, le segnalazioni, i prezzi, la soglia di similarità e le soglie di avviso; consulta budget, consumi e avvisi. Non assegna i budget: li assegnano, fuori dal sistema, i responsabili dei team della proponente. Non va confuso con il ruolo di progetto omonimo del glossario.],
   [Modello LLM], [secondario], [Modello del Layer 1 o del Layer 2 che genera la risposta quando la cache non ne contiene una adatta.],
-  [Servizio di #g("modelli-di-embedding", "embedding")], [secondario], [Trasforma un testo in un vettore. Deve essere un modello ospitabile su AWS Bedrock in Europa (D48 del verbale interno del 2026-12-09; vincolo RV4).],
+  [Servizio di embedding], [secondario], [Trasforma un testo in un vettore. Deve essere un modello ospitabile su AWS Bedrock in Europa (D48 del verbale interno del 2026-12-09; vincolo RV4).],
   [Servizio di notifica], [secondario], [Servizio o client attraverso cui il sistema invia all'Amministratore, per email o su Microsoft Teams, gli avvisi sulla spesa dei team.],
 )
 
 
 Non sono attori:
 - il dipendente che pone la domanda: il sistema non lo vede direttamente, ma solo attraverso il client conversazionale;
-- il classificatore che decide se una coppia domanda-risposta si può condividere: è un comportamento interno del sistema, perché affidarlo a un servizio esterno o a un modello del gruppo è una scelta di progettazione;
+- il #g("classificatore", "classificatore") che decide se una coppia domanda-risposta si può condividere: è un comportamento interno del sistema, perché affidarlo a un servizio esterno o a un modello del gruppo è una scelta di progettazione;
 - LiteLLM: il prodotto è un suo fork, quindi si trova dentro il sistema;
 - il #g("database", "database") della cache e quello delle metriche: le tecnologie con cui realizzarli sono scelte di progettazione.
 
@@ -256,7 +256,7 @@ Ogni caso d'uso ha questi campi:
 - *Requisiti*: i requisiti che derivano dal caso d'uso;
 - *Da confermare con la proponente*, solo se serve: il punto ancora aperto, raccolto anche nel @da-confermare.
 
-I casi d'uso che hanno relazioni con altri casi d'uso sono rappresentati anche con un diagramma #g("uml", "UML"). Le parti del sistema che nessun attore avvia né vede non sono casi d'uso: sono descritte come comportamenti interni, con un diagramma di attività, in fondo alla parte a cui appartengono.
+I casi d'uso che hanno relazioni con altri casi d'uso sono rappresentati anche con un diagramma UML. Le parti del sistema che nessun attore avvia né vede non sono casi d'uso: sono descritte come comportamenti interni, con un diagramma di attività, in fondo alla parte a cui appartengono.
 
 // Una parte con soli requisiti (i requisiti comuni) non ha casi d'uso: compare solo nel capitolo dei requisiti
 #for p in parti {

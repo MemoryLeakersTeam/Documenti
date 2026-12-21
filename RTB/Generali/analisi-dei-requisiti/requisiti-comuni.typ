@@ -36,7 +36,7 @@
       priorita: "Obbligatorio",
       fonti: (fonte-capitolato(17),)),
     requisito("copertura-test", "RNF", n: 6,
-      [Il sistema deve avere test automatici che coprono almeno il 70% delle istruzioni del codice prodotto, misurate con la #g("metrica", "metrica") MPD-10 del Piano di Qualifica.],
+      [Il sistema deve avere test automatici che coprono almeno il 70% delle istruzioni del codice prodotto, misurate con la metrica MPD-10 del Piano di Qualifica.],
       priorita: "Obbligatorio",
       fonti: (fonte-capitolato(15), fonte-capitolato(17))),
   ),

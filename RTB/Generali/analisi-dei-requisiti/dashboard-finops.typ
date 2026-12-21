@@ -402,7 +402,7 @@
       trigger: [L'Amministratore chiede di analizzare i consumi.],
       scenario: (
         [L'Amministratore sceglie il periodo e il raggruppamento per team o per utente.],
-        [Il sistema calcola i dati con il comportamento interno «Calcolo e attribuzione del costo di una richiesta».],
+        [Il sistema legge i costi registrati delle richieste del periodo (comportamento interno «Calcolo e attribuzione del costo di una richiesta»).],
         [Il sistema mostra token, costo effettivo, costo evitato, budget e quota consumata per ogni team o utente.],
       ),
       alternativi: (
@@ -426,7 +426,7 @@
       post: ([L'Amministratore ha visto il dettaglio dei consumi del periodo scelto dei componenti del team.],),
       trigger: [L'Amministratore chiede di analizzare il dettaglio dei consumi del periodo scelto dei componenti di un team.],
       scenario: (
-        [Il sistema calcola i dati con il comportamento interno «Calcolo e attribuzione del costo di una richiesta».],
+        [Il sistema legge i costi registrati delle richieste dei componenti del team nel periodo scelto.],
         [Il sistema mostra token, costo effettivo, costo evitato, budget assegnato nel team e quota consumata per ogni componente del team.],
       ),
       diagramma: diagramma("UC20"),
@@ -489,7 +489,7 @@
       origine: (8,),
       primario: "Amministratore",
       pre: ([L'Amministratore ha concluso UC9.],),
-      post: ([L'Amministratore vede la spesa prevista a fine mese per i team e quali team la superano rispetto al loro budget.],),
+      post: ([L'Amministratore ha visto la spesa prevista a fine mese di ogni team e quali team, secondo la previsione, supereranno il loro budget.],),
       trigger: [L'Amministratore chiede di vedere la previsione di spesa.],
       scenario: (
         [Il sistema calcola la spesa prevista a fine mese di ogni team (comportamento interno «Calcolo della previsione di spesa»).],
@@ -532,14 +532,33 @@
       ),
       da-confermare: [la modifica di una voce è una proposta del gruppo: nessun verbale la chiede. DE19 prevede che l'Amministratore elimini le voci errate (UC18); con la modifica può correggere la risposta senza perdere la voce.],
     ),
+
+    caso-d-uso(
+      "avvisi",
+      "Consultare gli avvisi sulla spesa dei team",
+      n: 29,
+      sistema: "B",
+      origine: (8,),
+      primario: "Amministratore",
+      pre: ([L'Amministratore ha concluso UC9.],),
+      post: ([L'Amministratore ha visto gli avvisi registrati.],),
+      trigger: [L'Amministratore chiede di vedere gli avvisi, di sua iniziativa oppure dopo aver ricevuto una notifica per email o su Microsoft Teams.],
+      scenario: (
+        [Il sistema mostra gli avvisi registrati, dal più recente, indicando per ognuno la data, il team, la soglia di avviso, la spesa rilevata e il budget del team.],
+      ),
+      alternativi: (
+        alternativo("1a", [Non ci sono avvisi.],
+          passi: ([Il sistema segnala che non ci sono avvisi.],),
+          esito: esito-successo),
+      ),
+    ),
   ),
 
   attivita: (
     attivita(
       "attribuzione-costo",
       "Calcolo e attribuzione del costo di una richiesta",
-      caso: "consumi",
-      passi-caso: "il passo 2",
+      descrizione: [Parte alla fine di ogni richiesta. I costi che registra sono quelli che la dashboard FinOps legge quando l'Amministratore li consulta, per esempio con UC20.],
       passi: (
         [Il sistema riceve l'esito di una richiesta conclusa (hit o miss) con i token, la #g("chiave-api", "chiave API") usata e la data.],
         [Il sistema individua l'utente titolare della chiave e il team in cui la chiave si trovava alla data della richiesta.],
@@ -559,7 +578,7 @@
         [Il sistema legge la spesa del mese corrente dell'utente richiedente.],
         [Il sistema individua il budget assegnato all'utente. Se non è impostato, la richiesta prosegue verso la ricerca in cache.],
         [Il sistema confronta la spesa con il budget.],
-        [Se la spesa ha raggiunto il budget, il sistema rifiuta la richiesta, anche se la risposta si potrebbe prendere dalla cache; altrimenti la richiesta prosegue verso la ricerca in cache. Una risposta già in corso si completa anche se nel frattempo la spesa supera il budget, entro la #g("tolleranza-di-budget", "tolleranza") di RNF4.],
+        [Se la spesa ha raggiunto il budget, il sistema rifiuta la richiesta, anche se la risposta si potrebbe prendere dalla cache, e comunica al Client conversazionale che il budget è esaurito; altrimenti la richiesta prosegue verso la ricerca in cache. Una risposta già in corso si completa anche se nel frattempo la spesa supera il budget, entro la #g("tolleranza-di-budget", "tolleranza") di RNF4.],
       ),
       diagramma: diagramma("attivita-verifica-budget"),
     ),
@@ -580,11 +599,11 @@
     attivita(
       "avviso-soglia",
       "Rilevazione del superamento della soglia e invio dell'avviso",
-      descrizione: [Parte a ogni aggiornamento della spesa di un team e usa la soglia e i canali di avviso impostati con UC22.],
+      descrizione: [Parte a ogni aggiornamento della spesa di un team e usa la soglia e i canali di avviso impostati con UC22. L'Amministratore ne vede solo il risultato: l'avviso, che consulta nella dashboard con UC29, e la notifica recapitata dal Servizio di notifica.],
       passi: (
         [Il sistema legge la spesa del mese del team, il budget del team, la soglia di avviso e i canali attivi.],
         [Se la spesa non ha raggiunto la soglia, oppure se per quel team l'avviso del mese è già stato registrato, il sistema termina senza generare un avviso.],
-        [Il sistema registra l'avviso associando il team, la soglia, la spesa rilevata e il budget del team, e lo rende visibile nella dashboard.],
+        [Il sistema registra l'avviso con la data, il team, la soglia, la spesa rilevata e il budget del team, e lo rende visibile nella dashboard.],
         [Se l'avviso per email è attivo, il sistema invia la notifica al Servizio di notifica perché la recapiti all'Amministratore; se il Servizio di notifica non accetta l'invio, il sistema registra il mancato invio.],
         [Allo stesso modo e nello stesso momento, se l'avviso su Microsoft Teams è attivo, il sistema invia la notifica al Servizio di notifica e, se l'invio non è accettato, registra il mancato invio.],
       ),
@@ -788,7 +807,7 @@ requisiti: (
       [Il sistema deve mostrare un avviso nella dashboard quando la spesa di un team raggiunge la soglia di avviso.],
       priorita: "Obbligatorio",
       fonti: (fonte-decisione("D49", ve1209),),
-      attivita: "avviso-soglia"),
+      casi: ("avvisi",), attivita: "avviso-soglia"),
     requisito("avviso-email", "RF", n: 72,
       [Il sistema deve inviare all'Amministratore un avviso per email quando la spesa di un team raggiunge la soglia di avviso, se l'avviso per email è attivo per quel team.],
       priorita: "Desiderabile",
@@ -863,7 +882,7 @@ requisiti: (
   eliminati: (
     // TODO(verbale #180): citare la decisione del verbale esterno del 2026-12-18 nei motivi di UC21 e RF68
     eliminato("UC", 21, "I budget degli utenti li assegnano i responsabili dei team, già presenti presso la proponente: la proponente ha escluso questa funzione dal prodotto (riunione del 2026-12-18)."),
-    eliminato("UC", 23, "Rappresenta un comportamento interno, non un caso d'uso."),
+    eliminato("UC", 23, "La rilevazione della soglia è un comportamento interno; la consultazione degli avvisi è UC29."),
     eliminato("UC", 24, "Rappresenta un comportamento interno, non un caso d'uso."),
     eliminato("UC", 25, "Rappresenta un comportamento interno, non un caso d'uso."),
     eliminato("UC", 26, "Diventa lo scenario alternativo 1a di UC1 (budget esaurito)."),

@@ -31,7 +31,7 @@
         <mxCell id="4OiP_ZHqAdpfAFbv4cUp-57" parent="1" style="rhombus;html=0;" vertex="1">
           <mxGeometry height="40" width="40" x="610.4545454274523" y="269.63633589311075" as="geometry" />
         </mxCell>
-        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-58" parent="1" style="rounded=1;html=0;arcSize=20;fontFamily=Helvetica;fontSize=12;" value="Rifiuta la richiesta" vertex="1">
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-58" parent="1" style="rounded=1;html=0;arcSize=20;fontFamily=Helvetica;fontSize=12;" value="Rifiuta la richiesta&#xa;e comunica al Client che&#xa;il budget è esaurito" vertex="1">
           <mxGeometry height="60" width="180" x="540.4545454274523" y="389.63633589311075" as="geometry" />
         </mxCell>
         <mxCell id="4OiP_ZHqAdpfAFbv4cUp-59" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-49" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;rounded=0;" target="4OiP_ZHqAdpfAFbv4cUp-50">

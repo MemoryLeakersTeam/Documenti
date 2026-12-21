@@ -25,7 +25,7 @@
         <mxCell id="je726SFhjOH0yiXIYPoz-7" edge="1" parent="1" source="a4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=block;endFill=1;" target="je726SFhjOH0yiXIYPoz-1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="a4" parent="1" style="rounded=1;html=0;arcSize=20;fontFamily=Helvetica;fontSize=12;" value="Consegna la stima e l&#39;esito&#xa;del confronto (UC27, passo 2)" vertex="1">
+        <mxCell id="a4" parent="1" style="rounded=1;html=0;arcSize=20;fontFamily=Helvetica;fontSize=12;" value="Consegna la stima e l&#39;esito&#xa;del confronto (UC27, passi 2 e 3)" vertex="1">
           <mxGeometry height="70" width="200" x="1101" y="90" as="geometry" />
         </mxCell>
         <mxCell id="f" parent="1" style="ellipse;shape=endState;fillColor=#000000;strokeColor=#000000;html=0;" vertex="1">

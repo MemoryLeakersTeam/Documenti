@@ -114,6 +114,8 @@ Quando il budget di un utente è esaurito, l'utente non può accedere al servizi
 
 La tolleranza sul budget, prima che il proxy blocchi le richieste, è di 5 € sul raggiungimento del limite. Se il limite viene raggiunto mentre una risposta è in corso di generazione, la generazione non va interrotta.
 
+Non è necessario implementare un secondo ruolo con accesso limitato oltre all'Amministratore globale.
+
 == Credenziali AWS, listino e ambiente dell'MVP
 Var Group ci darà le chiavi di accesso ad #g("aws", "AWS") prima di Natale.
 

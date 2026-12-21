@@ -160,19 +160,25 @@ I dati trattati comprendono domande e risposte che possono contenere informazion
 
 == Riferimenti
 
-// TODO: link ai documenti e data di consultazione, quando sono pubblicati sul sito del gruppo
+// TODO: sostituire i link ai .typ delle Norme di Progetto con il link al .pdf pubblicato sul sito
 === Riferimenti normativi
-- Capitolato C6, _Sviluppare un Sistema IA di Caching Semantico e Dashboard FinOps_, Var Group S.p.A. (`C6-SCSDF.pdf`). Il numero di slide citato nelle fonti è la posizione della slide nel file PDF;
-- _Norme di Progetto_, gruppo Memory Leakers (`norme-di-progetto.pdf`);
-- Regolamento del progetto didattico, Ingegneria del Software, A.A. 2026/2027.
+- Capitolato C6 «SCSDF», _Sviluppare un Sistema IA di Caching Semantico e Dashboard FinOps_, Var Group S.p.A.: #link("https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C6-SCSDF.pdf") (consultato il 2026-12-21). Il numero di slide citato nelle fonti è la posizione della slide nel file PDF;
+- Norme di Progetto, Memory Leakers: #link("https://github.com/MemoryLeakersTeam/Documenti/blob/main/RTB/Generali/norme-di-progetto.typ")\;
+- Regolamento del progetto didattico (PD1), Ingegneria del Software, A.A. 2026/2027: #link("https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/PD1.pdf") (consultato il 2026-12-21).
 
 === Riferimenti informativi
-- Verbali esterni con Var Group del 2026-10-26, del 2026-11-13, del 2026-11-18 (sessione di #g("design-thinking", "design thinking")) e del 2026-11-27. Il verbale del 2026-11-13 ha fissato modalità e calendario degli incontri e non contiene requisiti;
-- Verbale interno del 2026-12-09 che include le risposte alle domande fatte alla proponente tramite chat su Microsoft Teams;
-- lezione «Analisi dei requisiti», prof. Tullio Vardanega, A.A. 2026/2027;
-- documentazione di LiteLLM, versione 1.91.2.;
-- dataset fornito dalla proponente relativo ai consumi di 10 team nei mesi 2026-10 e 2026-11.
-
+// Il link al glossario si stila a mano: la regola di Stile.typ lascia senza stile i link al glossario, che hanno il pedice G
+- Glossario, Memory Leakers: #underline(text(fill: verde-testo, link("https://memoryleakersteam.github.io/glossario")))\;
+- verbali esterni con Var Group (il verbale del 2026-11-13 ha fissato modalità e calendario degli incontri e non contiene requisiti):
+  - 2026-10-26: #link("https://memoryleakersteam.github.io/pdf/candidatura/verbali_esterni/2026-10-26-vargroup-signed.pdf")\;
+  - 2026-11-13: #link("https://memoryleakersteam.github.io/pdf/rtb/verbali_esterni/2026-11-13-vargroup-signed.pdf")\;
+  - 2026-11-18, sessione di #g("design-thinking", "design thinking"): #link("https://memoryleakersteam.github.io/pdf/rtb/verbali_esterni/2026-11-18-vargroup-signed.pdf")\;
+  - 2026-11-27: #link("https://memoryleakersteam.github.io/pdf/rtb/verbali_esterni/2026-11-27-vargroup-signed.pdf")\;
+  - 2026-12-11: #link("https://memoryleakersteam.github.io/pdf/rtb/verbali_esterni/2026-12-11-vargroup-signed.pdf").
+- verbale interno del 2026-12-09, che riporta le risposte della proponente alle domande fatte tramite chat su Microsoft Teams: #link("https://memoryleakersteam.github.io/pdf/rtb/verbali_interni/2026-12-09.pdf")\;
+- lezione T05 «Analisi dei requisiti», prof. Tullio Vardanega, Ingegneria del Software, A.A. 2026/2027: #link("https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T05.pdf") (consultata il 2026-12-21);
+- documentazione di LiteLLM, versione 1.91.2: #link("https://docs.litellm.ai/") (consultata il 2026-12-21);
+- dataset dei consumi di 10 team nei mesi 2026-10 e 2026-11, inviato dalla proponente per email (D46).
 
 == Termini usati nel documento <termini>
 
@@ -199,7 +205,7 @@ I termini seguenti hanno un significato preciso in questo documento. Le voci del
   [Layer 1, Layer 2], [I due livelli di modelli della proponente, descritti nell'architettura di riferimento.],
 )
 
-= Attori e sistemi
+= Attori e sistemi <attori>
 
 #tabella(
   (auto, auto, 1fr),
@@ -234,7 +240,20 @@ I Business Requirements (`BR.n`) descrivono perché il prodotto esiste e quale v
 
 = Casi d'uso <casi-d-uso>
 
-Ogni caso d'uso ha i campi della specifica del corso più l'Origine, cioè i BR da cui nasce. Lo scenario principale descrive il percorso in cui tutto va bene; ogni scenario alternativo si aggancia a un passo (per esempio `4a` al passo 4) e indica la condizione, i passi di gestione e l'esito. Quando uno scenario alternativo è un caso d'uso a sé, il passo di gestione lo richiama con una relazione «extend», e la condizione è la stessa del diagramma. I casi d'uso che hanno relazioni con altri casi d'uso sono rappresentati anche con un diagramma.
+Ogni caso d'uso ha un codice `UCn`, dove _n_ è un numero progressivo che non si riusa, nemmeno se il caso d'uso viene eliminato (@eliminati). Un sotto-caso, che appartiene a un solo caso padre, ha il codice del padre seguito da un punto e da un suo numero, per esempio `UC17.1`; un caso d'uso incluso o esteso da più casi d'uso ha invece un suo codice `UCn`. I casi d'uso sono raggruppati in quattro parti, nell'ordine del percorso di una richiesta.
+
+Ogni caso d'uso ha questi campi:
+- *Origine*: i BR da cui nasce il caso d'uso;
+- *Attore primario* e, se ci sono, *Attori secondari*: chi avvia il caso d'uso e chi vi partecipa (@attori)\;
+- *Precondizioni* e *Postcondizioni*: ciò che è vero prima che il caso d'uso cominci e dopo che si è concluso con successo;
+- *Trigger*: l'evento che avvia il caso d'uso;
+- *Scenario principale*: i passi del percorso in cui tutto va bene, numerati;
+- *Scenari alternativi*: ognuno si aggancia a un passo dello scenario principale (per esempio `4a` al passo 4) e indica la condizione, i passi di gestione (`4a1`, `4a2`…) e l'esito, cioè se si rientra nello scenario principale o se il caso d'uso termina;
+- *Estende* e *Inclusioni*: le relazioni «extend» e «include» con altri casi d'uso. Quando uno scenario alternativo è un caso d'uso a sé, il passo di gestione lo richiama con una relazione «extend», e la condizione è la stessa del diagramma;
+- *Requisiti*: i requisiti che derivano dal caso d'uso;
+- *Da confermare con la proponente*, solo se serve: il punto ancora aperto, raccolto anche nel @da-confermare.
+
+I casi d'uso che hanno relazioni con altri casi d'uso sono rappresentati anche con un diagramma #g("uml", "UML"). Le parti del sistema che nessun attore avvia né vede non sono casi d'uso: sono descritte come comportamenti interni, con un diagramma di attività, in fondo alla parte a cui appartengono.
 
 #for p in parti {
   if p.casi.len() > 0 or p.attivita.len() > 0 {
@@ -247,7 +266,21 @@ Ogni caso d'uso ha i campi della specifica del corso più l'Origine, cioè i BR 
 
 = Requisiti <requisiti>
 
-Ogni requisito esprime una sola capacità e indica priorità, fonti e casi d'uso da cui deriva. Un requisito funzionale che non deriva da un caso d'uso descrive un comportamento interno del sistema, con il suo diagramma di attività; un vincolo può non derivare da nessun caso d'uso.
+I requisiti sono di tre tipi: funzionali (`RF`), che dicono cosa il sistema fa; non funzionali (`RNF`), che fissano un valore misurabile di prestazione o di qualità; di vincolo (`RV`), che riportano i limiti imposti dal capitolato, dal dominio o dalle tecnologie da usare. Il codice è la sigla del tipo seguita da un numero progressivo per tipo, che non si riusa nemmeno se il requisito viene eliminato (@eliminati).
+
+Ogni requisito esprime una sola capacità e ha questi campi:
+- *Descrizione e fonti*: una frase verificabile e, sotto, le fonti da cui il requisito è stato ricavato (capitolato, verbali, decisioni, dominio);
+- *Priorità*: una sola, tra le tre seguenti;
+- *Casi d'uso*: i casi d'uso da cui il requisito deriva. Un requisito funzionale che non deriva da un caso d'uso descrive un comportamento interno del sistema, con il suo diagramma di attività; un requisito non funzionale o di vincolo può non derivare da nessun caso d'uso.
+
+#tabella(
+  (auto, 1fr),
+  ("Priorità", "Significato"),
+  prima-in-grassetto: true,
+  [#mostra-priorita("Obbligatorio")], [Indispensabile al funzionamento del prodotto, secondo quanto concordato con la proponente.],
+  [#mostra-priorita("Desiderabile")], [Aggiunge valore significativo, ma la sua assenza non compromette il funzionamento. Si realizza dopo gli obbligatori, se le risorse lo consentono.],
+  [#mostra-priorita("Opzionale")], [Miglioramento di valore minore. Si realizza solo dopo i requisiti con priorità più alta, se restano risorse.],
+)
 
 == Requisiti funzionali
 #tabella-requisiti(tabella, "RF", reqs, casi, atts)
@@ -280,13 +313,13 @@ Ogni punto del capitolato è coperto da almeno un requisito, oppure è escluso c
 
 #tabella-copertura(tabella, parti, reqs)
 
-= Identificativi eliminati
+= Identificativi eliminati <eliminati>
 
 Un identificativo eliminato non si riusa.
 
 #tabella-eliminati(tabella, parti)
 
-= Punti da confermare con la proponente
+= Punti da confermare con la proponente <da-confermare>
 
 I punti seguenti sono interpretazioni o proposte del gruppo, segnate nel documento come _da confermare_. Si portano ai prossimi incontri con la proponente; dopo la risposta, la fonte del requisito diventa la decisione del verbale.
 

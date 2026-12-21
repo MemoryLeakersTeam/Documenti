@@ -23,7 +23,7 @@
   "Dashboard FinOps, budget e previsioni",
   analista: 4,
   introduzione: [
-    Questa sezione descrive la dashboard FinOps, utilizzata dall'Amministratore, e i controlli di #g("budget", "budget") che il proxy applica alle richieste. La dashboard estende quella già presente in LiteLLM, senza duplicarne le funzioni esistenti, aggiungendo le metriche della cache semantica, il calcolo del costo evitato e del risparmio netto, la gestione dei listini di prezzo dei modelli, la consultazione delle voci in cache e la #g("previsione-di-spesa", "previsione di spesa") di fine mese. (verbale esterno del 2026-11-18, sezione «Contesto e architettura base (LiteLLM)»)
+    Questa sezione descrive la dashboard FinOps, utilizzata dall'Amministratore, e i controlli di budget che il proxy applica alle richieste. La dashboard estende quella già presente in LiteLLM, senza duplicarne le funzioni esistenti, aggiungendo le metriche della cache semantica, il calcolo del costo evitato e del risparmio netto, la gestione dei listini di prezzo dei modelli, la consultazione delle voci in cache e la previsione di spesa di fine mese. (verbale esterno del 2026-11-18, sezione «Contesto e architettura base (LiteLLM)»)
   ],
 
   casi: (
@@ -48,7 +48,7 @@
           passi: ([Il sistema rifiuta l'accesso e comunica che le credenziali non sono valide.],),
           esito: [si rientra al passo 1.]),
       ),
-      da-confermare: [il gruppo propone di riusare l'accesso già presente nella dashboard di LiteLLM invece di crearne uno nuovo. Vanno confermati chi sono gli Amministratori e se serve un secondo ruolo, per esempio un responsabile di team che veda solo i consumi del proprio team (il verbale del 2026-10-26 chiede una dashboard «strettamente profilata per team»). Il capitolato chiede multi-tenancy e dati isolati tra team (slide 14 e 17): vedi RF42.],
+      da-confermare: [il gruppo propone di riusare l'accesso già presente nella dashboard di LiteLLM invece di crearne uno nuovo. Vanno confermati chi sono gli Amministratori e se serve un secondo ruolo, per esempio un responsabile di team che veda solo i consumi del proprio team (il verbale del 2026-10-26 chiede una dashboard «strettamente profilata per team»). Il capitolato chiede #g("multi-tenancy", "multi-tenancy") e dati isolati tra team (slide 14 e 17): vedi RF42.],
     ),
 
     caso-d-uso(
@@ -146,7 +146,7 @@
         [L'Amministratore sceglie il periodo, il modello e gli esiti da includere: hit esatti, hit semantici, miss o una loro combinazione.],
         [Il sistema mostra il numero di richieste per esito, con la quota di ciascuno sul totale.],
         [Il sistema mostra i token consumati e quelli risparmiati dalla cache.],
-        [Il sistema mostra l'extra-latenza della cache semantica, media e al 90° percentile.],
+        [Il sistema mostra l'extra-latenza della cache semantica, media e al 90° #g("percentile", "percentile").],
       ),
       alternativi: (
         alternativo("2a", [Nessuna richiesta corrisponde alla scelta fatta.],
@@ -282,8 +282,8 @@
         [Il sistema mostra le voci nella cache che corrispondono alla ricerca, ciascuna con domanda, risposta, data di inserimento, scadenza e numero di hit.],
       ),
       alternativi: (
-        alternativo("1a", [La cache non contiene voci valide.],
-          passi: ([Il sistema segnala che la cache non contiene voci valide.],),
+        alternativo("1a", [Nessuna voce corrisponde alla ricerca.],
+          passi: ([Il sistema segnala che nessuna voce corrisponde alla ricerca.],),
           esito: esito-successo),
       ),
       diagramma: diagramma("UC17"),
@@ -304,8 +304,8 @@
         [Il sistema mostra le voci nella cache che corrispondono alla data inserita, ciascuna con domanda, risposta, data di inserimento, scadenza e numero di hit.],
       ),
       alternativi: (
-        alternativo("1a", [La cache non contiene voci valide.],
-          passi: ([Il sistema segnala che la cache non contiene voci valide.],),
+        alternativo("1a", [Nessuna voce corrisponde alla ricerca.],
+          passi: ([Il sistema segnala che nessuna voce corrisponde alla ricerca.],),
           esito: esito-successo),
       ),
       diagramma: diagramma("UC17"),
@@ -318,11 +318,11 @@
       sistema: "B",
       origine: (5,),
       primario: "Amministratore",
-      pre: ([L'Amministratore ha consultato la lista delle voci in cache (UC17) oppure la lista delle segnalazioni (UC19)],),
+      pre: ([L'Amministratore ha consultato la lista delle voci in cache (UC17) oppure la lista delle segnalazioni (UC19).],),
       post: ([La voce non è più in cache e il sistema non la restituisce più come risposta.],),
       trigger: [L'Amministratore chiede di eliminare una voce dalla cache.],
       scenario: (
-        [L'amministratore seleziona la voce da eliminare dall'elenco delle voci oppure dalla segnalazione che la riguarda.],
+        [L'Amministratore seleziona la voce da eliminare dall'elenco delle voci oppure dalla segnalazione che la riguarda.],
         [Il sistema mostra domanda e risposta della voce e chiede la conferma dell'eliminazione.],
         [L'Amministratore conferma.],
         [Il sistema elimina la voce dalla cache.],
@@ -336,7 +336,6 @@
           passi: ([Il sistema comunica che la voce non esiste più.],),
           esito: esito-successo),
       ),
-      da-confermare: [la riunione del 2026-12-11 ha chiarito (DE19) che Claude Desktop, il client della proponente, non può inviare segnalazioni: l'utente avvisa l'Amministratore fuori dal sistema e l'Amministratore elimina la voce errata da questo caso d'uso. L'avviso dell'utente non passa dal sistema, quindi non è un caso d'uso. Per i client che potranno inviare segnalazioni vedi UC19.],
     ),
 
     caso-d-uso(
@@ -358,7 +357,7 @@
           passi: ([Il sistema segnala che non ci sono segnalazioni.],),
           esito: esito-successo),
         alternativo("1b", [L'Amministratore chiede di chiudere una segnalazione.],
-          estende: "chiusura-segnalazione", esito: esito-successo),
+          estende: "chiusura-segnalazione", esito: [il caso d'uso termina con successo senza i passi successivi, perché l'Amministratore ha già visto le segnalazioni. Se UC19.1 fallisce, la segnalazione resta aperta e il caso d'uso termina comunque con successo.]),
       ),
     ),
 
@@ -423,7 +422,7 @@
       sistema: "B",
       origine: (6,),
       primario: "Amministratore",
-      pre: ([L'Amministratore ha visto i consumi del periodo scelto per team (UC20)],),
+      pre: ([L'Amministratore ha visto i consumi del periodo scelto per team (UC20).],),
       post: ([L'Amministratore ha visto il dettaglio dei consumi del periodo scelto dei componenti del team.],),
       trigger: [L'Amministratore chiede di analizzare il dettaglio dei consumi del periodo scelto dei componenti di un team.],
       scenario: (
@@ -513,11 +512,11 @@
       sistema: "B",
       origine: (5,),
       primario: "Amministratore",
-      pre: ([L'Amministratore ha consultato la lista delle voci in cache (UC17) oppure la lista delle segnalazioni (UC19)],),
+      pre: ([L'Amministratore ha consultato la lista delle voci in cache (UC17) oppure la lista delle segnalazioni (UC19).],),
       post: ([La risposta associata alla voce in cache è aggiornata con il contenuto corretto.],),
       trigger: [L'Amministratore chiede di modificare una voce in cache.],
       scenario: (
-        [L'amministratore seleziona la voce da modificare dall'elenco delle voci oppure dalla segnalazione che la riguarda.],
+        [L'Amministratore seleziona la voce da modificare dall'elenco delle voci oppure dalla segnalazione che la riguarda.],
         [Il sistema mostra la domanda e la risposta attualmente associate alla voce.],
         [L'Amministratore inserisce la risposta corretta.],
         [Il sistema aggiorna la risposta associata alla voce in cache.],
@@ -542,7 +541,7 @@
       caso: "consumi",
       passi-caso: "il passo 2",
       passi: (
-        [Il sistema riceve l'esito di una richiesta conclusa (hit o o miss) con i token, la #g("chiave-api", "chiave API") usata e la data.],
+        [Il sistema riceve l'esito di una richiesta conclusa (hit o miss) con i token, la #g("chiave-api", "chiave API") usata e la data.],
         [Il sistema individua l'utente titolare della chiave e il team in cui la chiave si trovava alla data della richiesta.],
         [Il sistema individua il prezzo in vigore alla data della richiesta per il modello usato.],
         [Il sistema calcola il costo della richiesta: il costo del modello se è un miss, il costo evitato se è un hit.],
@@ -690,8 +689,7 @@ requisiti: (
       [Il sistema deve calcolare, per ogni hit, il costo evitato sui token della richiesta e della risposta salvata con il prezzo in vigore alla data dell'hit.],
       priorita: "Obbligatorio",
       fonti: (fonte-capitolato(13), fonte-capitolato(14), fonte-verbale(ve1026, "Calcolo dei costi complessivi e pricing")),
-      casi: ("risparmio-netto", "confronto-cache"), attivita: "attribuzione-costo",
-      da-confermare: [la definizione di costo evitato nella sezione 1.6 parla dei soli token della risposta salvata: i token della richiesta, che il modello non elabora in un hit, vanno inclusi?]),
+      casi: ("risparmio-netto", "confronto-cache"), attivita: "attribuzione-costo"),
     requisito("risparmio-netto", "RF", n: 58,
       [Il sistema deve mostrare il risparmio netto del periodo, uguale al costo evitato meno il costo delle operazioni della cache.],
       priorita: "Obbligatorio",
@@ -863,16 +861,16 @@ requisiti: (
   eliminati: (
     // TODO(verbale #180): citare la decisione del verbale esterno del 2026-12-18 nei motivi di UC21 e RF68
     eliminato("UC", 21, "I budget degli utenti li assegnano i responsabili dei team, già presenti presso la proponente: la proponente ha escluso questa funzione dal prodotto (riunione del 2026-12-18)."),
-    eliminato("UC", 23, "Rappresenta un comportamento interno, non uno use case."),
-    eliminato("UC", 24, "Rappresenta un comportamento interno, non uno use case."),
-    eliminato("UC", 25, "Rappresenta un comportamento interno, non uno use case."),
+    eliminato("UC", 23, "Rappresenta un comportamento interno, non un caso d'uso."),
+    eliminato("UC", 24, "Rappresenta un comportamento interno, non un caso d'uso."),
+    eliminato("UC", 25, "Rappresenta un comportamento interno, non un caso d'uso."),
     eliminato("UC", 26, "Diventa lo scenario alternativo 1a di UC1 (budget esaurito)."),
     eliminato("RF", 68, "Derivava da UC21, eliminato per lo stesso motivo."),
   ),
 
   copertura: (
     punto-capitolato(2, [Non ci sono ancora sistemi evoluti per fornire viste granulari sui costi, che di solito si conoscono solo con la fattura finale.], requisiti: ("consumi-raggruppati", "costi-effettivi", "previsione-spesa")),
-    punto-capitolato(6, [LiteLLM non ha una dashboard FinOps nativa né una previsione di spesa, e la sua #g("multi-tenancy", "multi-tenancy") è limitata: è difficile isolare i costi per team.], requisiti: ("costi-effettivi", "consumi-raggruppati", "previsione-spesa", "isolamento-dati-team")),
+    punto-capitolato(6, [LiteLLM non ha una dashboard FinOps nativa né una previsione di spesa, e la sua multi-tenancy è limitata: è difficile isolare i costi per team.], requisiti: ("costi-effettivi", "consumi-raggruppati", "previsione-spesa", "isolamento-dati-team")),
     punto-capitolato(13, [La parte FinOps attribuisce ogni costo a team e utente.], requisiti: ("consumi-raggruppati", "consumi-dettaglio", "consumi-team-storico", "attribuzione-chiave")),
     punto-capitolato(13, [La parte FinOps attribuisce i costi anche ai progetti (anche slide 14).],
       esclusione: [i progetti di LiteLLM richiedono la licenza Enterprise, che la proponente non usa: la proponente li ha esclusi (riunione del 2026-12-18), e i costi si attribuiscono a team e utenti.]),
@@ -886,7 +884,7 @@ requisiti: (
     punto-capitolato(14, [La dashboard FinOps ha multi-tenancy e isola i dati per team.], requisiti: ("isolamento-dati-team",)),
     punto-capitolato(14, [La dashboard FinOps è un servizio separato dal proxy.],
       esclusione: [è già soddisfatto dalla divisione in Sistema A (proxy) e Sistema B (dashboard) della sezione 2: non genera un requisito di questa parte.]),
-    punto-capitolato(16, [Per la dashboard sono consigliati PostgreSQL per le metriche FinOps, React con Chart.js o Streamlit e API REST in JSON.],
+    punto-capitolato(16, [Per la dashboard sono consigliati PostgreSQL per le metriche FinOps, React con Chart.js o Streamlit e API REST in #g("json", "JSON").],
       esclusione: [sono tecnologie consigliate, non imposte: la scelta spetta alla progettazione e si documenta in una ADR.]),
     punto-capitolato(17, [Multi-tenancy: i dati sono isolati tra team.], requisiti: ("isolamento-dati-team",)),
     punto-capitolato(17, [LiteLLM è il proxy di base e non va reinventato.], requisiti: ("budget-litellm", "attribuzione-chiave")),

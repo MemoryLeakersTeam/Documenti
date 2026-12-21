@@ -116,14 +116,14 @@
 
 == Scopo del documento
 
-Il presente documento raccoglie i requisiti di un sistema di #g("cache-semantica", "caching semantico") e di una dashboard FinOps, concepiti come estensioni del proxy #g("open-source", "open source") LiteLLM, secondo quanto richiesto da Var Group S.p.A. nel #g("capitolato", "capitolato") C6.
+Il presente documento raccoglie i requisiti di un sistema di #g("cache-semantica", "caching semantico") e di una dashboard FinOps, concepiti come estensioni del #g("proxy", "proxy") #g("open-source", "open source") #g("litellm", "LiteLLM"), secondo quanto richiesto da Var Group S.p.A. nel #g("capitolato", "capitolato") C6.
 
 È rivolto a:
 - la #g("proponente", "proponente") Var Group, che verifica che i requisiti siano stati rilevati in modo corretto e completo e ne dà la #g("validazione", "validazione")\;
-- i Progettisti e i Programmatori del gruppo, che lo usano come riferimento per l'architettura, per le ADR (_Architecture Decision Record_, brevi documenti che registrano una scelta di architettura e i suoi motivi) e per lo sviluppo del #g("poc", "PoC") e dell'#g("mvp", "MVP")\;
+- i Progettisti e i Programmatori del gruppo, che lo usano come riferimento per l'architettura, per le #g("adr", "ADR") (_Architecture Decision Record_, brevi documenti che registrano una scelta di architettura e i suoi motivi) e per lo sviluppo del #g("poc", "PoC") e dell'#g("mvp", "MVP")\;
 - i Verificatori, che ne ricavano i test di sistema e di accettazione.
 
-Il documento segue la procedura di analisi delle Norme di Progetto. Contiene, in quest'ordine, i #g("business-requirements", "Business Requirements") (BR), che dicono perché il prodotto esiste; i casi d'uso (#g("use-case", "Use Case")), che descrivono come gli attori raggiungono i loro obiettivi con il sistema, con i diagrammi #g("uml", "UML") dove servono; i requisiti funzionali (RF), non funzionali (RNF) e di vincolo (RV), ricavati dai casi d'uso e dalle fonti. In fondo, le tabelle di tracciamento collegano fonti, BR, casi d'uso e requisiti, e la tabella di copertura mostra come è trattato ogni punto del capitolato.
+Il documento segue la procedura di analisi delle #g("norme-di-progetto", "Norme di Progetto"). Contiene, in quest'ordine, i #g("business-requirements", "Business Requirements") (BR), che dicono perché il prodotto esiste; i casi d'uso (#g("use-case", "Use Case")), che descrivono come gli #g("attore", "attori") raggiungono i loro obiettivi con il sistema, con i diagrammi #g("uml", "UML") dove servono; i #g("requisiti-funzionali", "requisiti funzionali") (RF), i #g("requisiti-non-funzionali", "requisiti non funzionali") (RNF) e i #g("requisiti-di-vincolo", "requisiti di vincolo") (RV), ricavati dai casi d'uso e dalle fonti. In fondo, le tabelle di #g("tracciamento", "tracciamento") collegano fonti, BR, casi d'uso e requisiti, e la tabella di copertura mostra come è trattato ogni punto del capitolato.
 
 == Panoramica del prodotto
 
@@ -131,7 +131,7 @@ Nelle aziende l'uso dei modelli linguistici (#g("llm", "LLM")) si paga a #g("tok
 
 Il prodotto affronta i due problemi con due componenti originali, costruite sopra LiteLLM, il proxy che la proponente usa già per instradare le richieste verso i modelli:
 - una cache semantica, che riconosce le domande equivalenti a quelle già servite e ne restituisce la risposta senza interrogare il modello;
-- una #g("dashboard-finops", "dashboard FinOps"), che mostra consumi, costi e risparmi per team e utente, confronta la spesa con i budget, invia gli avvisi e stima la spesa di fine mese.
+- una #g("dashboard-finops", "dashboard FinOps"), che mostra consumi, costi e risparmi per team e utente, confronta la spesa con i #g("budget", "budget"), invia gli avvisi e fa la #g("previsione-di-spesa", "previsione di spesa") di fine mese.
 
 Gli obiettivi principali sono:
 - ridurre il costo delle richieste ai modelli senza peggiorare in modo percepibile i tempi di risposta;
@@ -155,7 +155,7 @@ La cache semantica si inserisce nell'orchestratore, con un #g("fork", "fork") di
 == Analisi dell'utenza
 
 Gli utilizzatori del prodotto sono di due tipi:
-- i dipendenti dell'organizzazione, che pongono domande ai modelli attraverso un client conversazionale collegato a LiteLLM. Il capitolato cita come esempi Microsoft Teams, WhatsApp o un client sviluppato dall'azienda (slide 4); alla riunione del 2026-12-02 la proponente ha mostrato di usare oggi Claude Desktop. Non vedono la cache: per loro conta che la risposta sia corretta e arrivi in tempi paragonabili a quelli attuali;
+- i dipendenti dell'organizzazione, che pongono domande ai modelli attraverso un client conversazionale collegato a LiteLLM. Il capitolato cita come esempi #g("microsoft-teams", "Microsoft Teams"), #g("whatsapp", "WhatsApp") o un client sviluppato dall'azienda (slide 4); alla riunione del 2026-12-02 la proponente ha mostrato di usare oggi #g("claude-desktop", "Claude Desktop"). Non vedono la cache: per loro conta che la risposta sia corretta e arrivi in tempi paragonabili a quelli attuali;
 - l'Amministratore del servizio, che segue costi, risparmi e consumi, consulta budget e avvisi, gestisce i prezzi e mantiene pulita la cache.
 
 I dati trattati comprendono domande e risposte che possono contenere informazioni aziendali riservate o dati personali. Per questo il salvataggio in una cache condivisa è sottoposto a controlli.
@@ -171,7 +171,7 @@ I dati trattati comprendono domande e risposte che possono contenere informazion
 === Riferimenti informativi
 // Il link al glossario si stila a mano: la regola di Stile.typ lascia senza stile i link al glossario, che hanno il pedice G
 - Glossario, Memory Leakers: #underline(text(fill: verde-testo, link("https://memoryleakersteam.github.io/glossario")))\;
-- verbali esterni con Var Group (il verbale del 2026-11-13 ha fissato modalità e calendario degli incontri e non contiene requisiti):
+- verbali esterni con Var Group (il #g("verbale", "verbale") del 2026-11-13 ha fissato modalità e calendario degli incontri e non contiene requisiti):
   - 2026-10-26: #link("https://memoryleakersteam.github.io/pdf/candidatura/verbali_esterni/2026-10-26-vargroup-signed.pdf")\;
   - 2026-11-13: #link("https://memoryleakersteam.github.io/pdf/rtb/verbali_esterni/2026-11-13-vargroup-signed.pdf")\;
   - 2026-11-18, sessione di #g("design-thinking", "design thinking"): #link("https://memoryleakersteam.github.io/pdf/rtb/verbali_esterni/2026-11-18-vargroup-signed.pdf")\;
@@ -200,7 +200,7 @@ I termini seguenti hanno un significato preciso in questo documento. Le voci del
   [Soglia di similarità], [Punteggio minimo che una voce valida deve raggiungere perché la ricerca dia un hit semantico. La imposta l'Amministratore.],
   [Tempo massimo della ricerca], [Tempo oltre il quale il sistema rinuncia alla cache e inoltra la richiesta al modello. Valore proposto dal gruppo, da confermare con la proponente.],
   [Risposta di errore], [Risposta del modello con un codice di stato HTTP di errore. Definizione proposta dal gruppo.],
-  [Extra-latenza], [Differenza tra il tempo di risposta con la cache semantica e quello del flusso con la sola cache già presente in LiteLLM.],
+  [Extra-#g("latenza", "latenza")], [Differenza tra il tempo di risposta con la cache semantica e quello del flusso con la sola cache già presente in LiteLLM.],
   [Costo evitato], [Costo che una richiesta servita dalla cache avrebbe avuto se fosse stata servita dal modello, calcolato sui token della richiesta e della risposta salvata e sul listino vigente alla data dell'hit (RF57).],
   [Risparmio netto], [Costo evitato meno il costo delle operazioni della cache e gli eventuali costi fissi.],
   [Budget di un utente], [Spesa mensile massima di un utente: la somma degli importi che i responsabili dei suoi team gli assegnano in ciascun team. I budget li assegna la proponente, fuori dal sistema.],
@@ -226,12 +226,12 @@ Non sono attori:
 - il dipendente che pone la domanda: il sistema non lo vede direttamente, ma solo attraverso il client conversazionale;
 - il classificatore che decide se una coppia domanda-risposta si può condividere: è un comportamento interno del sistema, perché affidarlo a un servizio esterno o a un modello del gruppo è una scelta di progettazione;
 - LiteLLM: il prodotto è un suo fork, quindi si trova dentro il sistema;
-- il database della cache e quello delle metriche: le tecnologie con cui realizzarli sono scelte di progettazione.
+- il #g("database", "database") della cache e quello delle metriche: le tecnologie con cui realizzarli sono scelte di progettazione.
 
 #block(sticky: true)[L'analisi distingue due sistemi.]
 
 #riquadri(
-  ("Sistema A", "Proxy con cache semantica", [Il fork di LiteLLM, che riceve le richieste dai client conversazionali, risolve il contesto conversazionale (turno singolo o multi turno con #g("finestra-contesto-conversazionale", "finestra") di $N$ turni), chiama il servizio di embedding, interroga la cache, inoltra al modello, salva le risposte e registra esiti, token, tempi e costi.]),
+  ("Sistema A", "Proxy con cache semantica", [Il fork di LiteLLM, che riceve le richieste dai client conversazionali, risolve il contesto conversazionale (turno singolo o #g("conversazioni-multi-turno", "multiturno") con #g("finestra-contesto-conversazionale", "finestra") di $N$ turni), chiama il servizio di embedding, interroga la cache, inoltra al modello, salva le risposte e registra esiti, token, tempi e costi.]),
   ("Sistema B", "Dashboard FinOps", [La dashboard dell'Amministratore, che legge le metriche registrate dal sistema A, invia avvisi tramite il servizio di notifica e ne modifica la configurazione (soglia di similarità, soglie di avviso, voci in cache).]),
 )
 

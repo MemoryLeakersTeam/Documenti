@@ -104,7 +104,7 @@
 
   requisiti: (
     requisito("fork-litellm", "RV", n: 2,
-      [Il sistema deve estendere LiteLLM tramite fork dalla versione 1.91.2 senza reimplementare il proxy né introdurre middleware esterni.],
+      [Il sistema deve estendere LiteLLM tramite fork dalla versione 1.91.2 senza reimplementare il proxy né introdurre #g("middleware", "middleware") esterni.],
       priorita: "Obbligatorio",
       fonti: (
         fonte-capitolato(14), fonte-capitolato(17),
@@ -170,7 +170,7 @@
   copertura: (
     punto-capitolato(17, [Vincolo di architettura: LiteLLM come proxy base, da non reinventare.],
       requisiti: ("fork-litellm",)),
-    punto-capitolato(5, [L'orchestratore (LiteLLM Gateway) comprende un Anonymizer.],
+    punto-capitolato(5, [L'orchestratore (LiteLLM Gateway) comprende un #g("anonymizer", "Anonymizer").],
       requisiti: ("anonimizzazione", "anonimizzazione-fallita")),
   ),
 )

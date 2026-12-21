@@ -176,7 +176,7 @@
           esito: esito-successo),
         alternativo("3a", [Vengono registrati anche i costi fissi di esercizio.],
           passi: ([Il sistema mostra la scomposizione del costo in richieste servite dai modelli, operazioni della cache e costi fissi di esercizio registrati.],),
-          esito: esito-successo),
+          esito: [si rientra al passo 4.]),
         alternativo("4a", [L'Amministratore cambia periodo, modello o esiti.],
           passi: ([Il sistema aggiorna i costi con i nuovi valori.],),
           esito: [si rientra al passo 2.]),
@@ -206,7 +206,7 @@
           esito: esito-successo),
         alternativo("3a", [Vengono registrati anche i costi fissi di esercizio.],
           passi: ([Il sistema mostra il costo delle operazioni della cache e i costi fissi di esercizio registrati per il periodo.],),
-          esito: esito-successo),
+          esito: [si rientra al passo 4.]),
         alternativo("4a", [L'Amministratore cambia periodo, modello o esiti.],
           passi: ([Il sistema aggiorna costo evitato e risparmio netto con i nuovi valori.],),
           esito: [si rientra al passo 2.]),
@@ -255,6 +255,10 @@
         alternativo("1a", [La cache non contiene voci.],
           passi: ([Il sistema segnala che la cache è vuota.],),
           esito: esito-successo),
+        alternativo("1b", [L'Amministratore effettua una ricerca testuale delle voci in cache.],
+          estende: "ricerca-testuale-cache", esito: esito-successo),
+        alternativo("1c", [L'Amministratore effettua una ricerca per data di inserimento delle voci in cache.],
+          estende: "ricerca-data-cache", esito: esito-successo),
       ),
     ),
 
@@ -347,6 +351,8 @@
         alternativo("1a", [Non ci sono segnalazioni.],
           passi: ([Il sistema segnala che non ci sono segnalazioni.],),
           esito: esito-successo),
+        alternativo("1b", [L'Amministratore chiede di chiudere una segnalazione.],
+          estende: "chiusura-segnalazione", esito: esito-successo),
       ),
     ),
 
@@ -397,6 +403,8 @@
         alternativo("2a", [Nessuna richiesta corrisponde al periodo scelto.],
           passi: ([Il sistema segnala che non ci sono dati per il periodo scelto.],),
           esito: esito-successo),
+        alternativo("3a", [L'Amministratore chiede di analizzare il dettaglio dei consumi dei componenti di un team.],
+          estende: "dettaglio-consumi", esito: esito-successo),
       )
     ),
 

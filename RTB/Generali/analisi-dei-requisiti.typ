@@ -64,7 +64,7 @@
     [Potersi fidare delle risposte riutilizzate, che non devono essere errate né superate, e poter intervenire su quelle sbagliate.],
     fonti: (fonte-capitolato(14), fonte-verbale(ve1026, "Modello di scoring e qualità"), fonte-decisione("DE4", ve1118))),
   business-requirement(6, "Visibilità dettagliata di consumi e costi",
-    [Sapere chi consuma cosa: token e costi attribuiti a team, progetto e utente, che restano corretti nel tempo anche quando le persone cambiano team o i prezzi cambiano.],
+    [Sapere chi consuma cosa: token e costi attribuiti a team e utente, che restano corretti nel tempo anche quando le persone cambiano team o i prezzi cambiano.],
     fonti: (
       fonte-capitolato(13), fonte-capitolato(14), fonte-capitolato(17),
       fonte-verbale(ve1026, "Profilazione multi-tenant e mobilità del personale"),
@@ -127,11 +127,11 @@ Il documento segue la procedura di analisi delle Norme di Progetto. Contiene, in
 
 == Panoramica del prodotto
 
-Nelle aziende l'uso dei modelli linguistici (#g("llm", "LLM")) si paga a #g("token", "token"), e una parte rilevante delle domande è semanticamente ridondante: «Qual è il meteo a Milano?» e «Che tempo fa a Milano oggi?» chiedono la stessa cosa, ma una cache classica, basata sul testo esatto, le tratta come due richieste diverse e le fa pagare entrambe. Inoltre i costi diventano visibili solo con la fattura, senza un'attribuzione a team e progetti.
+Nelle aziende l'uso dei modelli linguistici (#g("llm", "LLM")) si paga a #g("token", "token"), e una parte rilevante delle domande è semanticamente ridondante: «Qual è il meteo a Milano?» e «Che tempo fa a Milano oggi?» chiedono la stessa cosa, ma una cache classica, basata sul testo esatto, le tratta come due richieste diverse e le fa pagare entrambe. Inoltre i costi diventano visibili solo con la fattura, senza un'attribuzione ai team e agli utenti.
 
 Il prodotto affronta i due problemi con due componenti originali, costruite sopra LiteLLM, il proxy che la proponente usa già per instradare le richieste verso i modelli:
 - una cache semantica, che riconosce le domande equivalenti a quelle già servite e ne restituisce la risposta senza interrogare il modello;
-- una #g("dashboard-finops", "dashboard FinOps"), che mostra consumi, costi e risparmi per team, progetto e utente, gestisce budget e avvisi e stima la spesa di fine mese.
+- una #g("dashboard-finops", "dashboard FinOps"), che mostra consumi, costi e risparmi per team e utente, confronta la spesa con i budget, invia gli avvisi e stima la spesa di fine mese.
 
 Gli obiettivi principali sono:
 - ridurre il costo delle richieste ai modelli senza peggiorare in modo percepibile i tempi di risposta;
@@ -156,7 +156,7 @@ La cache semantica si inserisce nell'orchestratore, con un #g("fork", "fork") di
 
 Gli utilizzatori del prodotto sono di due tipi:
 - i dipendenti dell'organizzazione, che pongono domande ai modelli attraverso un client conversazionale collegato a LiteLLM. Il capitolato cita come esempi Microsoft Teams, WhatsApp o un client sviluppato dall'azienda (slide 4); alla riunione del 2026-12-02 la proponente ha mostrato di usare oggi Claude Desktop. Non vedono la cache: per loro conta che la risposta sia corretta e arrivi in tempi paragonabili a quelli attuali;
-- l'Amministratore del servizio, che segue costi, risparmi e consumi, gestisce budget e prezzi e mantiene pulita la cache.
+- l'Amministratore del servizio, che segue costi, risparmi e consumi, consulta budget e avvisi, gestisce i prezzi e mantiene pulita la cache.
 
 I dati trattati comprendono domande e risposte che possono contenere informazioni aziendali riservate o dati personali. Per questo il salvataggio in una cache condivisa è sottoposto a controlli.
 
@@ -214,7 +214,7 @@ I termini seguenti hanno un significato preciso in questo documento. Le voci del
   ("Attore", "Tipo", "Descrizione"),
   prima-in-grassetto: true,
   [Client conversazionale], [primario], [Applicazione con cui i dipendenti pongono domande ai modelli (Capitolato C6, slide 4); la proponente oggi usa Claude Desktop collegato a LiteLLM (Riunione con la proponente del 2026-12-02). Invia al proxy le richieste e, se previsto, le segnalazioni delle risposte errate.],
-  [Amministratore], [primario], [Persona che usa la dashboard FinOps: consulta metriche e costi, gestisce le voci in cache, le segnalazioni, i prezzi, la soglia di similarità, i budget e le soglie di avviso. Non va confuso con il ruolo di progetto omonimo del glossario.],
+  [Amministratore], [primario], [Persona che usa la dashboard FinOps: consulta metriche e costi, gestisce le voci in cache, le segnalazioni, i prezzi, la soglia di similarità e le soglie di avviso; consulta budget, consumi e avvisi. Non assegna i budget, che assegnano i responsabili dei team fuori dal sistema. Non va confuso con il ruolo di progetto omonimo del glossario.],
   [Modello LLM], [secondario], [Modello del Layer 1 o del Layer 2 che genera la risposta quando la cache non ne contiene una adatta.],
   [Servizio di #g("modelli-di-embedding", "embedding")], [secondario], [Trasforma un testo in un vettore. Deve essere un modello ospitabile su AWS Bedrock in Europa (decisione D48 del 2026-12-09; vincolo RV4).],
   [Servizio di notifica], [secondario], [Servizio o client attraverso cui il sistema invia all'Amministratore, per email o su Microsoft Teams, gli avvisi sulla spesa dei team.],
@@ -231,7 +231,7 @@ Non sono attori:
 
 #riquadri(
   ("Sistema A", "Proxy con cache semantica", [Il fork di LiteLLM, che riceve le richieste dai client conversazionali, risolve il contesto conversazionale (turno singolo o multi turno con #g("finestra-contesto-conversazionale", "finestra") di $N$ turni), chiama il servizio di embedding, interroga la cache, inoltra al modello, salva le risposte e registra esiti, token, tempi e costi.]),
-  ("Sistema B", "Dashboard FinOps", [La dashboard dell'Amministratore, che legge le metriche registrate dal sistema A, invia avvisi tramite il servizio di notifica e ne modifica la configurazione (soglia, budget, voci in cache).]),
+  ("Sistema B", "Dashboard FinOps", [La dashboard dell'Amministratore, che legge le metriche registrate dal sistema A, invia avvisi tramite il servizio di notifica e ne modifica la configurazione (soglia di similarità, soglie di avviso, voci in cache).]),
 )
 
 = Business Requirements

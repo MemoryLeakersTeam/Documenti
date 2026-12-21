@@ -177,10 +177,11 @@ I dati trattati comprendono domande e risposte che possono contenere informazion
   - 2026-11-18, sessione di #g("design-thinking", "design thinking"): #link("https://memoryleakersteam.github.io/pdf/rtb/verbali_esterni/2026-11-18-vargroup-signed.pdf")\;
   - 2026-11-27: #link("https://memoryleakersteam.github.io/pdf/rtb/verbali_esterni/2026-11-27-vargroup-signed.pdf")\;
   - 2026-12-11: #link("https://memoryleakersteam.github.io/pdf/rtb/verbali_esterni/2026-12-11-vargroup-signed.pdf").
+- verbale interno del 2026-11-24, che contiene la decisione D28 sul mancato salvataggio in cache quando il modello dà un errore o non risponde: #link("https://memoryleakersteam.github.io/pdf/rtb/verbali_interni/2026-11-24.pdf")\;
 - verbale interno del 2026-12-09, che riporta le risposte della proponente alle domande fatte tramite chat su Microsoft Teams: #link("https://memoryleakersteam.github.io/pdf/rtb/verbali_interni/2026-12-09.pdf")\;
 - lezione T05 «Analisi dei requisiti», prof. Tullio Vardanega, Ingegneria del Software, A.A. 2026/2027: #link("https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T05.pdf") (consultata il 2026-12-21);
 - documentazione di LiteLLM, versione 1.91.2: #link("https://docs.litellm.ai/") (consultata il 2026-12-21);
-- dataset dei consumi di 10 team nei mesi 2026-10 e 2026-11, inviato dalla proponente per email (D46).
+- dataset dei consumi di 10 team nei mesi 2026-10 e 2026-11, inviato dalla proponente per email (D46 del verbale interno del 2026-12-09).
 
 == Termini usati nel documento <termini>
 
@@ -216,7 +217,7 @@ I termini seguenti hanno un significato preciso in questo documento. Le voci del
   [Client conversazionale], [primario], [Applicazione con cui i dipendenti pongono domande ai modelli (Capitolato C6, slide 4); la proponente oggi usa Claude Desktop collegato a LiteLLM (Riunione con la proponente del 2026-12-02). Invia al proxy le richieste e, se previsto, le segnalazioni delle risposte errate.],
   [Amministratore], [primario], [Persona che usa la dashboard FinOps: consulta metriche e costi, gestisce le voci in cache, le segnalazioni, i prezzi, la soglia di similarità e le soglie di avviso; consulta budget, consumi e avvisi. Non assegna i budget, che assegnano i responsabili dei team fuori dal sistema. Non va confuso con il ruolo di progetto omonimo del glossario.],
   [Modello LLM], [secondario], [Modello del Layer 1 o del Layer 2 che genera la risposta quando la cache non ne contiene una adatta.],
-  [Servizio di #g("modelli-di-embedding", "embedding")], [secondario], [Trasforma un testo in un vettore. Deve essere un modello ospitabile su AWS Bedrock in Europa (decisione D48 del 2026-12-09; vincolo RV4).],
+  [Servizio di #g("modelli-di-embedding", "embedding")], [secondario], [Trasforma un testo in un vettore. Deve essere un modello ospitabile su AWS Bedrock in Europa (D48 del verbale interno del 2026-12-09; vincolo RV4).],
   [Servizio di notifica], [secondario], [Servizio o client attraverso cui il sistema invia all'Amministratore, per email o su Microsoft Teams, gli avvisi sulla spesa dei team.],
 )
 

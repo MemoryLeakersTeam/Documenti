@@ -140,7 +140,7 @@ Per il dataset con cui misurare l'accuratezza degli #g("cache-hit", "hit") seman
 
 Sul numero di tentativi verso il Servizio di Embedding, Var Group ha indicato che nessun errore dei servizi per il caching va ritentato.
 == Requisiti della PR \#171 e budget degli utenti
-Per il budget, Var Group ha spiegato che ogni utente ha un budget totale, assegnato da più team, che risulta unico per persona, già implementato in LiteLLM.
+Ogni utente ha un budget totale, unico per persona, dato dalla somma di quelli che gli assegnano i suoi team. Per i dettagli dobbiamo rivolgerci a Laura Ferretti.
 
 Quando il budget di un utente è esaurito, l'utente non può accedere al servizio, nemmeno per verificare se la cache contenga già una risposta (il test di hit). Abbiamo quindi chiarito che anche le richieste che la cache semantica potrebbe servire a costo zero vengono bloccate.
 

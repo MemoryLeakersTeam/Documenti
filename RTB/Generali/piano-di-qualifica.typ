@@ -389,7 +389,7 @@ Ogni rischio del Piano di Progetto ha almeno un indicatore: una metrica che ne s
   [RP1], [Esami e sessione], [MPR-05, MPR-06, MPR-08],
   [RP2], [Impegni personali e lavorativi], [MPR-05, MPR-06, MPR-08],
   [RP3], [Periodo natalizio], [MPR-05, MPR-06, MPR-08],
-  // TODO(#132): aggiungere RP4 (Rapporti tra i componenti) quando entra nel Piano di Progetto
+  [RP4], [Rapporti tra i componenti], [MPR-08, MPR-13],
 )
 
 = Retrospettive e iniziative di automiglioramento <miglioramento>

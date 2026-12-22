@@ -1,11 +1,21 @@
 # Dati del documento gestiti dall'automazione del registro delle modifiche
 # (Scripts/registro.py): dopo ogni merge aggiorna versione, stato,
 # verificatore e registro. Non modificare questo file a mano.
-versione: "0.4.0"
+versione: "0.4.2"
 stato: "Verificato"
-verificatore: "Matteo Marcon"
+verificatore: "Jacopo Franco"
 firma-responsabile: ""
 registro:
+  - versione: "0.4.2"
+    data: "2026-12-20"
+    descrizione: "Nuova grafica di casi d'uso, comportamenti interni, requisiti e tracciamento"
+    autore: "Jacopo De Donà"
+    verificatore: "Jacopo Franco"
+  - versione: "0.4.1"
+    data: "2026-12-19"
+    descrizione: "Nuova grafica comune dei documenti, con la regola d'uso nelle Norme di Progetto"
+    autore: "Jacopo De Donà"
+    verificatore: "Chiara Protopapa"
   - versione: "0.4.0"
     data: "2026-12-13"
     descrizione: "Correzioni dopo la verifica della #106: pianificazione, ore e date dell'Analisi dei Requisiti, riferimento al verbale del 2026-11-24, indicatori dei rischi, nuovo rischio RP4, glossario"

@@ -8,6 +8,10 @@
 // blocca la compilazione e quindi la CI.
 
 #import "DocumentiGenerici.typ": gloss
+#import "Stile.typ": (
+  codice, etichetta, fascia, figura, grigio, linee, mono, mono-grassetto, mono-medio, righe-intere, riquadro,
+  sans-grassetto, stile-tabella, verde, verde-testo, voci,
+)
 
 // Collegamento a una voce del glossario sul sito (pedice G alla prima occorrenza nel documento)
 #let g(id, termine) = gloss(url: "https://memoryleakersteam.github.io/glossario#" + id)[#termine]
@@ -206,7 +210,7 @@
 
 #let rif-uc(casi, chiave) = {
   let u = trova(casi, chiave)
-  link(label("uc-" + chiave), id-uc(casi, u))
+  link(label("uc-" + chiave), underline(offset: 2pt, codice(id-uc(casi, u))))
 }
 
 #let rif-req(requisiti, chiave) = id-req(trova(requisiti, chiave))
@@ -401,25 +405,84 @@
 // Stampa
 // ---------------------------------------------------------------------------
 
-#let campo(nome, contenuto) = block(above: 0.8em, below: 0.4em)[*#nome:* #contenuto]
-
-#let elenco(voci) = if voci.len() == 0 { [nessuna] } else { list(..voci) }
+#let elenco(parti) = if parti.len() == 0 { [nessuna] } else if parti.len() == 1 { parti.first() } else { list(..parti) }
 
 #let fonti-str(fonti) = fonti.map(f => f.testo).join("; ")
 
+// Larghezza di una colonna di identificativi: più ampia se nella lista c'è un numero da prenotare,
+// perché al suo posto si stampa la chiave
+#let colonna-id(lista, larghezza) = if lista.all(x => x.n != none) { larghezza } else { 110pt }
+
+// Riga in piccolo sotto un testo, per esempio le fonti
+#let in-piccolo(contenuto) = block(above: 8pt, below: 0pt, {
+  set par(leading: 0.75em)
+  text(size: 8.6pt, fill: grigio, contenuto)
+})
+
+// Identificativi separati da virgole
+#let codici(ids) = codice(ids.join(", "))
+
+// Identificativo nella prima colonna di una tabella
+#let codice-riga(id) = codice(id, carattere: mono-grassetto)
+
+// Righe di un campo: l'etichetta e il contenuto. Un contenuto in più parti (passi, scenari) ha una
+// riga per parte, perché una riga non si divide tra due pagine (e quindi non può essere più alta di
+// una pagina); `distanza` è lo spazio tra le parti
+#let campo(nome, distanza: 1.1em, ..parti) = parti.pos().enumerate().map(((i, parte)) => (
+  etichetta: if i == 0 { nome }, valore: parte, distanza: if i == 0 { 1.35em } else { distanza },
+))
+
+// Stampa i campi. Le prime `unite` righe restano insieme, così sotto una fascia c'è sempre qualcosa
+#let mostra-campi(unite: 1, campi) = {
+  set text(size: 9.75pt)
+  set par(leading: 0.8em)
+  set grid.cell(breakable: false)
+  let righe = campi.flatten()
+  let stampa(righe, dopo: 0pt) = voci(
+    96pt,
+    dopo: dopo,
+    distanza: righe.slice(1).map(r => r.distanza),
+    ..righe.map(r => (r.etichetta, r.valore)),
+  )
+  let continua = righe.len() > unite
+  // I due blocchi si toccano, così la linea continua dall'uno all'altro
+  block(breakable: false, sticky: continua, below: if continua { 0pt } else { auto }, stampa(
+    righe.slice(0, unite),
+    dopo: if continua { righe.at(unite).distanza } else { 0pt },
+  ))
+  if continua { block(above: 0pt, stampa(righe.slice(unite))) }
+}
+
+// Passo numerato, di uno scenario o di un comportamento interno
+#let passo(id, contenuto, carattere: mono) = grid(
+  columns: (25.5pt, 1fr),
+  column-gutter: 7.5pt,
+  text(fill: verde-testo, codice(id, carattere: carattere)), contenuto,
+)
+
+#let passi-numerati(passi) = passi.enumerate(start: 1).map(((i, p)) => passo(str(i), p))
+
+// Scenario agganciato a un passo: condizione, passi di gestione (4a1, 4a2...) ed esito
+#let mostra-scenario(id, condizione, passi, esito) = grid(
+  row-gutter: 1.05em,
+  passo(id, strong(condizione), carattere: mono-grassetto),
+  ..passi.enumerate(start: 1).map(((i, p)) => passo(id + str(i), p)),
+  passo("", [#text(fill: grigio)[Esito:] #esito]),
+)
+
 #let mostra-caso(u, casi, reqs) = {
-  [#heading(level: 3, id-uc(casi, u) + " — " + u.nome) #label("uc-" + u.chiave)]
+  {
+    show heading: fascia(if u.padre == none { "piena" } else { "chiara" }, u.nome, codice: id-uc(casi, u))
+    [#heading(level: 3, id-uc(casi, u) + " — " + u.nome) #label("uc-" + u.chiave)]
+  }
 
-  campo("Origine", br-str(u.origine))
-  campo("Attore primario", u.primario)
-  if u.secondari.len() > 0 { campo("Attori secondari", u.secondari.join(", ")) }
+  let campi = (campo("Origine", codice(br-str(u.origine))), campo("Attore primario", u.primario))
+  if u.secondari.len() > 0 { campi.push(campo("Attori secondari", u.secondari.join(", "))) }
   let pre = u.pre-casi.map(k => [Si è concluso con successo #rif-uc(casi, k) («#trova(casi, k).nome»).]) + u.pre
-  campo("Precondizioni", elenco(pre))
-  campo("Postcondizioni", elenco(u.post))
-  campo("Trigger", u.trigger)
-
-  campo("Scenario principale", [])
-  enum(..u.scenario)
+  campi.push(campo("Precondizioni", elenco(pre)))
+  campi.push(campo("Postcondizioni", elenco(u.post)))
+  campi.push(campo("Trigger", u.trigger))
+  campi.push(campo("Scenario principale", ..passi-numerati(u.scenario)))
 
   if u.alternativi.len() > 0 {
     campo("Scenari alternativi", [])
@@ -467,27 +530,44 @@
   }
   if rappresenta.len() > 0 { campo("Rappresenta gli scenari di errore", list(..rappresenta)) }
   let incl = u.inclusioni.map(k => rif-uc(casi, k)) + u.inclusioni-esterne
-  if incl.len() > 0 { campo("Inclusioni", list(..incl)) }
+  if incl.len() > 0 { campi.push(campo("Inclusioni", elenco(incl))) }
 
-  let derivati = reqs.filter(r => u.chiave in r.casi).map(id-req)
-  campo("Requisiti", derivati.join(", "))
-  if u.da-confermare != none { campo("Da confermare con la proponente", u.da-confermare) }
+  campi.push(campo("Requisiti", codici(reqs.filter(r => u.chiave in r.casi).map(id-req))))
+  if u.da-confermare != none { campi.push(campo("Da confermare con la proponente", u.da-confermare)) }
+  mostra-campi(campi, unite: 3)
 
+  // Un diagramma condiviso da più casi d'uso (per esempio UC20 e UC20.1) si mostra una volta sola, nel caso d'uso
+  // che dà il nome al file; gli altri rimandano alla figura. Se nessun caso d'uso dà il nome al file, si mostra in ognuno
   if u.diagramma != none {
-    figure(image(u.diagramma, width: 100%), caption: [Diagramma dei casi d'uso di #id-uc(casi, u)])
+    let nome = u.diagramma.split("/").last().trim(".svg", at: end)
+    let proprietario = casi.find(c => c.diagramma == u.diagramma and id-uc(casi, c) == nome)
+    if proprietario == none {
+      figura(u.diagramma, [Diagramma dei casi d'uso di #id-uc(casi, u)])
+    } else if proprietario.chiave == u.chiave {
+      figura(u.diagramma, [Diagramma dei casi d'uso di #nome], etichetta: "diagramma-" + nome)
+    } else {
+      par(text(fill: grigio)[Il diagramma dei casi d'uso di #id-uc(casi, u) è la #ref(label("diagramma-" + nome)), con #rif-uc(casi, proprietario.chiave).])
+    }
   }
 }
 
 #let mostra-attivita(a, casi, reqs) = {
-  [#heading(level: 3, "Comportamento interno — " + a.nome) #label("att-" + a.chiave)]
-  [Nessun attore avvia né vede questo comportamento, che quindi non è un caso d'uso ma si descrive con un diagramma di attività.]
-  if a.caso != none [ È il modo in cui il sistema svolge #if a.passi-caso != none [#a.passi-caso di ] else [una parte di ]#rif-uc(casi, a.caso).]
-  if a.descrizione != none [ #a.descrizione]
-  if a.passi.len() > 0 { enum(..a.passi) }
-  let derivati = reqs.filter(r => r.attivita == a.chiave).map(id-req)
-  campo("Requisiti", derivati.join(", "))
-  if a.da-confermare != none { campo("Da confermare con la proponente", a.da-confermare) }
-  if a.diagramma != none { figure(image(a.diagramma, width: 100%), caption: [Diagramma di attività: #a.nome]) }
+  {
+    show heading: fascia("bordo", a.nome, sopra: "Comportamento interno")
+    [#heading(level: 3, "Comportamento interno — " + a.nome) #label("att-" + a.chiave)]
+  }
+  block(sticky: true, below: 18.5pt)[
+    #set text(size: 10.1pt)
+    Nessun attore avvia né vede questo comportamento, che quindi non è un caso d'uso ma si descrive con un diagramma di attività.
+    #if a.caso != none [È il modo in cui il sistema svolge #if a.passi-caso != none [#a.passi-caso di ] else [una parte di ]#rif-uc(casi, a.caso).]
+    #a.descrizione
+  ]
+  let campi = ()
+  if a.passi.len() > 0 { campi.push(campo("Passi", ..passi-numerati(a.passi))) }
+  campi.push(campo("Requisiti", codici(reqs.filter(r => r.attivita == a.chiave).map(id-req))))
+  if a.da-confermare != none { campi.push(campo("Da confermare con la proponente", a.da-confermare)) }
+  mostra-campi(campi)
+  if a.diagramma != none { figura(a.diagramma, [Diagramma di attività: #a.nome]) }
 }
 
 #let mostra-parte(p, tutti-casi, tutti-reqs) = {
@@ -497,24 +577,52 @@
   for a in p.attivita { mostra-attivita(a, tutti-casi, tutti-reqs) }
 }
 
+// Business Requirements: codice a sinistra; titolo, testo e fonti a destra
+#let mostra-br(brs) = {
+  righe-intere(stile-tabella(
+    (51pt, 1fr),
+    y => (top: if y == 0 { 1.5pt + verde }, bottom: 0.75pt + linee),
+    ..brs.map(b => (
+      pad(y: 4pt, text(size: 10.5pt, fill: verde-testo, codice("BR." + str(b.n), carattere: mono-medio))),
+      pad(y: 4pt, {
+        block(below: 9.5pt, text(font: sans-grassetto, size: 10.9pt, fill: verde, b.titolo))
+        block(below: 9.5pt, text(size: 10.1pt, b.testo))
+        in-piccolo[Fonti: #fonti-str(b.fonti)]
+      }),
+    )).flatten(),
+  ))
+}
+
+// Priorità: tre quadratini, pieni secondo l'importanza, e la parola, che non si toglie mai
+#let mostra-priorita(p) = {
+  let pieni = priorita-ammesse.len() - priorita-ammesse.position(x => x == p)
+  box(inset: (x: 0.56pt), stack(
+    dir: ltr, spacing: 1.9pt,
+    ..range(priorita-ammesse.len()).map(i => square(
+      size: 5.6pt, stroke: 1.12pt + verde, fill: if i < pieni { verde },
+    )),
+  ))
+  h(5.2pt)
+  p
+}
+
 // Tabella dei requisiti di un tipo, ordinati per numero (quelli da prenotare in fondo)
 #let tabella-requisiti(tabella, tipo, reqs, casi, atts) = {
   let righe = reqs.filter(r => r.tipo == tipo).sorted(key: r => if r.n == none { 100000 } else { r.n })
-  tabella(
-    (auto, 3fr, auto, 2fr, 1.2fr),
-    ("Codice", "Descrizione", "Priorità", "Fonti", "Casi d'uso"),
+  righe-intere(tabella(
+    (colonna-id(reqs, 48pt), 1fr, auto, colonna-id(casi, 63pt)),
+    ("Codice", "Descrizione e fonti", "Priorità", "Casi d'uso"),
     ..righe.map(r => (
-      id-req(r),
-      if r.da-confermare == none { r.descrizione } else [#r.descrizione _(da confermare)_],
-      r.priorita,
-      fonti-str(r.fonti),
+      codice-riga(id-req(r)),
       {
-        let c = r.casi.map(k => id-uc(casi, trova(casi, k)))
-        if r.attivita != none { c.push("comportamento interno: " + trova(atts, r.attivita).nome) }
-        if c.len() == 0 { "—" } else { c.join(", ") }
+        block(below: 8pt)[#r.descrizione #if r.da-confermare != none { etichetta[da confermare] }]
+        in-piccolo[Fonti: #fonti-str(r.fonti)]
+        if r.attivita != none { in-piccolo[Comportamento interno: #trova(atts, r.attivita).nome] }
       },
+      mostra-priorita(r.priorita),
+      if r.casi.len() == 0 { "—" } else { r.casi.map(k => rif-uc(casi, k)).join(", ") },
     )).flatten(),
-  )
+  ))
 }
 
 // ---------------------------------------------------------------------------
@@ -524,76 +632,131 @@
 #let ordina-req(reqs) = reqs.sorted(key: r => (tipi-requisito.position(t => t == r.tipo), if r.n == none { 100000 } else { r.n }, r.chiave))
 
 // Requisito → fonti
-#let tabella-req-fonti(tabella, reqs) = tabella(
-  (auto, 1fr),
+#let tabella-req-fonti(tabella, reqs) = righe-intere(tabella(
+  (colonna-id(reqs, 68pt), 1fr),
   ("Requisito", "Fonti"),
-  ..ordina-req(reqs).map(r => (id-req(r), fonti-str(r.fonti))).flatten(),
-)
+  ..ordina-req(reqs).map(r => (codice-riga(id-req(r)), fonti-str(r.fonti))).flatten(),
+))
 
 // BR → casi d'uso e fonti
-#let tabella-br(tabella, brs, casi) = tabella(
-  (auto, 1fr, 1fr),
+#let tabella-br(tabella, brs, casi) = righe-intere(tabella(
+  (12fr, 54fr, 34fr),
   ("BR", "Fonti", "Casi d'uso"),
   ..brs.map(b => (
-    "BR." + str(b.n),
+    codice-riga("BR." + str(b.n)),
     fonti-str(b.fonti),
     {
       let c = casi.filter(u => b.n in u.origine).map(u => id-uc(casi, u))
-      if c.len() == 0 { "—" } else { c.join(", ") }
+      if c.len() == 0 { "—" } else { codici(c) }
     },
   )).flatten(),
-)
+))
 
 // Caso d'uso → requisiti
-#let tabella-uc-req(tabella, casi, reqs) = tabella(
-  (auto, 1fr),
+#let tabella-uc-req(tabella, casi, reqs) = righe-intere(tabella(
+  (colonna-id(casi, 86pt), 1fr),
   ("Caso d'uso", "Requisiti"),
-  ..casi.map(u => (id-uc(casi, u), ordina-req(reqs.filter(r => u.chiave in r.casi)).map(id-req).join(", "))).flatten(),
-)
+  ..casi.map(u => (
+    codice-riga(id-uc(casi, u)),
+    codici(ordina-req(reqs.filter(r => u.chiave in r.casi)).map(id-req)),
+  )).flatten(),
+))
 
-// Conteggio dei requisiti per tipo e priorità
-#let tabella-conteggi(tabella, reqs) = tabella(
-  (auto,) * (priorita-ammesse.len() + 2),
-  ("Tipo", ..priorita-ammesse, "Totale"),
-  ..tipi-requisito.map(t => {
-    let dt = reqs.filter(r => r.tipo == t)
-    (t, ..priorita-ammesse.map(p => str(dt.filter(r => r.priorita == p).len())), str(dt.len()))
-  }).flatten(),
-  "Totale", ..priorita-ammesse.map(p => str(reqs.filter(r => r.priorita == p).len())), str(reqs.len()),
-)
+// Conteggio dei requisiti per tipo e priorità: poche righe, che restano nella stessa pagina
+#let tabella-conteggi(tabella, reqs) = {
+  let conta(reqs) = (..priorita-ammesse.map(p => reqs.filter(r => r.priorita == p).len()), reqs.len()).map(str)
+  block(breakable: false, tabella(
+    (32fr, ..(17fr,) * (priorita-ammesse.len() + 1)),
+    ("Tipo", ..priorita-ammesse, "Totale"),
+    allineamento: (left, ..(right,) * (priorita-ammesse.len() + 1)),
+    totale: ("Totale", ..conta(reqs).map(codice-riga)),
+    ..tipi-requisito.map(t => (codice-riga(t), ..conta(reqs.filter(r => r.tipo == t)).map(codice))).flatten(),
+  ))
+}
 
 // Copertura del capitolato
-#let tabella-copertura(tabella, parti, reqs) = tabella(
-  (auto, 1fr, 1fr),
+#let tabella-copertura(tabella, parti, reqs) = righe-intere(tabella(
+  (9fr, 52fr, 39fr),
   ("Slide", "Punto del capitolato", "Copertura"),
   ..parti.map(p => p.copertura).flatten().sorted(key: c => c.slide).map(c => (
-    str(c.slide),
+    codice-riga(str(c.slide)),
     c.testo,
-    if c.requisiti.len() > 0 { c.requisiti.map(k => id-req(trova(reqs, k))).join(", ") } else [Escluso: #c.esclusione],
+    if c.requisiti.len() > 0 { codici(c.requisiti.map(k => id-req(trova(reqs, k)))) } else [
+      *Escluso* \ #text(fill: grigio, c.esclusione)
+    ],
   )).flatten(),
-)
+))
 
 // Identificativi eliminati
 #let tabella-eliminati(tabella, parti) = {
   let elim = parti.map(p => p.eliminati).flatten()
   if elim.len() == 0 [Nessun identificativo è stato eliminato.] else {
-    tabella(
-      (auto, 1fr),
+    righe-intere(tabella(
+      (20fr, 80fr),
       ("Identificativo", "Motivo"),
-      ..elim.map(e => ((if e.tipo == "BR" { "BR." } else { e.tipo }) + str(e.n), e.motivo)).flatten(),
-    )
+      ..elim.map(e => (
+        strike(codice-riga((if e.tipo == "BR" { "BR." } else { e.tipo }) + str(e.n))), e.motivo,
+      )).flatten(),
+    ))
   }
 }
 
 // Punti da confermare con la proponente: i «da-confermare» di casi d'uso, comportamenti interni e
 // requisiti, da portare ai prossimi incontri
-#let punti-da-confermare(parti) = {
+#let tabella-da-confermare(tabella, parti) = {
   let casi = parti.map(p => p.casi).flatten()
-  let punti = ()
+  let segnati(lista) = lista.filter(x => x.da-confermare != none)
+  let righe = ()
   for p in parti {
-    for u in p.casi.filter(u => u.da-confermare != none) { punti.push([*#id-uc(casi, u):* #u.da-confermare]) }
-    for a in p.attivita.filter(a => a.da-confermare != none) { punti.push([*#a.nome:* #a.da-confermare]) }
-    for r in p.requisiti.filter(r => r.da-confermare != none) { punti.push([*#id-req(r):* #r.da-confermare]) }
+    for u in segnati(p.casi) { righe.push((codice-riga(id-uc(casi, u)), u.da-confermare)) }
+    for a in segnati(p.attivita) { righe.push((strong(a.nome), a.da-confermare)) }
+    for r in segnati(p.requisiti) { righe.push((codice-riga(id-req(r)), r.da-confermare)) }
   }
-  punti
+  if righe.len() == 0 [Nessuno.] else {
+    // Un comportamento interno non ha un codice ma un nome, che chiede più spazio
+    let nomi = parti.any(p => segnati(p.attivita).len() > 0)
+    let segnati-con-id = parti.map(p => segnati(p.casi) + segnati(p.requisiti)).flatten()
+    righe-intere(tabella(
+      (if nomi { 110pt } else { colonna-id(segnati-con-id, 58pt) }, 1fr),
+      ("Codice", "Da confermare"),
+      ..righe.flatten(),
+    ))
+  }
 }
+
+// Divide una voce di `controlla` («RF1: testo») in codice e testo, senza toccare il formato del testo.
+// Il nome di un comportamento interno può contenere i due punti: lì contano quelli dopo le virgolette
+#let dividi-voce(voce) = {
+  let figli = if voce.has("children") { voce.children } else { (voce,) }
+  let inizio = if testo(voce).starts-with("Comportamento interno «") {
+    figli.position(f => f.has("text") and f.text.starts-with("»"))
+  } else { 0 }
+  let i = range(inizio, figli.len()).find(i => figli.at(i).has("text") and figli.at(i).text.contains(":"))
+  if i == none { return ("", voce) }
+  let (prima, ..dopo) = figli.at(i).text.split(":")
+  (
+    figli.slice(0, i).map(testo).join("", default: "") + prima,
+    [#dopo.join(":").trim(at: start)#figli.slice(i + 1).join()],
+  )
+}
+
+// Riquadro con ciò che manca, dall'elenco di `controlla`: i codici con lo stesso testo stanno in una riga
+#let riquadro-da-completare(da-completare, corpo) = riquadro({
+  let gruppi = (:)
+  for voce in da-completare {
+    let (id, contenuto) = dividi-voce(voce)
+    let chiave = testo(contenuto).trim()
+    let gruppo = gruppi.at(chiave, default: (ids: (), contenuto: contenuto))
+    if id not in gruppo.ids { gruppo.ids.push(id) }
+    gruppi.insert(chiave, gruppo)
+  }
+  set text(size: 9.75pt)
+  corpo
+  set par(leading: 0.8em)
+  set grid.cell(breakable: false)
+  voci(115.5pt, ..gruppi.values().map(g => (
+    // Solo gli identificativi hanno la larghezza fissa, non «Comportamento interno «...»»
+    if g.ids.all(id => not id.contains(" ")) { codici(g.ids) } else { g.ids.join(", ") },
+    g.contenuto,
+  )))
+})

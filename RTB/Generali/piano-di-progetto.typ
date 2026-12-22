@@ -15,32 +15,14 @@
 
 #set heading(numbering: "1.1.1")
 
-#let colore-primario = rgb("#305b57")
-#let colore-sfondo = rgb("#eaf7f2")
-#let colore-bordo = rgb("#49736a")
-
 // Collegamento a una voce del glossario sul sito
 #let g(id, termine) = gloss(url: "https://memoryleakersteam.github.io/glossario#" + id)[#termine]
-
-// Tabella con intestazione colorata
-#let tabella(colonne, intestazione, ..celle) = table(
-  columns: colonne,
-  inset: 7pt,
-  stroke: 0.5pt + colore-bordo,
-  align: (x, y) => if x == 0 { left + horizon } else { center + horizon },
-  fill: (x, y) => if y == 0 { colore-primario } else if calc.even(y) { colore-sfondo } else { none },
-  table.header(..intestazione.map(t => [*#text(fill: white)[#t]*])),
-  ..celle,
-)
 
 // Scheda di un rischio: titolo con codice e nome, poi la tabella
 #let scheda-rischio(r) = block(breakable: false)[
   === #r.codice - #r.nome
-  #table(
-    columns: (1fr, 3.5fr),
-    inset: 7pt,
-    fill: (x, y) => if x == 0 { colore-sfondo } else { none },
-    stroke: 0.5pt + colore-bordo,
+  #scheda(
+    (1fr, 3.5fr),
     [*Descrizione*], r.descrizione,
     [*Probabilità*], r.probabilita,
     [*Impatto*], r.impatto,

@@ -1,0 +1,23 @@
+<mxfile host="Electron">
+  <diagram id="UC17" name="UC17">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="0" pageScale="1" pageWidth="640" pageHeight="434" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sistema" parent="1" style="rounded=0;html=0;fillColor=none;verticalAlign=top;fontStyle=1;fontFamily=Helvetica;fontSize=12;" value="Sistema B — Dashboard FinOps" vertex="1"><mxGeometry height="275" width="480" x="130" y="20" as="geometry" /></mxCell>
+        <mxCell id="base" parent="1" style="ellipse;html=0;fontFamily=Helvetica;fontSize=12;" value="UC17&#xa;Consultare le voci&#xa;in cache&#xa;&#xa;punti di estensione:&#xa;passo 1" vertex="1"><mxGeometry height="110" width="185" x="142" y="102.5" as="geometry" /></mxCell>
+        <mxCell id="base-riga" parent="1" style="line;html=0;strokeWidth=1;fillColor=none;fontFamily=Helvetica;fontSize=12;" value="" vertex="1"><mxGeometry height="2" width="171" x="149" y="157.5" as="geometry" /></mxCell>
+        <mxCell id="attore" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=0;outlineConnect=0;fontFamily=Helvetica;fontSize=12;" value="Amministratore" vertex="1"><mxGeometry height="60" width="30" x="40" y="127.5" as="geometry" /></mxCell>
+        <mxCell id="a0" edge="1" parent="1" source="attore" style="endArrow=none;html=0;fontFamily=Helvetica;fontSize=12;" target="base" value=""><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="uc171" parent="1" style="ellipse;html=0;fontFamily=Helvetica;fontSize=12;" value="UC17.1&#xa;Ricercare testualmente&#xa;le voci in cache" vertex="1"><mxGeometry height="75" width="190" x="400" y="70.0" as="geometry" /></mxCell>
+        <mxCell id="x0" edge="1" parent="1" source="uc171" style="endArrow=open;dashed=1;html=0;endSize=10;fontFamily=Helvetica;fontSize=12;" target="base" value="«extend»"><mxGeometry relative="1" as="geometry"><mxPoint y="-12" as="offset" /></mxGeometry></mxCell>
+        <mxCell id="c0" parent="1" style="shape=note;html=0;size=12;align=left;verticalAlign=top;spacingLeft=6;fontFamily=Helvetica;fontSize=12;" value="Condizione dell&#39;«extend» di UC17.1:&#xa;l&#39;Amministratore effettua una&#xa;ricerca testuale delle voci in&#xa;cache. Punto di estensione: passo 1&#xa;di UC17." vertex="1"><mxGeometry height="94" width="232" x="130" y="325" as="geometry" /></mxCell>
+        <mxCell id="n0" edge="1" parent="1" source="c0" style="endArrow=none;dashed=1;html=0;fontFamily=Helvetica;fontSize=12;exitX=0.5;exitY=0;" value=""><mxGeometry relative="1" as="geometry"><mxPoint x="363.5" y="132.5" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="uc172" parent="1" style="ellipse;html=0;fontFamily=Helvetica;fontSize=12;" value="UC17.2&#xa;Ricercare per data di&#xa;inserimento le voci in cache" vertex="1"><mxGeometry height="75" width="190" x="400" y="170.0" as="geometry" /></mxCell>
+        <mxCell id="x1" edge="1" parent="1" source="uc172" style="endArrow=open;dashed=1;html=0;endSize=10;fontFamily=Helvetica;fontSize=12;" target="base" value="«extend»"><mxGeometry relative="1" as="geometry"><mxPoint y="-12" as="offset" /></mxGeometry></mxCell>
+        <mxCell id="c1" parent="1" style="shape=note;html=0;size=12;align=left;verticalAlign=top;spacingLeft=6;fontFamily=Helvetica;fontSize=12;" value="Condizione dell&#39;«extend» di UC17.2:&#xa;l&#39;Amministratore effettua una&#xa;ricerca per data di inserimento&#xa;delle voci in cache. Punto di&#xa;estensione: passo 1 di UC17." vertex="1"><mxGeometry height="94" width="232" x="378" y="325" as="geometry" /></mxCell>
+        <mxCell id="n1" edge="1" parent="1" source="c1" style="endArrow=none;dashed=1;html=0;fontFamily=Helvetica;fontSize=12;exitX=0.5;exitY=0;" value=""><mxGeometry relative="1" as="geometry"><mxPoint x="363.5" y="182.5" as="targetPoint" /></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

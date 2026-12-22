@@ -19,7 +19,7 @@
         <mxCell id="d2" parent="1" style="rhombus;html=0;fontFamily=Helvetica;fontSize=12;" value="" vertex="1">
           <mxGeometry height="36" width="36" x="597" y="32" as="geometry" />
         </mxCell>
-        <mxCell id="a2" parent="1" style="rounded=1;html=0;arcSize=40;fontFamily=Helvetica;fontSize=12;" value="Cercare informazioni&#10;sensibili nella domanda&#10;e nella risposta" vertex="1">
+        <mxCell id="a2" parent="1" style="rounded=1;html=0;arcSize=40;fontFamily=Helvetica;fontSize=12;" value="Cercare informazioni&#10;riservate o sensibili nella&#10;domanda e nella risposta" vertex="1">
           <mxGeometry height="63" width="170" x="715" y="18.5" as="geometry" />
         </mxCell>
         <mxCell id="d3" parent="1" style="rhombus;html=0;fontFamily=Helvetica;fontSize=12;" value="" vertex="1">

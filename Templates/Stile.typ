@@ -181,10 +181,11 @@
 
 // Immagine in una cornice sottile, con la didascalia. È grande come è stata esportata, o meno se
 // non c'è posto; il percorso parte dalla radice del repository
-#let figura(percorso, didascalia) = {
+// etichetta: nome dell'etichetta per citare la figura con ref(label(...)), facoltativo
+#let figura(percorso, didascalia, etichetta: none) = {
   show figure.caption: it => align(left, text(size: 9pt, fill: grigio, it))
   show figure: set block(above: 20pt, below: 20pt)
-  figure(
+  [#figure(
     block(width: 100%, stroke: 0.75pt + linee, inset: 10.5pt, layout(spazio => {
       let naturale = measure(image(percorso))
       let scala = calc.min(1, spazio.width / naturale.width, 560pt / naturale.height)
@@ -192,7 +193,7 @@
     })),
     gap: 9pt,
     caption: didascalia,
-  )
+  )#if etichetta != none { label(etichetta) }]
 }
 
 // ---------------------------------------------------------------------------

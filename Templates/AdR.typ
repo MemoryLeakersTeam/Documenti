@@ -470,7 +470,19 @@
   if u.da-confermare != none { campi.push(campo("Da confermare con la proponente", u.da-confermare)) }
   mostra-campi(campi, unite: 3)
 
-  if u.diagramma != none { figura(u.diagramma, [Diagramma dei casi d'uso di #id-uc(casi, u)]) }
+  // Un diagramma condiviso da più casi d'uso (per esempio UC20 e UC20.1) si mostra una volta sola, nel caso d'uso
+  // che dà il nome al file; gli altri rimandano alla figura. Se nessun caso d'uso dà il nome al file, si mostra in ognuno
+  if u.diagramma != none {
+    let nome = u.diagramma.split("/").last().trim(".svg", at: end)
+    let proprietario = casi.find(c => c.diagramma == u.diagramma and id-uc(casi, c) == nome)
+    if proprietario == none {
+      figura(u.diagramma, [Diagramma dei casi d'uso di #id-uc(casi, u)])
+    } else if proprietario.chiave == u.chiave {
+      figura(u.diagramma, [Diagramma dei casi d'uso di #nome], etichetta: "diagramma-" + nome)
+    } else {
+      par(text(fill: grigio)[Il diagramma dei casi d'uso di #id-uc(casi, u) è la #ref(label("diagramma-" + nome)), con #rif-uc(casi, proprietario.chiave).])
+    }
+  }
 }
 
 #let mostra-attivita(a, casi, reqs) = {

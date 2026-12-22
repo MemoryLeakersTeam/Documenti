@@ -109,7 +109,7 @@
      (
       [AE15],
       [Richiesta informazioni],
-      [Richiedere informazioni su Microsoft Teams sui modelli sono effettivamente impiegati],
+      [Richiedere informazioni su Microsoft Teams sui modelli che sono effettivamente impiegati],
       [Paolo Prevedello Ramirez],
       [2026-12-22],
       [DE38],

@@ -140,7 +140,7 @@ Il #g("modelli-di-embedding", "modello di embedding") della cache semantica sar�
 
 La proponente organizza l'accesso ai modelli su due livelli, collegati da un orchestratore:
 - il *Layer 1* comprende i modelli pubblici, in particolare quelli di Anthropic;
-- il *Layer 2* è privato, su AWS Bedrock in Europa, con modelli, #g("agente", "agenti") e connettori verso i sistemi aziendali;
+- il *Layer 2* è privato, su AWS Bedrock in Europa, con modelli, agenti e connettori verso i sistemi aziendali;
 - l'*orchestratore* è LiteLLM, versione 1.91.2: espone un'#g("api", "API") unica verso i client e instrada ogni richiesta al modello adatto.
 
 La cache semantica si inserisce nell'orchestratore, con un #g("fork", "fork") di LiteLLM. La dashboard FinOps riusa, dove possibile, la dashboard già presente in LiteLLM, estesa con le #g("metrica", "metriche") della cache semantica e con le funzioni che oggi mancano.
@@ -173,6 +173,7 @@ I dati trattati comprendono domande e risposte che possono contenere informazion
   - 2026-12-11: #link("https://memoryleakersteam.github.io/pdf/rtb/verbali_esterni/2026-12-11-vargroup-signed.pdf").
 - verbale interno del 2026-11-24, che contiene la decisione D28 sul mancato salvataggio in cache quando il modello dà un errore o non risponde: #link("https://memoryleakersteam.github.io/pdf/rtb/verbali_interni/2026-11-24.pdf")\;
 - verbale interno del 2026-12-09, che riporta le risposte della proponente alle domande fatte tramite chat su Microsoft Teams: #link("https://memoryleakersteam.github.io/pdf/rtb/verbali_interni/2026-12-09.pdf")\;
+- verbale interno del 2026-12-15, che contiene la decisione D94 sull'accuratezza degli hit semantici: #link("https://memoryleakersteam.github.io/pdf/rtb/verbali_interni/2026-12-15.pdf")\;
 - lezione T05 «Analisi dei requisiti», prof. Tullio Vardanega, Ingegneria del Software, A.A. 2026/2027: #link("https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T05.pdf") (consultata il 2026-12-21);
 - documentazione di LiteLLM, versione 1.91.2: #link("https://docs.litellm.ai/") (consultata il 2026-12-21);
 - dataset dei consumi di 10 team nei mesi 2026-10 e 2026-11, inviato dalla proponente per email (D46 del verbale interno del 2026-12-09).
@@ -189,11 +190,14 @@ I termini seguenti hanno un significato preciso in questo documento. Le voci del
   [Voce in cache], [Una domanda salvata con la sua risposta. È _valida_ finché non scade, non viene invalidata e non viene eliminata.],
   [Hit esatto], [Il testo usato per la ricerca coincide con quello di una voce valida in cache.],
   [Hit semantico], [Il testo non coincide, ma il punteggio di una voce valida raggiunge la soglia di similarità.],
-  [Miss], [Nessuna voce valida raggiunge la soglia: la richiesta va al modello.],
+  [Miss], [Nessuna voce valida raggiunge la soglia: la richiesta va al modello. Nelle metriche conta come miss anche la rinuncia alla cache.],
+  [Rinuncia alla cache], [Il sistema non può rispondere dalla cache per un errore, perché il tempo massimo della ricerca è scaduto o perché l'anonimizzazione della richiesta non è riuscita: la richiesta va al modello.],
   [Punteggio], [Valore che il sistema assegna a una voce trovata dalla ricerca: misura la similarità tra la voce e la richiesta e, se previsto, la confidenza della ricerca.],
   [Soglia di similarità], [Punteggio minimo che una voce valida deve raggiungere perché la ricerca dia un hit semantico. La imposta l'Amministratore.],
   [Tempo massimo della ricerca], [Tempo oltre il quale il sistema rinuncia alla cache e inoltra la richiesta al modello. Valore proposto dal gruppo, da confermare con la proponente.],
-  [Risposta di errore], [Risposta del modello con un codice di stato HTTP di errore. Definizione proposta dal gruppo.],
+  [Timeout del modello], [Tempo entro il quale il modello deve rispondere, configurato nel proxy. È diverso dal tempo massimo della ricerca.],
+  [Risposta di errore], [Risposta del modello con un codice di stato HTTP di errore. Definizione proposta dal gruppo. Le risposte non valide ma senza guasto tecnico, che D53 del verbale interno del 2026-12-09 chiama anch'esse «risposte di errore», sono trattate a parte (RF38).],
+  [Informazioni riservate o sensibili], [Dati personali, informazioni sulle risorse umane, contenuto di documenti riservati e segreti aziendali. Definizione proposta dal gruppo, a partire dagli esempi del verbale esterno del 2026-11-18.],
   [Extra-#g("latenza", "latenza")], [Differenza tra il tempo di risposta con la cache semantica e quello del flusso con la sola cache già presente in LiteLLM.],
   [Costo evitato], [Costo che una richiesta servita dalla cache avrebbe avuto se fosse stata servita dal modello, calcolato sui token della richiesta e della risposta salvata e sul listino vigente alla data dell'hit (RF57).],
   [Risparmio netto], [Costo evitato meno il costo delle operazioni della cache e gli eventuali costi fissi.],
@@ -217,7 +221,7 @@ I termini seguenti hanno un significato preciso in questo documento. Le voci del
 
 
 Non sono attori:
-- il dipendente che pone la domanda: il sistema non lo vede direttamente, ma solo attraverso il client conversazionale;
+- il dipendente che pone la domanda: il sistema non lo vede direttamente, ma solo attraverso il Client conversazionale;
 - il #g("classificatore", "classificatore") che decide se una coppia domanda-risposta si può condividere: è un comportamento interno del sistema, perché affidarlo a un servizio esterno o a un modello del gruppo è una scelta di progettazione;
 - LiteLLM: il prodotto è un suo fork, quindi si trova dentro il sistema;
 - il #g("database", "database") della cache e quello delle metriche: le tecnologie con cui realizzarli sono scelte di progettazione.
@@ -225,8 +229,8 @@ Non sono attori:
 #block(sticky: true)[L'analisi distingue due sistemi.]
 
 #riquadri(
-  ("Sistema A", "Proxy con cache semantica", [Il fork di LiteLLM, che riceve le richieste dai client conversazionali, risolve il contesto conversazionale (turno singolo o #g("conversazioni-multi-turno", "multiturno") con #g("finestra-contesto-conversazionale", "finestra") di $N$ turni), chiama il servizio di embedding, interroga la cache, inoltra al modello, salva le risposte e registra esiti, token, tempi e costi.]),
-  ("Sistema B", "Dashboard FinOps", [La dashboard dell'Amministratore, che legge le metriche registrate dal sistema A, invia avvisi tramite il servizio di notifica e ne modifica la configurazione (soglia di similarità, soglie di avviso, voci in cache).]),
+  ("Sistema A", "Proxy con cache semantica", [Il fork di LiteLLM, che riceve le richieste dai Client conversazionali, verifica il budget dell'utente, risolve il contesto conversazionale (turno singolo o #g("conversazioni-multi-turno", "multiturno") con #g("finestra-contesto-conversazionale", "finestra") di $N$ turni), chiama il Servizio di embedding, interroga la cache, inoltra al modello, salva le risposte e registra esiti, token, tempi e costi.]),
+  ("Sistema B", "Dashboard FinOps", [La dashboard dell'Amministratore, che legge le metriche registrate dal Sistema A, invia avvisi tramite il Servizio di notifica e ne modifica la configurazione (soglia di similarità, soglie di avviso, voci in cache).]),
 )
 
 = Business Requirements
@@ -269,7 +273,7 @@ I requisiti sono di tre tipi: funzionali (`RF`), che dicono cosa il sistema fa; 
 Ogni requisito esprime una sola capacità e ha questi campi:
 - *Descrizione e fonti*: una frase verificabile e, sotto, le fonti da cui il requisito è stato ricavato (capitolato, verbali, decisioni, dominio);
 - *Priorità*: una sola, tra le tre seguenti;
-- *Casi d'uso*: i casi d'uso da cui il requisito deriva. Un requisito funzionale che non deriva da un caso d'uso descrive un comportamento interno del sistema, con il suo diagramma di attività; un requisito non funzionale o di vincolo può non derivare da nessun caso d'uso. È il caso dei requisiti comuni a tutto il prodotto (da RV9 a RV13 e RNF6): i vincoli di architettura, qualità e licenza posti dal capitolato, che si tracciano alle loro fonti e alla tabella di copertura.
+- *Casi d'uso*: i casi d'uso da cui il requisito deriva. Un requisito funzionale che non deriva da un caso d'uso descrive un comportamento interno del sistema, con il suo diagramma di attività; un requisito non funzionale o di vincolo può non derivare da nessun caso d'uso. È il caso, per esempio, dei requisiti comuni a tutto il prodotto (da RV9 a RV13 e RNF6): i vincoli di architettura, qualità e licenza posti dal capitolato, che si tracciano alle loro fonti e alla tabella di copertura.
 
 #tabella(
   (auto, 1fr),

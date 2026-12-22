@@ -13,7 +13,7 @@
         <mxCell id="modello" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=0;outlineConnect=0;fontFamily=Helvetica;fontSize=12;" value="Modello LLM" vertex="1">
           <mxGeometry height="60" width="30" x="640" y="300" as="geometry" />
         </mxCell>
-        <mxCell id="uc1" parent="1" style="ellipse;html=0;fontFamily=Helvetica;fontSize=12;" value="UC1&#xa;Ottenere la risposta a una&#xa;richiesta&#xa;&#xa;punti di estensione:&#xa;passi 2, 3, 4, 5" vertex="1">
+        <mxCell id="uc1" parent="1" style="ellipse;html=0;fontFamily=Helvetica;fontSize=12;" value="UC1&#xa;Ottenere la risposta a una&#xa;richiesta&#xa;&#xa;punti di estensione:&#xa;passi 1, 2, 3, 4, 5" vertex="1">
           <mxGeometry height="124" width="240" x="260" y="58" as="geometry" />
         </mxCell>
         <mxCell id="uc1-riga" parent="1" style="line;html=0;strokeWidth=1;fillColor=none;fontFamily=Helvetica;fontSize=12;" value="" vertex="1">
@@ -22,8 +22,8 @@
         <mxCell id="uc2" parent="1" style="ellipse;html=0;fontFamily=Helvetica;fontSize=12;" value="UC2&#xa;Ottenere la risposta&#xa;dal modello" vertex="1">
           <mxGeometry height="75" width="190" x="160" y="258" as="geometry" />
         </mxCell>
-        <mxCell id="cond" parent="1" style="shape=note;html=0;size=12;align=left;verticalAlign=top;spacingLeft=6;fontFamily=Helvetica;fontSize=12;" value="Condizione dell&#39;«extend» di&#xa;UC2: il sistema non può&#xa;rispondere dalla cache.&#xa;Punti di estensione di UC1:&#xa;passo 2 (2a): il Servizio di&#xa;embedding restituisce un&#xa;errore o non risponde entro il&#xa;tempo massimo della ricerca;&#xa;passo 3 (3a): la cache non è&#xa;disponibile o non risponde&#xa;entro il tempo massimo della&#xa;ricerca;&#xa;passo 4 (4a): nessuna voce&#xa;raggiunge la soglia (miss);&#xa;passo 5 (5b): l&#39;adattamento&#xa;non si completa entro il tempo&#xa;massimo della ricerca." vertex="1">
-          <mxGeometry height="271" width="210" x="550" y="20" as="geometry" />
+        <mxCell id="cond" parent="1" style="shape=note;html=0;size=12;align=left;verticalAlign=top;spacingLeft=6;fontFamily=Helvetica;fontSize=12;" value="Condizione dell&#39;«extend» di&#xa;UC2: il sistema non può&#xa;rispondere dalla cache.&#xa;Punti di estensione di UC1:&#xa;passo 1 (1b):&#xa;l&#39;anonimizzazione della&#xa;richiesta non riesce;&#xa;passo 2 (2a): il Servizio di&#xa;embedding restituisce un&#xa;errore o non risponde entro il&#xa;tempo massimo della ricerca;&#xa;passo 3 (3a): la cache non è&#xa;disponibile o non risponde&#xa;entro il tempo massimo della&#xa;ricerca;&#xa;passo 4 (4a): nessuna voce&#xa;raggiunge la soglia (miss);&#xa;passo 5 (5b): l&#39;adattamento&#xa;non si completa entro il tempo&#xa;massimo della ricerca." vertex="1">
+          <mxGeometry height="313" width="210" x="550" y="-22" as="geometry" />
         </mxCell>
         <mxCell id="e0" edge="1" parent="1" source="client" style="endArrow=none;html=0;fontFamily=Helvetica;fontSize=12;" target="uc2" value="">
           <mxGeometry relative="1" as="geometry" />

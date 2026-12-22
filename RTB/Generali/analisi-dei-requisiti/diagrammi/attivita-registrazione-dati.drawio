@@ -22,7 +22,7 @@
         <mxCell id="d2" parent="1" style="rhombus;html=0;fontFamily=Helvetica;fontSize=12;" value="" vertex="1">
           <mxGeometry height="36" width="36" x="722" y="62" as="geometry" />
         </mxCell>
-        <mxCell id="a3" parent="1" style="rounded=1;html=0;arcSize=40;fontFamily=Helvetica;fontSize=12;" value="Aggiungere la voce restituita,&#10;i token risparmiati e, per un hit&#10;semantico, il testo della richiesta" vertex="1">
+        <mxCell id="a3" parent="1" style="rounded=1;html=0;arcSize=40;fontFamily=Helvetica;fontSize=12;" value="Aggiungere la voce restituita,&#10;i token risparmiati e, per un hit&#10;semantico, il testo preparato" vertex="1">
           <mxGeometry height="63" width="230" x="295" y="153.5" as="geometry" />
         </mxCell>
         <mxCell id="a4" parent="1" style="rounded=1;html=0;arcSize=40;fontFamily=Helvetica;fontSize=12;" value="Aggiungere il motivo" vertex="1">

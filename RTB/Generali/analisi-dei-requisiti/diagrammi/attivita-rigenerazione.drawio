@@ -7,8 +7,8 @@
         <mxCell id="t" parent="1" style="shape=collate;html=0;fillColor=#FFFFFF;strokeColor=#000000;verticalLabelPosition=bottom;verticalAlign=top;fontFamily=Helvetica;fontSize=12;" value="A intervalli&#10;regolari" vertex="1">
           <mxGeometry height="40" width="32" x="-42" y="40" as="geometry" />
         </mxCell>
-        <mxCell id="a1" parent="1" style="rounded=1;html=0;arcSize=40;fontFamily=Helvetica;fontSize=12;" value="Individuare le voci frequenti&#10;senza una versione corretta&#10;nelle segnalazioni" vertex="1">
-          <mxGeometry height="63" width="190" x="50" y="28.5" as="geometry" />
+        <mxCell id="a1" parent="1" style="rounded=1;html=0;arcSize=40;fontFamily=Helvetica;fontSize=12;" value="Individuare le voci frequenti&#10;senza una versione corretta&#10;nelle segnalazioni né&#10;modifiche dell&#39;Amministratore" vertex="1">
+          <mxGeometry height="73" width="190" x="50" y="23.5" as="geometry" />
         </mxCell>
         <mxCell id="ml" parent="1" style="rhombus;html=0;fontFamily=Helvetica;fontSize=12;" value="" vertex="1">
           <mxGeometry height="30" width="30" x="270" y="45" as="geometry" />
@@ -19,8 +19,8 @@
         <mxCell id="f" parent="1" style="shape=sumEllipse;perimeter=ellipsePerimeter;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontFamily=Helvetica;fontSize=12;" value="" vertex="1">
           <mxGeometry height="24" width="24" x="343" y="138" as="geometry" />
         </mxCell>
-        <mxCell id="a2" parent="1" style="rounded=1;html=0;arcSize=40;fontFamily=Helvetica;fontSize=12;" value="Inviare il testo della&#10;domanda al modello&#10;più potente" vertex="1">
-          <mxGeometry height="63" width="180" x="510" y="28.5" as="geometry" />
+        <mxCell id="a2" parent="1" style="rounded=1;html=0;arcSize=40;fontFamily=Helvetica;fontSize=12;" value="Inviare il testo della&#10;domanda al modello&#10;più potente e registrare&#10;i token usati" vertex="1">
+          <mxGeometry height="73" width="180" x="510" y="23.5" as="geometry" />
         </mxCell>
         <mxCell id="d1" parent="1" style="rhombus;html=0;fontFamily=Helvetica;fontSize=12;" value="" vertex="1">
           <mxGeometry height="36" width="36" x="722" y="42" as="geometry" />

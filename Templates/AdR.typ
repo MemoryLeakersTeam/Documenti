@@ -485,33 +485,27 @@
   campi.push(campo("Scenario principale", ..passi-numerati(u.scenario)))
 
   if u.alternativi.len() > 0 {
-    campo("Scenari alternativi", [])
-    for a in u.alternativi {
-      block(above: 0.5em)[*#a.id.* #a.condizione]
-      pad(left: 1.2em)[
-        #for (i, p) in a.passi.enumerate() [*#a.id#(i + 1).* #p \ ]
-        #if a.estende != none [*#(a.id + str(a.passi.len() + 1)).* Il sistema esegue #rif-uc(casi, a.estende) («extend»). \ ]
-        _Esito:_ #a.esito
-      ]
-    }
+    campi.push(campo("Scenari alternativi", distanza: 1.6em, ..u.alternativi.map(a => mostra-scenario(
+      a.id,
+      a.condizione,
+      a.passi + if a.estende != none { ([Il sistema esegue #rif-uc(casi, a.estende) («extend»).],) },
+      a.esito,
+    ))))
   }
 
   // Punti di estensione: dove altri casi d'uso estendono questo («extend»)
   let estensioni = u.alternativi.filter(a => a.estende != none)
   if estensioni.len() > 0 {
-    campo("Punti di estensione", list(..estensioni.map(a => [passo #passo-di(a.id) («#a.id»), condizione: #a.condizione, da #rif-uc(casi, a.estende)])))
+    campi.push(campo("Punti di estensione", elenco(estensioni.map(a => [passo #passo-di(a.id) («#a.id»), condizione: #a.condizione, da #rif-uc(casi, a.estende)]))))
   }
 
   if u.errori.len() > 0 {
-    campo("Scenari di errore", [])
-    for e in u.errori {
-      block(above: 0.5em)[*#e.id.* #if qualunque-passo(e.id) [_(in qualunque passo)_ ]#e.condizione]
-      pad(left: 1.2em)[
-        #for (i, p) in e.passi.enumerate() [*#e.id#(i + 1).* #p \ ]
-        #if e.caso != none [*#(e.id + str(e.passi.len() + 1)).* Il sistema esegue #rif-uc(casi, e.caso). \ ]
-        _Esito:_ il caso d'uso fallisce#if e.esito != none [: #e.esito] else [.]
-      ]
-    }
+    campi.push(campo("Scenari di errore", distanza: 1.6em, ..u.errori.map(e => mostra-scenario(
+      e.id,
+      [#if qualunque-passo(e.id) [(in qualunque passo) ]#e.condizione],
+      e.passi + if e.caso != none { ([Il sistema esegue #rif-uc(casi, e.caso).],) },
+      [il caso d'uso fallisce#if e.esito != none [: #e.esito] else [.]],
+    ))))
   }
 
   // Punti in cui questo caso d'uso estende altri casi
@@ -519,7 +513,7 @@
   for v in casi {
     for a in v.alternativi.filter(a => a.estende == u.chiave) { punti.push([#rif-uc(casi, v.chiave), punto di estensione al passo #passo-di(a.id) («#a.id»), condizione: #a.condizione]) }
   }
-  if punti.len() > 0 { campo("Estende", list(..punti)) }
+  if punti.len() > 0 { campi.push(campo("Estende", elenco(punti))) }
   // Scenari di errore di altri casi d'uso che questo caso rappresenta
   let rappresenta = ()
   for v in casi {
@@ -528,7 +522,7 @@
       rappresenta.push([#rif-uc(casi, v.chiave), scenario di errore «#e.id» #dove, condizione: #e.condizione])
     }
   }
-  if rappresenta.len() > 0 { campo("Rappresenta gli scenari di errore", list(..rappresenta)) }
+  if rappresenta.len() > 0 { campi.push(campo("Rappresenta gli scenari di errore", elenco(rappresenta))) }
   let incl = u.inclusioni.map(k => rif-uc(casi, k)) + u.inclusioni-esterne
   if incl.len() > 0 { campi.push(campo("Inclusioni", elenco(incl))) }
 

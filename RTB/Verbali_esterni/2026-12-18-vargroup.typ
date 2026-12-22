@@ -12,7 +12,7 @@
   tipo-documento: "Verbale Esterno",
   azienda: "Var Group",
   data: datetime(year: 2026, month: 12, day: 18),
-  ora: "16:30",
+  ora: "16:30 - 17:00",
   luogo: "Microsoft Teams",
   file-nome: "2026-12-18-vargroup.pdf",
   gruppo: "Memory Leakers",
@@ -37,7 +37,7 @@
     "Prof. Riccardo Cardin",
     "Prof. Tullio Vardanega"
   ),
-  ora-fine-riunione: "17.00",
+  ora-fine-riunione: "17:00",
   data-prossima-riunione: "2027-01-08",
   mostra-conclusioni-automatiche: true,
   firma-esterna: "",
@@ -69,7 +69,7 @@
     ),
     (
       [DE32],
-      [Applicare una tolleranza di 5 € sul budget al raggiungimento del limite, prima del blocco delle richieste]
+      [Applicare una tolleranza di 5 € sul budget al raggiungimento del limite (ai soli fini di test), prima del blocco delle richieste]
     ),
     (
       [DE33],
@@ -82,6 +82,38 @@
     (
       [DE35],
       [Ignorare la risposta in cache e inoltrare la richiesta al modello LLM quando l'adattamento della risposta non si completa entro il timeout stabilito]
+    ),
+    (
+      [DE36],
+      [Invio dell'Analisi dei Requisiti via email entro il 2026-12-23]
+    ),
+    (
+      [DE37],
+      [Esclusione dallo sviluppo della gestione dei "Progetti" in LiteLLM]
+    ),
+    (
+      [DE38],
+      [Richiedere informazioni su Microsoft Teams a Laura Ferretti su quali modelli sono effettivamente impiegati dalla proponente]
+    ),
+  ),
+  attivita-todo: (
+    (
+      [AE14],
+      [Invio dell' Analisi dei Requisiti],
+      [Inviare il documento via email a Var Group S.p.A.],
+      [Paolo Prevedello Ramirez],
+      [2026-12-22],
+      [DE36],
+      [#link("https://github.com/MemoryLeakersTeam/Documenti/issues/187")[\#187]],
+    ),
+     (
+      [AE15],
+      [Richiesta informazioni],
+      [Richiedere informazioni su Microsoft Teams sui modelli sono effettivamente impiegati],
+      [Paolo Prevedello Ramirez],
+      [2026-12-22],
+      [DE38],
+      [#link("https://github.com/MemoryLeakersTeam/Documenti/issues/224")[\#224]],
     ),
   ),
 )
@@ -112,19 +144,21 @@ Per il budget, Var Group ha spiegato che ogni utente ha un budget totale, assegn
 
 Quando il budget di un utente è esaurito, l'utente non può accedere al servizio, nemmeno per verificare se la cache contenga già una risposta (il test di hit). Abbiamo quindi chiarito che anche le richieste che la cache semantica potrebbe servire a costo zero vengono bloccate.
 
-La tolleranza sul budget, prima che il proxy blocchi le richieste, è di 5 € sul raggiungimento del limite. Se il limite viene raggiunto mentre una risposta è in corso di generazione, la generazione non va interrotta.
+La tolleranza sul budget, prima che il proxy blocchi le richieste, è di 5 € sul raggiungimento del limite (ai soli fini di test, in realtà il budget per utente in produzione ammette tolleranze maggiori). Se il limite viene raggiunto mentre una risposta è in corso di generazione, la generazione non va interrotta.
 
-Non è necessario implementare un secondo ruolo con accesso limitato oltre all'Amministratore globale.
+Non è necessario implementare il ruolo "responsabile di team" che assegna i budget, oltre all'Amministratore globale.
+
+Si esclude dallo sviluppo la gestione dei "Progetti" in LiteLLM, in quanto funzione di tipo enterprise.
 
 == Credenziali AWS, listino e ambiente dell'MVP
 Var Group ci darà le chiavi di accesso ad #g("aws", "AWS") prima di Natale.
 
-Per le informazioni sul listino ci ha chiesto di rivolgerci a Laura Ferretti su Microsoft Teams.
+Per le informazioni sui modelli impiegati in azienda ci ha chiesto di rivolgerci a Laura Ferretti su Microsoft Teams.
 
 Per l'MVP è sufficiente dare a Var Group l'accesso al repository GitHub.
 
 == Calendario e validazione dell'Analisi dei Requisiti
-Var Group sarà chiusa dal 24 dicembre al 7 gennaio; gli stand-up riprenderanno l'8 gennaio 2027.
+Var Group sarà chiusa dal 2026-12-24 al 2027-01-07; gli stand-up riprenderanno il 2027-01-08.
 
 La verifica dell'Analisi dei Requisiti sarà asincrona: invieremo il documento entro il 2026-12-23.
 

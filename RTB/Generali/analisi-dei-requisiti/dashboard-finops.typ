@@ -10,9 +10,6 @@
 #let ve1218 = "verbale esterno del 2026-12-18"
 #let ve1209 = "verbale interno del 2026-12-09"
 #let ve1211 = "verbale esterno del 2026-12-11"
-// Risposte dello stand-up del 2026-12-18, non ancora a verbale.
-// TODO(verbale #180): sostituire su1218 con fonte-decisione("DEn", "verbale esterno del 2026-12-18")
-#let su1218 = fonte-riunione("2026-12-18")
 
 // Diagrammi esportati da draw.io (sorgenti .drawio nella stessa cartella)
 #let diagramma(nome) = "/RTB/Generali/analisi-dei-requisiti/diagrammi/" + nome + ".svg"
@@ -48,7 +45,7 @@
           passi: ([Il sistema rifiuta l'accesso e comunica che le credenziali non sono valide.],),
           esito: [si rientra al passo 1.]),
       ),
-      da-confermare: [Il gruppo propone di riusare l'accesso già presente nella dashboard di LiteLLM invece di crearne uno nuovo. Vanno confermati chi sono gli Amministratori e se serve un secondo ruolo, per esempio un responsabile di team che veda solo i consumi del proprio team (il verbale del 2026-10-26 chiede una dashboard «strettamente profilata per team»). Il capitolato chiede #g("multi-tenancy", "multi-tenancy") e dati isolati tra team (slide 14 e 17): vedi RF42.],
+      da-confermare: [Il gruppo propone di riusare l'accesso già presente nella dashboard di LiteLLM invece di crearne uno nuovo. Vanno confermati chi sono gli Amministratori e se serve un secondo ruolo, per esempio un responsabile di team che veda solo i consumi del proprio team: il verbale del 2026-10-26 chiede una dashboard «strettamente profilata per team», mentre quello del 2026-12-18 esclude soltanto il responsabile di team che assegna i budget. Il capitolato chiede #g("multi-tenancy", "multi-tenancy") e dati isolati tra team (slide 14 e 17): vedi RF42.],
     ),
 
     caso-d-uso(
@@ -454,7 +451,7 @@
           passi: ([Il sistema mostra un messaggio di errore con l'intervallo ammesso.],),
           esito: [si rientra al passo 2.]),
       ),
-      da-confermare: [Il budget è assegnato a ogni utente (riunione del 2026-12-18), ma all'Amministratore un avviso per ogni utente servirebbe poco, perché i budget li gestiscono i responsabili dei team: il gruppo propone una soglia sul budget del team, cioè sulla somma dei budget assegnati ai componenti, e va confermato che gli avvisi automatici del capitolato (slide 13) intendono questo. Un team può avere più soglie (per esempio 80% e 100%)? Il gruppo propone una sola soglia. Come per il budget, va deciso se la soglia è quella che LiteLLM già offre (D56) o una funzione nuova.],
+      da-confermare: [Il budget è assegnato a ogni utente (verbale esterno del 2026-12-18), ma all'Amministratore un avviso per ogni utente servirebbe poco, perché i budget li gestiscono i responsabili dei team: il gruppo propone una soglia sul budget del team, cioè sulla somma dei budget assegnati ai componenti, e va confermato che gli avvisi automatici del capitolato (slide 13) intendono questo. Un team può avere più soglie (per esempio 80% e 100%)? Il gruppo propone una sola soglia. Come per il budget, va deciso se la soglia è quella che LiteLLM già offre (D56) o una funzione nuova.],
     ),
 
     caso-d-uso(
@@ -604,7 +601,7 @@ requisiti: (
       priorita: "Obbligatorio",
       fonti: (fonte-capitolato(14), fonte-capitolato(17), fonte-verbale(ve1026, "Profilazione multi-tenant e mobilità del personale")),
       casi: ("autenticazione",),
-      da-confermare: [Oggi l'unico ruolo è l'Amministratore, abilitato a tutti i team. Va chiesto a Var Group se serve un ruolo limitato a un team, come suggerisce il verbale del 2026-10-26 con la dashboard «strettamente profilata per team».]),
+      da-confermare: [Oggi l'unico ruolo è l'Amministratore, abilitato a tutti i team. Va chiesto a Var Group se serve un ruolo limitato a un team, come suggerisce il verbale del 2026-10-26 con la dashboard «strettamente profilata per team»: il verbale del 2026-12-18 esclude soltanto il responsabile di team che assegna i budget.]),
 
     // Listini
     requisito("listino-consulta", "RF", n: 43,
@@ -648,7 +645,7 @@ requisiti: (
     requisito("metriche-latenza", "RF", n: 50,
       [Il sistema deve mostrare l'extra-latenza della cache semantica, media e al 90° percentile, nel periodo scelto.],
       priorita: "Desiderabile",
-      fonti: (fonte-decisione("DE5", ve1118), su1218),
+      fonti: (fonte-decisione("DE5", ve1118), fonte-decisione("DE29", ve1218)),
       casi: ("metriche-cache",),
       da-confermare: [Mostrare l'extra-latenza in dashboard è una proposta del gruppo, per poter verificare il limite di 0,5 s di DE5.]),
     requisito("filtro-esiti", "RF", n: 51,
@@ -806,20 +803,20 @@ requisiti: (
     requisito("blocco-budget", "RF", n: 74,
       [Il sistema deve rifiutare ogni richiesta di un utente la cui spesa del mese ha raggiunto il suo budget, anche se la risposta si potrebbe prendere dalla cache, senza inoltrarla al modello.],
       priorita: "Obbligatorio",
-      fonti: (fonte-decisione("D49", ve1209), su1218),
+      fonti: (fonte-decisione("D49", ve1209), fonte-decisione("DE31", ve1218)),
       casi: ("risposta",), attivita: "verifica-budget"),
     requisito("blocco-comunicazione", "RF", n: 87,
       [Il sistema deve comunicare al Client conversazionale che il budget è esaurito quando rifiuta una richiesta per RF74.],
       priorita: "Obbligatorio",
-      fonti: (fonte-decisione("D49", ve1209), su1218, fonte-dominio("senza un avviso l'utente non distingue il blocco da un guasto")),
+      fonti: (fonte-decisione("D49", ve1209), fonte-decisione("DE31", ve1218), fonte-dominio("senza un avviso l'utente non distingue il blocco da un guasto")),
       casi: ("risposta",), attivita: "verifica-budget",
-      da-confermare: [Avvisare il Client conversazionale è una proposta del gruppo: D49 e la riunione del 2026-12-18 chiedono il blocco, ma non parlano di avvisare il Client.]),
+      da-confermare: [Avvisare il Client conversazionale è una proposta del gruppo: D49 e DE31 chiedono il blocco, ma non parlano di avvisare il Client.]),
     requisito("budget-tolleranza", "RNF", n: 4,
       [Il sistema deve fare in modo che la spesa di un utente non superi il suo budget di più di 5 €.],
       priorita: "Obbligatorio",
-      fonti: (fonte-decisione("D49", ve1209), su1218),
+      fonti: (fonte-decisione("D49", ve1209), fonte-decisione("DE32", ve1218), fonte-decisione("DE33", ve1218)),
       casi: ("risposta",), attivita: "verifica-budget",
-      da-confermare: [La proponente ha accettato i 5 € dicendo che di solito i budget sono più alti, anche 50 €: va confermato se i 5 € valgono come tolleranza anche fuori dai test.]),
+      da-confermare: [DE32 fissa i 5 € ai soli fini di test. Va confermato quale tolleranza vale in produzione, dove può essere maggiore.]),
     requisito("budget-litellm", "RV", n: 6,
       [Il sistema deve usare per budget, soglie di avviso e blocco delle richieste i meccanismi già presenti in LiteLLM, aggiungendo solo le funzioni che LiteLLM non offre.],
       priorita: "Obbligatorio",
@@ -868,8 +865,7 @@ requisiti: (
   ),
 
   eliminati: (
-    // TODO(verbale #180): citare la decisione del verbale esterno del 2026-12-18 nei motivi di UC21 e RF68
-    eliminato("UC", 21, "I budget degli utenti li assegnano i responsabili dei team, già presenti presso la proponente: la proponente ha escluso questa funzione dal prodotto (riunione del 2026-12-18)."),
+    eliminato("UC", 21, "I budget degli utenti li assegnano i responsabili dei team, già presenti presso la proponente: la proponente ha escluso questa funzione dal prodotto (verbale esterno del 2026-12-18, sezione «Requisiti della PR #171 e budget degli utenti»)."),
     eliminato("UC", 23, "La rilevazione della soglia è un comportamento interno; la consultazione degli avvisi è UC29."),
     eliminato("UC", 24, "Rappresenta un comportamento interno, non un caso d'uso."),
     eliminato("UC", 25, "Rappresenta un comportamento interno, non un caso d'uso."),
@@ -881,9 +877,8 @@ requisiti: (
     punto-capitolato(2, [Non ci sono ancora sistemi evoluti per fornire viste granulari sui costi, che di solito si conoscono solo con la fattura finale.], requisiti: ("consumi-raggruppati", "costi-effettivi", "previsione-spesa")),
     punto-capitolato(6, [LiteLLM non ha una dashboard FinOps nativa né una previsione di spesa, e la sua multi-tenancy è limitata: è difficile isolare i costi per team.], requisiti: ("costi-effettivi", "consumi-raggruppati", "previsione-spesa", "isolamento-dati-team")),
     punto-capitolato(13, [La parte FinOps attribuisce ogni costo a team e utente.], requisiti: ("consumi-raggruppati", "consumi-dettaglio", "consumi-team-storico", "attribuzione-chiave")),
-    // TODO(verbale #180): citare la decisione del verbale esterno del 2026-12-18 nella motivazione
     punto-capitolato(13, [La parte FinOps attribuisce i costi anche ai progetti (anche slide 14).],
-      esclusione: [I progetti di LiteLLM richiedono la licenza Enterprise, che la proponente non usa: la proponente li ha esclusi (riunione del 2026-12-18), e i costi si attribuiscono a team e utenti.]),
+      esclusione: [I progetti di LiteLLM richiedono la licenza Enterprise, che la proponente non usa: la proponente li ha esclusi (DE37 del verbale esterno del 2026-12-18), e i costi si attribuiscono a team e utenti.]),
     punto-capitolato(13, [La parte FinOps prevede budget e avvisi automatici quando la spesa sfora.], requisiti: ("soglia-avviso-imposta", "avviso-dashboard", "avvisi-elenco", "avviso-email", "avviso-teams", "blocco-budget", "blocco-comunicazione")),
     punto-capitolato(13, [La parte FinOps prevede la previsione della spesa, non solo la fattura a posteriori.], requisiti: ("previsione-spesa", "previsione-su-budget")),
     punto-capitolato(13, [La parte FinOps misura il risparmio reale prodotto dalla cache semantica.], requisiti: ("costo-evitato", "costo-operazioni-cache", "risparmio-netto", "confronto-cache-attuale")),

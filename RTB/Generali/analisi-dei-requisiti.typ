@@ -34,9 +34,7 @@
 #let ve1118 = "verbale esterno del 2026-11-18"
 #let ve1127 = "verbale esterno del 2026-11-27"
 #let ve1209 = "verbale interno del 2026-12-09"
-// Risposte dello stand-up del 2026-12-18, non ancora a verbale.
-// TODO(verbale #180): sostituire su1218 con fonte-decisione("DEn", "verbale esterno del 2026-12-18")
-#let su1218 = fonte-riunione("2026-12-18")
+#let ve1218 = "verbale esterno del 2026-12-18"
 
 // I BR dicono quale valore deve dare il prodotto alla proponente, non come si comporta il sistema
 // (Norme, «Business Requirements»): i comportamenti sono nei casi d'uso e nei requisiti.
@@ -80,7 +78,7 @@
     )),
   business-requirement(8, "Governo di budget, avvisi e previsione di spesa",
     [Tenere la spesa di ogni utente entro il budget che gli è stato assegnato e la spesa di ogni team sotto controllo, sapendo in anticipo quando un team si avvicina al suo budget e quanto spenderà a fine mese, senza aspettare la fattura.],
-    fonti: (fonte-capitolato(13), fonte-capitolato(14), fonte-decisione("D49", ve1209), fonte-decisione("D56", ve1209), su1218)),
+    fonti: (fonte-capitolato(13), fonte-capitolato(14), fonte-decisione("D49", ve1209), fonte-decisione("D56", ve1209), fonte-decisione("DE31", ve1218))),
 )
 
 // Nomi degli attori: i casi d'uso li citano così, e `controlla` verifica che esistano
@@ -170,7 +168,9 @@ I dati trattati comprendono domande e risposte che possono contenere informazion
   - 2026-11-13: #link("https://memoryleakersteam.github.io/pdf/rtb/verbali_esterni/2026-11-13-vargroup-signed.pdf")\;
   - 2026-11-18, sessione di #g("design-thinking", "design thinking"): #link("https://memoryleakersteam.github.io/pdf/rtb/verbali_esterni/2026-11-18-vargroup-signed.pdf")\;
   - 2026-11-27: #link("https://memoryleakersteam.github.io/pdf/rtb/verbali_esterni/2026-11-27-vargroup-signed.pdf")\;
-  - 2026-12-11: #link("https://memoryleakersteam.github.io/pdf/rtb/verbali_esterni/2026-12-11-vargroup-signed.pdf").
+  - 2026-12-11: #link("https://memoryleakersteam.github.io/pdf/rtb/verbali_esterni/2026-12-11-vargroup-signed.pdf")\;
+  // TODO: aggiungere il link al .pdf firmato quando è sul sito
+  - 2026-12-18, in attesa della firma della proponente.
 - verbale interno del 2026-11-24, che contiene la decisione D28 sul mancato salvataggio in cache quando il modello dà un errore o non risponde: #link("https://memoryleakersteam.github.io/pdf/rtb/verbali_interni/2026-11-24.pdf")\;
 - verbale interno del 2026-12-09, che riporta le risposte della proponente alle domande fatte tramite chat su Microsoft Teams: #link("https://memoryleakersteam.github.io/pdf/rtb/verbali_interni/2026-12-09.pdf")\;
 - verbale interno del 2026-12-15, che contiene la decisione D94 sull'accuratezza degli hit semantici: #link("https://memoryleakersteam.github.io/pdf/rtb/verbali_interni/2026-12-15.pdf")\;

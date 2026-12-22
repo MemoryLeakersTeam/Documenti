@@ -10,6 +10,7 @@
 #let ve1026 = "verbale esterno del 2026-10-26"
 #let ve1118 = "verbale esterno del 2026-11-18"
 #let ve1127 = "verbale esterno del 2026-11-27"
+#let ve1218 = "verbale esterno del 2026-12-18"
 
 #let parte-flusso-richiesta = parte(
   "Flusso di richiesta",
@@ -116,7 +117,7 @@
         fonte-capitolato(14), fonte-capitolato(17),
         fonte-verbale(ve1026, "Versione di LiteLLM in produzione"),
         fonte-verbale(ve1026, "Modalità di integrazione con LiteLLM"),
-        fonte-riunione("2026-11-18"),
+        fonte-riunione("2026-11-18"), fonte-decisione("DE26", ve1218),
       )),
     requisito("esclusione-system-prompt", "RF", n: 16,
       [Il sistema deve escludere il system prompt dal testo usato per la ricerca semantica e per il salvataggio in cache.],

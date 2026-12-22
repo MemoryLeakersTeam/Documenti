@@ -10,9 +10,7 @@
 #let ve1127 = "verbale esterno del 2026-11-27"
 #let vi1215 = "verbale interno del 2026-12-15"
 #let ve1211 = "verbale esterno del 2026-12-11"
-// Risposte dello stand-up del 2026-12-18, non ancora a verbale.
-// TODO(verbale #180): sostituire su1218 con fonte-decisione("DEn", "verbale esterno del 2026-12-18")
-#let su1218 = fonte-riunione("2026-12-18")
+#let ve1218 = "verbale esterno del 2026-12-18"
 
 // Diagrammi esportati da draw.io (sorgenti .drawio nella stessa cartella)
 #let diagramma(nome) = "/RTB/Generali/analisi-dei-requisiti/diagrammi/" + nome + ".svg"
@@ -81,7 +79,7 @@
       ),
       inclusioni: ("preparazione-richiesta",),
       diagramma: diagramma("UC1"),
-      da-confermare: [Il tempo massimo della ricerca, oltre il quale il sistema rinuncia alla cache e inoltra la richiesta al modello, è una proposta del gruppo: deve essere inferiore al limite di 0,5 s di RNF1, perché anche una richiesta che rinuncia alla cache resti entro quel limite. Il gruppo propone anche di inoltrare la richiesta al modello quando l'adattamento non si completa in tempo, invece di restituire la risposta non adattata.],
+      da-confermare: [Il tempo massimo della ricerca, oltre il quale il sistema rinuncia alla cache e inoltra la richiesta al modello, è una proposta del gruppo: deve essere inferiore al limite di 0,5 s di RNF1, perché anche una richiesta che rinuncia alla cache resti entro quel limite.],
     ),
 
     caso-d-uso(
@@ -303,7 +301,7 @@
       priorita: "Obbligatorio",
       fonti: (
         fonte-dominio("la cache è un'aggiunta al proxy e non deve renderlo meno disponibile"),
-        fonte-decisione("DE5", ve1118),
+        fonte-decisione("DE5", ve1118), fonte-decisione("DE28", ve1218), fonte-decisione("DE35", ve1218),
       ),
       casi: ("risposta", "inoltro"),
       da-confermare: [Il tempo massimo della ricerca (proposta del gruppo: un valore inferiore al limite di 0,5 s di DE5, perché anche una richiesta che rinuncia alla cache resti entro RNF1).]),
@@ -347,13 +345,11 @@
     requisito("extra-latenza", "RNF", n: 1,
       [Il sistema deve aggiungere meno di 0,5 s al tempo di risposta, al 90° percentile, rispetto al flusso con la sola cache già presente in LiteLLM, per preparazione del testo, embedding e ricerca in cache. Il tempo si misura sul proxy, dalla ricezione della richiesta all'inoltro al modello o alla restituzione della risposta salvata, escluso il tempo del controllo dell'input dei guardrail (RF23).],
       priorita: "Obbligatorio",
-      fonti: (fonte-decisione("DE5", ve1118), fonte-decisione("DE11", ve1127), fonte-decisione("DE22", ve1211), su1218), casi: ("risposta",),
-      da-confermare: [La proponente ha confermato che si misura il tempo aggiunto dal nostro lavoro, assumendo che l'infrastruttura di LiteLLM regga il carico; il punto di misura è proposto dal gruppo.]),
+      fonti: (fonte-decisione("DE5", ve1118), fonte-decisione("DE11", ve1127), fonte-decisione("DE22", ve1211), fonte-decisione("DE29", ve1218)), casi: ("risposta",)),
     requisito("accuratezza", "RNF", n: 2,
-      [Il sistema deve dare hit semantici corretti, cioè con una voce la cui domanda è equivalente a quella della richiesta, in almeno l'80% degli hit semantici ottenuti su un insieme di coppie di domande etichettate come equivalenti o non equivalenti, concordato con la proponente e descritto nel #g("piano-di-qualifica", "Piano di Qualifica").],
+      [Il sistema deve dare hit semantici corretti, cioè con una voce la cui domanda è equivalente a quella della richiesta, in almeno l'80% degli hit semantici ottenuti su un insieme di 100-200 coppie di domande etichettate come equivalenti o non equivalenti, preparato dal gruppo e descritto nel #g("piano-di-qualifica", "Piano di Qualifica").],
       priorita: "Desiderabile",
-      fonti: (fonte-decisione("D94", vi1215),), casi: ("risposta",),
-      da-confermare: [La dimensione dell'insieme di coppie (100-200 elementi, secondo la riunione del 2026-12-18) e chi lo prepara: D94 fissa la soglia dell'80%, ma non dice come si costruisce l'insieme.]),
+      fonti: (fonte-decisione("D94", vi1215), fonte-decisione("DE30", ve1218)), casi: ("risposta",)),
   ),
 
   // UC3 «Adattare la risposta salvata» (diventato comportamento interno) e RNF3 «Soglia scelta sulla

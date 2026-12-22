@@ -10,6 +10,7 @@
 #let vi1124 = "verbale interno del 2026-11-24"
 #let vi1209 = "verbale interno del 2026-12-09"
 #let ve1211 = "verbale esterno del 2026-12-11"
+#let ve1218 = "verbale esterno del 2026-12-18"
 
 // Sezioni del verbale esterno del 2026-11-18, citate dove manca il codice di una decisione
 #let sezione-cache = "Funzionamento della cache semantica e similarità"
@@ -128,7 +129,7 @@
     requisito("esclusione-connettori", "RF", n: 78,
       [Il sistema deve escludere dal salvataggio in cache una coppia domanda-risposta la cui risposta usa connettori o servizi esterni con autenticazione.],
       priorita: "Obbligatorio",
-      fonti: (fonte-verbale(ve1118, sezione-sicurezza),), casi: ("inoltro",), attivita: "controllo-salvataggio"),
+      fonti: (fonte-verbale(ve1118, sezione-sicurezza), fonte-decisione("DE27", ve1218)), casi: ("inoltro",), attivita: "controllo-salvataggio"),
     requisito("esclusione-errore-tecnico", "RF", n: 79,
       [Il sistema deve escludere dal salvataggio in cache una coppia domanda-risposta per cui il modello ha restituito una risposta di errore o non ha risposto entro il suo timeout.],
       priorita: "Obbligatorio",
@@ -214,7 +215,7 @@
     eliminato("UC", 8, [«Comunicare un controllo non superato» non è l'obiettivo di un attore ma un esito negativo di UC2, descritto dallo scenario 1a.]),
     eliminato("RF", 24, [Il controllo delle allucinazioni nella risposta del modello non ha una fonte: il verbale esterno del 2026-11-18 parla solo di guardrail di sicurezza.]),
     eliminato("RF", 35, [La registrazione dei dati anche quando la coppia contiene informazioni riservate o sensibili è già compresa in RF32, che vale per ogni richiesta.]),
-    eliminato("RF", 40, [I nuovi tentativi verso il Servizio di embedding e la cache sono stati tolti: al primo errore la richiesta passa al modello (RF8).]),
+    eliminato("RF", 40, [I nuovi tentativi verso il Servizio di embedding e la cache sono stati tolti: al primo errore la richiesta passa al modello (RF8; DE28 del verbale esterno del 2026-12-18).]),
   ),
 
   // Punti del capitolato di questa parte

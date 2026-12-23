@@ -115,12 +115,12 @@
   ),
 
   // Ogni riga: (ID, Nome attività, Descrizione, Responsabile, Scadenza, ID Decisione, Issue GitHub)
-  attivita-todo: (
+    attivita-todo: (
     (
       [A71],
       [Verbale interno],
       [Stesura del verbale interno della riunione del 2026-12-23.],
-      [Riccardo Peresson],
+      [Jacopo Franco],
       [2026-12-24],
       [D100],
       [#link("https://github.com/MemoryLeakersTeam/Documenti/issues/228")[\#228]],
@@ -136,7 +136,7 @@
     ),
     (
       [A73],
-      [Norme di Progetto: efficientamento del gruppo],
+      [Norme di Progetto: metodo di lavoro],
       [Aggiornare le Norme di Progetto con le modifiche approvate tra quelle proposte nella issue #link("https://github.com/MemoryLeakersTeam/Documenti/issues/203")[\#203].],
       [Riccardo Peresson],
       [2026-12-28],
@@ -146,7 +146,7 @@
     (
       [A74],
       [Norme di Progetto: passaggio delle pull request],
-      [Specificare che il passaggio delle pull request tra membri al cambio dei ruoli non dovrebbe avvenire, lasciando le indicazioni solo in caso di necessità.],
+      [Specificare che il passaggio delle pull request al cambio dei ruoli è ammesso solo in caso di necessità, e come si comporta chi ha una pull request ancora aperta.],
       [Riccardo Peresson],
       [2026-12-28],
       [D104],
@@ -155,8 +155,8 @@
     (
       [A75],
       [Piano di Qualifica: criteri di verifica],
-      [Modificare la issue #link("https://github.com/MemoryLeakersTeam/Documenti/issues/196")[\#196] in modo che solo il Piano di Qualifica contenga i criteri di verifica dell'Analisi dei Requisiti.],
-      [Riccardo Peresson],
+      [Specificare nel Piano di Qualifica che i criteri di verifica dei requisiti si scrivono insieme ai test di sistema.],
+      [Jacopo Franco],
       [2026-12-23],
       [D105],
       [#link("https://github.com/MemoryLeakersTeam/Documenti/issues/196")[\#196]],
@@ -164,8 +164,8 @@
     (
       [A76],
       [Email al Prof. Cardin],
-      [Invio di una email al Prof. Cardin con le informazioni già disponibili, rivalutate (modifica issue).],
-      [Ricardo Peresson],
+      [Inviare al Prof. Cardin una email con i dubbi di modellazione sull'Analisi dei Requisiti.],
+      [Paolo Prevedello Ramirez],
       [2026-12-23],
       [D106],
       [#link("https://github.com/MemoryLeakersTeam/Documenti/issues/204")[\#204]],
@@ -182,7 +182,7 @@
     (
       [A78],
       [Norme di Progetto: registrazione delle ore],
-      [Specificare che le ore vanno registrate prima della riunione o subito dopo la conclusione della issue.],
+      [Specificare che le ore vanno registrate prima della retrospettiva.],
       [Riccardo Peresson],
       [2026-12-28],
       [D110],
@@ -191,9 +191,9 @@
     (
       [A79],
       [Piano di Qualifica: registrazione delle ore],
-      [Riportare nel Piano di Qualifica la modifica sui tempi di registrazione delle ore.],
+      [Riportare nel Piano di Qualifica la regola sui tempi di registrazione delle ore.],
+      [Jacopo Franco],
       [2026-12-28],
-      [Chaira Protopapa],
       [D110],
       [#link("https://github.com/MemoryLeakersTeam/Documenti/issues/235")[\#235]],
     ),
@@ -201,8 +201,8 @@
       [A80],
       [Norme di Progetto: commenti alle pull request],
       [Eliminare l'indicazione di rimandare alle issue nei commenti alle pull request.],
-      [2026-12-28],
       [Riccardo Peresson],
+      [2026-12-28],
       [D111],
       [#link("https://github.com/MemoryLeakersTeam/Documenti/issues/236")[\#236]],
     ),
@@ -210,24 +210,33 @@
       [A81],
       [Norme di Progetto: decisioni dei verbali],
       [Eliminare dalla procedura dei verbali la formula «Deciso X perché Y» per le decisioni.],
-      [2026-12-28],
       [Riccardo Peresson],
+      [2026-12-28],
       [D112],
       [#link("https://github.com/MemoryLeakersTeam/Documenti/issues/237")[\#237]],
     ),
-     (
-      [A73],
-      [Template issue: data completamento vs verifica],
-      [Come descritto nella issue #link("https://github.com/MemoryLeakersTeam/Documenti/issues/203")[\#203] si modificano i template delle issue.],
+    (
+      [A82],
+      [Moduli delle issue: due date],
+      [Aggiungere ai moduli delle issue, tranne Obiettivo, la scadenza per chi svolge l'attività, distinta da quella della verifica.],
       [Riccardo Peresson],
       [2026-12-28],
       [D103],
       [#link("https://github.com/MemoryLeakersTeam/Documenti/issues/231")[\#231]],
     ),
+    (
+      [A83],
+      [Moduli delle issue: PoC],
+      [Creare il modulo delle issue dedicato al PoC.],
+      [Riccardo Peresson],
+      [2026-12-28],
+      [D101],
+      [ISSUE-DA-APRIRE],
+    ),
   ),
-  ora-fine-riunione: "12:00",
+  ora-fine-riunione: "12:15",
   data-prossima-riunione: "2026-12-28",
-  // TODO(dato): verificare i ruoli (qui quelli dello sprint 4 dopo lo scambio del 2026-12-18)
+  
   ruoli-prossima-settimana: (
     ([*Responsabile*], [Paolo Prevedello Ramirez]),
     ([*Amministratore*], [Riccardo Peresson]),

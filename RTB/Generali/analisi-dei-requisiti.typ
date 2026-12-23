@@ -82,7 +82,7 @@
 )
 
 // Nomi degli attori: i casi d'uso li citano così, e `controlla` verifica che esistano
-#let attori = ("Client conversazionale", "Amministratore", "Modello LLM", "Servizio di embedding", "Servizio di notifica")
+#let attori = ("Client conversazionale", "Utente della dashboard", "Amministratore", "Responsabile di team", "Modello LLM", "Servizio di embedding", "Servizio di notifica")
 
 // Parti degli Analisti, nell'ordine del percorso di una richiesta (issue #140-#143)
 #let parti = (
@@ -146,9 +146,10 @@ La cache semantica si inserisce nell'orchestratore, con un #g("fork", "fork") di
 
 == Analisi dell'utenza
 
-Gli utilizzatori del prodotto sono di due tipi:
+Gli utilizzatori del prodotto sono di tre tipi:
 - i dipendenti dell'organizzazione, che pongono domande ai modelli attraverso un client conversazionale collegato a LiteLLM. Il capitolato cita come esempi #g("microsoft-teams", "Microsoft Teams"), #g("whatsapp", "WhatsApp") o un client sviluppato dall'azienda (slide 4); alla riunione del 2026-12-02 la proponente ha mostrato di usare oggi #g("claude-desktop", "Claude Desktop"). Non vedono la cache: per loro conta che la risposta sia corretta e arrivi in tempi paragonabili a quelli attuali;
-- l'Amministratore del servizio, che segue costi, risparmi e consumi, consulta budget e avvisi, gestisce i prezzi e mantiene pulita la cache.
+- l'Amministratore del servizio, che segue costi, risparmi e consumi, consulta budget e avvisi, gestisce i prezzi e mantiene pulita la cache;
+- i responsabili dei team, che assegnano i budget ai componenti fuori dal sistema e nella dashboard controllano quanto ne è stato consumato, solo per il proprio team.
 
 I dati trattati comprendono domande e risposte che possono contenere informazioni aziendali riservate o dati personali. Per questo il salvataggio in una cache condivisa è sottoposto a controlli.
 
@@ -192,12 +193,12 @@ I termini seguenti hanno un significato preciso in questo documento. Le voci del
   [Hit semantico], [Il testo non coincide, ma il punteggio di una voce valida raggiunge la soglia di similarità.],
   [Miss], [Nessuna voce valida raggiunge la soglia: la richiesta va al modello. Nelle metriche conta come miss anche la rinuncia alla cache.],
   [Rinuncia alla cache], [Il sistema non può rispondere dalla cache per un errore, perché il tempo massimo della ricerca è scaduto o perché l'anonimizzazione della richiesta non è riuscita: la richiesta va al modello.],
-  [Punteggio], [Valore che il sistema assegna a una voce trovata dalla ricerca: misura la similarità tra la voce e la richiesta e, se previsto, la confidenza della ricerca.],
+  [Punteggio], [Valore che il sistema assegna a una voce trovata dalla ricerca: misura la similarità tra la voce e la richiesta. Un secondo controllo, sulla confidenza della ricerca, si aggiunge solo se i test mostrano troppi hit semantici errati.],
   [Soglia di similarità], [Punteggio minimo che una voce valida deve raggiungere perché la ricerca dia un hit semantico. La imposta l'Amministratore.],
-  [Tempo massimo della ricerca], [Tempo oltre il quale il sistema rinuncia alla cache e inoltra la richiesta al modello. Valore proposto dal gruppo, da confermare con la proponente.],
+  [Tempo massimo della ricerca], [Tempo oltre il quale il sistema rinuncia alla cache e inoltra la richiesta al modello. Lo sceglie il gruppo, sotto il limite di 0,5 s di RNF1.],
   [Timeout del modello], [Tempo entro il quale il modello deve rispondere, configurato nel proxy. È diverso dal tempo massimo della ricerca.],
-  [Risposta di errore], [Risposta del modello con un codice di stato HTTP di errore. Definizione proposta dal gruppo. Le risposte non valide ma senza guasto tecnico, che D53 del verbale interno del 2026-12-09 chiama anch'esse «risposte di errore», sono trattate a parte (RF38).],
-  [Informazioni riservate o sensibili], [Dati personali, informazioni sulle risorse umane, contenuto di documenti riservati e segreti aziendali. Definizione proposta dal gruppo, a partire dagli esempi del verbale esterno del 2026-11-18.],
+  [Risposta di errore], [Risposta del modello con un codice di stato HTTP di errore. Le risposte non valide ma senza guasto tecnico, che D53 del verbale interno del 2026-12-09 chiama anch'esse «risposte di errore», sono trattate a parte (RF38).],
+  [Informazioni riservate o sensibili], [Dati personali, informazioni sulle risorse umane, contenuto di documenti riservati e segreti aziendali. La definizione parte dagli esempi del verbale esterno del 2026-11-18; la proponente l'ha accettata come punto di partenza, da estendere se i test mostrano altri casi.],
   [Extra-#g("latenza", "latenza")], [Differenza tra il tempo di risposta con la cache semantica e quello del flusso con la sola cache già presente in LiteLLM.],
   [Costo evitato], [Costo che una richiesta servita dalla cache avrebbe avuto se fosse stata servita dal modello, calcolato sui token della richiesta e della risposta salvata e sul listino vigente alla data dell'hit (RF57).],
   [Risparmio netto], [Costo evitato meno il costo delle operazioni della cache e gli eventuali costi fissi.],
@@ -213,7 +214,9 @@ I termini seguenti hanno un significato preciso in questo documento. Le voci del
   ("Attore", "Tipo", "Descrizione"),
   prima-in-grassetto: true,
   [Client conversazionale], [primario], [Applicazione con cui i dipendenti pongono domande ai modelli (Capitolato C6, slide 4); la proponente oggi usa Claude Desktop collegato a LiteLLM (Riunione con la proponente del 2026-12-02). Invia al proxy le richieste e, se previsto, le segnalazioni delle risposte errate.],
-  [Amministratore], [primario], [Persona che usa la dashboard FinOps: consulta metriche e costi, gestisce le voci in cache, le segnalazioni, i prezzi, la soglia di similarità e le soglie di avviso; consulta budget, consumi e avvisi. Non assegna i budget: li assegnano, fuori dal sistema, i responsabili dei team della proponente. Non va confuso con il ruolo di progetto omonimo del glossario.],
+  [Utente della dashboard], [primario], [Persona che accede alla dashboard FinOps. È un attore generale: Amministratore e Responsabile di team ne sono le specializzazioni.],
+  [Amministratore], [primario], [Utente della dashboard che ne usa tutte le funzioni: consulta metriche e costi, gestisce le voci in cache, le segnalazioni, i prezzi, la soglia di similarità e le soglie di avviso; consulta budget, consumi e avvisi. Non assegna i budget: li assegnano, fuori dal sistema, i responsabili dei team della proponente. Non va confuso con il ruolo di progetto omonimo del glossario.],
+  [Responsabile di team], [primario], [Utente della dashboard che, presso la proponente, assegna fuori dal sistema i budget ai componenti di un team. Nella dashboard controlla il budget e la spesa dei team di cui è responsabile; non consulta le metriche della cache semantica.],
   [Modello LLM], [secondario], [Modello del Layer 1 o del Layer 2 che genera la risposta quando la cache non ne contiene una adatta.],
   [Servizio di embedding], [secondario], [Trasforma un testo in un vettore. Deve essere un modello ospitabile su AWS Bedrock in Europa (D48 del verbale interno del 2026-12-09; vincolo RV4).],
   [Servizio di notifica], [secondario], [Servizio o client attraverso cui il sistema invia all'Amministratore, per email o su Microsoft Teams, gli avvisi sulla spesa dei team.],
@@ -230,7 +233,7 @@ Non sono attori:
 
 #riquadri(
   ("Sistema A", "Proxy con cache semantica", [Il fork di LiteLLM, che riceve le richieste dai Client conversazionali, verifica il budget dell'utente, risolve il contesto conversazionale (turno singolo o #g("conversazioni-multi-turno", "multiturno") con #g("finestra-contesto-conversazionale", "finestra") di $N$ turni), chiama il Servizio di embedding, interroga la cache, inoltra al modello, salva le risposte e registra esiti, token, tempi e costi.]),
-  ("Sistema B", "Dashboard FinOps", [La dashboard dell'Amministratore, che legge le metriche registrate dal Sistema A, invia avvisi tramite il Servizio di notifica e ne modifica la configurazione (soglia di similarità, soglie di avviso, voci in cache).]),
+  ("Sistema B", "Dashboard FinOps", [La dashboard dell'Amministratore e dei Responsabili di team, che legge le metriche registrate dal Sistema A, invia avvisi tramite il Servizio di notifica e ne modifica la configurazione (soglia di similarità, soglie di avviso, voci in cache).]),
 )
 
 = Business Requirements

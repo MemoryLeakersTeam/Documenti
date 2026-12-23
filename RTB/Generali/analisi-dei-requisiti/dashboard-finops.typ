@@ -11,6 +11,10 @@
 #let ve1209 = "verbale interno del 2026-12-09"
 #let ve1211 = "verbale esterno del 2026-12-11"
 
+// Risposte della proponente per email: si citano con la decisione del verbale interno che le riporta.
+// TODO(verbale interno del 2026-12-23): sostituirle con fonte-decisione("Dx", ...)
+#let email-2 = fonte-da-completare("risposta di Var Group all'email del gruppo del 2026-12-22")
+
 // Diagrammi esportati da draw.io (sorgenti .drawio nella stessa cartella)
 #let diagramma(nome) = "/RTB/Generali/analisi-dei-requisiti/diagrammi/" + nome + ".svg"
 
@@ -20,7 +24,7 @@
   "Dashboard FinOps, budget e previsioni",
   analista: 4,
   introduzione: [
-    Questa sezione descrive la dashboard FinOps, utilizzata dall'Amministratore, e i controlli di budget che il proxy applica alle richieste. La dashboard estende quella già presente in LiteLLM, senza duplicarne le funzioni esistenti, aggiungendo le metriche della cache semantica, il calcolo del costo evitato e del risparmio netto, la gestione dei listini di prezzo dei modelli, la consultazione delle voci in cache e la previsione di spesa di fine mese. (verbale esterno del 2026-11-18, sezione «Contesto e architettura base (LiteLLM)»)
+    Questa sezione descrive la dashboard FinOps, utilizzata dall'Amministratore e, per il solo budget del proprio team, dal Responsabile di team, e i controlli di budget che il proxy applica alle richieste. La dashboard estende quella già presente in LiteLLM, senza duplicarne le funzioni esistenti, aggiungendo le metriche della cache semantica, il calcolo del costo evitato e del risparmio netto, la gestione dei listini di prezzo dei modelli, la consultazione delle voci in cache e la previsione di spesa di fine mese. (verbale esterno del 2026-11-18, sezione «Contesto e architettura base (LiteLLM)»)
   ],
 
   casi: (
@@ -30,22 +34,22 @@
       n: 9,
       sistema: "B",
       origine: (4, 6),
-      primario: "Amministratore",
-      pre: ([L'Amministratore dispone di credenziali.],),
-      post: ([L'Amministratore può usare le funzioni della dashboard.],),
-      trigger: [L'Amministratore chiede di accedere alla dashboard.],
+      primario: "Utente della dashboard",
+      pre: ([L'Utente della dashboard dispone di credenziali.],),
+      post: ([L'Utente della dashboard può usare le funzioni previste per il suo ruolo: tutte se è un Amministratore, solo il caso d'uso «Consultare il budget del proprio team» se è un Responsabile di team.],),
+      trigger: [L'Utente della dashboard chiede di accedere alla dashboard.],
       scenario: (
-        [Il sistema chiede le credenziali all'Amministratore.],
-        [L'Amministratore fornisce le proprie credenziali.],
+        [Il sistema chiede le credenziali all'Utente della dashboard.],
+        [L'Utente della dashboard fornisce le proprie credenziali.],
         [Il sistema verifica le credenziali.],
-        [Il sistema consente l'accesso alle funzioni della dashboard.],
+        [Il sistema consente l'accesso alle funzioni previste per il ruolo dell'Utente della dashboard.],
       ),
       alternativi: (
         alternativo("3a", [Le credenziali non sono valide.],
           passi: ([Il sistema rifiuta l'accesso e comunica che le credenziali non sono valide.],),
           esito: [si rientra al passo 1.]),
       ),
-      da-confermare: [Il gruppo propone di riusare l'accesso già presente nella dashboard di LiteLLM invece di crearne uno nuovo. Vanno confermati chi sono gli Amministratori e se serve un secondo ruolo, per esempio un responsabile di team che veda solo i consumi del proprio team: il verbale del 2026-10-26 chiede una dashboard «strettamente profilata per team», mentre quello del 2026-12-18 esclude soltanto il responsabile di team che assegna i budget. Il capitolato chiede #g("multi-tenancy", "multi-tenancy") e dati isolati tra team (slide 14 e 17): vedi RF42.],
+      da-confermare: [Il gruppo propone di riusare l'accesso già presente nella dashboard di LiteLLM invece di crearne uno nuovo. Va confermato anche chi sono gli Amministratori.],
     ),
 
     caso-d-uso(
@@ -430,6 +434,28 @@
     ),
 
     caso-d-uso(
+      "budget-proprio-team",
+      "Consultare il budget del proprio team",
+      sistema: "B",
+      origine: (6, 8),
+      primario: "Responsabile di team",
+      pre: ([Il Responsabile di team ha concluso UC9.],),
+      post: ([Il Responsabile di team ha visto il budget, la spesa del mese e la quota consumata del suo team e dei suoi componenti.],),
+      trigger: [Il Responsabile di team chiede di controllare il budget del suo team.],
+      scenario: (
+        [Il sistema mostra i team affidati al Responsabile di team, ognuno con il budget del team, la spesa del mese e la quota consumata.],
+        [Il Responsabile di team sceglie un team.],
+        [Il sistema mostra, per ogni componente del team, il budget assegnato in quel team, la spesa del mese e la quota consumata.],
+      ),
+      alternativi: (
+        alternativo("1a", [Nessun componente di un team ha un budget assegnato.],
+          passi: ([Il sistema mostra per quel team solo la spesa del mese e segnala che non c'è un budget.],),
+          esito: [si rientra al passo 2.]),
+      ),
+      da-confermare: [La proponente ha confermato che il ruolo serve per controllare il budget e non per la cache semantica. Va confermato se il Responsabile di team deve vedere anche gli avvisi (UC29) e la previsione di spesa (UC27) del suo team, e da dove il sistema ricava di quali team è responsabile.],
+    ),
+
+    caso-d-uso(
       "soglia-avviso",
       "Impostare la soglia e i canali di avviso di un team",
       n: 22,
@@ -493,7 +519,7 @@
         [Il sistema mostra la domanda e la risposta attualmente associate alla voce.],
         [L'Amministratore inserisce la risposta corretta.],
         [Il sistema verifica che la risposta inserita non sia vuota e sia diversa da quella salvata.],
-        [Il sistema aggiorna la risposta associata alla voce in cache e registra che la voce è stata modificata.],
+        [Il sistema aggiorna la risposta associata alla voce in cache.],
         [Il sistema conferma la modifica all'Amministratore.],
       ),
       alternativi: (
@@ -535,7 +561,7 @@
     attivita(
       "attribuzione-costo",
       "Calcolo e attribuzione del costo di una richiesta",
-      descrizione: [Parte alla fine di ogni richiesta. Una rinuncia alla cache segue il ramo del miss; una richiesta rifiutata non ha un costo del modello. Per una voce rigenerata (RF39) il sistema calcola e registra solo il costo della rigenerazione, senza team né utente. I costi che registra sono quelli che la dashboard FinOps legge quando l'Amministratore li consulta, per esempio con UC20.],
+      descrizione: [Parte alla fine di ogni richiesta. Una rinuncia alla cache segue il ramo del miss; una richiesta rifiutata non ha un costo del modello. I costi che registra sono quelli che la dashboard FinOps legge quando l'Amministratore li consulta, per esempio con UC20.],
       passi: (
         [Il sistema riceve l'esito di una richiesta conclusa (hit o miss) con i token, la #g("chiave-api", "chiave API") usata e la data.],
         [Il sistema individua l'utente titolare della chiave e il team in cui la chiave si trovava alla data della richiesta.],
@@ -594,14 +620,13 @@ requisiti: (
     requisito("accesso-admin", "RF", n: 41,
       [Il sistema deve consentire l'accesso alla dashboard FinOps solo a chi si identifica con credenziali valide.],
       priorita: "Obbligatorio",
-      fonti: (fonte-dominio("la dashboard mostra costi e consumi per utente e può cambiare prezzi, soglie e voci in cache: va riservata a chi amministra il servizio"),),
+      fonti: (fonte-dominio("la dashboard mostra costi e consumi per utente e può cambiare prezzi, soglie e voci in cache: va riservata a chi è autorizzato"),),
       casi: ("autenticazione",)),
     requisito("isolamento-dati-team", "RF", n: 42,
       [Il sistema deve mostrare a chi consulta la dashboard solo i dati dei team per cui è abilitato.],
       priorita: "Obbligatorio",
-      fonti: (fonte-capitolato(14), fonte-capitolato(17), fonte-verbale(ve1026, "Profilazione multi-tenant e mobilità del personale")),
-      casi: ("autenticazione",),
-      da-confermare: [Oggi l'unico ruolo è l'Amministratore, abilitato a tutti i team. Va chiesto a Var Group se serve un ruolo limitato a un team, come suggerisce il verbale del 2026-10-26 con la dashboard «strettamente profilata per team»: il verbale del 2026-12-18 esclude soltanto il responsabile di team che assegna i budget.]),
+      fonti: (fonte-capitolato(14), fonte-capitolato(17), fonte-verbale(ve1026, "Profilazione multi-tenant e mobilità del personale"), email-2),
+      casi: ("autenticazione", "budget-proprio-team")),
 
     // Listini
     requisito("listino-consulta", "RF", n: 43,
@@ -676,7 +701,7 @@ requisiti: (
       fonti: (fonte-verbale(ve1026, "Calcolo dei costi complessivi e pricing"), fonte-decisione("D47", ve1209),),
       casi: ("costi-effettivi", "risparmio-netto", "costo-fisso")),
     requisito("costo-operazioni-cache", "RF", n: 56,
-      [Il sistema deve calcolare il costo delle operazioni della cache che usano un modello: per ogni richiesta sottoposta alla cache, l'embedding e le altre operazioni; se la rigenerazione (RF39) è attiva, anche la rigenerazione di ogni voce.],
+      [Il sistema deve calcolare il costo delle operazioni della cache che usano un modello: per ogni richiesta sottoposta alla cache, l'embedding e le altre operazioni.],
       priorita: "Obbligatorio",
       fonti: (fonte-verbale(ve1026, "Calcolo dei costi complessivi e pricing"), fonte-verbale(ve1127, "Architettura, diagramma di flusso e gestione multi-turno"), fonte-decisione("D48", ve1209),),
       casi: ("costi-effettivi", "risparmio-netto"), attivita: "attribuzione-costo"),
@@ -768,6 +793,11 @@ requisiti: (
       da-confermare: [Alla formazione su LiteLLM Var Group ha mostrato che ogni utente ha una sua chiave API e che le chiavi si raggruppano in team dentro LiteLLM. Var Group non ha confermato questo meccanismo come attribuzione dei consumi: la domanda 4 del 2026-11-30 su Teams è stata rinviata. Va chiesta la conferma su Teams. Va confermato anche che un utente che appartiene a più team ha una chiave API per ciascun team, perché il costo si attribuisce al team della chiave.]),
 
     // Budget, soglie, avvisi, blocco
+    requisito("budget-responsabile", "RF",
+      [Il Responsabile di team deve poter consultare, solo per i team di cui è responsabile, il budget, la spesa del mese e la quota consumata, sia dell'intero team sia di ogni componente.],
+      priorita: "Desiderabile",
+      fonti: (email-2,),
+      casi: ("budget-proprio-team",)),
     requisito("soglia-avviso-imposta", "RF", n: 69,
       [L'Amministratore deve poter impostare per ogni team una soglia di avviso, in percentuale del budget del team.],
       priorita: "Obbligatorio",

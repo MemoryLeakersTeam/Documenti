@@ -15,6 +15,10 @@
 // Diagrammi esportati da draw.io (sorgenti .drawio nella stessa cartella)
 #let diagramma(nome) = "/RTB/Generali/analisi-dei-requisiti/diagrammi/" + nome + ".svg"
 
+// Risposte della proponente per email: si citano con la decisione del verbale interno che le riporta.
+// TODO(verbale interno del 2026-12-23): sostituirle con fonte-decisione("Dx", ...)
+#let email-2 = fonte-da-completare("risposta di Var Group all'email del gruppo del 2026-12-22")
+
 // Terza forma di esito delle Norme (proposta accettata da Jacopo Franco il 2026-12-08)
 #let esito-modello = [il caso d'uso termina con successo senza i passi successivi, perché l'obiettivo è raggiunto e valgono le postcondizioni: il Client conversazionale ha ricevuto la risposta del modello da UC2. Se UC2 fallisce, fallisce anche questo caso d'uso.]
 
@@ -63,9 +67,6 @@
           estende: "inoltro", esito: esito-modello),
         alternativo("3a", [La cache non è disponibile oppure non risponde entro il tempo massimo della ricerca.],
           estende: "inoltro", esito: esito-modello),
-        alternativo("3b", [L'Amministratore ha diviso la cache in sotto-cache (UC5).],
-          passi: ([Il sistema cerca le voci più simili al testo solo nella sotto-cache del settore o team del richiedente.],),
-          esito: [si rientra al passo 4.]),
         alternativo("4a", [Nessuna voce raggiunge la soglia (miss).],
           estende: "inoltro", esito: esito-modello),
         // TODO: gli scenari 5a e 5b e il comportamento interno «Adattamento della risposta salvata» si
@@ -79,7 +80,6 @@
       ),
       inclusioni: ("preparazione-richiesta",),
       diagramma: diagramma("UC1"),
-      da-confermare: [Il tempo massimo della ricerca, oltre il quale il sistema rinuncia alla cache e inoltra la richiesta al modello, è una proposta del gruppo: deve essere inferiore al limite di 0,5 s di RNF1, perché anche una richiesta che rinuncia alla cache resti entro quel limite.],
     ),
 
     caso-d-uso(
@@ -201,31 +201,6 @@
       ),
     ),
 
-    caso-d-uso(
-      "partizione",
-      "Dividere la cache in sotto-cache",
-      n: 5,
-      sistema: "B",
-      origine: (2,),
-      primario: "Amministratore",
-      pre: ([L'Amministratore ha concluso UC9 «Accedere alla dashboard FinOps».], [La cache è unica e condivisa.]),
-      post: ([Ogni settore o team indicato che ha utenti ha una sua sotto-cache, e le ricerche successive avvengono solo nella sotto-cache del richiedente.],),
-      trigger: [L'Amministratore chiede di dividere la cache in sotto-cache.],
-      scenario: (
-        [L'Amministratore indica i settori o i team per cui creare una sotto-cache.],
-        [Il sistema crea una sotto-cache per ogni settore o team indicato.],
-        [Il sistema mostra le sotto-cache create.],
-      ),
-      alternativi: (
-        alternativo("1a", [Alcuni dei settori o team indicati non hanno utenti.],
-          passi: ([Il sistema segnala i settori o team vuoti e non crea le loro sotto-cache.],),
-          esito: [si rientra al passo 2 con gli altri settori o team.]),
-        alternativo("1b", [Nessuno dei settori o team indicati ha utenti.],
-          passi: ([Il sistema segnala che non c'è nessuna sotto-cache da creare.],),
-          esito: [il caso d'uso fallisce e la cache resta unica.]),
-      ),
-      da-confermare: [Il verbale prevede di valutare in futuro la separazione per settori o team quando le prestazioni della cache unica peggiorano: vanno confermati il criterio di divisione (settori, team di LiteLLM o gruppi con gli stessi permessi), quando attivarla, che cosa succede alle voci già salvate (copiate in ogni sotto-cache, assegnate in base a chi le ha originate o eliminate) e in quale sotto-cache cerca un utente che appartiene a più team.],
-    ),
   ),
 
   attivita: (
@@ -276,7 +251,7 @@
       priorita: "Obbligatorio",
       fonti: (fonte-capitolato(3), fonte-capitolato(14), fonte-decisione("DE16", ve1211)), casi: ("risposta",)),
     requisito("cache-condivisa", "RF", n: 3,
-      [Il sistema deve restituire a un utente anche le risposte salvate dalle richieste di altri utenti dell'organizzazione, quando la cache non è divisa in sotto-cache.],
+      [Il sistema deve restituire a un utente anche le risposte salvate dalle richieste di altri utenti dell'organizzazione.],
       priorita: "Obbligatorio",
       fonti: (fonte-verbale(ve1026, "Perimetro della cache"),), casi: ("risposta",)),
     requisito("soglia", "RF", n: 4,
@@ -288,10 +263,9 @@
       priorita: "Obbligatorio",
       fonti: (fonte-dominio("una soglia ha senso solo tra il punteggio minimo e quello massimo"),), casi: ("soglia",)),
     requisito("punteggio", "RF", n: 6,
-      [Il sistema deve calcolare per ogni voce trovata un punteggio che combina la similarità con la confidenza della ricerca.],
-      priorita: "Desiderabile",
-      fonti: (fonte-verbale(ve1026, "Modello di scoring e qualità"),), casi: ("risposta",), attivita: "punteggio",
-      da-confermare: [Che cosa si intende per confidenza della ricerca, da combinare con la similarità.]),
+      [Il sistema deve calcolare per ogni voce trovata un punteggio che misura la similarità tra il testo della voce e quello della richiesta.],
+      priorita: "Obbligatorio",
+      fonti: (fonte-verbale(ve1026, "Modello di scoring e qualità"), email-2), casi: ("risposta",), attivita: "punteggio"),
     requisito("miss", "RF", n: 7,
       [Il sistema deve inoltrare la richiesta al modello configurato e restituire la risposta generata quando la ricerca produce un miss.],
       priorita: "Obbligatorio",
@@ -303,8 +277,7 @@
         fonte-dominio("la cache è un'aggiunta al proxy e non deve renderlo meno disponibile"),
         fonte-decisione("DE5", ve1118), fonte-decisione("DE28", ve1218), fonte-decisione("DE35", ve1218),
       ),
-      casi: ("risposta", "inoltro"),
-      da-confermare: [Il tempo massimo della ricerca (proposta del gruppo: un valore inferiore al limite di 0,5 s di DE5, perché anche una richiesta che rinuncia alla cache resti entro RNF1).]),
+      casi: ("risposta", "inoltro")),
     requisito("errore-modello", "RF", n: 9,
       [Il sistema deve restituire al Client conversazionale la risposta di errore del modello così come la riceve, o un errore di timeout se il modello non ha risposto, quando non riesce nemmeno l'ultimo tentativo.],
       priorita: "Obbligatorio",
@@ -326,14 +299,6 @@
       [Il Client conversazionale deve poter allegare alla segnalazione una versione corretta della risposta.],
       priorita: "Opzionale",
       fonti: (fonte-riunione("2026-11-18"),), casi: ("versione-corretta",)),
-    requisito("partizione", "RF", n: 13,
-      [L'Amministratore deve poter dividere la cache in sotto-cache, una per ogni settore o team.],
-      priorita: "Opzionale",
-      fonti: (fonte-verbale(ve1026, "Perimetro della cache"),), casi: ("partizione",)),
-    requisito("partizione-ricerca", "RF", n: 14,
-      [Il sistema deve cercare solo nella sotto-cache del settore o team del richiedente, quando la cache è divisa.],
-      priorita: "Opzionale",
-      fonti: (fonte-verbale(ve1026, "Perimetro della cache"),), casi: ("risposta", "partizione")),
     requisito("tracciamento-hit", "RF", n: 15,
       [Il sistema deve registrare, per ogni hit semantico, il testo della richiesta preparato per la ricerca, già anonimizzato se l'anonimizzazione è attiva.],
       priorita: "Desiderabile",
@@ -354,8 +319,13 @@
 
   // UC3 «Adattare la risposta salvata» (diventato comportamento interno) e RNF3 «Soglia scelta sulla
   // curva precision-recall» (non misurabile) sono stati tolti il 2026-12-08, prima che l'AdR entrasse
-  // nel repository: i numeri sono stati riassegnati nel documento Google, quindi qui non ci sono eliminati.
-  eliminati: (),
+  // nel repository: i numeri sono stati riassegnati nel documento Google, quindi non sono tra gli eliminati.
+  // TODO(verbale interno del 2026-12-23): citare il codice della decisione su UC5
+  eliminati: (
+    eliminato("UC", 5, [La divisione della cache in sotto-cache per settore o team era opzionale e riduceva il riuso delle risposte: la proponente ha accettato di toglierla, quindi la cache resta unica e condivisa (RF3).]),
+    eliminato("RF", 13, [Derivava da UC5, eliminato per lo stesso motivo.]),
+    eliminato("RF", 14, [Derivava da UC5, eliminato per lo stesso motivo.]),
+  ),
 
   // Punti del capitolato di questa parte. Log di token e latenza, TTL e versioning, originalità
   // della logica e separazione dei test sono nelle parti della dashboard, del salvataggio e comuni.

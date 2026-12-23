@@ -36,7 +36,7 @@
       origine: (4, 6),
       primario: "Utente della dashboard",
       pre: ([L'Utente della dashboard dispone di credenziali.],),
-      post: ([L'Utente della dashboard può usare le funzioni previste per il suo ruolo: il caso d'uso «Consultare il budget del proprio team» se è un Responsabile di team, tutti gli altri casi d'uso della dashboard se è un Amministratore.],),
+      post: ([L'Utente della dashboard può usare le funzioni previste per il suo ruolo: UC30 «Consultare il budget del proprio team» se è un Responsabile di team, tutti gli altri casi d'uso della dashboard se è un Amministratore.],),
       trigger: [L'Utente della dashboard chiede di accedere alla dashboard.],
       scenario: (
         [Il sistema chiede le credenziali all'Utente della dashboard.],
@@ -440,6 +440,7 @@
     caso-d-uso(
       "budget-proprio-team",
       "Consultare il budget del proprio team",
+      n: 30,
       sistema: "B",
       origine: (6, 8),
       primario: "Responsabile di team",
@@ -800,7 +801,7 @@ requisiti: (
       da-confermare: [Alla formazione su LiteLLM Var Group ha mostrato che ogni utente ha una sua chiave API e che le chiavi si raggruppano in team dentro LiteLLM. Var Group non ha confermato questo meccanismo come attribuzione dei consumi: la domanda 4 del 2026-11-30 su Teams è stata rinviata. Va chiesta la conferma su Teams. Va confermato anche che un utente che appartiene a più team ha una chiave API per ciascun team, perché il costo si attribuisce al team della chiave.]),
 
     // Budget, soglie, avvisi, blocco
-    requisito("budget-responsabile", "RF",
+    requisito("budget-responsabile", "RF", n: 89,
       [Il Responsabile di team deve poter consultare, solo per i team di cui è responsabile, il budget, la spesa del mese e la quota consumata, sia dell'intero team sia di ogni componente.],
       priorita: "Desiderabile",
       fonti: (email-risposta,),

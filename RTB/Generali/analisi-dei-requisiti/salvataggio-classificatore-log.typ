@@ -138,7 +138,7 @@
       priorita: "Desiderabile",
       fonti: (fonte-decisione("DE17", ve1211), fonte-decisione("D53", vi1209), email-commenti), casi: ("inoltro",)),
 
-    requisito("classificatore-estendibile", "RNF",
+    requisito("classificatore-estendibile", "RNF", n: 8,
       [Il sistema deve permettere di aggiungere al classificatore una nuova categoria di informazioni riservate o sensibili modificando solo la sua configurazione, senza cambiare il codice.],
       priorita: "Desiderabile",
       fonti: (email-risposta,), casi: ("inoltro",), attivita: "controllo-salvataggio",

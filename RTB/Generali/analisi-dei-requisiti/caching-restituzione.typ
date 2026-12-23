@@ -17,7 +17,8 @@
 
 // Risposte della proponente per email: si citano con la decisione del verbale interno che le riporta.
 // TODO(verbale interno del 2026-12-23): sostituirle con fonte-decisione("Dx", ...)
-#let email-2 = fonte-da-completare("risposta di Var Group all'email del gruppo del 2026-12-22")
+#let email-commenti = fonte-da-completare("commenti di Var Group sull'AdR 0.7.0, email del 2026-12-22")
+#let email-risposta = fonte-da-completare("risposta di Var Group all'email del gruppo del 2026-12-22")
 
 // Terza forma di esito delle Norme (proposta accettata da Jacopo Franco il 2026-12-08)
 #let esito-modello = [il caso d'uso termina con successo senza i passi successivi, perché l'obiettivo è raggiunto e valgono le postcondizioni: il Client conversazionale ha ricevuto la risposta del modello da UC2.]
@@ -79,7 +80,7 @@
           ),
           esito: [la richiesta non è stata inoltrata al modello.]),
         // UC2 può partire dai passi 1, 2, 3, 4 e 5 («extend»): se fallisce, UC1 non ha una risposta da nessuna fonte
-        errore("*a", [UC2 fallisce: i guardrail rifiutano la richiesta (UC2, scenario di errore 1a) oppure il Modello LLM restituisce una risposta di errore, o non risponde entro il suo timeout, all'ultimo tentativo (UC2, scenario di errore 2b).],
+        errore("*a", [UC2 fallisce: i #g("guardrail", "guardrail") rifiutano la richiesta (UC2, scenario di errore 1a) oppure il Modello LLM restituisce una risposta di errore, o non risponde entro il suo timeout, all'ultimo tentativo (UC2, scenario di errore 2b).],
           passi: ([Il sistema restituisce al Client conversazionale il messaggio di rifiuto o la risposta di errore di UC2.],),
           esito: [il Client conversazionale non ha ricevuto una risposta alla richiesta.]),
       ),
@@ -113,7 +114,7 @@
           esito: [si rientra al passo 2.]),
       ),
       errori: (
-        errore("1a", [I #g("guardrail", "guardrail") sono abilitati e la richiesta non supera il controllo dell'input (comportamento interno «Controllo dell'input»).],
+        errore("1a", [I guardrail sono abilitati e la richiesta non supera il controllo dell'input (comportamento interno «Controllo dell'input»).],
           passi: (
             [Il sistema non inoltra la richiesta al Modello LLM.],
             [Il sistema restituisce al Client conversazionale un messaggio di rifiuto.],
@@ -274,7 +275,7 @@
     requisito("punteggio", "RF", n: 6,
       [Il sistema deve calcolare per ogni voce trovata un punteggio che misura la similarità tra il testo della voce e quello della richiesta.],
       priorita: "Obbligatorio",
-      fonti: (fonte-verbale(ve1026, "Modello di scoring e qualità"), email-2), casi: ("risposta",), attivita: "punteggio"),
+      fonti: (fonte-verbale(ve1026, "Modello di scoring e qualità"), email-risposta), casi: ("risposta",), attivita: "punteggio"),
     requisito("miss", "RF", n: 7,
       [Il sistema deve inoltrare la richiesta al modello configurato e restituire la risposta generata quando la ricerca produce un miss.],
       priorita: "Obbligatorio",
@@ -285,6 +286,7 @@
       fonti: (
         fonte-dominio("la cache è un'aggiunta al proxy e non deve renderlo meno disponibile"),
         fonte-decisione("DE5", ve1118), fonte-decisione("DE28", ve1218), fonte-decisione("DE35", ve1218),
+        email-commenti,
       ),
       casi: ("risposta", "inoltro")),
     requisito("errore-modello", "RF", n: 9,
@@ -319,7 +321,7 @@
     requisito("extra-latenza", "RNF", n: 1,
       [Il sistema deve aggiungere meno di 0,5 s al tempo di risposta, al 90° percentile, rispetto al flusso con la sola cache già presente in LiteLLM, per preparazione del testo, embedding e ricerca in cache. Il tempo si misura sul proxy, dalla ricezione della richiesta all'inoltro al modello o alla restituzione della risposta salvata, escluso il tempo del controllo dell'input dei guardrail (RF23).],
       priorita: "Obbligatorio",
-      fonti: (fonte-decisione("DE5", ve1118), fonte-decisione("DE11", ve1127), fonte-decisione("DE22", ve1211), fonte-decisione("DE29", ve1218)), casi: ("risposta",)),
+      fonti: (fonte-decisione("DE5", ve1118), fonte-decisione("DE11", ve1127), fonte-decisione("DE22", ve1211), fonte-decisione("DE29", ve1218), email-risposta), casi: ("risposta",)),
     requisito("accuratezza", "RNF", n: 2,
       [Il sistema deve dare hit semantici corretti, cioè con una voce la cui domanda è equivalente a quella della richiesta, in almeno l'80% degli hit semantici ottenuti su un insieme di 100-200 coppie di domande etichettate come equivalenti o non equivalenti, preparato dal gruppo e descritto nel #g("piano-di-qualifica", "Piano di Qualifica").],
       priorita: "Desiderabile",

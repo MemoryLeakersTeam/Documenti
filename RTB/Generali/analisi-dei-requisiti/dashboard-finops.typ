@@ -13,7 +13,7 @@
 
 // Risposte della proponente per email: si citano con la decisione del verbale interno che le riporta.
 // TODO(verbale interno del 2026-12-23): sostituirle con fonte-decisione("Dx", ...)
-#let email-2 = fonte-da-completare("risposta di Var Group all'email del gruppo del 2026-12-22")
+#let email-risposta = fonte-da-completare("risposta di Var Group all'email del gruppo del 2026-12-22")
 
 // Diagrammi esportati da draw.io (sorgenti .drawio nella stessa cartella)
 #let diagramma(nome) = "/RTB/Generali/analisi-dei-requisiti/diagrammi/" + nome + ".svg"
@@ -36,7 +36,7 @@
       origine: (4, 6),
       primario: "Utente della dashboard",
       pre: ([L'Utente della dashboard dispone di credenziali.],),
-      post: ([L'Utente della dashboard può usare le funzioni previste per il suo ruolo: tutte se è un Amministratore, solo il caso d'uso «Consultare il budget del proprio team» se è un Responsabile di team.],),
+      post: ([L'Utente della dashboard può usare le funzioni previste per il suo ruolo: il caso d'uso «Consultare il budget del proprio team» se è un Responsabile di team, tutti gli altri casi d'uso della dashboard se è un Amministratore.],),
       trigger: [L'Utente della dashboard chiede di accedere alla dashboard.],
       scenario: (
         [Il sistema chiede le credenziali all'Utente della dashboard.],
@@ -444,12 +444,12 @@
       origine: (6, 8),
       primario: "Responsabile di team",
       pre: ([Il Responsabile di team ha concluso UC9.],),
-      post: ([Il Responsabile di team ha visto il budget, la spesa del mese e la quota consumata del suo team e dei suoi componenti.],),
+      post: ([Il Responsabile di team ha visto la spesa del mese del team scelto e dei suoi componenti e, dove è assegnato un budget, il budget e la quota consumata.],),
       trigger: [Il Responsabile di team chiede di controllare il budget del suo team.],
       scenario: (
         [Il sistema mostra i team affidati al Responsabile di team, ognuno con il budget del team, la spesa del mese e la quota consumata.],
         [Il Responsabile di team sceglie un team.],
-        [Il sistema mostra, per ogni componente del team, il budget assegnato in quel team, la spesa del mese e la quota consumata.],
+        [Il sistema mostra, per ogni componente del team, la spesa del mese e, se assegnati in quel team, il budget e la quota consumata.],
       ),
       alternativi: (
         alternativo("1a", [Nessun componente di un team ha un budget assegnato.],
@@ -492,7 +492,7 @@
       origine: (8,),
       primario: "Amministratore",
       pre: ([L'Amministratore ha concluso UC9.],),
-      post: ([L'Amministratore ha visto la spesa prevista a fine mese di ogni team e quali team, secondo la previsione, supereranno il loro budget.],),
+      post: ([L'Amministratore ha visto la spesa prevista a fine mese di ogni team per cui i dati bastano a stimarla e quali di questi team, secondo la previsione, supereranno il loro budget.],),
       trigger: [L'Amministratore chiede di vedere la previsione di spesa.],
       scenario: (
         [Il sistema calcola la spesa prevista a fine mese di ogni team (comportamento interno «Calcolo della previsione di spesa»).],
@@ -583,10 +583,10 @@
       "Verifica del budget di una richiesta",
       caso: "risposta",
       passi-caso: "lo scenario di errore 1a",
-      descrizione: [Se il sistema non riesce a leggere la spesa o il budget, la richiesta prosegue verso la ricerca in cache, come fa LiteLLM con la configurazione predefinita.],
+      descrizione: [Se la spesa o il budget non si possono leggere, il sistema non blocca la richiesta: è il comportamento di LiteLLM con la configurazione predefinita, che il fork mantiene.],
       passi: (
         [Il sistema legge la spesa del mese corrente dell'utente richiedente.],
-        [Il sistema individua il budget assegnato all'utente. Se non è impostato, la richiesta prosegue verso la ricerca in cache.],
+        [Il sistema individua il budget assegnato all'utente. Se il budget non è impostato, oppure se la spesa o il budget non si possono leggere, la richiesta prosegue verso la ricerca in cache.],
         [Il sistema confronta la spesa con il budget.],
         [Se la spesa ha raggiunto il budget, il sistema rifiuta la richiesta, anche se la risposta si potrebbe prendere dalla cache, e comunica al Client conversazionale che il budget è esaurito; altrimenti la richiesta prosegue verso la ricerca in cache. Una risposta già in corso si completa anche se nel frattempo la spesa supera il budget, entro la #g("tolleranza-di-budget", "tolleranza") di RNF4.],
       ),
@@ -632,7 +632,7 @@ requisiti: (
     requisito("isolamento-dati-team", "RF", n: 42,
       [Il sistema deve mostrare a chi consulta la dashboard solo i dati dei team per cui è abilitato.],
       priorita: "Obbligatorio",
-      fonti: (fonte-capitolato(14), fonte-capitolato(17), fonte-verbale(ve1026, "Profilazione multi-tenant e mobilità del personale"), email-2),
+      fonti: (fonte-capitolato(14), fonte-capitolato(17), fonte-verbale(ve1026, "Profilazione multi-tenant e mobilità del personale"), email-risposta),
       casi: ("autenticazione", "budget-proprio-team")),
 
     // Listini
@@ -803,7 +803,7 @@ requisiti: (
     requisito("budget-responsabile", "RF",
       [Il Responsabile di team deve poter consultare, solo per i team di cui è responsabile, il budget, la spesa del mese e la quota consumata, sia dell'intero team sia di ogni componente.],
       priorita: "Desiderabile",
-      fonti: (email-2,),
+      fonti: (email-risposta,),
       casi: ("budget-proprio-team",)),
     requisito("soglia-avviso-imposta", "RF", n: 69,
       [L'Amministratore deve poter impostare per ogni team una soglia di avviso, in percentuale del budget del team.],
@@ -912,7 +912,7 @@ requisiti: (
 
   copertura: (
     punto-capitolato(2, [Non ci sono ancora sistemi evoluti per fornire viste granulari sui costi, che di solito si conoscono solo con la fattura finale.], requisiti: ("consumi-raggruppati", "costi-effettivi", "previsione-spesa")),
-    punto-capitolato(6, [LiteLLM non ha una dashboard FinOps nativa né una previsione di spesa, e la sua multi-tenancy è limitata: è difficile isolare i costi per team.], requisiti: ("costi-effettivi", "consumi-raggruppati", "previsione-spesa", "isolamento-dati-team")),
+    punto-capitolato(6, [LiteLLM non ha una dashboard FinOps nativa né una previsione di spesa, e la sua #g("multi-tenancy", "multi-tenancy") è limitata: è difficile isolare i costi per team.], requisiti: ("costi-effettivi", "consumi-raggruppati", "previsione-spesa", "isolamento-dati-team")),
     punto-capitolato(13, [La parte FinOps attribuisce ogni costo a team e utente.], requisiti: ("consumi-raggruppati", "consumi-dettaglio", "consumi-team-storico", "attribuzione-chiave")),
     punto-capitolato(13, [La parte FinOps attribuisce i costi anche ai progetti (anche slide 14).],
       esclusione: [I progetti di LiteLLM richiedono la licenza Enterprise, che la proponente non usa: la proponente li ha esclusi (DE37 del verbale esterno del 2026-12-18), e i costi si attribuiscono a team e utenti.]),

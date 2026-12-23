@@ -43,10 +43,10 @@
         <mxCell id="4OiP_ZHqAdpfAFbv4cUp-61" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-51" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;rounded=0;" target="4OiP_ZHqAdpfAFbv4cUp-52">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-62" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-52" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;rounded=0;align=left;verticalAlign=bottom;labelBackgroundColor=none;" target="4OiP_ZHqAdpfAFbv4cUp-53" value="[budget non impostato]">
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-62" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-52" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;rounded=0;align=left;verticalAlign=bottom;labelBackgroundColor=none;" target="4OiP_ZHqAdpfAFbv4cUp-53" value="[budget non impostato&#xa;o dati non leggibili]">
           <mxGeometry relative="1" x="-0.9" as="geometry" />
         </mxCell>
-        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-63" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-52" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;rounded=0;align=left;labelBackgroundColor=none;" target="4OiP_ZHqAdpfAFbv4cUp-56" value="[budget impostato]">
+        <mxCell id="4OiP_ZHqAdpfAFbv4cUp-63" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-52" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;rounded=0;align=left;labelBackgroundColor=none;" target="4OiP_ZHqAdpfAFbv4cUp-56" value="[budget impostato e dati leggibili]">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="4OiP_ZHqAdpfAFbv4cUp-64" edge="1" parent="1" source="4OiP_ZHqAdpfAFbv4cUp-56" style="edgeStyle=orthogonalEdgeStyle;html=0;endArrow=block;endFill=1;rounded=0;" target="4OiP_ZHqAdpfAFbv4cUp-57">

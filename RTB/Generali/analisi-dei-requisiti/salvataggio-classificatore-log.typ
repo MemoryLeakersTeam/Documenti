@@ -19,8 +19,8 @@
 
 // Risposte della proponente per email: si citano con la decisione del verbale interno che le riporta.
 // TODO(verbale interno del 2026-12-23): sostituirle con fonte-decisione("Dx", ...)
-#let email-1 = fonte-da-completare("risposta di Var Group per email del 2026-12-22")
-#let email-2 = fonte-da-completare("risposta di Var Group all'email del gruppo del 2026-12-22")
+#let email-commenti = fonte-da-completare("commenti di Var Group sull'AdR 0.7.0, email del 2026-12-22")
+#let email-risposta = fonte-da-completare("risposta di Var Group all'email del gruppo del 2026-12-22")
 
 // Diagrammi esportati da draw.io (sorgenti .drawio nella stessa cartella)
 #let diagramma(nome) = "/RTB/Generali/analisi-dei-requisiti/diagrammi/" + nome + ".svg"
@@ -98,21 +98,21 @@
     requisito("controllo-input", "RF", n: 23,
       [Il sistema deve rifiutare, quando i guardrail sono abilitati, una richiesta in cui rileva un tentativo di prompt injection o di jailbreak prima di inoltrarla al modello.],
       priorita: "Opzionale",
-      fonti: (fonte-verbale(ve1118, sezione-opzionali), email-1), casi: ("inoltro",), attivita: "controllo-input"),
+      fonti: (fonte-verbale(ve1118, sezione-opzionali), email-commenti), casi: ("inoltro",), attivita: "controllo-input"),
     requisito("registra-rifiuto", "RF", n: 26,
       [Il sistema deve registrare nei log, per ogni richiesta rifiutata dai guardrail, il controllo non superato.],
       priorita: "Opzionale",
-      fonti: (fonte-verbale(ve1118, sezione-opzionali), email-1), casi: ("inoltro",), attivita: "controllo-input"),
+      fonti: (fonte-verbale(ve1118, sezione-opzionali), email-commenti), casi: ("inoltro",), attivita: "controllo-input"),
     requisito("comunica-rifiuto", "RF", n: 27,
       [Il sistema deve restituire al Client conversazionale, quando una richiesta è rifiutata dai guardrail, un messaggio di rifiuto che non indica il controllo non superato.],
       priorita: "Opzionale",
-      fonti: (fonte-verbale(ve1118, sezione-opzionali), email-1), casi: ("inoltro",), attivita: "controllo-input"),
+      fonti: (fonte-verbale(ve1118, sezione-opzionali), email-commenti), casi: ("inoltro",), attivita: "controllo-input"),
 
     // Che cosa non entra in cache
     requisito("esclusione-sensibili", "RF", n: 25,
       [Il sistema deve escludere dal salvataggio in cache una coppia domanda-risposta in cui rileva informazioni riservate o sensibili nella domanda o nella risposta.],
       priorita: "Obbligatorio",
-      fonti: (fonte-decisione("DE6", ve1118), fonte-verbale(ve1118, sezione-sicurezza), fonte-decisione("DE20", ve1211), email-2), casi: ("inoltro",), attivita: "controllo-salvataggio"),
+      fonti: (fonte-decisione("DE6", ve1118), fonte-verbale(ve1118, sezione-sicurezza), fonte-decisione("DE20", ve1211), email-risposta), casi: ("inoltro",), attivita: "controllo-salvataggio"),
     requisito("esclusione-connettori", "RF", n: 78,
       [Il sistema deve escludere dal salvataggio in cache una coppia domanda-risposta la cui risposta usa connettori o servizi esterni con autenticazione.],
       priorita: "Obbligatorio",
@@ -120,7 +120,7 @@
     requisito("esclusione-errore-tecnico", "RF", n: 79,
       [Il sistema deve escludere dal salvataggio in cache una coppia domanda-risposta per cui il modello ha restituito una risposta di errore o non ha risposto entro il suo timeout.],
       priorita: "Obbligatorio",
-      fonti: (fonte-decisione("D28", vi1124), email-1), casi: ("inoltro",)),
+      fonti: (fonte-decisione("D28", vi1124), email-commenti), casi: ("inoltro",)),
     requisito("esclusione-non-utili", "RF", n: 38,
       [Il sistema deve escludere dal salvataggio in cache una coppia domanda-risposta la cui risposta non risponde davvero alla domanda, anche se priva di errore tecnico.],
       priorita: "Obbligatorio",
@@ -136,12 +136,12 @@
     requisito("accuratezza-non-utili", "RNF", n: 7,
       [Il sistema deve riconoscere correttamente le risposte che non rispondono davvero alla domanda (RF38) in almeno l'80% dei casi, su un insieme di coppie domanda-risposta etichettate.],
       priorita: "Desiderabile",
-      fonti: (fonte-decisione("DE17", ve1211), fonte-decisione("D53", vi1209), email-1), casi: ("inoltro",)),
+      fonti: (fonte-decisione("DE17", ve1211), fonte-decisione("D53", vi1209), email-commenti), casi: ("inoltro",)),
 
     requisito("classificatore-estendibile", "RNF",
       [Il sistema deve permettere di aggiungere al classificatore una nuova categoria di informazioni riservate o sensibili modificando solo la sua configurazione, senza cambiare il codice.],
       priorita: "Desiderabile",
-      fonti: (email-2,), casi: ("inoltro",), attivita: "controllo-salvataggio",
+      fonti: (email-risposta,), casi: ("inoltro",), attivita: "controllo-salvataggio",
       da-confermare: [La proponente chiede che sia semplice estendere il classificatore a nuove casistiche. Il criterio per verificarlo, cioè la sola modifica della configurazione, è una proposta del gruppo.]),
 
     // Salvataggio e validità delle voci

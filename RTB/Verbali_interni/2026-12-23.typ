@@ -16,17 +16,14 @@
   file-nome: "2026-12-23.pdf",
   gruppo: "Memory Leakers",
   ordine-del-giorno: (
-    [Efficientamento del metodo di lavoro del team],
-    [Nuovo modulo delle issue per il PoC],
-    [Trasferimento delle issue sul repository Documenti],
+    [Metodo di lavoro del gruppo],
+    [Issue del PoC e del sito],
     [Passaggio delle pull request al cambio dei ruoli],
-    [Scenari di errore e dettaglio dei casi d'uso],
-    [Posizione dei criteri di verifica dell'Analisi dei Requisiti],
-    [Email al Prof. Cardin],
-    [Soglie per i test di qualità],
-    [Risposta parziale di Var Group sull'Analisi dei Requisiti],
+    [Stato dell'Analisi dei Requisiti],
+    [Risposte di Var Group sull'Analisi dei Requisiti],
+    [Soglie e misure di qualità],
     [Aggiornamenti alle Norme di Progetto e al Piano di Qualifica],
-    [Organizzazione e metodo di codifica del PoC],
+    [Metodo di codifica e pianificazione del PoC],
   ),
   partecipanti: (
     "Matteo Arcandi, Jacopo De Donà, Jacopo Franco, Matteo Marcon, Riccardo Peresson, Paolo Prevedello Ramirez, Chiara Protopapa.",
@@ -250,46 +247,71 @@
 #show underline: it => it.body
 
 = Introduzione
-Il presente documento attesta che, in data *2026-12-23* dalle ore 10:00 alle ore 12:00, abbiamo svolto, in modalità virtuale tramite la piattaforma #g("discord", "Discord"), la quindicesima riunione interna del gruppo *Memory Leakers*.
+Il presente documento attesta che, in data *2026-12-23* dalle ore 10:00 alle ore 12:15, abbiamo svolto, in modalità virtuale tramite la piattaforma #g("discord", "Discord"), la quindicesima riunione interna del gruppo *Memory Leakers*.
 
-Questo incontro lo abbiamo dedicato all'organizzazione delle #g("issues", "issue") tra i #g("repository", "repository"), alla revisione di alcune regole di lavoro da riportare nelle #g("norme-di-progetto", "Norme di Progetto") e nel #g("piano-di-qualifica", "Piano di Qualifica"), e alla definizione delle soglie per i test di qualità. Abbiamo inoltre discusso del nuovo modulo delle issue per il #g("poc", "PoC") e dell'invio di una email al Prof. Cardin. Infine abbiamo preso visione delle risposte pervenute via email da parte di Var Group riguardo all' Analisi dei Requisiti. 
+Questo incontro lo abbiamo dedicato al metodo di lavoro del gruppo, allo stato delle #g("issues", "issue") aperte e alla revisione di alcune regole da riportare nelle #g("norme-di-progetto", "Norme di Progetto") e nel #g("piano-di-qualifica", "Piano di Qualifica"). Abbiamo inoltre discusso le risposte di Var Group sull'#g("analisi-dei-requisiti", "Analisi dei Requisiti") e come proseguire con il #g("poc", "PoC").
 
 = Resoconto
 
-== Nuovo modulo delle issue per il PoC
-Abbiamo deciso di creare un nuovo modulo delle issue dedicato alle attività del PoC, conseguente alle modifiche alle NdP che verranno apportate dalla issue #link("https://github.com/MemoryLeakersTeam/Documenti/issues/218")[\#218]. La discussione sulla metodologia di codifica e quindi delle informazioni da inserire nel modulo è stata rimandata al prossimo incontro, perciò per il momento non è stata assegnata alcuna attività.
+== Metodo di lavoro del gruppo
+Riccardo Peresson ha presentato le modifiche proposte nella issue #link("https://github.com/MemoryLeakersTeam/Documenti/issues/203")[\#203], perché oggi il lavoro si concentra alla fine degli #g("sprint", "sprint") e alcune scadenze non vengono rispettate. Abbiamo approvato questi punti:
+- le riunioni di fine sprint seguono una scaletta, in cui le scadenze si fissano per ultime, dopo ruoli e assegnazioni;
+- il verbale si scrive e si verifica entro il giorno successivo, tenendo conto di festività e imprevisti;
+- dipendenze e priorità delle issue si indicano con i campi di #g("github", "GitHub")\; la maggior parte delle issue ha priorità media;
+- ogni issue ha due date, una per chi la svolge e una per la verifica. Si aggiornano tutti i moduli tranne Obiettivo.
 
-== Trasferimento delle issue sul repository Documenti
-Abbiamo deciso di trasferire le issue dal repository del sito web al repository Documenti, come già fatto per le issue del PoC.
+Abbiamo tralasciato la parte C, perché per condividere le conoscenze bastano i commenti nelle issue e il riepilogo a inizio riunione, e la parte E, perché la riunione sul PoC si svolge il 2026-12-28.
 
-== Modifiche alle Norme di Progetto proposte nella issue \#203
-Abbiamo discusso i cambiamenti alle Norme di Progetto proposti nella issue #link("https://github.com/MemoryLeakersTeam/Documenti/issues/203")[\#203], finalizzati a rendere più efficiente il lavoro del gruppo, e ne abbiamo approvato una parte, come descritto nel commento della issue. Si procede quindi all'aggiornamento delle NdP.
+Il #g("responsabile", "responsabile") avvisa il gruppo al mattino delle issue che cominciano e delle verifiche ancora da fare.
+
+== Issue del PoC e del sito
+Le issue di tutti i #g("repository", "repository") si aprono in Documenti, così compaiono nella stessa bacheca. Per questo trasferiamo anche quelle del sito, aperte da tempo. I moduli attuali non sono adatti al codice: ne creiamo uno unico per il PoC, con i campi proposti nella issue #link("https://github.com/MemoryLeakersTeam/Documenti/issues/207")[\#207] (contesto e problema, soluzione proposta, Definition of Done con i test da fare).
 
 == Passaggio delle pull request al cambio dei ruoli
-Abbiamo deciso di specificare nelle Norme di Progetto che il passaggio delle #g("pull-request", "pull request") tra i membri al cambio dei ruoli non dovrebbe avvenire, come indicato dal committente. Le indicazioni sul passaggio restano nelle norme solo per i casi di necessità.
+Il #g("committente", "committente") ha indicato che una #g("pull-request", "pull request") va chiusa da chi l'ha aperta, prima di cambiare ruolo. Se al cambio dei ruoli è ancora aperta, le persone coinvolte aspettano che venga chiusa, al massimo due giorni, mentre gli altri cambiano subito. Le indicazioni delle Norme di Progetto sul passaggio ad altri restano solo per i casi di necessità.
 
-== Criteri di verifica dell'Analisi dei Requisiti
-Abbiamo deciso di modificare la issue #link("https://github.com/MemoryLeakersTeam/Documenti/issues/196")[\#196] in modo che solo il Piano di Qualifica contenga i criteri di verifica dell'#g("analisi-dei-requisiti", "Analisi dei Requisiti"), e non viceversa.
+== Analisi dei Requisiti
+Aggiungiamo gli scenari di errore ai casi d'uso attuali entro la fine dello sprint 4. La issue #link("https://github.com/MemoryLeakersTeam/Documenti/issues/184")[\#184] si unisce subito dopo la #link("https://github.com/MemoryLeakersTeam/Documenti/issues/167")[\#167], perché tra le due il documento non compila.
 
-== Invio della email al Prof. Cardin
-La issue #link("https://github.com/MemoryLeakersTeam/Documenti/issues/204")[\#204], che prevedeva l'organizzazione di un incontro con il Prof. Cardin, diventa l'invio di una email contenente le informazioni già raccolte, rivalutate secondo le ultime evvoluzioni inerenti all'AdR.
+La issue #link("https://github.com/MemoryLeakersTeam/Documenti/issues/204")[\#204] prevedeva di valutare un incontro con il Prof. Cardin: gli scriviamo invece una email, più rapida in questo periodo, con i dubbi raccolti e una domanda sul livello di dettaglio dei casi d'uso. Nel frattempo cominciamo a dividerli in sotto-casi, per non fermare il lavoro durante le festività.
 
-== Soglie per i test di qualità
-Abbiamo preso in esame le soglie per i test di qualità proposte da Matteo Arcandi. Il gruppo le valuterà in modo asincrono tramite un sondaggio su #g("telegram", "Telegram").
+Il Piano di Qualifica diceva che l'Analisi dei Requisiti riporta il criterio di verifica di ogni requisito, ma nel documento non c'è. Questi criteri si scrivono solo nel Piano di Qualifica, insieme ai test.
 
-Abbiamo inoltre deciso di redigere degli script che calcolino le soglie di volta in volta, sia per il completamento delle issue sia per il codice. Per ora non è stata assegnata alcuna attività.
+== Risposte di Var Group sull'Analisi dei Requisiti
+Alessio Borgheresi ha risposto via email il 2026-12-22 e il 2026-12-23 ai punti da confermare (versione 0.7.0):
+- UC1, RF8, RF26, RF27 e RF79 sono confermati;
+- UC5 si elimina: resta una sola cache condivisa;
+- RF6: si parte con la sola similarità; un secondo controllo si aggiunge in seguito, se serve;
+- RF23: bastano al massimo cinque test tra prompt injection e jailbreak;
+- RF25: la definizione di informazioni riservate va bene per iniziare; il #g("classificatore", "classificatore") deve essere facile da estendere;
+- RF36: il sistema non fa nuovi tentativi, nemmeno verso il modello;
+- RF39 e RF86: la rigenerazione delle risposte è esclusa;
+- RF42: un ruolo limitato al proprio team non serve per la cache, ma serve per controllare il budget;
+- la soglia dell'80% di accuratezza è indicativa, il limite di 0,5 s di latenza aggiunta è vincolante;
+- UC16: oggi è attivo solo il prompt caching.
 
-== Comunicazioni decise per email
-Da completare.
+Dopo la riunione, lo stesso giorno, Alessio Borgheresi e Laura Ferretti hanno risposto su #g("microsoft-teams", "Teams") alle altre domande:
+- i modelli usati sono Opus, Sonnet e Haiku, tutti alla versione 5.5 (issue #link("https://github.com/MemoryLeakersTeam/Documenti/issues/224")[\#224]);
+- UC16: la cache delle risposte su #g("redis", "Redis") non è attiva;
+- RV5 (Laura Ferretti): si conta il consumo della chiave API personale di ogni utente; la divisione del costo tra più team è esclusa;
+- per iniziare il PoC si può usare un #g("modelli-di-embedding", "modello di embedding") #g("open-source", "open source") in locale.
 
-== Aggiornamenti alle Norme di Progetto e al Piano di Qualifica
-Abbiamo stabilito di aggiungere alle Norme di Progetto una sezione sullo stile, che specifica che l'iniziale maiuscola si usa solo per i nomi dei documenti e per gli attori dell'Analisi dei Requisiti.
+== Soglie e misure di qualità
+Le soglie proposte da Matteo Arcandi nel Piano di Qualifica non sono ancora confermate. Sono molte, quindi Matteo le condivide su #g("telegram", "Telegram") con le motivazioni e il gruppo le valuta in modo asincrono.
 
-Abbiamo precisato che le #g("ore-produttive", "ore produttive") vanno registrate prima della riunione oppure subito dopo la conclusione della issue. La stessa modifica va riportata sia nelle Norme di Progetto sia nel Piano di Qualifica.
+Le misure oggi si calcolano a ogni sprint senza uno strumento comune, quindi scriviamo uno script unico. Jacopo Franco ne prova una prima versione in locale; l'#g("amministratore", "amministratore") dello sprint 5 la carica sul repository.
 
-Nelle Norme di Progetto non è più necessario rimandare alle issue nei commenti alle pull request, perché i commenti si scrivono solo sulla pull request.
+== Norme di Progetto e Piano di Qualifica
+Abbiamo deciso di aggiornare queste regole:
+- *stile*: i documenti non usano la maiuscola in modo uniforme. I ruoli del gruppo si scrivono in minuscolo, così si distinguono dagli attori dell'Analisi dei Requisiti;
+- *#g("ore-produttive", "ore produttive")*: si registrano prima della #g("sprint-retrospective", "retrospettiva") (D77), anche se le Norme di Progetto e il Piano di Qualifica indicano ancora la fine dello sprint;
+- *commenti della verifica*: si scrivono solo sulla pull request, come già facciamo;
+- *decisioni dei verbali*: non serve più la formula «Deciso X perché Y», perché i motivi sono nel resoconto.
 
-Infine, abbiamo eliminato dalle decisioni dei verbali la formula «Deciso X perché Y», poiché le motivazioni sono già riportate nel resoconto.
+== Metodo di codifica e pianificazione del PoC
+Jacopo De Donà ha presentato la procedura di codifica della issue #link("https://github.com/MemoryLeakersTeam/Documenti/issues/207")[\#207]. È adatta all'#g("mvp", "MVP"), ma per il PoC potrebbe rallentare troppo il lavoro. Matteo Arcandi valuta una versione più leggera, che mantenga i controlli del #g("gate", "gate"), e il gruppo ne discute in seguito.
+
+Paolo Prevedello Ramirez completa la pianificazione del PoC (issue #link("https://github.com/MemoryLeakersTeam/Documenti/issues/183")[\#183]). La divisione del lavoro si discute il 2026-12-28.
 
 = Decisioni e attività
-Abbiamo fissato la prossima riunione interna al giorno *2026-12-28* alle ore *9:00*. Le attività emerse durante l'incontro sono riportate nella tabella seguente; le informazioni non ancora disponibili, comprese le issue da aprire, sono indicate come «Da completare».
+Abbiamo fissato le prossime riunioni interne al giorno *2026-12-28*, dalle ore *9:00*: prima la retrospettiva dello sprint 4 e poi, dopo una pausa, la riunione sul PoC, che riguarda già lo sprint successivo. Ogni riunione ha il suo verbale. Le attività emerse durante l'incontro sono riportate nella tabella seguente.

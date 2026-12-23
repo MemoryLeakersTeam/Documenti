@@ -57,7 +57,7 @@ Il Piano di Qualifica descrive come il gruppo _Memory Leakers_ assicura e contro
 
 Il documento è una prima bozza: contiene le parti già definibili. Le parti che dipendono da scelte ancora aperte sono segnate #bozza. Riguardano la qualità dei risultati probabilistici (accuratezza del #g("classificatore", "classificatore"), precisione dei #g("cache-hit", "cache hit"), previsione di spesa), gli strumenti e il perimetro delle misure sul codice e sui test, che si precisano dopo la scelta delle tecnologie e dell'architettura.
 
-Le soglie delle #g("metrica", "metriche") sono proposte: il gruppo non le ha ancora confermate e le decide nella riunione interna del 2026-12-28 (D107, verbale interno del 2026-12-23). Fino alla conferma servono come riferimento per le misure degli sprint. Il documento lo redigono i #g("verificatore", "verificatori") in carica (D74, verbale interno del 2026-12-15). Le misure degli sprint 1 e 2 sono provvisorie: sono calcolate a posteriori, perché le regole su scadenze e ore sono arrivate durante gli sprint (@cruscotto).
+Le soglie delle #g("metrica", "metriche") sono proposte: il gruppo non le ha ancora confermate: le valuta su Telegram e riporta l'esito a verbale (D107, verbale interno del 2026-12-23). Fino alla conferma servono come riferimento per le misure degli sprint. Il documento lo redigono i #g("verificatore", "verificatori") in carica (D74, verbale interno del 2026-12-15). Le misure degli sprint 1 e 2 sono provvisorie: sono calcolate a posteriori, perché le regole su scadenze e ore sono arrivate durante gli sprint (@cruscotto).
 
 == Come leggere le metriche
 

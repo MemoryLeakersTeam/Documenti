@@ -20,7 +20,7 @@
 #let email-2 = fonte-da-completare("risposta di Var Group all'email del gruppo del 2026-12-22")
 
 // Terza forma di esito delle Norme (proposta accettata da Jacopo Franco il 2026-12-08)
-#let esito-modello = [il caso d'uso termina con successo senza i passi successivi, perché l'obiettivo è raggiunto e valgono le postcondizioni: il Client conversazionale ha ricevuto la risposta del modello da UC2. Se UC2 fallisce, fallisce anche questo caso d'uso.]
+#let esito-modello = [il caso d'uso termina con successo senza i passi successivi, perché l'obiettivo è raggiunto e valgono le postcondizioni: il Client conversazionale ha ricevuto la risposta del modello da UC2.]
 
 #let parte-caching-restituzione = parte(
   "Caching semantico e restituzione della risposta",
@@ -54,14 +54,7 @@
         [Il sistema restituisce al Client conversazionale la risposta corrispondente a quella voce.],
       ),
       alternativi: (
-        // Diventa uno scenario di errore con la #184, con la stessa lettera
-        alternativo("1a", [La spesa dell'utente richiedente ha raggiunto il suo budget.],
-          passi: (
-            [Il sistema rifiuta la richiesta senza cercare la risposta in cache e senza inoltrarla al modello (comportamento interno «Verifica del budget di una richiesta»).],
-            [Il sistema comunica al Client conversazionale che il budget è esaurito.],
-          ),
-          esito: [il caso d'uso fallisce.]),
-        alternativo("1b", [L'anonimizzazione della richiesta non riesce (UC6, scenario 1b).],
+        alternativo("1b", [L'anonimizzazione della richiesta non riesce (UC6, scenario di errore 1b).],
           estende: "inoltro", esito: esito-modello),
         alternativo("2a", [Il Servizio di embedding restituisce un errore oppure non risponde entro il tempo massimo della ricerca.],
           estende: "inoltro", esito: esito-modello),
@@ -77,6 +70,18 @@
           esito: [si rientra al passo 5 con la risposta adattata.]),
         alternativo("5b", [Durante 5a1, l'adattamento della risposta non si completa entro il tempo massimo della ricerca.],
           estende: "inoltro", esito: esito-modello),
+      ),
+      errori: (
+        errore("1a", [La spesa dell'utente richiedente ha raggiunto il suo budget.],
+          passi: (
+            [Il sistema rifiuta la richiesta senza cercare la risposta in cache e senza inoltrarla al modello (comportamento interno «Verifica del budget di una richiesta»).],
+            [Il sistema comunica al Client conversazionale che il budget è esaurito.],
+          ),
+          esito: [la richiesta non è stata inoltrata al modello.]),
+        // UC2 può partire dai passi 1, 2, 3, 4 e 5 («extend»): se fallisce, UC1 non ha una risposta da nessuna fonte
+        errore("*a", [UC2 fallisce: i guardrail rifiutano la richiesta (UC2, scenario di errore 1a) oppure il Modello LLM restituisce una risposta di errore, o non risponde entro il suo timeout, all'ultimo tentativo (UC2, scenario di errore 2b).],
+          passi: ([Il sistema restituisce al Client conversazionale il messaggio di rifiuto o la risposta di errore di UC2.],),
+          esito: [il Client conversazionale non ha ricevuto una risposta alla richiesta.]),
       ),
       inclusioni: ("preparazione-richiesta",),
       diagramma: diagramma("UC1"),
@@ -103,21 +108,23 @@
         [Il sistema avvia il controllo e il salvataggio asincrono della coppia domanda-risposta (comportamento interno «Controllo e salvataggio della coppia»).],
       ),
       alternativi: (
-        alternativo("1a", [I #g("guardrail", "guardrail") sono abilitati e la richiesta non supera il controllo dell'input (comportamento interno «Controllo dell'input»).],
+        alternativo("2a", [Il Modello LLM restituisce una risposta di errore, o non risponde entro il suo timeout, e il numero massimo di tentativi non è ancora raggiunto.],
+          passi: ([Il sistema inoltra di nuovo la richiesta al Modello LLM.],),
+          esito: [si rientra al passo 2.]),
+      ),
+      errori: (
+        errore("1a", [I #g("guardrail", "guardrail") sono abilitati e la richiesta non supera il controllo dell'input (comportamento interno «Controllo dell'input»).],
           passi: (
             [Il sistema non inoltra la richiesta al Modello LLM.],
             [Il sistema restituisce al Client conversazionale un messaggio di rifiuto.],
           ),
-          esito: [il caso d'uso fallisce.]),
-        alternativo("2a", [Il Modello LLM restituisce una risposta di errore, o non risponde entro il suo timeout, e il numero massimo di tentativi non è ancora raggiunto.],
-          passi: ([Il sistema inoltra di nuovo la richiesta al Modello LLM.],),
-          esito: [si rientra al passo 2.]),
-        alternativo("2b", [Il Modello LLM restituisce una risposta di errore, o non risponde entro il suo timeout, all'ultimo tentativo.],
+          esito: [la richiesta non è stata inoltrata al modello.]),
+        errore("2b", [Il Modello LLM restituisce una risposta di errore, o non risponde entro il suo timeout, all'ultimo tentativo.],
           passi: (
             [Il sistema restituisce al Client conversazionale la risposta di errore, o un errore di timeout se il modello non ha risposto, come farebbe LiteLLM senza la cache.],
             [Il sistema non avvia il controllo e il salvataggio della coppia.],
           ),
-          esito: [il caso d'uso fallisce.]),
+          esito: [il Client conversazionale non ha ricevuto una risposta generata dal modello e nessuna voce è stata salvata in cache.]),
       ),
       diagramma: diagramma("UC2"),
     ),
@@ -139,14 +146,16 @@
         [Il sistema conferma la registrazione al Client conversazionale.],
       ),
       alternativi: (
-        alternativo("1a", [Il riferimento non corrisponde a nessuna risposta presa dalla cache.],
-          passi: ([Il sistema comunica al Client conversazionale che la risposta non si può segnalare.],),
-          esito: [il caso d'uso fallisce.]),
         alternativo("2a", [La voce non esiste più, perché è scaduta o è stata eliminata.],
           passi: ([Il sistema lascia la segnalazione senza voce collegata.],),
           esito: [si rientra al passo 3.]),
         alternativo("3a", [La segnalazione contiene una versione corretta della risposta.], estende: "versione-corretta",
           esito: [si rientra al passo 3. Se UC3.1 fallisce, si rientra comunque al passo 3 e la segnalazione è registrata senza versione corretta.]),
+      ),
+      errori: (
+        errore("1a", [Il riferimento non corrisponde a nessuna risposta presa dalla cache.],
+          passi: ([Il sistema comunica al Client conversazionale che la risposta non si può segnalare.],),
+          esito: [nessuna segnalazione è registrata.]),
       ),
       diagramma: diagramma("UC3"),
     ),
@@ -167,13 +176,13 @@
         [Il sistema verifica che la versione corretta sia diversa dalla risposta segnalata.],
         [Il sistema conserva la versione corretta insieme alla segnalazione.],
       ),
-      alternativi: (
-        alternativo("1a", [La versione corretta è vuota.],
+      errori: (
+        errore("1a", [La versione corretta è vuota.],
           passi: ([Il sistema scarta la versione corretta.],),
-          esito: [il caso d'uso fallisce, e la segnalazione prosegue senza versione corretta.]),
-        alternativo("2a", [La versione corretta coincide con la risposta segnalata.],
+          esito: [la segnalazione prosegue senza versione corretta.]),
+        errore("2a", [La versione corretta coincide con la risposta segnalata.],
           passi: ([Il sistema scarta la versione corretta.],),
-          esito: [il caso d'uso fallisce, e la segnalazione prosegue senza versione corretta.]),
+          esito: [la segnalazione prosegue senza versione corretta.]),
       ),
       diagramma: diagramma("UC3.1"),
     ),

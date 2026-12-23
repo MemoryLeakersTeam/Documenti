@@ -252,7 +252,9 @@ Ogni caso d'uso ha questi campi:
 - *Precondizioni* e *Postcondizioni*: ciò che è vero prima che il caso d'uso cominci e dopo che si è concluso con successo;
 - *Trigger*: l'evento che avvia il caso d'uso;
 - *Scenario principale*: i passi del percorso in cui tutto va bene, numerati;
-- *Scenari alternativi*: ognuno si aggancia a un passo dello scenario principale (per esempio `4a` al passo 4) e indica la condizione, i passi di gestione (`4a1`, `4a2`…) e l'esito, cioè se si rientra nello scenario principale o se il caso d'uso termina;
+- *Scenari alternativi*: percorsi diversi con cui l'attore raggiunge comunque l'obiettivo, quindi alla fine valgono sempre le postcondizioni. Ognuno si aggancia a un passo dello scenario principale (per esempio `4a` al passo 4) e indica la condizione, i passi di gestione (`4a1`, `4a2`…) e l'esito, cioè se si rientra nello scenario principale o se il caso d'uso termina con successo;
+- *Punti di estensione*: i passi a cui si agganciano altri casi d'uso con una relazione «extend», con la condizione;
+- *Scenari di errore*: situazioni in cui l'obiettivo non si raggiunge e il caso d'uso fallisce, quindi le postcondizioni non valgono. Hanno la stessa forma degli scenari alternativi, con lettere diverse dalle loro; l'asterisco (`*a`) indica un errore possibile in qualunque passo. L'esito dice, se serve, che cosa resta vero;
 - *Estende* e *Inclusioni*: le relazioni «extend» e «include» con altri casi d'uso. Quando uno scenario alternativo è un caso d'uso a sé, il passo di gestione lo richiama con una relazione «extend», e la condizione è la stessa del diagramma;
 - *Requisiti*: i requisiti che derivano dal caso d'uso;
 - *Da confermare con la proponente*, solo se serve: il punto ancora aperto, raccolto anche nel @da-confermare.

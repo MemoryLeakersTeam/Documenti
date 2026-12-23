@@ -41,12 +41,12 @@
       "controllo-input",
       "Controllo dell'input",
       caso: "inoltro",
-      passi-caso: "il passo 1 e lo scenario 1a",
+      passi-caso: "il passo 1 e lo scenario di errore 1a",
       descrizione: [Si svolge solo se i guardrail sono abilitati, e solo per le richieste che vanno al modello: se la risposta viene dalla cache il modello non è invocato e il controllo non serve.],
       passi: (
         [Il sistema verifica che la richiesta non contenga un tentativo di #g("prompt-injection", "prompt injection") né di #g("jailbreak", "jailbreak").],
         [Se la richiesta supera il controllo, il sistema la inoltra al modello (UC2, passo 1).],
-        [Altrimenti il sistema registra nei log il controllo non superato e rifiuta la richiesta (UC2, scenario 1a).],
+        [Altrimenti il sistema registra nei log il controllo non superato e rifiuta la richiesta (UC2, scenario di errore 1a).],
       ),
       diagramma: diagramma("attivita-controllo-input"),
     ),
@@ -55,9 +55,9 @@
       "Controllo e salvataggio della coppia",
       caso: "inoltro",
       passi-caso: "il passo 4",
-      descrizione: [Comincia dopo che il Client conversazionale ha ricevuto la risposta, quindi non la ritarda. Non comincia se il modello non ha dato una risposta valida (UC2, scenario 2b). Della domanda il sistema controlla il testo che verrebbe salvato, cioè quello preparato per la ricerca in cache, già anonimizzato se l'anonimizzazione è attiva.],
+      descrizione: [Comincia dopo che il Client conversazionale ha ricevuto la risposta, quindi non la ritarda. Non comincia se il modello non ha dato una risposta valida (UC2, scenario di errore 2b). Della domanda il sistema controlla il testo che verrebbe salvato, cioè quello preparato per la ricerca in cache, già anonimizzato se l'anonimizzazione è attiva.],
       passi: (
-        [Il sistema verifica che il testo della domanda preparato per la ricerca e il suo embedding siano disponibili. Non lo sono, per esempio, se l'anonimizzazione è fallita (UC6, scenario 1b) o se il Servizio di embedding non ha risposto (UC1, scenario 2a).],
+        [Il sistema verifica che il testo della domanda preparato per la ricerca e il suo embedding siano disponibili. Non lo sono, per esempio, se l'anonimizzazione è fallita (UC6, scenario di errore 1b) o se il Servizio di embedding non ha risposto (UC1, scenario 2a).],
         [Il sistema verifica che la risposta non usi connettori o servizi esterni con autenticazione. Una ricerca web senza autenticazione non esclude la coppia.],
         [Il sistema verifica che né la domanda né la risposta contengano informazioni riservate o sensibili.],
         [Il sistema verifica che la risposta sia utile, cioè che risponda davvero alla domanda: per esempio, «Non posso aiutarti» non è una risposta utile.],
@@ -193,7 +193,7 @@
   ),
 
   eliminati: (
-    eliminato("UC", 8, [«Comunicare un controllo non superato» non è l'obiettivo di un attore ma un esito negativo di UC2, descritto dallo scenario 1a.]),
+    eliminato("UC", 8, [«Comunicare un controllo non superato» non è l'obiettivo di un attore ma un esito negativo di UC2, descritto dallo scenario di errore 1a.]),
     eliminato("RF", 24, [Il controllo delle allucinazioni nella risposta del modello non ha una fonte: il verbale esterno del 2026-11-18 parla solo di guardrail di sicurezza.]),
     eliminato("RF", 35, [La registrazione dei dati anche quando la coppia contiene informazioni riservate o sensibili è già compresa in RF32, che vale per ogni richiesta.]),
     eliminato("RF", 40, [I nuovi tentativi verso il Servizio di embedding e la cache sono stati tolti: al primo errore la richiesta passa al modello (RF8; DE28 del verbale esterno del 2026-12-18).]),

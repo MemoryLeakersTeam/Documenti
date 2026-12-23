@@ -11,20 +11,22 @@
   titolo: "Verbale interno del 2026-12-23",
   tipo-documento: "Verbale Interno",
   data: datetime(year: 2026, month: 12, day: 23),
-  ora: "10:00 – 12:00",
+  ora: "10:00 – 12:15",
   luogo: "Discord",
   file-nome: "2026-12-23.pdf",
   gruppo: "Memory Leakers",
   ordine-del-giorno: (
+    [Efficientamento del metodo di lavoro del team],
     [Nuovo modulo delle issue per il PoC],
     [Trasferimento delle issue sul repository Documenti],
-    [Efficientamento del metodo di lavoro del team],
     [Passaggio delle pull request al cambio dei ruoli],
+    [Scenari di errore e dettaglio dei casi d'uso],
     [Posizione dei criteri di verifica dell'Analisi dei Requisiti],
-    [Valutazione incontro con il prof. Cardin],
+    [Email al Prof. Cardin],
     [Soglie per i test di qualità],
     [Risposta parziale di Var Group sull'Analisi dei Requisiti],
     [Aggiornamenti alle Norme di Progetto e al Piano di Qualifica],
+    [Organizzazione e metodo di codifica del PoC],
   ),
   partecipanti: (
     "Matteo Arcandi, Jacopo De Donà, Jacopo Franco, Matteo Marcon, Riccardo Peresson, Paolo Prevedello Ramirez, Chiara Protopapa.",
@@ -40,55 +42,75 @@
     ),
     (
       [D101],
-      [Creare un nuovo modulo delle issue dedicato al PoC. La discussione sulle informazioni da inserire nel modulo è sospesa.],
+      [Creare un modulo unico delle issue per il PoC, valido per bug e funzionalità, con i campi proposti nella issue #link("https://github.com/MemoryLeakersTeam/Documenti/issues/207")[\#207].],
     ),
     (
       [D102],
-      [Trasferire le issue dal repository del sito web al repository Documenti, come già fatto per il PoC.],
+      [Trasferire le issue dal repository del sito web al repository Documenti.],
     ),
     (
       [D103],
-      [Vengono approvate in parte le modifiche alle Norme di Progetto per l'efficientamento del gruppo proposte nella issue #link("https://github.com/MemoryLeakersTeam/Documenti/issues/203")[\#203].],
+      [Approvare le modifiche al metodo di lavoro proposte nella issue #link("https://github.com/MemoryLeakersTeam/Documenti/issues/203")[\#203], tranne le parti C ed E.],
     ),
     (
       [D104],
-      [Specificare nelle Norme di Progetto che il passaggio delle pull request tra membri al cambio dei ruoli non dovrebbe avvenire; le indicazioni restano solo per i casi di necessità.],
+      [Una pull request la chiude chi l'ha aperta. Se è ancora aperta al cambio dei ruoli, le persone coinvolte cambiano ruolo appena viene chiusa, al massimo due giorni dopo.],
     ),
     (
       [D105],
-      [Modificare la issue #link("https://github.com/MemoryLeakersTeam/Documenti/issues/196")[\#196] in modo che solo il Piano di Qualifica contenga i criteri di verifica dell'Analisi dei Requisiti, e non viceversa.],
+      [Scrivere i criteri di verifica dei requisiti solo nel Piano di Qualifica, insieme ai test di sistema.],
     ),
     (
       [D106],
-      [La issue #link("https://github.com/MemoryLeakersTeam/Documenti/issues/204")[\#204] diventa l'invio di una email con le informazioni già disponibili, rivalutate.],
+      [La issue #link("https://github.com/MemoryLeakersTeam/Documenti/issues/204")[\#204] diventa l'invio di una email al Prof. Cardin con i dubbi di modellazione, al posto della richiesta di un incontro.],
     ),
     (
       [D107],
-      [Le soglie per i test di qualità proposte da Matteo Arcandi vengono valutate in modo asincrono tramite un sondaggio su Telegram.],
+      [Valutare su Telegram le soglie per i test di qualità proposte da Matteo Arcandi nel Piano di Qualifica e riportare l'esito a verbale.],
     ),
     (
       [D108],
-      [Redigere script che calcolino di volta in volta le soglie dei test di qualità, sia per il completamento delle issue sia per il codice.],
+      [Redigere uno script unico che calcoli a ogni sprint le misure di qualità, da caricare sul repository nello sprint 5.],
     ),
     (
       [D109],
-      [Aggiungere alle Norme di Progetto una sezione sullo stile: l'iniziale maiuscola si usa solo per i nomi dei documenti e per gli attori dell'Analisi dei Requisiti.],
+      [Aggiungere alle Norme di Progetto una sezione sullo stile: l'iniziale maiuscola si usa solo per i nomi propri, i nomi dei documenti e gli attori dell'Analisi dei Requisiti.],
     ),
     (
       [D110],
-      [Le ore produttive vanno registrate prima della riunione oppure subito dopo la conclusione della issue (D77). La stessa modifica va riportata nelle Norme di Progetto e nel Piano di Qualifica.],
+      [Registrare le ore produttive prima della retrospettiva (D77) e aggiornare di conseguenza le Norme di Progetto e il Piano di Qualifica.],
     ),
     (
       [D111],
-      [Nelle Norme di Progetto non è più necessario rimandare alle issue nei commenti alle pull request: i commenti stanno solo sulla pull request.],
+      [Scrivere i commenti della verifica solo sulla pull request, senza rimandare alla issue.],
     ),
     (
       [D112],
-      [Eliminare dalle decisioni dei verbali la formula «Deciso X perché Y», poiché le motivazioni sono già riportate nel resoconto.],
+      [Eliminare dalle Norme di Progetto la formula «Deciso X perché Y» per le decisioni dei verbali.],
     ),
     (
       [D113],
-      [Fissare la prossima riunione interna al 2026-12-28 alle ore 9:00.],
+      [Fissare per il 2026-12-28, dalle ore 9:00, due riunioni interne: prima la retrospettiva dello sprint 4 e, dopo una pausa, quella sul PoC.],
+    ),
+    (
+      [D114],
+      [Il responsabile avvisa il gruppo, al mattino, delle issue che cominciano e delle verifiche ancora da fare.],
+    ),
+    (
+      [D115],
+      [Aggiungere gli scenari di errore ai casi d'uso attuali entro la fine dello sprint 4 (issue #link("https://github.com/MemoryLeakersTeam/Documenti/issues/167")[\#167], #link("https://github.com/MemoryLeakersTeam/Documenti/issues/168")[\#168] e #link("https://github.com/MemoryLeakersTeam/Documenti/issues/184")[\#184]).],
+    ),
+    (
+      [D116],
+      [Cominciare a dettagliare i casi d'uso in sotto-casi, in parallelo alla richiesta di parere al Prof. Cardin.],
+    ),
+    (
+      [D117],
+      [Valutare per il PoC una versione più leggera della procedura di codifica proposta nella issue #link("https://github.com/MemoryLeakersTeam/Documenti/issues/207")[\#207].],
+    ),
+    (
+      [D118],
+      [Aggiornare l'Analisi dei Requisiti con le risposte di Var Group riportate nel resoconto.],
     ),
   ),
 

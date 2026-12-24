@@ -1,0 +1,153 @@
+name: PoC (task o bug)
+description: Lavoro sul codice del PoC, sia un task sia la correzione di un bug. L'issue è la specifica.
+title: "<tipo>(<ambito>): "
+labels: ["poc"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Una issue = **una persona** e **una scadenza**. Assegnala a una sola persona dalla barra laterale e imposta la milestone.
+        Nel titolo usa il tipo dei Conventional Commits (`feat`, `fix`, `refactor`, `test`, `ci`, `chore`...). Se il lavoro non si chiude entro lo sprint o ha parti indipendenti, dividilo in più issue.
+        **L'issue è la specifica.** Senza una specifica completa e controllata, il lavoro non comincia: l'amministratore apre l'issue con il problema e l'obiettivo, il progettista completa la specifica (finché manca un progettista, la completa il programmatore) e un verificatore la controlla in un commento.
+        Una modifica che non cambia il comportamento del prodotto (configurazione, automazioni, `README.md`) non richiede la specifica né un test nuovo, ma segue le stesse regole per branch, gate, pull request e verifica.
+
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo di lavoro
+      description: Scegli se questa issue è un task oppure la correzione di un bug.
+      options:
+        - Task
+        - Bug
+    validations:
+      required: true
+
+  - type: input
+    id: origine
+    attributes:
+      label: Origine
+      description: La riunione in cui è stata decisa l'attività, oppure chi la propone. Gli ID D/A li assegna il verbale, non vanno scritti qui.
+      placeholder: "Riunione interna del AAAA-MM-GG  |  Proposta di @nome"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problema
+    attributes:
+      label: Contesto e problema
+      description: Il problema da risolvere. Come funziona oggi e cosa non va. Per un bug indica i passi per riprodurlo, il risultato ottenuto e quello atteso.
+    validations:
+      required: true
+
+  - type: textarea
+    id: soluzione
+    attributes:
+      label: Soluzione proposta
+      description: Il comportamento atteso e i casi limite, cioè le situazioni insolite che il codice deve gestire. Un comportamento per riga, così ognuno ha il suo test.
+      value: |
+        **Comportamento atteso**
+        1.
+
+        **Casi limite**
+        1.
+    validations:
+      required: true
+
+  - type: input
+    id: output
+    attributes:
+      label: Output atteso
+      description: Percorso dei file che verranno creati o modificati nel repository del codice.
+      placeholder: "src/<modulo>/<file>.py, tests/<file>.py"
+    validations:
+      required: true
+
+  - type: input
+    id: scadenza
+    attributes:
+      label: Scadenza
+      description: Formato AAAA-MM-GG. Non sono ammesse scadenze «da definire».
+      placeholder: "AAAA-MM-GG"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: ruolo
+    attributes:
+      label: Ruolo
+      description: Il ruolo con cui l'assegnatario svolge l'attività (serve per il consuntivo delle ore).
+      options:
+        - Programmatore
+        - Progettista
+        - Amministratore
+        - Analista
+        - Responsabile
+        - Verificatore
+    validations:
+      required: true
+
+  - type: input
+    id: stima
+    attributes:
+      label: Stima delle ore
+      placeholder: "es. 3"
+    validations:
+      required: true
+
+  - type: input
+    id: verificatore
+    attributes:
+      label: Verificatore
+      description: "Menzionalo, così riceve la notifica. Deve essere una persona diversa dall'assegnatario. Può controllare la specifica e poi approvare la PR: la controlla, ma non la scrive."
+      placeholder: "@nome"
+    validations:
+      required: true
+
+  - type: textarea
+    id: dod
+    attributes:
+      label: Definition of Done
+      description: I test da fare e gli altri criteri per considerare concluso il lavoro, scritti prima di iniziare. Ognuno deve essere verificabile. Le voci le spunta l'assegnatario.
+      value: |
+        _Le voci le spunta l'assegnatario, man mano che le completa. Quando sono tutte spuntate, avvisa il verificatore._
+
+        - [ ] Ogni comportamento e ogni caso limite della specifica ha un test che prima falliva e ora passa; per un bug, il test nuovo riproduce il bug
+        - [ ] `make gate` passa in locale e la CI (gate) è verde sulla PR
+        - [ ] La PR è verso `develop`, da un branch creato da `develop`, e la sezione «Come è stato provato» riporta i comandi eseguiti e i loro esiti, compreso quello del test che falliva
+        - [ ] Nessun test esistente è indebolito, saltato o cancellato; un test corretto è dichiarato nella PR con il motivo
+        - [ ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: verifica
+    attributes:
+      label: Verifica
+      description: Checklist per il codice del PoC. La compila il verificatore, che non modifica il codice ma lascia commenti.
+      value: |
+        _Le voci le spunta solo il verificatore. Se una voce della Definition of Done non è vera, non la toglie: segna «Da correggere» e lascia un commento._
+
+        **Specifica** (prima che il lavoro cominci, con un commento in questa issue)
+        - [ ] La specifica è completa e non ambigua: problema, comportamento atteso, casi limite e test da fare
+        - [ ] Se manca qualcosa, l'ha completata chi l'ha scritta
+
+        **Codice** (sulla PR)
+        - [ ] La Definition of Done è soddisfatta
+        - [ ] Il codice fa ciò che chiede la specifica (il gate controlla le regole, non questo)
+        - [ ] Ogni comportamento e caso limite ha il suo test; per un bug il test nuovo riproduce il bug; per un refactoring bastano i test esistenti
+        - [ ] «Come è stato provato» riporta comandi ed esiti, compreso il test che falliva
+        - [ ] Gli eventuali test corretti sono dichiarati nella PR e la correzione è giustificata
+        - [ ] La CI (gate) è verde sulla PR
+        - [ ] Nel repository non finiscono segreti, audio o dati personali
+        - [ ] Se lo stesso errore si è presentato per la seconda volta, è stato segnalato all'amministratore
+        - [ ] La PR chiude questa issue (`Closes #n`)
+
+        **Esito** (spuntane uno):
+        - [ ] ✅ Accettato
+        - [ ] 💬 Da correggere (vedi commenti)
+        - [ ] ❌ Rifiutato
+
+  - type: textarea
+    id: note
+    attributes:
+      label: Note e dipendenze

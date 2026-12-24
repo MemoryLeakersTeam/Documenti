@@ -218,26 +218,26 @@
 
     caso-d-uso(
       "confronto-cache",
-      "Confrontare la cache semantica con la cache già presente",
+      "Confrontare la cache semantica con una cache a richieste identiche",
       n: 16,
       sistema: "B",
       origine: (1, 7),
       primario: "Amministratore",
       pre: ([L'Amministratore ha concluso UC9.],),
-      post: ([L'Amministratore ha visto il confronto tra la cache semantica e la cache già presente in LiteLLM per il periodo e il modello scelti, includendo il risparmio aggiuntivo degli hit semantici.],),
-      trigger: [L'Amministratore chiede di confrontare la cache semantica con la cache già presente.],
+      post: ([L'Amministratore ha visto il confronto tra la cache semantica e una cache che risponde solo a richieste identiche per il periodo e il modello scelti, includendo il risparmio aggiuntivo degli hit semantici.],),
+      trigger: [L'Amministratore chiede di confrontare la cache semantica con una cache che risponde solo a richieste identiche.],
       scenario: (
         [L'Amministratore sceglie il periodo e il modello.],
         [Il sistema mostra il risparmio ottenuto dai soli hit esatti.],
         [Il sistema mostra il risparmio aggiuntivo ottenuto dagli hit semantici.],
-        [Il sistema mostra il miglioramento complessivo rispetto alla sola cache già presente.],
+        [Il sistema mostra il miglioramento complessivo rispetto a una cache che risponde solo a richieste identiche.],
       ),
       alternativi: (
         alternativo("2a", [Nessun hit corrisponde alla scelta fatta.],
           passi: ([Il sistema segnala che non ci sono hit per il periodo e il modello scelto.],),
           esito: esito-successo),
       ),
-      da-confermare: [Quale cache è attiva oggi. Il capitolato parla di una cache che risponde solo a richieste identiche (slide 3), mentre il verbale del 2026-11-18 parla di #g("prompt-caching", "prompt caching"), che non restituisce risposte salvate. Se oggi è attiva una cache delle risposte, gli hit esatti la rappresentano; altrimenti va deciso con che cosa confrontare la cache semantica, per esempio con le metriche che LiteLLM già espone.],
+      da-confermare: [Il termine di confronto è una proposta del gruppo: una cache che risponde solo a richieste identiche, come quella descritta dal capitolato (slide 3), rappresentata dagli hit esatti. Oggi presso la proponente è attivo solo il #g("prompt-caching", "prompt caching"), che non restituisce risposte salvate (resoconto del verbale interno del 2026-12-23). Il risparmio rispetto alla situazione di oggi si vede in UC15.],
     ),
 
     caso-d-uso(
@@ -721,11 +721,11 @@ requisiti: (
       fonti: (fonte-capitolato(13), fonte-capitolato(14), fonte-verbale(ve1026, "Calcolo dei costi complessivi e pricing"), fonte-verbale(ve1127, "Costi, modelli e dati per le previsioni")),
       casi: ("risparmio-netto",)),
     requisito("confronto-cache-attuale", "RF", n: 59,
-      [Il sistema deve mostrare il risparmio dei soli hit esatti accanto a quello degli hit semantici, per misurare il miglioramento rispetto alla cache già presente in LiteLLM.],
+      [Il sistema deve mostrare il risparmio dei soli hit esatti accanto a quello degli hit semantici, per misurare il miglioramento rispetto a una cache che risponde solo a richieste identiche.],
       priorita: "Obbligatorio",
-      fonti: (fonte-verbale(ve1118, "Funzionamento della cache semantica e similarità"), fonte-verbale(ve1118, "Dashboard, perimetro PoC / MVP e funzionalità opzionali")),
+      fonti: (fonte-capitolato(3), fonte-verbale(ve1118, "Funzionamento della cache semantica e similarità"), fonte-verbale(ve1118, "Dashboard, perimetro PoC / MVP e funzionalità opzionali")),
       casi: ("confronto-cache",),
-      da-confermare: [Quale cache è attiva oggi (UC16): se non restituisce risposte salvate, gli hit esatti non la rappresentano.]),
+      da-confermare: [Il confronto con una cache che risponde solo a richieste identiche, invece che con la situazione di oggi, è una proposta del gruppo (UC16).]),
 
     // Voci in cache e segnalazioni
     requisito("voci-elenco", "RF", n: 60,

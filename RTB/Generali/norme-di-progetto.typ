@@ -560,7 +560,7 @@ Se il workflow fallisce dopo i controlli (per esempio per un push rifiutato), il
   strumenti: [Git],
 )[
   + Crea un branch per l'issue, da `main` per i documenti e da `develop` per il codice.
-  + Lo chiama `<tipo>/<descrizione>`, con il tipo preso dalla tabella dei commit (@commit), in minuscolo e con i trattini come separatore. Per i documenti il numero dell'issue è facoltativo, per esempio `ci/51-metadati-elenco`; per il codice è obbligatorio, perché l'issue sta in un altro repository: per esempio `feat/196-cache-semantica`.
+  + Lo chiama `<tipo>/<descrizione>`, con il tipo preso dalla tabella dei commit (@commit), in minuscolo e con i trattini come separatore. Per i documenti il numero dell'issue è facoltativo, per esempio `ci/51-metadati-elenco`; per il codice è obbligatorio, perché l'issue sta in un altro repository: per esempio `feat/195-cache-semantica`.
   + Un documento lungo si divide in più issue, ognuna con il suo branch.
 ]
 

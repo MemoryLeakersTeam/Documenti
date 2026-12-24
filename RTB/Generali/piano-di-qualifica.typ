@@ -57,7 +57,7 @@ Il Piano di Qualifica descrive come il gruppo _Memory Leakers_ assicura e contro
 
 Il documento è una prima bozza: contiene le parti già definibili. Le parti che dipendono da scelte ancora aperte sono segnate #bozza. Riguardano la qualità dei risultati probabilistici (accuratezza del #g("classificatore", "classificatore"), precisione dei #g("cache-hit", "cache hit"), previsione di spesa), gli strumenti e il perimetro delle misure sul codice e sui test, che si precisano dopo la scelta delle tecnologie e dell'architettura.
 
-Le soglie delle #g("metrica", "metriche") sono proposte: il gruppo non le ha ancora confermate: le valuta su Telegram e riporta l'esito a verbale (D107, verbale interno del 2026-12-23). Fino alla conferma servono come riferimento per le misure degli sprint. Il documento lo redigono i #g("verificatore", "verificatori") in carica (D74, verbale interno del 2026-12-15). Le misure degli sprint 1 e 2 sono provvisorie: sono calcolate a posteriori, perché le regole su scadenze e ore sono arrivate durante gli sprint (@cruscotto).
+Le soglie delle #g("metrica", "metriche") sono proposte: il gruppo non le ha ancora confermate, le valuta su Telegram e riporta l'esito a verbale (D107, verbale interno del 2026-12-23). Fino alla conferma servono come riferimento per le misure degli sprint. Il documento lo redigono i #g("verificatore", "verificatori") in carica (D74, verbale interno del 2026-12-15). Le misure degli sprint 1 e 2 sono provvisorie: sono calcolate a posteriori, perché le regole su scadenze e ore sono arrivate durante gli sprint (@cruscotto).
 
 == Come leggere le metriche
 
@@ -184,7 +184,7 @@ Le metriche di prodotto misurano il prodotto software secondo le caratteristiche
   ([MPD-06], [Scostamento dal budget #bozza], [spesa di un utente oltre il suo budget totale], [≤ 5 € (ai soli fini di test)], [0 €]),
 )
 
-Un requisito è soddisfatto se almeno un test di sistema (`TS`) che lo verifica è superato (@test). Il criterio di verifica di ogni requisito si scrive insieme ai test di sistema.
+Un requisito è soddisfatto se ha almeno un test di sistema (`TS`) e tutti quelli che lo verificano sono superati (@test). Il criterio di verifica di ogni requisito si scrive insieme ai test di sistema.
 
 MPD-04, MPD-05 e MPD-06 misurano funzioni il cui risultato dipende dai dati:
 - *MPD-04.* Var Group chiede almeno l'80% di hit semantici corretti sul totale degli hit semantici (D94, verbale interno del 2026-12-15). La soglia è indicativa, come ha risposto Var Group (verbale interno del 2026-12-23). L'insieme etichettato ha tra 100 e 200 unità, generate o prese da dataset online. Le chat hanno lunghezze diverse, fino a 5 domande (DE30, verbale esterno del 2026-12-18).
@@ -198,7 +198,7 @@ MPD-04, MPD-05 e MPD-06 misurano funzioni il cui risultato dipende dai dati:
   ([MPD-08], [Ritardo di aggiornamento della dashboard], [tempo tra l'invio di una richiesta e la sua comparsa nella #g("dashboard", "dashboard"), caso peggiore su almeno 100 richieste], [≤ 15 minuti], [≤ 5 minuti]),
 )
 
-Il limite di 0,5 s è un requisito concordato con Var Group nella sessione di design thinking del 2026-11-18 (preparazione, calcolo dell'embedding e ricerca in cache). È vincolante, come ha confermato Var Group (verbale interno del 2026-12-23). Si misura al 90° percentile sul proxy, escludendo il tempo dei #g("guardrail", "guardrail") (DE29, verbale esterno del 2026-12-18). Il limite di 15 minuti viene dal capitolato («near real-time», p. 14) e dal verbale esterno del 2026-10-26.
+Il limite di 0,5 s (preparazione, calcolo dell'embedding e ricerca in cache) è un requisito concordato con Var Group nella sessione di design thinking del 2026-11-18. È vincolante, come ha confermato Var Group (verbale interno del 2026-12-23). Si misura al 90° percentile sul proxy, escludendo il tempo dei #g("guardrail", "guardrail") (DE29, verbale esterno del 2026-12-18). Il limite di 15 minuti viene dal capitolato («near real-time», p. 14) e dal verbale esterno del 2026-10-26.
 
 == Affidabilità
 
@@ -238,7 +238,7 @@ La validazione controlla che il prodotto soddisfi le attese del #g("proponente",
 == Principi
 
 - *Indipendenza.* Chi verifica non è l'autore dell'attività. Il verificatore dello sprint verifica, e nessuno verifica il proprio lavoro.
-- *Sola lettura.* Il verificatore segnala i problemi e li corregge l'autore.
+- *Sola lettura.* Il verificatore segnala i problemi; a correggerli è l'autore.
 - *Checklist scritte prima.* Le voci della verifica sono nel modulo dell'issue prima che l'attività cominci.
 - *Prevenzione.* Si verifica a ogni attività, non solo alla fine: una correzione costa meno quando il difetto è recente (slide T10).
 - *Automazione.* Dove possibile, il controllo è automatico e non invasivo: i processi si valutano in modo riproducibile (slide T08).
@@ -247,7 +247,7 @@ La validazione controlla che il prodotto soddisfi le attese del #g("proponente",
 
 La verifica dei documenti è un'#g("analisi-statica", "analisi statica"): non richiede di eseguire nulla.
 
-- *Controlli automatici.* A ogni pull request le automazioni compilano il documento, controllano il titolo secondo i Conventional Commits e il registro delle modifiche. Le misure MPR-09 e MPR-10 sono calcolate sul documento compilato.
+- *Controlli automatici.* A ogni pull request le automazioni compilano il documento, controllano il titolo secondo i Conventional Commits e il registro delle modifiche. MPR-09 e MPR-10 si misurano a parte sul documento compilato, per ora fuori dalle automazioni.
 - *#g("inspection", "Inspection").* Il verificatore legge il documento per cercare difetti precisi, con le voci della checklist del modulo dell'issue (contenuto, forma, date AAAA-MM-GG, termini del glossario, compilazione, registro delle modifiche). È il metodo di ogni verifica.
 - *#g("walkthrough", "Walkthrough") #bozza.* Per un documento nuovo o riscritto in modo sostanziale (per esempio l'Analisi dei Requisiti) il verificatore, con l'autore, aggiunge una lettura critica dell'intero testo, senza presupposti su dove stiano i difetti.
 - *#g("tracciamento", "Tracciamento").* Nell'Analisi dei Requisiti ogni requisito ha codice e fonte (MPR-11). I controlli del template dell'Analisi dei Requisiti (#issue(144)) segnalano a ogni compilazione i collegamenti mancanti.
@@ -280,7 +280,7 @@ I criteri di verifica dei requisiti stanno solo in questo documento e si scrivon
 == Validazione
 
 La validazione ha quattro passi:
-- *Analisi dei Requisiti.* Il gruppo concorda i requisiti con Var Group. La validazione (#g("milestone", "milestone") «Validazione Analisi dei Requisiti») era prevista il 2026-12-18 ed è diventata asincrona: il gruppo ha inviato il documento il 2026-12-22 (DE36, verbale esterno del 2026-12-18) e gli stand-up riprendono il 2027-01-08.
+- *Analisi dei Requisiti.* Il gruppo concorda i requisiti con Var Group. La validazione (#g("milestone", "milestone") «Validazione Analisi dei Requisiti») era prevista il 2026-12-18 ed è diventata asincrona: il gruppo ha inviato il documento il 2026-12-22 (DE36, verbale esterno del 2026-12-18).
 - *PoC.* Il PoC dimostra la fattibilità delle tecnologie scelte. Il gruppo fissa i criteri di fattibilità prima di scriverlo #bozza.
 - *#g("rtb", "RTB").* Il Prof. Riccardo Cardin valuta Analisi dei Requisiti e PoC «a semaforo»; con il semaforo verde il gruppo presenta il lavoro al Prof. Tullio Vardanega. Il gruppo prevede di presentare la propria candidatura all'RTB entro il 2027-01-18.
 - *#g("pb", "PB").* Var Group valuta il prodotto come MVP, con i test di accettazione. Poi il Prof. Cardin valuta la Specifica Tecnica e il gruppo presenta il lavoro al Prof. Vardanega.
@@ -308,7 +308,7 @@ Il cruscotto ha una sezione per ogni sprint concluso, con:
   [Prodotto (MPD-01 … MPD-14)], [Pipeline del prodotto, report dei test e delle valutazioni #bozza],
 )
 
-Un verificatore in carica prepara le misure dopo la fine dello sprint, a partire dai dati del Piano di Progetto (D74, verbale interno del 2026-12-15). Un altro verificatore le controlla. Oggi le misure si calcolano a mano. L'automazione è tra le iniziative di miglioramento (@miglioramento).
+Un verificatore in carica prepara le misure dopo la fine dello sprint, a partire dai dati del Piano di Progetto (D74, verbale interno del 2026-12-15). Un altro verificatore le controlla. Oggi nessuna misura è prodotta dalle automazioni. L'automazione è tra le iniziative di miglioramento (@miglioramento).
 
 == Valore guadagnato <fornitura-misure>
 
@@ -351,7 +351,7 @@ Come si leggono:
 )
 
 Note sulle misure:
-- *MPR-04.* Nello sprint 1 tre issue (#issue(53), #issue(54) e #issue(55)) sono state aperte prima dei moduli e non hanno la scadenza: non si contano. Nello sprint 2 tutte le 25 issue hanno la scadenza e 17 si sono chiuse dopo, da 1 a 11 giorni. Nello sprint 3 tutte le 16 issue del repository `Documenti` hanno la scadenza e 12 si sono chiuse dopo, da 1 a 4 giorni: le scadenze non comprendevano il tempo di verifica.
+- *MPR-04.* Nello sprint 1 tre issue (#issue(53), #issue(54) e #issue(55)) sono state aperte prima dei moduli e non hanno la scadenza: non si contano. Nello sprint 2 tutte le 25 issue hanno la scadenza e 17 si sono chiuse con un ritardo da 1 a 11 giorni. Nello sprint 3 tutte le 16 issue del repository `Documenti` hanno la scadenza e 12 si sono chiuse con un ritardo da 1 a 4 giorni: le scadenze non comprendevano il tempo di verifica.
 - *MPR-06.* Nello sprint 1 la prima registrazione è del 2026-11-17; nello sprint 2 le ore registrate entro il 2026-11-30 sono 3. Nello sprint 3 nessuna delle 47 ore è stata registrata entro il 2026-12-14.
 - *MPR-07.* Nello sprint 1 8,5 ore su 11,5 non indicano né issue né nota; nello sprint 2 sono 3 su 18,5. Nello sprint 3 tutte le ore hanno una issue o una nota.
 - *MPR-08.* Nello sprint 1 tre componenti non hanno ore registrate. Nello sprint 2 tutti e sette ne hanno, da 1,5 a 4,5; nello sprint 3 da 3 a 11. Alla fine dello sprint 3 le ore dall'inizio del progetto sono 77 su 651 e vanno da 8,5 a 16 per componente: il coefficiente di variazione cumulato scende da 57% a 22%.
@@ -359,7 +359,7 @@ Note sulle misure:
 
 == Misure sui documenti <documenti-misure>
 
-Misure del 2026-12-22 sulle versioni dei documenti presenti su `main`, confrontate con quelle del 2026-12-07. Le due metriche non si misurano per sprint ma a ogni nuova versione.
+Misure del 2026-12-22 sulle versioni dei documenti presenti su `main`, confrontate con quelle del 2026-12-07. MPR-09 e MPR-10 non si misurano per sprint ma a ogni nuova versione.
 
 #tabella(
   (1.4fr, 1fr, 1fr, 1fr),
@@ -367,13 +367,14 @@ Misure del 2026-12-22 sulle versioni dei documenti presenti su `main`, confronta
   [Norme di Progetto], [54,0 #giudizio("Accettabile") (0.2.1)], [55,3 #giudizio("Accettabile") (0.6.0)], [da misurare #bozza],
   [Piano di Progetto], [51,5 #giudizio("Accettabile") (0.2.0)], [52,8 #giudizio("Accettabile") (0.4.2)], [da misurare #bozza],
   [Analisi dei Requisiti], [57,5 #giudizio("Accettabile") (0.1.0)], [51,1 #giudizio("Accettabile") (0.7.0)], [da misurare #bozza],
+  [Piano di Qualifica], [non ancora su `main`], [55,3 #giudizio("Accettabile") (0.1.3)], [da misurare #bozza],
 )
 
-Tra parentesi c'è la versione misurata. Nessun documento raggiunge il valore ottimo di 60. L'Analisi dei Requisiti scende di circa 6 punti perché ora contiene i casi d'uso e le tabelle dei requisiti. I documenti sono tecnici e pieni di sigle e di nomi di strumenti: il gruppo non pone un obiettivo più alto per ora, ma tiene d'occhio l'andamento.
+Tra parentesi c'è la versione misurata. Nessun documento raggiunge il valore ottimo di 60. L'Analisi dei Requisiti scende di circa 6 punti perché ora contiene i casi d'uso e le tabelle dei requisiti. I documenti sono tecnici e pieni di sigle e di nomi di strumenti: il gruppo non pone un obiettivo più alto per ora, ma tiene d'occhio l'andamento. MPR-11 vale 100%: tutti i 105 requisiti dell'Analisi dei Requisiti 0.7.0 hanno codice e fonte.
 
 == Indicatori dei rischi
 
-Ogni rischio del Piano di Progetto ha almeno un indicatore: una metrica che ne segnala l'avverarsi. Quando un indicatore diventa critico, il #g("responsabile", "responsabile") riesamina il rischio e le sue contromisure.
+Quasi ogni rischio del Piano di Progetto ha un indicatore: una metrica che ne segnala l'avverarsi. RT2 e RO6 per ora non ne hanno. Quando un indicatore diventa critico, il #g("responsabile", "responsabile") riesamina il rischio e le sue contromisure.
 
 #tabella(
   (auto, 1.4fr, 2fr),
@@ -420,7 +421,7 @@ Le misure dello sprint 2 sono critiche su cinque metriche su nove. Le cause emer
 
 Nel terzo sprint il gruppo ha diviso l'Analisi dei Requisiti in quattro parti e ha completato la stesura di due. Ha scritto la prima bozza di questo documento, ha aggiornato le Norme di Progetto e ha seguito due incontri di formazione con Var Group. Migliorano il rapporto tra le ore (MPR-05, da 49% a 83%) e la tracciabilità (MPR-07, da 84% a 100%).
 
-Le misure critiche scendono da sei nello sprint 1 e cinque nello sprint 2 a tre su nove. Le issue in ritardo si chiudono prima (al massimo 4 giorni dopo la scadenza, contro gli 11 dello sprint 2) e l'SPI sale da 0,54 a 0,69. Le cause delle tre misure ancora critiche emergono dalla retrospettiva (verbale interno del 2026-12-15) e dai dati:
+Le misure critiche scendono da sei nello sprint 1 e cinque nello sprint 2 a tre su nove. Il gruppo ha chiuso prima le issue in ritardo (al massimo 4 giorni dopo la scadenza, contro gli 11 dello sprint 2) e l'SPI sale da 0,54 a 0,69. Le cause delle tre misure ancora critiche emergono dalla retrospettiva (verbale interno del 2026-12-15) e dai dati:
 - le scadenze delle issue consideravano la stesura ma non il tempo per la verifica e le correzioni. La chiusura di un'issue comprende la verifica, quindi 12 issue su 16 risultano chiuse dopo la scadenza (MPR-04). AM-9 interviene su questa causa;
 - integrazioni e verifiche si sono concentrate alla fine dello sprint, con un carico alto sul verificatore: 11 ore, il valore più alto tra i componenti. Cinque issue, per 20,3 ore stimate su 30,75, si sono chiuse nello sprint 4 (MPR-02): #issue(133), #issue(139), #issue(141), #issue(142) e #issue(143). AM-5 resta quindi in corso, e AM-10 serve a distribuire il lavoro lungo lo sprint;
 - le ore sono state registrate dopo la fine dello sprint (MPR-06). La regola di AM-7 è stata decisa il 2026-12-15 e si valuta dallo sprint 4.
@@ -436,7 +437,7 @@ Le misure critiche scendono da sei nello sprint 1 e cinque nello sprint 2 a tre 
   [AM-2], [Aggiornare template e verbali: formato AAAA-MM-GG e tabella «Controllo documentale» ridotta], [Amministratore], [Retrospettiva sprint 1], [sprint 2], [Documenti conformi alle Norme], [Fatta (#issue(79), #issue(81), #issue(93))],
   [AM-3], [Assegnare le attività in modo più equilibrato tra i componenti], [Responsabile], [Retrospettiva sprint 1], [Ogni sprint], [MPR-08 ≤ 40%], [Decisa, in corso],
   [AM-4], [Il responsabile segue la bacheca e sollecita gli assegnatari delle issue vicine alla scadenza non ancora prese in carico (D39, verbale interno del 2026-12-01)], [Responsabile], [Misura MPR-04 dello sprint 2], [Dallo sprint 3], [MPR-04 ≥ 80%], [Decisa, in corso],
-  [AM-5], [Chiudere le issue della milestone in corso prima della rotazione dei ruoli (D38, verbale interno del 2026-12-01)], [Assegnatari e verificatore], [Misura MPR-04 dello sprint 2], [Dallo sprint 3], [Nessuna issue di uno sprint chiusa nello sprint dopo], [Decisa, in corso],
+  [AM-5], [Chiudere le issue dello sprint in corso prima della rotazione dei ruoli (D38, verbale interno del 2026-12-01)], [Assegnatari e verificatore], [Misura MPR-04 dello sprint 2], [Dallo sprint 3], [Nessuna issue di uno sprint chiusa nello sprint dopo], [Decisa, in corso],
   [AM-6], [Scrivere nelle Norme che ogni ora ha l'issue o una nota, e fare in modo che il modulo delle ore del sito rifiuti le righe senza né l'una né l'altra (#issue(139) e issue 13 del repository del sito)], [Amministratore], [Proposta di Matteo Arcandi, dalle misure MPR-07], [2026-12-14], [MPR-07 ≥ 95%], [Fatta (D61, verbale interno del 2026-12-09)],
   [AM-7], [Registrare le ore alla fine di ogni issue e comunque prima della retrospettiva], [Ogni componente], [Misura MPR-06 degli sprint 1 e 2], [Dallo sprint 4], [MPR-06 ≥ 80%], [Decisa, in corso (D77, verbale interno del 2026-12-15)],
   [AM-8], [Aggiungere a `Scripts/` uno script che calcola dall'API di GitHub, a ogni sprint, MPR-04 e MPR-13 e produce le tabelle del cruscotto. Le misure sui documenti (MPR-09 e MPR-10) si automatizzano in seguito, con la lista dei termini tecnici], [Amministratore], [Slide T08: valutazione automatica; misure oggi calcolate a mano], [sprint 5], [MPR-04 e MPR-13 prodotte senza calcolo a mano], [Decisa (D108, verbale interno del 2026-12-23)],

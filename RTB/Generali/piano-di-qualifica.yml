@@ -1,11 +1,16 @@
 # Dati del documento gestiti dall'automazione del registro delle modifiche
 # (Scripts/registro.py): dopo ogni merge aggiorna versione, stato,
 # verificatore e registro. Non modificare questo file a mano.
-versione: "0.1.3"
+versione: "0.2.0"
 stato: "Verificato"
-verificatore: "Jacopo Franco"
+verificatore: "Chiara Protopapa"
 firma-responsabile: ""
 registro:
+  - versione: "0.2.0"
+    data: "2026-12-24"
+    descrizione: "Aggiunte le misure e la retrospettiva dello sprint 3; aggiornate le iniziative di miglioramento; allineate le metriche di prodotto alle decisioni con Var Group; criteri di verifica dei requisiti scritti con i test di sistema (MPR-11), mediana di MPR-13, ruoli in minuscolo"
+    autore: "Jacopo Franco"
+    verificatore: "Chiara Protopapa"
   - versione: "0.1.3"
     data: "2026-12-20"
     descrizione: "Nuova grafica di casi d'uso, comportamenti interni, requisiti e tracciamento"

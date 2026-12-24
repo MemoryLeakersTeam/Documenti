@@ -34,7 +34,7 @@
 
 Le Norme di Progetto stabiliscono come lavora il gruppo _Memory Leakers_ nel #g("progetto", "progetto") didattico: quali #g("processo", "processi") sono attivi, con quali #g("procedura", "procedure") si svolgono e con quali strumenti. Una volta approvate, valgono dalla fase di #g("rtb", "RTB") e sostituiscono il #g("way-of-working", "Way of Working") 1.0.0 della candidatura, che resta invariato come documento consegnato.
 
-Ogni membro del gruppo applica queste norme. Chi trova una regola poco chiara, superata o mancante chiede all'#g("amministratore", "Amministratore") di aprire un'#g("issues", "issue") del modulo *Documento* sulle Norme di Progetto, con origine «Proposta di \@nome» (@apertura).
+Ogni membro del gruppo applica queste norme. Chi trova una regola poco chiara, superata o mancante chiede all'#g("amministratore", "amministratore") di aprire un'#g("issues", "issue") del modulo *Documento* sulle Norme di Progetto, con origine «Proposta di \@nome» (@apertura).
 
 == Organizzazione del documento
 
@@ -74,27 +74,27 @@ La fornitura comprende i rapporti con il proponente, Var Group S.p.A., e con le 
 === Comunicazione con il proponente <comunicazione-proponente>
 
 #procedura(
-  chi: [#g("responsabile", "Responsabile")],
+  chi: [#g("responsabile", "responsabile")],
   input: [Una richiesta o un'informazione da comunicare al proponente],
   output: [Email inviata dall'indirizzo del gruppo],
   strumenti: [Gmail, indirizzo #link("mailto:memoryleakersteam@gmail.com")[memoryleakersteam\@gmail.com]],
 )[
-  + Il Responsabile scrive l'email dall'indirizzo del gruppo.
+  + Il responsabile scrive l'email dall'indirizzo del gruppo.
   + Per Var Group, l'oggetto ha la forma `SWE 2026 | <oggetto>` e tutti i referenti del capitolato sono in copia.
-  + Il Responsabile riporta la risposta al gruppo nel canale #g("telegram", "Telegram") «Riunioni esterne», entro il giorno lavorativo successivo.
+  + Il responsabile riporta la risposta al gruppo nel canale #g("telegram", "Telegram") «Riunioni esterne», entro il giorno lavorativo successivo.
 ]
 
 === Riunione esterna
 
 #procedura(
-  chi: [Responsabile; Amministratore; redattore del verbale],
+  chi: [responsabile; amministratore; redattore del verbale],
   input: [Data della riunione concordata con l'azienda],
   output: [Verbale esterno firmato dall'azienda],
   strumenti: [#g("github", "GitHub") (issue), Gmail],
 )[
-  + L'Amministratore apre un'issue del modulo *Analisi* (@issue) per preparare le domande, assegnata a una persona. Le domande sono pronte entro il giorno lavorativo precedente la riunione.
-  + Alla fine della riunione, il Responsabile sceglie il redattore del verbale.
-  + L'Amministratore apre l'issue del verbale con il modulo *Verbale esterno*, assegnata al redattore.
+  + L'amministratore apre un'issue del modulo *Analisi* (@issue) per preparare le domande, assegnata a una persona. Le domande sono pronte entro il giorno lavorativo precedente la riunione.
+  + Alla fine della riunione, il responsabile sceglie il redattore del verbale.
+  + L'amministratore apre l'issue del verbale con il modulo *Verbale esterno*, assegnata al redattore.
   + Il redattore scrive il verbale seguendo la procedura dei verbali (@verbali).
 ]
 
@@ -108,10 +108,10 @@ Il documento di Analisi dei Requisiti contiene, in quest'ordine, i Business Requ
 
 ==== Procedura
 
-Prima di cominciare, l'Amministratore apre un'issue del modulo *Documento* per l'analisi dei requisiti (@apertura).
+Prima di cominciare, l'amministratore apre un'issue del modulo *Documento* per l'analisi dei requisiti (@apertura).
 
 #procedura(
-  chi: [Analista; Responsabile, per l'invio alla proponente e la raccolta della validazione; Verificatore],
+  chi: [Analista; responsabile, per l'invio alla proponente e la raccolta della validazione; Verificatore],
   input: [Capitolato C6; verbali esterni; esiti delle sessioni di #g("design-thinking", "design thinking")\; #g("stand-up", "stand-up") con la proponente],
   output: [Documento di Analisi dei Requisiti con Business Requirements, casi d'uso, diagrammi e requisiti, validato dalla proponente],
   strumenti: [Typst, GitHub, Gmail, draw.io, Documenti Google],
@@ -122,7 +122,7 @@ Prima di cominciare, l'Amministratore apre un'issue del modulo *Documento* per l
   + *Casi d'uso e diagrammi.* L'Analista scrive i casi d'uso (@uc) e aggiunge un diagramma #g("uml", "UML") dove serve (@uml).
   + *Requisiti.* L'Analista ricava i requisiti dai casi d'uso e dalle fonti (@requisiti).
   + *Verifica.* Il Verificatore verifica il documento con la procedura di verifica (@verifica).
-  + *Validazione.* Il Responsabile invia il documento alla proponente (@comunicazione-proponente) e ne chiede la validazione. Se la proponente chiede modifiche, l'Analista le applica, il Verificatore effettua una nuova verifica e il Responsabile invia nuovamente il documento alla proponente. Eventualmente, il ciclo si ripete fino alla validazione del documento completo. Dopo la validazione, il documento si rilascia con la procedura di rilascio (@rilascio).
+  + *Validazione.* Il responsabile invia il documento alla proponente (@comunicazione-proponente) e ne chiede la validazione. Se la proponente chiede modifiche, l'Analista le applica, il Verificatore effettua una nuova verifica e il responsabile invia nuovamente il documento alla proponente. Eventualmente, il ciclo si ripete fino alla validazione del documento completo. Dopo la validazione, il documento si rilascia con la procedura di rilascio (@rilascio).
 ]
 
 ==== Business Requirements <br>
@@ -218,7 +218,7 @@ Ogni requisito ha questi campi:
 
 Regole di scrittura dei requisiti:
 - ogni requisito esprime una sola capacità;
-- la descrizione comincia con «Il sistema deve…» oppure con l'attore, per esempio «L'Amministratore deve poter…»;
+- la descrizione comincia con «Il sistema deve…» oppure con l'attore, per esempio «L'amministratore deve poter…»;
 - niente verbi vaghi come «supportare» o «gestire»: si dice che cosa il sistema fa;
 - niente scelte tecniche (per esempio «salvare su Redis»), a meno che la proponente non le imponga: in quel caso il requisito è un vincolo.
 
@@ -352,7 +352,7 @@ Al passaggio a una nuova tappa (per esempio da `RTB/` a `PB/`), un documento si 
 
 === Verbali <verbali>
 
-Ogni riunione ha un verbale, scritto da una sola persona, il redattore, con la sua issue (modulo *Verbale interno* o *Verbale esterno*). Il Responsabile sceglie il redattore alla fine della riunione; il redattore scrive il verbale entro 3 giorni dalla riunione.
+Ogni riunione ha un verbale, scritto da una sola persona, il redattore, con la sua issue (modulo *Verbale interno* o *Verbale esterno*). Il responsabile sceglie il redattore alla fine della riunione; il redattore scrive il verbale entro 3 giorni dalla riunione.
 
 #procedura(
   chi: [Redattore del verbale],
@@ -367,13 +367,13 @@ Ogni riunione ha un verbale, scritto da una sola persona, il redattore, con la s
     - una scadenza in formato `AAAA-MM-GG`;
     - la decisione da cui nasce;
     - il numero della sua issue.
-  + Non usa «Tutti», «da definire» o `N/D`: se un'attività non ha ancora un'issue, chiede all'Amministratore di aprirla prima di chiedere la verifica.
+  + Non usa «Tutti», «da definire» o `N/D`: se un'attività non ha ancora un'issue, chiede all'amministratore di aprirla prima di chiedere la verifica.
   + Apre la pull request (@pr). La descrizione cita le issue delle attività con `Refs #n`, perché il merge non le chiuda. Per un verbale interno chiude anche l'issue del verbale (`Closes #n`); per un verbale esterno la cita solo con `Refs #n`, perché quell'issue si chiude con il PDF firmato.
   + Per un verbale esterno:
     - compila il campo `azienda`;
     - la pull request si integra in `main` con l'approvazione del Verificatore, come ogni altra (@pr), senza attendere la firma. Il verbale entra in `main` con la versione 0.1.0 e lo stato «Verificato»;
-    - il Responsabile rilascia il verbale con la procedura di rilascio (@rilascio): il verbale passa alla versione 1.0.0, con lo stato «Approvato» e la sua firma;
-    - il Responsabile invia all'azienda, per la firma, il PDF della versione 1.0.0;
+    - il responsabile rilascia il verbale con la procedura di rilascio (@rilascio): il verbale passa alla versione 1.0.0, con lo stato «Approvato» e la sua firma;
+    - il responsabile invia all'azienda, per la firma, il PDF della versione 1.0.0;
     - quando arriva il PDF firmato, il redattore lo carica accanto al sorgente come `*-signed.pdf` con una seconda pull request, che chiude l'issue del verbale (`Closes #n`). Il sito pubblica i verbali esterni solo quando c'è la versione firmata;
     - se l'azienda tarda a firmare, si attende la firma: l'issue del verbale resta aperta.
 ]
@@ -385,13 +385,13 @@ La pubblicazione è automatica: a ogni push su `main`, la #g("ci-cd", "CI") comp
 - Dei verbali esterni si pubblica solo la versione firmata (`*-signed.pdf`).
 - Un PDF già pubblicato viene sostituito solo quando cambia la sua versione.
 
-Dopo ogni merge su `main`, l'Amministratore controlla che il workflow di pubblicazione termini senza errori. Se fallisce, apre un'issue del modulo *Strumento, CI o automazione*.
+Dopo ogni merge su `main`, l'amministratore controlla che il workflow di pubblicazione termini senza errori. Se fallisce, apre un'issue del modulo *Strumento, CI o automazione*.
 
 === Versionamento e stati <versionamento>
 
-Da `RTB/` in poi, versione, stato, #g("verificatore", "Verificatore"), firma del Responsabile e registro delle modifiche di un documento stanno nel file dei dati `<nome>.yml`, accanto a `<nome>.typ`. Li scrive solo l'automazione del repository (@automazioni): l'autore non li modifica e la verifica non modifica nulla. I documenti di `Candidatura/` restano come sono stati consegnati.
+Da `RTB/` in poi, versione, stato, #g("verificatore", "Verificatore"), firma del responsabile e registro delle modifiche di un documento stanno nel file dei dati `<nome>.yml`, accanto a `<nome>.typ`. Li scrive solo l'automazione del repository (@automazioni): l'autore non li modifica e la verifica non modifica nulla. I documenti di `Candidatura/` restano come sono stati consegnati.
 
-La versione di un documento ha la forma `X.Y.Z`. La prima cifra conta i rilasci approvati dal Responsabile. La regola completa è questa (decisione D2 del verbale interno del 2026-11-03 per la versione di partenza):
+La versione di un documento ha la forma `X.Y.Z`. La prima cifra conta i rilasci approvati dal responsabile. La regola completa è questa (decisione D2 del verbale interno del 2026-11-03 per la versione di partenza):
 
 #tabella(
   (1fr, 1fr, auto),
@@ -399,25 +399,25 @@ La versione di un documento ha la forma `X.Y.Z`. La prima cifra conta i rilasci 
   [Documento nuovo integrato in `main`], [Verificatore, approvando la pull request], [0.1.0],
   [Correzione minore integrata (label `patch`)], [Verificatore, approvando la pull request], [X.Y.Z → X.Y.(Z+1)],
   [Modifica sostanziale integrata (label `minor`)], [Verificatore, approvando la pull request], [X.Y.Z → X.(Y+1).0],
-  [Rilascio (@rilascio)], [Responsabile, avviando `rilascio.yml`], [X.Y.Z → (X+1).0.0],
+  [Rilascio (@rilascio)], [responsabile, avviando `rilascio.yml`], [X.Y.Z → (X+1).0.0],
 )
 
 La regola vale anche dopo il primo rilascio. Per esempio: 0.1.0 → 0.1.1 → 0.2.0 → 1.0.0 → 1.0.1 → 1.1.0 → 2.0.0.
 
 Un documento passa per tre stati:
 - *Bozza*: un documento nuovo, finché la sua prima pull request non è integrata. Il suo `<nome>.yml` è la copia di `Templates/DatiDocumento.yml`, con la versione 0.0.0;
-- *Verificato*: dopo ogni merge che modifica il documento. L'automazione toglie anche la firma del Responsabile, perché il contenuto non è più quello approvato;
-- *Approvato*: dopo il rilascio del Responsabile. Solo i documenti approvati vengono pubblicati sul sito.
+- *Verificato*: dopo ogni merge che modifica il documento. L'automazione toglie anche la firma del responsabile, perché il contenuto non è più quello approvato;
+- *Approvato*: dopo il rilascio del responsabile. Solo i documenti approvati vengono pubblicati sul sito.
 // TODO: il template `DocumentiGenerici.typ` ha come stato predefinito «In Approvazione»; si corregge con un'issue a parte
 
 Il registro delle modifiche elenca le versioni dalla più recente:
 - ogni merge aggiunge una riga, con la data del merge, la descrizione presa dalla sezione _Registro delle modifiche_ della pull request (@pr), l'autore della pull request e il Verificatore che l'ha approvata;
-- ogni rilascio aggiunge la riga «Approvazione per il rilascio», con il Responsabile come autore e senza Verificatore;
+- ogni rilascio aggiunge la riga «Approvazione per il rilascio», con il responsabile come autore e senza Verificatore;
 - la verifica non aggiunge righe e non modifica né il documento né il suo `<nome>.yml`: il Verificatore approva la pull request, e il suo nome entra nel registro con il merge.
 
 === Correzione dei dati di un documento <correzione>
 
-Se dopo un merge l'automazione fallisce (per esempio per un push rifiutato), non serve una correzione: l'Amministratore riesegue il job di `registro-modifiche.yml` dalla scheda _Actions_. Una pull request già registrata non viene registrata due volte.
+Se dopo un merge l'automazione fallisce (per esempio per un push rifiutato), non serve una correzione: l'amministratore riesegue il job di `registro-modifiche.yml` dalla scheda _Actions_. Una pull request già registrata non viene registrata due volte.
 
 Un errore nei dati di un documento, per esempio una descrizione o un nome sbagliati nel registro, si corregge con una pull request a parte.
 
@@ -428,7 +428,7 @@ Un errore nei dati di un documento, per esempio una descrizione o un nome sbagli
   strumenti: [Git, GitHub],
 )[
   + Crea il branch e modifica solo i file `<nome>.yml` da correggere, senza toccare altri file.
-  + Non cambia lo stato e la firma del Responsabile: li scrivono l'automazione dopo il merge e il Responsabile al rilascio (@rilascio).
+  + Non cambia lo stato e la firma del responsabile: li scrivono l'automazione dopo il merge e il responsabile al rilascio (@rilascio).
   + Apre la pull request con la label `correzione-registro`, senza `minor` o `patch`. La sezione _Registro delle modifiche_ non serve: nella descrizione spiega l'errore e la correzione.
   + Chiede la review al Verificatore dello sprint, che controlla nel diff che i valori corretti siano giusti.
 ]
@@ -437,24 +437,24 @@ Dopo il merge l'automazione non crea una versione nuova. Il PDF si ricompila, ma
 
 === Rilascio di un documento <rilascio>
 
-Il Responsabile approva il rilascio di un documento senza ulteriore verifica. Il rilascio non ha una pull request: il documento è già verificato e non c'è nulla da modificare.
+Il responsabile approva il rilascio di un documento senza ulteriore verifica. Il rilascio non ha una pull request: il documento è già verificato e non c'è nulla da modificare.
 
-Il Responsabile in carica approva anche il rilascio del #g("piano-di-progetto", "Piano di Progetto"), di cui è autore. È l'unica eccezione al principio di indipendenza (@verifica): è ammessa perché un Verificatore ha già controllato ogni modifica prima del merge.
+Il responsabile in carica approva anche il rilascio del #g("piano-di-progetto", "Piano di Progetto"), di cui è autore. È l'unica eccezione al principio di indipendenza (@verifica): è ammessa perché un Verificatore ha già controllato ogni modifica prima del merge.
 
 #procedura(
-  chi: [Responsabile],
+  chi: [responsabile],
   input: [Uno o più documenti in `main` con stato «Verificato»],
-  output: [Documenti alla versione (X+1).0.0, con stato «Approvato» e la firma del Responsabile, pubblicati sul sito],
+  output: [Documenti alla versione (X+1).0.0, con stato «Approvato» e la firma del responsabile, pubblicati sul sito],
   strumenti: [GitHub Actions (`rilascio.yml`)],
 )[
   + Dalla scheda _Actions_ del repository sceglie *Rilascio* e poi _Run workflow_, lascia il ramo `main` e indica i percorsi dei documenti da rilasciare, separati da spazi o virgole, con o senza `.typ` (per esempio `RTB/Generali/norme-di-progetto`).
-  + Il workflow controlla che chi lo avvia sia il Responsabile secondo `.github/ruoli.yml` e che ogni documento indicato sia da `RTB/` in poi, esista, abbia il suo `<nome>.yml`, sia nello stato «Verificato» e ne mostri i dati. Se un controllo fallisce, non modifica nessun documento e scrive tutti i motivi nel riepilogo dell'esecuzione.
-  + Per ogni documento, il workflow porta la versione a (X+1).0.0, aggiunge in cima al registro la riga «Approvazione per il rilascio» con la data del rilascio, il Responsabile come autore e nessun Verificatore, imposta lo stato «Approvato» e la firma del Responsabile.
+  + Il workflow controlla che chi lo avvia sia il responsabile secondo `.github/ruoli.yml` e che ogni documento indicato sia da `RTB/` in poi, esista, abbia il suo `<nome>.yml`, sia nello stato «Verificato» e ne mostri i dati. Se un controllo fallisce, non modifica nessun documento e scrive tutti i motivi nel riepilogo dell'esecuzione.
+  + Per ogni documento, il workflow porta la versione a (X+1).0.0, aggiunge in cima al registro la riga «Approvazione per il rilascio» con la data del rilascio, il responsabile come autore e nessun Verificatore, imposta lo stato «Approvato» e la firma del responsabile.
   + Il workflow fa un solo commit su `main` per tutti i documenti indicati. Il commit avvia la pubblicazione sul sito.
-  + Il Responsabile controlla nel riepilogo dell'esecuzione che il rilascio sia riuscito e che i documenti compaiano sul sito con la nuova versione. Il riepilogo segnala anche se il Responsabile risulta autore di modifiche incluse nel rilascio, per esempio scritte in uno sprint precedente con un altro ruolo: il workflow non blocca il rilascio. Per il Piano di Progetto questo avviso è normale, perché lo redige il Responsabile: non è un errore e non richiede correzioni.
+  + Il responsabile controlla nel riepilogo dell'esecuzione che il rilascio sia riuscito e che i documenti compaiano sul sito con la nuova versione. Il riepilogo segnala anche se il responsabile risulta autore di modifiche incluse nel rilascio, per esempio scritte in uno sprint precedente con un altro ruolo: il workflow non blocca il rilascio. Per il Piano di Progetto questo avviso è normale, perché lo redige il responsabile: non è un errore e non richiede correzioni.
 ]
 
-Se il workflow fallisce dopo i controlli (per esempio per un push rifiutato), il Responsabile lo riesegue dalla pagina dell'esecuzione: una riesecuzione di un rilascio già riuscito non rilascia di nuovo. In una riesecuzione il controllo del ruolo vale per chi la avvia.
+Se il workflow fallisce dopo i controlli (per esempio per un push rifiutato), il responsabile lo riesegue dalla pagina dell'esecuzione: una riesecuzione di un rilascio già riuscito non rilascia di nuovo. In una riesecuzione il controllo del ruolo vale per chi la avvia.
 
 == Gestione della configurazione
 
@@ -515,6 +515,7 @@ I messaggi di commit seguono i #g("conventional-commits", "Conventional Commits"
     - chiude la sua issue con `Closes #n`; le altre issue si citano con `Refs #n`;
     - se la pull request modifica un documento da `RTB/` in poi, scrive nella sezione _Registro delle modifiche_ cosa cambia, in una frase: diventa la descrizione della riga del registro. Più voci di un elenco diventano una riga sola, separate da «;». Se continua l'attività di un altro membro, scrive anche chi l'ha iniziata (@ruoli).
   + Se la pull request modifica un documento da `RTB/` in poi, mette esattamente una label: `minor` per una modifica sostanziale, `patch` per una correzione minore (@versionamento). Una pull request che corregge solo i dati di un documento ha invece la label `correzione-registro` (@correzione).
+  + Non imposta la #g("milestone", "milestone") sulla pull request: la milestone sta solo sull'issue (@pianificazione), a cui la pull request è già collegata con `Closes #n` o `Refs #n`.
   + Chiede la review al Verificatore dello sprint, che riceve così la notifica.
   + Attende che la CI compili i documenti senza errori e che il controllo *Registro delle modifiche* passi.
   + Se il Verificatore chiede modifiche, le applica con nuovi commit e chiede di nuovo la review.
@@ -532,15 +533,15 @@ Il controllo *Registro delle modifiche* è obbligatorio nel ruleset di `main`: f
 
 Dopo ogni review il controllo si riesegue da solo (`registro-review.yml`, @automazioni). Nel ruleset è obbligatorio solo il controllo *Registro delle modifiche*.
 
-Il Verificatore approva l'integrazione di una pull request in `main` o `develop`, dopo aver controllato che la Definition of Done sia soddisfatta (@verifica). Il Responsabile approva il rilascio di un documento, senza ulteriore verifica (@rilascio).
+Il Verificatore approva l'integrazione di una pull request in `main` o `develop`, dopo aver controllato che la Definition of Done sia soddisfatta (@verifica). Il responsabile approva il rilascio di un documento, senza ulteriore verifica (@rilascio).
 
 == Verifica <verifica>
 
 === Principi
 
-- *Indipendenza*: il Verificatore indicato nell'issue è chi ha il ruolo di Verificatore nello sprint in `.github/ruoli.yml` (@ruoli). Il controllo *Registro delle modifiche* accetta solo la sua approvazione (@pr). L'autore di un'attività non ne è mai il Verificatore, né il Responsabile che ne approva il rilascio (decisione della riunione interna del 2026-11-17). Solo il Responsabile in carica modifica il Piano di Progetto (D35, verbale interno del 2026-12-01): ne approva anche il rilascio, unica eccezione alla regola (@rilascio). Un Verificatore redige il Piano di Qualifica (D74, verbale interno del 2026-12-15) e un altro Verificatore dello sprint lo verifica: negli sprint in cui il Piano di Qualifica si modifica, i Verificatori sono almeno due.
+- *Indipendenza*: il Verificatore indicato nell'issue è chi ha il ruolo di Verificatore nello sprint in `.github/ruoli.yml` (@ruoli). Il controllo *Registro delle modifiche* accetta solo la sua approvazione (@pr). L'autore di un'attività non ne è mai il Verificatore, né il responsabile che ne approva il rilascio (decisione della riunione interna del 2026-11-17). Solo il responsabile in carica modifica il Piano di Progetto (D35, verbale interno del 2026-12-01): ne approva anche il rilascio, unica eccezione alla regola (@rilascio). Un Verificatore redige il Piano di Qualifica (D74, verbale interno del 2026-12-15) e un altro Verificatore dello sprint lo verifica: negli sprint in cui il Piano di Qualifica si modifica, i Verificatori sono almeno due.
 - *Sola lettura*: il Verificatore non modifica il prodotto che verifica. Segnala i problemi con un commento e li corregge l'autore. L'unico documento che un Verificatore redige è il Piano di Qualifica, e non verifica mai le modifiche che ha scritto.
-- *Checklist scritte prima*: ogni classe di attività ha la sua checklist di verifica, scritta nel modulo dell'issue (`.github/ISSUE_TEMPLATE/`). L'Amministratore abbozza la Definition of Done della singola issue quando la apre; l'assegnatario la completa prima di cominciare.
+- *Checklist scritte prima*: ogni classe di attività ha la sua checklist di verifica, scritta nel modulo dell'issue (`.github/ISSUE_TEMPLATE/`). L'amministratore abbozza la Definition of Done della singola issue quando la apre; l'assegnatario la completa prima di cominciare.
 
 === Chi spunta cosa
 
@@ -578,14 +579,16 @@ Il Verificatore approva l'integrazione di una pull request in `main` o `develop`
 Ogni membro del gruppo ricopre un ruolo alla volta. I ruoli ruotano a ogni #g("sprint", "sprint").
 I membri del gruppo si organizzano da soli la rotazione e registrano sul sito le ore svolte in ogni ruolo (@ore), così da controllare che ognuno li ricopra tutti.
 
-I ruoli dello sprint in corso sono nel file `.github/ruoli.yml`: per ogni membro, il login GitHub, il nome e il ruolo. A ogni rotazione l'Amministratore aggiorna il file con una pull request. Le automazioni leggono il file nella versione su `main`:
+I ruoli dello sprint in corso sono nel file `.github/ruoli.yml`: per ogni membro, il login GitHub, il nome e il ruolo. A ogni rotazione l'amministratore aggiorna il file con una pull request. Le automazioni leggono il file nella versione su `main`:
 - il controllo delle pull request accetta solo l'approvazione del Verificatore (@pr);
-- il workflow di rilascio si avvia solo dal Responsabile (@rilascio);
+- il workflow di rilascio si avvia solo dal responsabile (@rilascio);
 - nel registro delle modifiche, autore e Verificatore compaiono con il nome corrispondente al login.
 
 Se alla rotazione l'autore di una pull request ancora aperta diventa Verificatore, da quel momento non la modifica e non la verifica. La pull request resta aperta a suo nome: la completa, sullo stesso branch, il membro che entra nel ruolo che l'autore lasciava, e la approva un altro Verificatore dello sprint. Chi ha pull request che non si chiudono prima della rotazione non può essere l'unico Verificatore.
 
 Il Piano di Progetto e il Piano di Qualifica passano a chi entra in carica. Per il Piano di Qualifica il nuovo Verificatore chiude la pull request e la riapre a suo nome dallo stesso branch, così la approva un altro Verificatore.
+
+Le issue Obiettivo (@obiettivi) sono assegnate al responsabile. Alla rotazione dei ruoli, quelle ancora aperte passano al nuovo responsabile: l'amministratore cambia l'assegnatario, nello stesso momento in cui aggiorna `.github/ruoli.yml`. Le sotto-issue non cambiano assegnatario: restano alla persona che le ha in carico, secondo le regole sulle pull request aperte alla rotazione.
 
 Quando un membro continua la pull request di un altro, la sezione _Registro delle modifiche_ deve dire chi ha iniziato l'attività e chi l'ha completata, per esempio: «Aggiunti gli scenari di errore (attività iniziata da Nome Cognome, completata da Nome Cognome)». Così nel registro compaiono entrambi, anche se come autore risulta solo chi ha aperto la pull request.
 // TODO: il passaggio delle pull request alla rotazione va confermato nella riunione interna del 2026-12-23; poi si cita il codice della decisione
@@ -593,8 +596,8 @@ Quando un membro continua la pull request di un altro, la sezione _Registro dell
 #tabella(
   (auto, 1fr),
   ("Ruolo", "Responsabilità"),
-  [Responsabile], [Coordina il gruppo, pianifica le attività e le scadenze, rappresenta il gruppo verso l'esterno, approva il rilascio dei prodotti (@rilascio), redige il Piano di Progetto],
-  [Amministratore], [Mantiene l'ambiente di lavoro: strumenti, procedure, automazioni e queste norme; apre le issue delle attività; aggiorna `.github/ruoli.yml` a ogni rotazione],
+  [responsabile], [Coordina il gruppo, pianifica le attività e le scadenze, rappresenta il gruppo verso l'esterno, approva il rilascio dei prodotti (@rilascio), redige il Piano di Progetto; è l'assegnatario delle issue Obiettivo delle milestone (@obiettivi)],
+  [amministratore], [Mantiene l'ambiente di lavoro: strumenti, procedure, automazioni e queste norme; apre le issue delle attività, ne compila inizio e scadenza e ne segna le dipendenze (@apertura); aggiorna `.github/ruoli.yml` a ogni rotazione],
   [#g("analista", "Analista")], [Analizza il problema e definisce i requisiti],
   [#g("progettista", "Progettista")], [Definisce l'architettura e le scelte realizzative del prodotto],
   [#g("programmatore", "Programmatore")], [Scrive il codice del prodotto e i suoi test],
@@ -608,7 +611,7 @@ Quando un membro continua la pull request di un altro, la sezione _Registro dell
   - 14:00–14:30: discussione dello sprint concluso;
   - 14:30–15:00: rotazione dei ruoli, discussione dello sprint successivo e assegnazione delle attività.
 - Entro il sabato precedente ogni membro segna sul calendario condiviso le ore in cui è disponibile nella settimana successiva.
-- Durante lo sprint, chi incontra una difficoltà non prevista la riferisce al Responsabile entro il giorno successivo, nel canale Telegram «Riunioni interne». Il Responsabile comunica al gruppo le contromisure il prima possibile.
+- Durante lo sprint, chi incontra una difficoltà non prevista la riferisce al responsabile entro il giorno successivo, nel canale Telegram «Riunioni interne». Il responsabile comunica al gruppo le contromisure il prima possibile.
 
 === Comunicazione interna <comunicazione>
 
@@ -633,11 +636,12 @@ Si apre un'issue per ogni attività che:
 
 Lo studio individuale su strumenti e metodi non ha un'issue (@non-produttive).
 
-La gestione del Responsabile non ha un'issue propria: le sue ore si registrano con una nota che descrive l'attività. La verifica che riguarda più issue si registra indicando tutte le issue (@ore).
+La gestione del responsabile non ha un'issue propria: le sue ore si registrano con una nota che descrive l'attività. La verifica che riguarda più issue si registra indicando tutte le issue (@ore).
 
 #tabella(
   (auto, 1fr),
   ("Modulo", "Quando usarlo"),
+  [Obiettivo], [Macro-attività di una milestone, che raggruppa le issue di lavoro come sotto-issue (@obiettivi)],
   [Documento], [Stesura o modifica di un documento],
   [Verbale interno], [Verbale di una riunione del gruppo],
   [Verbale esterno], [Verbale di una riunione con un'azienda],
@@ -645,20 +649,43 @@ La gestione del Responsabile non ha un'issue propria: le sue ore si registrano c
   [Analisi (senza PR)], [Studio di un tema o preparazione di una riunione, che si chiude con un output collegato nell'issue],
 )
 
+==== Issue Obiettivo <obiettivi>
+
+Un'issue *Obiettivo* è l'issue padre di una macro-attività della milestone. Di norma ci sono da una a tre issue Obiettivo per milestone.
+- Il lavoro si fa nelle issue degli altri moduli, collegate all'Obiettivo come *sotto-issue* di GitHub. Ogni sotto-issue ha una persona, una scadenza e un Verificatore propri.
+- L'issue Obiettivo è assegnata al responsabile in carica. Alla rotazione dei ruoli passa al nuovo responsabile (@ruoli).
+- Non ha stima delle ore, branch né pull request.
+- Si chiude quando sono chiuse tutte le sue sotto-issue. Prima di chiuderla, il responsabile spunta il controllo di chiusura del modulo.
+- Non ha un Verificatore: la verifica avviene sulle sotto-issue (@verifica).
+- Sull'issue Obiettivo non si registrano ore produttive (@ore). Il coordinamento del responsabile si registra con una nota, come per ogni altra attività di gestione.
+
+==== Date, dipendenze e milestone <pianificazione>
+
+Ogni issue ha un inizio e una fine, *Start date* e *Target date*. La vista *Roadmap* della bacheca li usa e diventa un diagramma di Gantt.
+- Lo *Start date* è il giorno in cui l'attività può cominciare. Se non si sa, è il giorno di inizio dello sprint.
+- La *Target date* è quella scritta nell'issue, in formato `AAAA-MM-GG`.
+- Se un'attività non può cominciare prima della fine di un'altra, lo si segna sull'issue con *Relationships → Blocked by*, indicando l'issue che blocca. Le dipendenze si vedono nella Roadmap.
+- Il campo *Note e dipendenze* del modulo resta per spiegare il motivo di una dipendenza, non per elencarla.
+
+La milestone si imposta solo sulle issue, non sulle pull request: la pull request è già collegata alla sua issue con `Closes #n` o `Refs #n` (@pr).
+
+Nella bacheca c'è la vista *Pianificazione RTB*: mostra le issue aperte raggruppate per milestone, con le scadenze delle milestone come riferimento.
+
 === Apertura di un'issue <apertura>
 
 #procedura(
-  chi: [Amministratore],
+  chi: [amministratore],
   input: [Attività decisa in riunione, oppure proposta da un membro del gruppo],
-  output: [Issue assegnata e pianificata nello sprint],
+  output: [Issue assegnata e pianificata nello sprint, con inizio e scadenza],
   strumenti: [GitHub, GitHub Projects],
 )[
-  + Apre l'issue con il modulo della classe di attività: le issue senza modulo sono disattivate.
+  + Apre l'issue con il modulo della classe di attività: le issue senza modulo sono disattivate. Per una macro-attività della milestone usa il modulo *Obiettivo* (@obiettivi); per il lavoro che ne fa parte, il modulo della sua classe.
   + Nel campo *Origine* scrive la riunione in cui è stata decisa l'attività («Riunione interna del AAAA-MM-GG»), oppure «Proposta di \@nome». Gli identificativi delle decisioni e delle attività li assegna il verbale.
-  + Compila scadenza (`AAAA-MM-GG`), ruolo, stima delle ore, Verificatore e una prima versione della Definition of Done, che l'assegnatario completa prima di cominciare.
-  + Assegna l'issue a una sola persona e imposta la #g("milestone", "milestone").
-  // TODO: le milestone non sono ancora definite; si decidono con l'issue #62
-  + Inserisce l'issue nello sprint corrente della bacheca.
+  + Compila ruolo, stima delle ore, Verificatore e una prima versione della Definition of Done, che l'assegnatario completa prima di cominciare.
+  + Assegna l'issue a una sola persona e imposta la milestone. L'issue Obiettivo si assegna al responsabile in carica.
+  + Se l'issue fa parte di un Obiettivo, la collega come sotto-issue dell'issue Obiettivo.
+  + Inserisce l'issue nello sprint corrente della bacheca e compila il campo *Start date*, insieme alla scadenza. Se non sa quando l'attività può cominciare, scrive il giorno di inizio dello sprint.
+  + Se l'attività dipende da un'altra, segna la dipendenza con *Relationships → Blocked by*.
   + Se l'issue nasce da una proposta, la porta alla riunione successiva perché il gruppo la confermi a verbale. Il lavoro può cominciare anche prima della conferma.
 ]
 
@@ -734,7 +761,7 @@ L'uso dell'intelligenza artificiale è dichiarato solo in questa sezione: non si
 
 == Gestione delle infrastrutture
 
-L'Amministratore mantiene gli strumenti del gruppo e le automazioni del repository, e ne aggiorna la descrizione in questo documento.
+L'amministratore mantiene gli strumenti del gruppo e le automazioni del repository, e ne aggiorna la descrizione in questo documento.
 
 === Strumenti
 
@@ -762,7 +789,7 @@ L'Amministratore mantiene gli strumenti del gruppo e le automazioni del reposito
   [`registro-pr.yml`], [Pull request verso `main`: apertura, modifica della descrizione, nuovi commit e label], [Controllo obbligatorio *Registro delle modifiche*: blocca il merge se mancano la label, la sezione _Registro delle modifiche_ o l'approvazione del Verificatore dello sprint, oppure se la pull request modifica un `<nome>.yml` senza la label `correzione-registro` (@pr)],
   [`registro-review.yml`], [Review di una pull request verso `main`, inviata o annullata], [Riesegue il controllo *Registro delle modifiche* dell'ultimo commit, che così vede la review. Non aggiunge un secondo controllo con lo stesso nome: resterebbe quello rosso di prima dell'approvazione, e bloccherebbe il merge],
   [`registro-modifiche.yml`], [Merge di una pull request in `main`, solo se la variabile del repository `REGISTRO_ATTIVO` vale `true`], [Per ogni documento modificato aggiorna `<nome>.yml`: versione secondo la label, riga in cima al registro, Verificatore, stato «Verificato» e firma tolta. Fa il commit direttamente su `main` con la GitHub App dell'organizzazione. Con la label `correzione-registro` non modifica nulla (@correzione)],
-  [`rilascio.yml`], [Avvio a mano del Responsabile, dalla scheda _Actions_ sul ramo `main`], [Controlla ruolo e documenti; porta i documenti indicati a (X+1).0.0, con stato «Approvato», la firma del Responsabile e la riga «Approvazione per il rilascio» nel registro. Fa un solo commit su `main` con la GitHub App dell'organizzazione (@rilascio)],
+  [`rilascio.yml`], [Avvio a mano del responsabile, dalla scheda _Actions_ sul ramo `main`], [Controlla ruolo e documenti; porta i documenti indicati a (X+1).0.0, con stato «Approvato», la firma del responsabile e la riga «Approvazione per il rilascio» nel registro. Fa un solo commit su `main` con la GitHub App dell'organizzazione (@rilascio)],
   [`compila-pdf.yml`], [Push su `main`, anche dei commit di `registro-modifiche.yml` e `rilascio.yml`], [Compila i documenti e pubblica sul sito quelli approvati],
   [`compila-comune.yml`], [Da `compila-pr.yml` e `compila-pdf.yml`], [Contiene i passi comuni: installa Typst e i font, compila i documenti con `Scripts/compila.sh` e carica i PDF come artifact],
 )

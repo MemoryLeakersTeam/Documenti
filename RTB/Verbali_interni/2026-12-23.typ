@@ -163,7 +163,7 @@
       [Email al Prof. Cardin],
       [Inviare al Prof. Cardin una email con i dubbi di modellazione sull'Analisi dei Requisiti.],
       [Paolo Prevedello Ramirez],
-      [2026-12-23],
+      [2026-12-27],
       [D106],
       [#link("https://github.com/MemoryLeakersTeam/Documenti/issues/204")[\#204]],
     ),
@@ -265,10 +265,10 @@ Abbiamo tralasciato la parte C, perché per condividere le conoscenze bastano i 
 Il #g("responsabile", "responsabile") avvisa il gruppo al mattino delle issue che cominciano e delle verifiche ancora da fare.
 
 == Issue del PoC e del sito
-Le issue di tutti i #g("repository", "repository") si aprono in Documenti, così compaiono nella stessa bacheca. Per questo trasferiamo anche quelle del sito, aperte da tempo. I moduli attuali non sono adatti al codice: ne creiamo uno unico per il PoC, con i campi proposti nella issue #link("https://github.com/MemoryLeakersTeam/Documenti/issues/207")[\#207] (contesto e problema, soluzione proposta, Definition of Done con i test da fare).
+Le issue di tutti i #g("repository", "repository") si aprono in Documenti, così compaiono nella stessa bacheca. Per questo trasferiamo anche quelle del sito, aperte da tempo. I moduli attuali non sono adatti al codice: ne creiamo uno unico per il PoC, con i campi proposti nella issue #link("https://github.com/MemoryLeakersTeam/Documenti/issues/207")[\#207] (contesto e problema, soluzione proposta, #g("definition-of-done", "Definitio of Done") con i test da fare).
 
 == Passaggio delle pull request al cambio dei ruoli
-Il #g("committente", "committente") ha indicato che una #g("pull-request", "pull request") va chiusa da chi l'ha aperta, prima di cambiare ruolo. Se al cambio dei ruoli è ancora aperta, le persone coinvolte aspettano che venga chiusa, al massimo due giorni, mentre gli altri cambiano subito. Le indicazioni delle Norme di Progetto sul passaggio ad altri restano solo per i casi di necessità.
+Il #g("committente", "committente") ha indicato che una #g("pull-request", "pull request") va chiusa da chi l'ha aperta, prima di cambiare ruolo. Se al cambio dei ruoli è ancora aperta, le persone coinvolte aspettano che venga chiusa, al massimo due giorni, mentre i ruoli non coinvolti ruotano subito. Le indicazioni delle Norme di Progetto sul passaggio ad altri restano solo per i casi di necessità.
 
 == Analisi dei Requisiti
 Aggiungiamo gli scenari di errore ai casi d'uso attuali entro la fine dello sprint 4. La issue #link("https://github.com/MemoryLeakersTeam/Documenti/issues/184")[\#184] si unisce subito dopo la #link("https://github.com/MemoryLeakersTeam/Documenti/issues/167")[\#167], perché tra le due il documento non compila.
@@ -290,10 +290,10 @@ Alessio Borgheresi ha risposto via email il 2026-12-22 e il 2026-12-23 ai punti 
 - la soglia dell'80% di accuratezza è indicativa, il limite di 0,5 s di latenza aggiunta è vincolante;
 - UC16: oggi è attivo solo il prompt caching.
 
-Dopo la riunione, lo stesso giorno, Alessio Borgheresi e Laura Ferretti hanno risposto su #g("microsoft-teams", "Teams") alle altre domande:
+Lo stesso giorno, Alessio Borgheresi e Laura Ferretti hanno risposto su #g("microsoft-teams", "Teams") alle altre domande:
 - i modelli usati sono Opus, Sonnet e Haiku, tutti alla versione 5.5 (issue #link("https://github.com/MemoryLeakersTeam/Documenti/issues/224")[\#224]);
 - UC16: la cache delle risposte su #g("redis", "Redis") non è attiva;
-- RV5 (Laura Ferretti): si conta il consumo della chiave API personale di ogni utente; la divisione del costo tra più team è esclusa;
+- RV5 (Laura Ferretti): si conta il consumo della chiave #g("api", "API") personale di ogni utente; la divisione del costo tra più team è esclusa;
 - per iniziare il PoC si può usare un #g("modelli-di-embedding", "modello di embedding") #g("open-source", "open source") in locale.
 
 == Soglie e misure di qualità

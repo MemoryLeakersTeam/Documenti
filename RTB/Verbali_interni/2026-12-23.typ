@@ -293,7 +293,7 @@ Alessio Borgheresi ha risposto via email il 2026-12-22 e il 2026-12-23 ai punti 
 Lo stesso giorno, Alessio Borgheresi e Laura Ferretti hanno risposto su #g("microsoft-teams", "Teams") alle altre domande:
 - i modelli usati sono Opus, Sonnet e Haiku, tutti alla versione 5.5 (issue #link("https://github.com/MemoryLeakersTeam/Documenti/issues/224")[\#224]);
 - UC16: la cache delle risposte su #g("redis", "Redis") non è attiva;
-- RV5 (Laura Ferretti): si conta il consumo della chiave #g("api", "API") personale di ogni utente; la divisione del costo tra più team è esclusa;
+- RV5 (Laura Ferretti): si conta il consumo della #g("chiave-api", "chiave API") personale di ogni utente; la divisione del costo tra più team è esclusa;
 - per iniziare il PoC si può usare un #g("modelli-di-embedding", "modello di embedding") #g("open-source", "open source") in locale.
 
 == Soglie e misure di qualità

@@ -228,7 +228,7 @@
       [Riccardo Peresson],
       [2026-12-28],
       [D101],
-      [ISSUE-DA-APRIRE],
+      [#link("https://github.com/MemoryLeakersTeam/Documenti/issues/240")[\#240]],
     ),
   ),
   ora-fine-riunione: "12:15",

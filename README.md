@@ -75,11 +75,13 @@ Ogni issue si apre con uno dei moduli di *New issue*: le issue vuote sono disatt
 
 | Modulo | Quando usarlo |
 |---|---|
+| Obiettivo | macro-attività di una milestone (da una a tre per milestone), assegnata al Responsabile; il lavoro si fa nelle sotto-issue e l'issue si chiude quando sono chiuse tutte; non ha stima delle ore, branch né PR |
 | Documento | stesura o modifica di un documento (WoW, Piano di Progetto, Analisi dei Requisiti, diario di bordo, template) |
 | Verbale interno | verbale di una riunione del gruppo |
 | Verbale esterno | verbale di una riunione con un'azienda; la PR si integra con l'approvazione del Verificatore (versione 0.1.0); il Responsabile rilascia la 1.0.0 e la invia all'azienda per la firma; il PDF firmato arriva con una seconda PR che chiude l'issue |
 | Strumento, CI o automazione | workflow, script e altri strumenti del repository |
 | Analisi (senza PR) | studio di un tema o preparazione di una riunione, che si chiude con un output linkato nell'issue |
+| PoC (task o bug) | lavoro sul codice del PoC, sia un task sia la correzione di un bug; l'issue è la specifica e la PR passa dal gate (`make gate`) |
 
 Regole:
 - le issue le apre l'**Amministratore**;

@@ -1,11 +1,26 @@
 # Dati del documento gestiti dall'automazione del registro delle modifiche
 # (Scripts/registro.py): dopo ogni merge aggiorna versione, stato,
 # verificatore e registro. Non modificare questo file a mano.
-versione: "0.5.0"
+versione: "0.6.1"
 stato: "Verificato"
 verificatore: "Chiara Protopapa"
 firma-responsabile: ""
 registro:
+  - versione: "0.6.1"
+    data: "2026-12-24"
+    descrizione: "Modulo Obiettivo per le issue; campi Start date e Target date, dipendenze con Relationships → Blocked by; milestone solo su issue e non su pull request"
+    autore: "Riccardo Peresson"
+    verificatore: "Chiara Protopapa"
+  - versione: "0.6.0"
+    data: "2026-12-21"
+    descrizione: "Nuova sezione sull'uso dell'intelligenza artificiale: usi ammessi, responsabilità dell'autore, verifica con un agente, dati da non fornire, istruzioni e controlli per gli agenti, dichiarazione dell'uso. Attività iniziata da Jacopo De Donà, completata da Riccardo Peresson"
+    autore: "Jacopo De Donà"
+    verificatore: "Chiara Protopapa"
+  - versione: "0.5.1"
+    data: "2026-12-20"
+    descrizione: "Nuova grafica di casi d'uso, comportamenti interni, requisiti e tracciamento"
+    autore: "Jacopo De Donà"
+    verificatore: "Jacopo Franco"
   - versione: "0.5.0"
     data: "2026-12-19"
     descrizione: "Piano di Progetto redatto e rilasciato dal Responsabile in carica; Piano di Qualifica redatto da un Verificatore e verificato da un altro; nuova regola per le pull request ancora aperte alla rotazione dei ruoli"

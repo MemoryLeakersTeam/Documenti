@@ -74,7 +74,7 @@ La fornitura comprende i rapporti con il proponente, Var Group S.p.A., e con le 
 === Comunicazione con il proponente <comunicazione-proponente>
 
 #procedura(
-  chi: [#g("responsabile", "Responsabile")],
+  chi: [#g("responsabile", "responsabile")],
   input: [Una richiesta o un'informazione da comunicare al proponente],
   output: [Email inviata dall'indirizzo del gruppo],
   strumenti: [Gmail, indirizzo #link("mailto:memoryleakersteam@gmail.com")[memoryleakersteam\@gmail.com]],
@@ -87,7 +87,7 @@ La fornitura comprende i rapporti con il proponente, Var Group S.p.A., e con le 
 === Riunione esterna
 
 #procedura(
-  chi: [Responsabile; amministratore; redattore del verbale],
+  chi: [responsabile; amministratore; redattore del verbale],
   input: [Data della riunione concordata con l'azienda],
   output: [Verbale esterno firmato dall'azienda],
   strumenti: [#g("github", "GitHub") (issue), Gmail],
@@ -111,7 +111,7 @@ Il documento di Analisi dei Requisiti contiene, in quest'ordine, i business requ
 Prima di cominciare, l'amministratore apre un'issue del modulo *Documento* per l'analisi dei requisiti (@apertura).
 
 #procedura(
-  chi: [Analista; responsabile, per l'invio alla proponente e la raccolta della validazione; verificatore],
+  chi: [Analista; responsabile, per l'invio alla proponente e la raccolta della validazione; Verificatore],
   input: [Capitolato C6; verbali esterni; esiti delle sessioni di #g("design-thinking", "design thinking")\; #g("stand-up", "stand-up") con la proponente],
   output: [Documento di Analisi dei Requisiti con business requirements, casi d'uso, diagrammi e requisiti, validato dalla proponente],
   strumenti: [Typst, GitHub, Gmail, draw.io, Documenti Google],
@@ -218,7 +218,7 @@ Ogni requisito ha questi campi:
 
 Regole di scrittura dei requisiti:
 - ogni requisito esprime una sola capacità;
-- la descrizione comincia con «Il sistema deve…» oppure con l'attore, per esempio «L'Amministratore deve poter…»;
+- la descrizione comincia con «Il sistema deve…» oppure con l'attore, per esempio «L'amministratore deve poter…»;
 - niente verbi vaghi come «supportare» o «gestire»: si dice che cosa il sistema fa;
 - niente scelte tecniche (per esempio «salvare su Redis»), a meno che la proponente non le imponga: in quel caso il requisito è un vincolo.
 
@@ -482,7 +482,7 @@ La versione di un documento ha la forma `X.Y.Z`. La prima cifra conta i rilasci 
   [Documento nuovo integrato in `main`], [Verificatore, approvando la pull request], [0.1.0],
   [Correzione minore integrata (label `patch`)], [Verificatore, approvando la pull request], [X.Y.Z → X.Y.(Z+1)],
   [Modifica sostanziale integrata (label `minor`)], [Verificatore, approvando la pull request], [X.Y.Z → X.(Y+1).0],
-  [Rilascio (@rilascio)], [Responsabile, avviando `rilascio.yml`], [X.Y.Z → (X+1).0.0],
+  [Rilascio (@rilascio)], [responsabile, avviando `rilascio.yml`], [X.Y.Z → (X+1).0.0],
 )
 
 La regola vale anche dopo il primo rilascio. Per esempio: 0.1.0 → 0.1.1 → 0.2.0 → 1.0.0 → 1.0.1 → 1.1.0 → 2.0.0.
@@ -525,7 +525,7 @@ Il responsabile approva il rilascio di un documento senza ulteriore verifica. Il
 Il responsabile in carica approva anche il rilascio del #g("piano-di-progetto", "Piano di Progetto"), di cui è autore. È l'unica eccezione al principio di indipendenza (@verifica): è ammessa perché un verificatore ha già controllato ogni modifica prima del merge.
 
 #procedura(
-  chi: [Responsabile],
+  chi: [responsabile],
   input: [Uno o più documenti in `main` con stato «Verificato»],
   output: [Documenti alla versione (X+1).0.0, con stato «Approvato» e la firma del responsabile, pubblicati sul sito],
   strumenti: [GitHub Actions (`rilascio.yml`)],
@@ -678,14 +678,16 @@ Se alla rotazione l'autore di una pull request ancora aperta diventa verificator
 
 Il Piano di Progetto e il Piano di Qualifica passano a chi entra in carica. Per il Piano di Qualifica il nuovo verificatore chiude la pull request e la riapre a suo nome dallo stesso branch, così la approva un altro verificatore.
 
+Le issue Obiettivo (@obiettivi) sono assegnate al responsabile. Alla rotazione dei ruoli, quelle ancora aperte passano al nuovo responsabile: l'amministratore cambia l'assegnatario, nello stesso momento in cui aggiorna `.github/ruoli.yml`. Le sotto-issue non cambiano assegnatario: restano alla persona che le ha in carico, secondo le regole sulle pull request aperte alla rotazione.
+
 Quando un membro continua la pull request di un altro, la sezione _Registro delle modifiche_ deve dire chi ha iniziato l'attività e chi l'ha completata, per esempio: «Aggiunti gli scenari di errore (attività iniziata da Nome Cognome, completata da Nome Cognome)». Così nel registro compaiono entrambi, anche se come autore risulta solo chi ha aperto la pull request.
 // TODO: il passaggio delle pull request alla rotazione va confermato nella riunione interna del 2026-12-23; poi si cita il codice della decisione
 
 #tabella(
   (auto, 1fr),
   ("Ruolo", "Responsabilità"),
-  [Responsabile], [Coordina il gruppo, pianifica le attività e le scadenze, rappresenta il gruppo verso l'esterno, approva il rilascio dei prodotti (@rilascio), redige il Piano di Progetto],
-  [Amministratore], [Mantiene l'ambiente di lavoro: strumenti, procedure, automazioni e queste norme; apre le issue delle attività; aggiorna `.github/ruoli.yml` a ogni rotazione],
+  [responsabile], [Coordina il gruppo, pianifica le attività e le scadenze, rappresenta il gruppo verso l'esterno, approva il rilascio dei prodotti (@rilascio), redige il Piano di Progetto; è l'assegnatario delle issue Obiettivo delle milestone (@obiettivi)],
+  [amministratore], [Mantiene l'ambiente di lavoro: strumenti, procedure, automazioni e queste norme; apre le issue delle attività, ne compila inizio e scadenza e ne segna le dipendenze (@apertura); aggiorna `.github/ruoli.yml` a ogni rotazione],
   [#g("analista", "Analista")], [Analizza il problema e definisce i requisiti],
   [Progettista], [Definisce l'architettura e le scelte realizzative del prodotto],
   [Programmatore], [Scrive il codice del prodotto e i suoi test],
@@ -729,6 +731,7 @@ La gestione del responsabile non ha un'issue propria: le sue ore si registrano c
 #tabella(
   (auto, 1fr),
   ("Modulo", "Quando usarlo"),
+  [Obiettivo], [Macro-attività di una milestone, che raggruppa le issue di lavoro come sotto-issue (@obiettivi)],
   [Documento], [Stesura o modifica di un documento],
   [Verbale interno], [Verbale di una riunione del gruppo],
   [Verbale esterno], [Verbale di una riunione con un'azienda],
@@ -736,20 +739,43 @@ La gestione del responsabile non ha un'issue propria: le sue ore si registrano c
   [Analisi (senza PR)], [Studio di un tema o preparazione di una riunione, che si chiude con un output collegato nell'issue],
 )
 
+==== Issue Obiettivo <obiettivi>
+
+Un'issue *Obiettivo* è l'issue padre di una macro-attività della milestone. Di norma ci sono da una a tre issue Obiettivo per milestone.
+- Il lavoro si fa nelle issue degli altri moduli, collegate all'Obiettivo come *sotto-issue* di GitHub. Ogni sotto-issue ha una persona, una scadenza e un Verificatore propri.
+- L'issue Obiettivo è assegnata al responsabile in carica. Alla rotazione dei ruoli passa al nuovo responsabile (@ruoli).
+- Non ha stima delle ore, branch né pull request.
+- Si chiude quando sono chiuse tutte le sue sotto-issue. Prima di chiuderla, il responsabile spunta il controllo di chiusura del modulo.
+- Non ha un Verificatore: la verifica avviene sulle sotto-issue (@verifica).
+- Sull'issue Obiettivo non si registrano ore produttive (@ore). Il coordinamento del responsabile si registra con una nota, come per ogni altra attività di gestione.
+
+==== Date, dipendenze e milestone <pianificazione>
+
+Ogni issue ha un inizio e una fine, *Start date* e *Target date*. La vista *Roadmap* della bacheca li usa e diventa un diagramma di Gantt.
+- Lo *Start date* è il giorno in cui l'attività può cominciare. Se non si sa, è il giorno di inizio dello sprint.
+- La *Target date* è quella scritta nell'issue, in formato `AAAA-MM-GG`.
+- Se un'attività non può cominciare prima della fine di un'altra, lo si segna sull'issue con *Relationships → Blocked by*, indicando l'issue che blocca. Le dipendenze si vedono nella Roadmap.
+- Il campo *Note e dipendenze* del modulo resta per spiegare il motivo di una dipendenza, non per elencarla.
+
+La milestone si imposta solo sulle issue, non sulle pull request: la pull request è già collegata alla sua issue con `Closes #n` o `Refs #n` (@pr).
+
+Nella bacheca c'è la vista *Pianificazione RTB*: mostra le issue aperte raggruppate per milestone, con le scadenze delle milestone come riferimento.
+
 === Apertura di un'issue <apertura>
 
 #procedura(
-  chi: [Amministratore],
+  chi: [amministratore],
   input: [Attività decisa in riunione, oppure proposta da un membro del gruppo],
-  output: [Issue assegnata e pianificata nello sprint],
+  output: [Issue assegnata e pianificata nello sprint, con inizio e scadenza],
   strumenti: [GitHub, GitHub Projects],
 )[
-  + Apre l'issue con il modulo della classe di attività: le issue senza modulo sono disattivate.
+  + Apre l'issue con il modulo della classe di attività: le issue senza modulo sono disattivate. Per una macro-attività della milestone usa il modulo *Obiettivo* (@obiettivi); per il lavoro che ne fa parte, il modulo della sua classe.
   + Nel campo *Origine* scrive la riunione in cui è stata decisa l'attività («Riunione interna del AAAA-MM-GG»), oppure «Proposta di \@nome». Gli identificativi delle decisioni e delle attività li assegna il verbale.
-  + Compila scadenza (`AAAA-MM-GG`), ruolo, stima delle ore, verificatore e una prima versione della Definition of Done, che l'assegnatario completa prima di cominciare.
-  + Assegna l'issue a una sola persona e imposta la #g("milestone", "milestone").
-  // TODO: le milestone non sono ancora definite; si decidono con l'issue #62
-  + Inserisce l'issue nello sprint corrente della bacheca.
+  + Compila ruolo, stima delle ore, Verificatore e una prima versione della Definition of Done, che l'assegnatario completa prima di cominciare.
+  + Assegna l'issue a una sola persona e imposta la milestone. L'issue Obiettivo si assegna al responsabile in carica.
+  + Se l'issue fa parte di un Obiettivo, la collega come sotto-issue dell'issue Obiettivo.
+  + Inserisce l'issue nello sprint corrente della bacheca e compila il campo *Start date*, insieme alla scadenza. Se non sa quando l'attività può cominciare, scrive il giorno di inizio dello sprint.
+  + Se l'attività dipende da un'altra, segna la dipendenza con *Relationships → Blocked by*.
   + Se l'issue nasce da una proposta, la porta alla riunione successiva perché il gruppo la confermi a verbale. Il lavoro può cominciare anche prima della conferma.
 ]
 
@@ -779,7 +805,7 @@ Sono ore produttive tutte le ore di lavoro svolte per il progetto, tranne quelle
 
 === Uso dell'intelligenza artificiale <ia>
 
-Il gruppo usa strumenti di intelligenza artificiale nel progetto, lo dichiara e ne regola l'uso in questa sezione (D75, verbale interno del 2026-12-15). Le regole valgono per i documenti e per il codice. Un _agente_ è uno strumento di intelligenza artificiale che, oltre a rispondere, legge e modifica file ed esegue comandi.
+Il gruppo usa strumenti di #g("intelligenza-artificiale", "intelligenza-artificiale") nel progetto, lo dichiara e ne regola l'uso in questa sezione (D75, verbale interno del 2026-12-15). Le regole valgono per i documenti e per il codice: viene dunque ammesso l'utilizzo degli _#g("agente", "agenti")_.
 
 Nessuno strumento è imposto, e nessun passaggio obbligatorio di queste norme richiede un abbonamento.
 
@@ -805,7 +831,7 @@ Non si delega un'attività che non si saprebbe svolgere o verificare da soli.
 
 ==== Verifica con un agente
 
-Il verificatore può farsi aiutare da un agente, in una sessione nuova che non contiene la conversazione dell'autore. Legge comunque tutto il prodotto, e l'esito lo decide lui.
+Il verificatore può farsi aiutare da un agente nello svolgimento della verifica, attraverso una sessione nuova che non contiene la conversazione dell'autore, per evitare assunzioni erronee e rendere la verifica il più indipendente possibile. Il verificatore legge comunque tutto il prodotto, e l'esito della verifica rimane una decisione umana.
 
 ==== Dati da non fornire
 

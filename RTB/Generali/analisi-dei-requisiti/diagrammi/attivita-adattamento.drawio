@@ -19,7 +19,7 @@
         <mxCell id="a3" parent="1" style="rounded=1;html=0;arcSize=40;fontFamily=Helvetica;fontSize=12;" value="Consegnare la risposta&#xa;adattata (UC1, passo 5)" vertex="1">
           <mxGeometry height="48" width="190" x="575" y="36" as="geometry" />
         </mxCell>
-        <mxCell id="t" parent="1" style="shape=collate;html=0;verticalLabelPosition=bottom;verticalAlign=top;fontFamily=Helvetica;fontSize=12;" value="tempo massimo&#xa;della ricerca" vertex="1">
+        <mxCell id="t" parent="1" style="shape=collate;html=0;verticalLabelPosition=bottom;verticalAlign=top;fontFamily=Helvetica;fontSize=12;" value="Tempo massimo&#xa;della ricerca" vertex="1">
           <mxGeometry height="28" width="22" x="224" y="156" as="geometry" />
         </mxCell>
         <mxCell id="b1" parent="1" style="rounded=1;html=0;arcSize=40;fontFamily=Helvetica;fontSize=12;" value="Passare la richiesta al&#xa;modello (UC1, scenario 5b)" vertex="1">

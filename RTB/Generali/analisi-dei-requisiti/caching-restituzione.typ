@@ -11,14 +11,10 @@
 #let vi1215 = "verbale interno del 2026-12-15"
 #let ve1211 = "verbale esterno del 2026-12-11"
 #let ve1218 = "verbale esterno del 2026-12-18"
+#let vi1223 = "verbale interno del 2026-12-23"
 
 // Diagrammi esportati da draw.io (sorgenti .drawio nella stessa cartella)
 #let diagramma(nome) = "/RTB/Generali/analisi-dei-requisiti/diagrammi/" + nome + ".svg"
-
-// Risposte della proponente per email: si citano con la decisione del verbale interno che le riporta.
-// TODO(verbale interno del 2026-12-23): sostituirle con fonte-decisione("Dx", ...)
-#let email-commenti = fonte-da-completare("commenti di Var Group sull'AdR 0.7.0, email del 2026-12-22")
-#let email-risposta = fonte-da-completare("risposta di Var Group all'email del gruppo del 2026-12-22")
 
 // Terza forma di esito delle Norme (proposta accettata da Jacopo Franco il 2026-12-08)
 #let esito-modello = [il caso d'uso termina con successo senza i passi successivi, perché l'obiettivo è raggiunto e valgono le postcondizioni: il Client conversazionale ha ricevuto la risposta del modello da UC2.]
@@ -80,7 +76,7 @@
           ),
           esito: [la richiesta non è stata inoltrata al modello.]),
         // UC2 può partire dai passi 1, 2, 3, 4 e 5 («extend»): se fallisce, UC1 non ha una risposta da nessuna fonte
-        errore("*a", [UC2 fallisce: i #g("guardrail", "guardrail") rifiutano la richiesta (UC2, scenario di errore 1a) oppure il Modello LLM restituisce una risposta di errore, o non risponde entro il suo timeout, all'ultimo tentativo (UC2, scenario di errore 2b).],
+        errore("*a", [UC2 fallisce: i #g("guardrail", "guardrail") rifiutano la richiesta (UC2, scenario di errore 1a) oppure il Modello LLM restituisce una risposta di errore, o non risponde entro il suo timeout (UC2, scenario di errore 2a).],
           passi: ([Il sistema restituisce al Client conversazionale il messaggio di rifiuto o la risposta di errore di UC2.],),
           esito: [il Client conversazionale non ha ricevuto una risposta alla richiesta.]),
       ),
@@ -108,11 +104,6 @@
         [Il sistema restituisce la risposta al Client conversazionale.],
         [Il sistema avvia il controllo e il salvataggio asincrono della coppia domanda-risposta (comportamento interno «Controllo e salvataggio della coppia»).],
       ),
-      alternativi: (
-        alternativo("2a", [Il Modello LLM restituisce una risposta di errore, o non risponde entro il suo timeout, e il numero massimo di tentativi non è ancora raggiunto.],
-          passi: ([Il sistema inoltra di nuovo la richiesta al Modello LLM.],),
-          esito: [si rientra al passo 2.]),
-      ),
       errori: (
         errore("1a", [I guardrail sono abilitati e la richiesta non supera il controllo dell'input (comportamento interno «Controllo dell'input»).],
           passi: (
@@ -120,7 +111,7 @@
             [Il sistema restituisce al Client conversazionale un messaggio di rifiuto.],
           ),
           esito: [la richiesta non è stata inoltrata al modello.]),
-        errore("2b", [Il Modello LLM restituisce una risposta di errore, o non risponde entro il suo timeout, all'ultimo tentativo.],
+        errore("2a", [Il Modello LLM restituisce una risposta di errore, o non risponde entro il suo timeout.],
           passi: (
             [Il sistema restituisce al Client conversazionale la risposta di errore, o un errore di timeout se il modello non ha risposto, come farebbe LiteLLM senza la cache.],
             [Il sistema non avvia il controllo e il salvataggio della coppia.],
@@ -275,7 +266,7 @@
     requisito("punteggio", "RF", n: 6,
       [Il sistema deve calcolare per ogni voce trovata un punteggio che misura la similarità tra il testo della voce e quello della richiesta.],
       priorita: "Obbligatorio",
-      fonti: (fonte-verbale(ve1026, "Modello di scoring e qualità"), email-risposta), casi: ("risposta",), attivita: "punteggio"),
+      fonti: (fonte-verbale(ve1026, "Modello di scoring e qualità"), fonte-decisione("D118", vi1223)), casi: ("risposta",), attivita: "punteggio"),
     requisito("miss", "RF", n: 7,
       [Il sistema deve inoltrare la richiesta al modello configurato e restituire la risposta generata quando la ricerca produce un miss.],
       priorita: "Obbligatorio",
@@ -286,18 +277,13 @@
       fonti: (
         fonte-dominio("la cache è un'aggiunta al proxy e non deve renderlo meno disponibile"),
         fonte-decisione("DE5", ve1118), fonte-decisione("DE28", ve1218), fonte-decisione("DE35", ve1218),
-        email-commenti,
+        fonte-decisione("D118", vi1223),
       ),
       casi: ("risposta", "inoltro")),
     requisito("errore-modello", "RF", n: 9,
-      [Il sistema deve restituire al Client conversazionale la risposta di errore del modello così come la riceve, o un errore di timeout se il modello non ha risposto, quando non riesce nemmeno l'ultimo tentativo.],
+      [Il sistema deve restituire al Client conversazionale la risposta di errore del modello così come la riceve, o un errore di timeout se il modello non ha risposto, senza inoltrargli di nuovo la richiesta.],
       priorita: "Obbligatorio",
-      fonti: (fonte-dominio("è il comportamento di LiteLLM senza la cache, che il fork mantiene"),), casi: ("inoltro",)),
-    requisito("nuovo-tentativo", "RF", n: 36,
-      [Il sistema deve inoltrare di nuovo la richiesta al modello quando riceve una risposta di errore o il modello non risponde entro il suo timeout, fino al numero massimo di tentativi configurato.],
-      priorita: "Obbligatorio",
-      fonti: (fonte-decisione("DE18", ve1211),), casi: ("inoltro",),
-      da-confermare: [Il numero massimo di tentativi predefinito, scelto dal gruppo. Anche il nuovo tentativo dopo un timeout è una proposta del gruppo: DE18 parla solo di errori.]),
+      fonti: (fonte-dominio("il client riceve lo stesso errore che riceverebbe da LiteLLM senza la cache"), fonte-decisione("D118", vi1223)), casi: ("inoltro",)),
     requisito("adattamento", "RF", n: 10,
       [Il sistema deve rimuovere dalla risposta salvata i riferimenti personali all'utente che l'ha originata, come nomi, dati di contatto o rimandi a sue richieste precedenti, prima di restituirla a un altro utente.],
       priorita: "Opzionale",
@@ -321,7 +307,7 @@
     requisito("extra-latenza", "RNF", n: 1,
       [Il sistema deve aggiungere meno di 0,5 s al tempo di risposta, al 90° percentile, rispetto al flusso con la sola cache già presente in LiteLLM, per preparazione del testo, embedding e ricerca in cache. Il tempo si misura sul proxy, dalla ricezione della richiesta all'inoltro al modello o alla restituzione della risposta salvata, escluso il tempo del controllo dell'input dei guardrail (RF23).],
       priorita: "Obbligatorio",
-      fonti: (fonte-decisione("DE5", ve1118), fonte-decisione("DE11", ve1127), fonte-decisione("DE22", ve1211), fonte-decisione("DE29", ve1218), email-risposta), casi: ("risposta",)),
+      fonti: (fonte-decisione("DE5", ve1118), fonte-decisione("DE11", ve1127), fonte-decisione("DE22", ve1211), fonte-decisione("DE29", ve1218), fonte-decisione("D118", vi1223)), casi: ("risposta",)),
     requisito("accuratezza", "RNF", n: 2,
       [Il sistema deve dare hit semantici corretti, cioè con una voce la cui domanda è equivalente a quella della richiesta, in almeno l'80% degli hit semantici ottenuti su un insieme di 100-200 coppie di domande etichettate come equivalenti o non equivalenti, preparato dal gruppo e descritto nel #g("piano-di-qualifica", "Piano di Qualifica").],
       priorita: "Desiderabile",
@@ -331,11 +317,11 @@
   // UC3 «Adattare la risposta salvata» (diventato comportamento interno) e RNF3 «Soglia scelta sulla
   // curva precision-recall» (non misurabile) sono stati tolti il 2026-12-08, prima che l'AdR entrasse
   // nel repository: i numeri sono stati riassegnati nel documento Google, quindi non sono tra gli eliminati.
-  // TODO(verbale interno del 2026-12-23): citare il codice della decisione su UC5
   eliminati: (
-    eliminato("UC", 5, [La divisione della cache in sotto-cache per settore o team era opzionale e riduceva il riuso delle risposte: la proponente ha accettato di toglierla, quindi la cache resta unica e condivisa (RF3).]),
+    eliminato("UC", 5, [La divisione della cache in sotto-cache per settore o team era opzionale e riduceva il riuso delle risposte: la proponente ha accettato di toglierla (D118 del verbale interno del 2026-12-23), quindi la cache resta unica e condivisa (RF3).]),
     eliminato("RF", 13, [Derivava da UC5, eliminato per lo stesso motivo.]),
     eliminato("RF", 14, [Derivava da UC5, eliminato per lo stesso motivo.]),
+    eliminato("RF", 36, [I nuovi tentativi verso il modello, previsti da DE18 del verbale esterno del 2026-12-11, sono stati esclusi con la proponente (D118 del verbale interno del 2026-12-23): al primo errore il sistema restituisce l'errore al Client conversazionale (RF9).]),
   ),
 
   // Punti del capitolato di questa parte. Log di token e latenza, TTL e versioning, originalità

@@ -202,7 +202,7 @@ I termini seguenti hanno un significato preciso in questo documento. Le voci del
   [Extra-#g("latenza", "latenza")], [Differenza tra il tempo di risposta con la cache semantica e quello del flusso con la sola cache già presente in LiteLLM.],
   [Costo evitato], [Costo che una richiesta servita dalla cache avrebbe avuto se fosse stata servita dal modello, calcolato sui token della richiesta e della risposta salvata e sul listino vigente alla data dell'hit (RF57).],
   [Risparmio netto], [Costo evitato meno il costo delle operazioni della cache e gli eventuali costi fissi.],
-  [Budget di un utente], [Spesa mensile massima di un utente: la somma degli importi che i responsabili dei suoi team gli assegnano in ciascun team. I budget li assegna la proponente, fuori dal sistema.],
+  [Budget di un utente], [Spesa mensile massima di un utente. La assegna la proponente, fuori dal sistema, tramite il responsabile del team. Presso la proponente un utente può appartenere a più team, con un budget in ciascuno; il prodotto considera solo il caso di una chiave API personale associata a un team, e non divide i costi tra più team (RV5).],
   [Budget del team], [Somma degli importi che i responsabili di un team assegnano ai suoi componenti. Definizione proposta dal gruppo.],
   [Layer 1, Layer 2], [I due livelli di modelli della proponente, descritti nell'architettura di riferimento.],
 )

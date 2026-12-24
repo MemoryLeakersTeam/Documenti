@@ -11,16 +11,12 @@
 #let vi1209 = "verbale interno del 2026-12-09"
 #let ve1211 = "verbale esterno del 2026-12-11"
 #let ve1218 = "verbale esterno del 2026-12-18"
+#let vi1223 = "verbale interno del 2026-12-23"
 
 // Sezioni del verbale esterno del 2026-11-18, citate dove manca il codice di una decisione
 #let sezione-cache = "Funzionamento della cache semantica e similarità"
 #let sezione-sicurezza = "Classificazione, sicurezza e permessi"
 #let sezione-opzionali = "Dashboard, perimetro PoC / MVP e funzionalità opzionali"
-
-// Risposte della proponente per email: si citano con la decisione del verbale interno che le riporta.
-// TODO(verbale interno del 2026-12-23): sostituirle con fonte-decisione("Dx", ...)
-#let email-commenti = fonte-da-completare("commenti di Var Group sull'AdR 0.7.0, email del 2026-12-22")
-#let email-risposta = fonte-da-completare("risposta di Var Group all'email del gruppo del 2026-12-22")
 
 // Diagrammi esportati da draw.io (sorgenti .drawio nella stessa cartella)
 #let diagramma(nome) = "/RTB/Generali/analisi-dei-requisiti/diagrammi/" + nome + ".svg"
@@ -55,7 +51,7 @@
       "Controllo e salvataggio della coppia",
       caso: "inoltro",
       passi-caso: "il passo 4",
-      descrizione: [Comincia dopo che il Client conversazionale ha ricevuto la risposta, quindi non la ritarda. Non comincia se il modello non ha dato una risposta valida (UC2, scenario di errore 2b). Della domanda il sistema controlla il testo che verrebbe salvato, cioè quello preparato per la ricerca in cache, già anonimizzato se l'anonimizzazione è attiva.],
+      descrizione: [Comincia dopo che il Client conversazionale ha ricevuto la risposta, quindi non la ritarda. Non comincia se il modello non ha dato una risposta valida (UC2, scenario di errore 2a). Della domanda il sistema controlla il testo che verrebbe salvato, cioè quello preparato per la ricerca in cache, già anonimizzato se l'anonimizzazione è attiva.],
       passi: (
         [Il sistema verifica che il testo della domanda preparato per la ricerca e il suo embedding siano disponibili. Non lo sono, per esempio, se l'anonimizzazione è fallita (UC6, scenario di errore 1b) o se il Servizio di embedding non ha risposto (UC1, scenario 2a).],
         [Il sistema verifica che la risposta non usi connettori o servizi esterni con autenticazione. Una ricerca web senza autenticazione non esclude la coppia.],
@@ -98,21 +94,21 @@
     requisito("controllo-input", "RF", n: 23,
       [Il sistema deve rifiutare, quando i guardrail sono abilitati, una richiesta in cui rileva un tentativo di prompt injection o di jailbreak prima di inoltrarla al modello.],
       priorita: "Opzionale",
-      fonti: (fonte-verbale(ve1118, sezione-opzionali), email-commenti), casi: ("inoltro",), attivita: "controllo-input"),
+      fonti: (fonte-verbale(ve1118, sezione-opzionali), fonte-decisione("D118", vi1223)), casi: ("inoltro",), attivita: "controllo-input"),
     requisito("registra-rifiuto", "RF", n: 26,
       [Il sistema deve registrare nei log, per ogni richiesta rifiutata dai guardrail, il controllo non superato.],
       priorita: "Opzionale",
-      fonti: (fonte-verbale(ve1118, sezione-opzionali), email-commenti), casi: ("inoltro",), attivita: "controllo-input"),
+      fonti: (fonte-verbale(ve1118, sezione-opzionali), fonte-decisione("D118", vi1223)), casi: ("inoltro",), attivita: "controllo-input"),
     requisito("comunica-rifiuto", "RF", n: 27,
       [Il sistema deve restituire al Client conversazionale, quando una richiesta è rifiutata dai guardrail, un messaggio di rifiuto che non indica il controllo non superato.],
       priorita: "Opzionale",
-      fonti: (fonte-verbale(ve1118, sezione-opzionali), email-commenti), casi: ("inoltro",), attivita: "controllo-input"),
+      fonti: (fonte-verbale(ve1118, sezione-opzionali), fonte-decisione("D118", vi1223)), casi: ("inoltro",), attivita: "controllo-input"),
 
     // Che cosa non entra in cache
     requisito("esclusione-sensibili", "RF", n: 25,
       [Il sistema deve escludere dal salvataggio in cache una coppia domanda-risposta in cui rileva informazioni riservate o sensibili nella domanda o nella risposta.],
       priorita: "Obbligatorio",
-      fonti: (fonte-decisione("DE6", ve1118), fonte-verbale(ve1118, sezione-sicurezza), fonte-decisione("DE20", ve1211), email-risposta), casi: ("inoltro",), attivita: "controllo-salvataggio"),
+      fonti: (fonte-decisione("DE6", ve1118), fonte-verbale(ve1118, sezione-sicurezza), fonte-decisione("DE20", ve1211), fonte-decisione("D118", vi1223)), casi: ("inoltro",), attivita: "controllo-salvataggio"),
     requisito("esclusione-connettori", "RF", n: 78,
       [Il sistema deve escludere dal salvataggio in cache una coppia domanda-risposta la cui risposta usa connettori o servizi esterni con autenticazione.],
       priorita: "Obbligatorio",
@@ -120,7 +116,7 @@
     requisito("esclusione-errore-tecnico", "RF", n: 79,
       [Il sistema deve escludere dal salvataggio in cache una coppia domanda-risposta per cui il modello ha restituito una risposta di errore o non ha risposto entro il suo timeout.],
       priorita: "Obbligatorio",
-      fonti: (fonte-decisione("D28", vi1124), email-commenti), casi: ("inoltro",)),
+      fonti: (fonte-decisione("D28", vi1124), fonte-decisione("D118", vi1223)), casi: ("inoltro",)),
     requisito("esclusione-non-utili", "RF", n: 38,
       [Il sistema deve escludere dal salvataggio in cache una coppia domanda-risposta la cui risposta non risponde davvero alla domanda, anche se priva di errore tecnico.],
       priorita: "Obbligatorio",
@@ -136,12 +132,12 @@
     requisito("accuratezza-non-utili", "RNF", n: 7,
       [Il sistema deve riconoscere correttamente le risposte che non rispondono davvero alla domanda (RF38) in almeno l'80% dei casi, su un insieme di coppie domanda-risposta etichettate.],
       priorita: "Desiderabile",
-      fonti: (fonte-decisione("DE17", ve1211), fonte-decisione("D53", vi1209), email-commenti), casi: ("inoltro",)),
+      fonti: (fonte-decisione("DE17", ve1211), fonte-decisione("D53", vi1209), fonte-decisione("D118", vi1223)), casi: ("inoltro",)),
 
     requisito("classificatore-estendibile", "RNF", n: 8,
       [Il sistema deve permettere di aggiungere al classificatore una nuova categoria di informazioni riservate o sensibili modificando solo la sua configurazione, senza cambiare il codice.],
       priorita: "Desiderabile",
-      fonti: (email-risposta,), casi: ("inoltro",), attivita: "controllo-salvataggio",
+      fonti: (fonte-decisione("D118", vi1223),), casi: ("inoltro",), attivita: "controllo-salvataggio",
       da-confermare: [La proponente chiede che sia semplice estendere il classificatore a nuove casistiche. Il criterio per verificarlo, cioè la sola modifica della configurazione, è una proposta del gruppo.]),
 
     // Salvataggio e validità delle voci
@@ -197,8 +193,7 @@
     eliminato("RF", 24, [Il controllo delle allucinazioni nella risposta del modello non ha una fonte: il verbale esterno del 2026-11-18 parla solo di guardrail di sicurezza.]),
     eliminato("RF", 35, [La registrazione dei dati anche quando la coppia contiene informazioni riservate o sensibili è già compresa in RF32, che vale per ogni richiesta.]),
     eliminato("RF", 40, [I nuovi tentativi verso il Servizio di embedding e la cache sono stati tolti: al primo errore la richiesta passa al modello (RF8; DE28 del verbale esterno del 2026-12-18).]),
-    // TODO(verbale interno del 2026-12-23): citare il codice della decisione, che supera in parte DE25
-    eliminato("RF", 39, [La rigenerazione in background delle risposte più richieste, opzionale (DE25 del verbale esterno del 2026-12-11), è stata esclusa con la proponente per il suo costo.]),
+    eliminato("RF", 39, [La rigenerazione in background delle risposte più richieste, opzionale (DE25 del verbale esterno del 2026-12-11), è stata esclusa con la proponente per il suo costo (D118 del verbale interno del 2026-12-23).]),
     eliminato("RF", 86, [Dipendeva da RF39, eliminato per lo stesso motivo.]),
   ),
 

@@ -10,10 +10,7 @@
 #let ve1218 = "verbale esterno del 2026-12-18"
 #let ve1209 = "verbale interno del 2026-12-09"
 #let ve1211 = "verbale esterno del 2026-12-11"
-
-// Risposte della proponente per email: si citano con la decisione del verbale interno che le riporta.
-// TODO(verbale interno del 2026-12-23): sostituirle con fonte-decisione("Dx", ...)
-#let email-risposta = fonte-da-completare("risposta di Var Group all'email del gruppo del 2026-12-22")
+#let vi1223 = "verbale interno del 2026-12-23"
 
 // Diagrammi esportati da draw.io (sorgenti .drawio nella stessa cartella)
 #let diagramma(nome) = "/RTB/Generali/analisi-dei-requisiti/diagrammi/" + nome + ".svg"
@@ -633,7 +630,7 @@ requisiti: (
     requisito("isolamento-dati-team", "RF", n: 42,
       [Il sistema deve mostrare a chi consulta la dashboard solo i dati dei team per cui è abilitato.],
       priorita: "Obbligatorio",
-      fonti: (fonte-capitolato(14), fonte-capitolato(17), fonte-verbale(ve1026, "Profilazione multi-tenant e mobilità del personale"), email-risposta),
+      fonti: (fonte-capitolato(14), fonte-capitolato(17), fonte-verbale(ve1026, "Profilazione multi-tenant e mobilità del personale"), fonte-decisione("D118", vi1223)),
       casi: ("autenticazione", "budget-proprio-team")),
 
     // Listini
@@ -773,9 +770,8 @@ requisiti: (
     requisito("consumi-raggruppati", "RF", n: 64,
       [L'Amministratore deve poter consultare token, costo effettivo e costo evitato del periodo raggruppati per team o per utente.],
       priorita: "Obbligatorio",
-      fonti: (fonte-capitolato(13), fonte-capitolato(14), fonte-capitolato(17), fonte-verbale(ve1026, "Profilazione multi-tenant e mobilità del personale")),
-      casi: ("consumi",),
-      da-confermare: [La domanda 4 del 2026-11-30 su Teams, su chi sia l'utente a cui attribuire un consumo, è stata rinviata alla formazione su LiteLLM: vedi RV5.]),
+      fonti: (fonte-capitolato(13), fonte-capitolato(14), fonte-capitolato(17), fonte-verbale(ve1026, "Profilazione multi-tenant e mobilità del personale"), fonte-decisione("D118", vi1223)),
+      casi: ("consumi",)),
     requisito("consumi-dettaglio", "RF", n: 65,
       [L'Amministratore deve poter vedere per ogni team gli utenti che lo compongono con i loro token e costi.],
       priorita: "Desiderabile",
@@ -794,17 +790,16 @@ requisiti: (
       casi: ("consumi", "dettaglio-consumi"),
       da-confermare: [La domanda 6 del 2026-11-30 su Teams, che chiedeva di vedere per ogni team budget, spesa e percentuale usata, è rinviata a un incontro a voce: il requisito è una proposta del gruppo, tratta dal capitolato (slide 14: budget e alert).]),
     requisito("attribuzione-chiave", "RV", n: 5,
-      [Il sistema deve attribuire ogni richiesta all'utente e al team della chiave API con cui è stata inviata, secondo i gruppi di chiavi definiti in LiteLLM.],
+      [Il sistema deve attribuire ogni richiesta all'utente titolare della chiave API personale con cui è stata inviata e al team a cui la chiave è associata in LiteLLM, senza dividere il costo tra più team.],
       priorita: "Obbligatorio",
-      fonti: (fonte-verbale(ve1026, "Profilazione multi-tenant e mobilità del personale"), fonte-verbale(ve1211, "Attribuzione dei consumi")),
-      casi: ("consumi",), attivita: "attribuzione-costo",
-      da-confermare: [Alla formazione su LiteLLM Var Group ha mostrato che ogni utente ha una sua chiave API e che le chiavi si raggruppano in team dentro LiteLLM. Var Group non ha confermato questo meccanismo come attribuzione dei consumi: la domanda 4 del 2026-11-30 su Teams è stata rinviata. Va chiesta la conferma su Teams. Va confermato anche che un utente che appartiene a più team ha una chiave API per ciascun team, perché il costo si attribuisce al team della chiave.]),
+      fonti: (fonte-verbale(ve1026, "Profilazione multi-tenant e mobilità del personale"), fonte-verbale(ve1211, "Attribuzione dei consumi"), fonte-decisione("D118", vi1223)),
+      casi: ("consumi",), attivita: "attribuzione-costo"),
 
     // Budget, soglie, avvisi, blocco
     requisito("budget-responsabile", "RF", n: 89,
       [Il Responsabile di team deve poter consultare, solo per i team di cui è responsabile, il budget, la spesa del mese e la quota consumata, sia dell'intero team sia di ogni componente.],
       priorita: "Desiderabile",
-      fonti: (email-risposta,),
+      fonti: (fonte-decisione("D118", vi1223),),
       casi: ("budget-proprio-team",)),
     requisito("soglia-avviso-imposta", "RF", n: 69,
       [L'Amministratore deve poter impostare per ogni team una soglia di avviso, in percentuale del budget del team.],

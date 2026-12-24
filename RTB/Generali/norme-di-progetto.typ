@@ -93,10 +93,12 @@ La fornitura comprende i rapporti con il proponente, Var Group S.p.A., e con le 
   strumenti: [#g("github", "GitHub") (issue), Gmail],
 )[
   + L'amministratore apre un'issue del modulo *Analisi* (@issue) per preparare le domande, assegnata a una persona. Le domande sono pronte entro il giorno lavorativo precedente la riunione.
-  + Alla fine della riunione, il responsabile sceglie il redattore del verbale.
-  + L'amministratore apre l'issue del verbale con il modulo *Verbale esterno*, assegnata al redattore.
-  + Il redattore scrive il verbale seguendo la procedura dei verbali (@verbali).
+  + Prima dell'inizio della riunione, il responsabile sceglie il redattore del verbale tra le persone che vi parteciperanno.
+  + L'amministratore apre l'issue del verbale con il modulo *Verbale esterno*, assegnata al redattore, e le issue delle attività decise, lo stesso giorno della riunione (@redazione-verbale).
+  + Il redattore scrive il verbale seguendo la procedura dei verbali (@verbali), con le stesse regole e gli stessi tempi di un verbale interno.
 ]
+
+Il verbale non attende le registrazioni caricate dalla proponente: serve a tracciare le decisioni e a creare le issue, e la registrazione è solo un supporto per i dubbi.
 
 == Sviluppo
 
@@ -352,7 +354,7 @@ Al passaggio a una nuova tappa (per esempio da `RTB/` a `PB/`), un documento si 
 
 === Verbali <verbali>
 
-Ogni riunione ha un verbale, scritto da una sola persona, il redattore, con la sua issue (modulo *Verbale interno* o *Verbale esterno*). Il responsabile sceglie il redattore alla fine della riunione; il redattore scrive il verbale entro 3 giorni dalla riunione.
+Ogni riunione ha un verbale, scritto da una sola persona, il redattore, con la sua issue (modulo *Verbale interno* o *Verbale esterno*). Per un verbale interno il redattore è nominato al primo punto della Sprint Retrospective (@scaletta); per uno esterno lo sceglie il responsabile prima dell'inizio della riunione. Il redattore scrive il verbale entro il giorno successivo alla riunione (@redazione-verbale).
 
 #procedura(
   chi: [Redattore del verbale],
@@ -608,10 +610,36 @@ Quando un membro continua la pull request di un altro, la sezione _Registro dell
 
 - Il gruppo adotta una metodologia #g("agile", "agile") e lavora a sprint di due settimane: ogni sprint va da un martedì al lunedì di due settimane dopo (D64, verbale interno del 2026-12-09).
 - La #g("sprint-retrospective", "Sprint Retrospective") si tiene il martedì dalle 14:00 alle 15:00, su #g("discord", "Discord"). All'inizio la cadenza è bisettimanale; diventerà settimanale da una data che il gruppo fisserà.
-  - 14:00–14:30: discussione dello sprint concluso;
-  - 14:30–15:00: rotazione dei ruoli, discussione dello sprint successivo e assegnazione delle attività.
+  Si svolge secondo la scaletta della @scaletta.
 - Entro il sabato precedente ogni membro segna sul calendario condiviso le ore in cui è disponibile nella settimana successiva.
 - Durante lo sprint, chi incontra una difficoltà non prevista la riferisce al responsabile entro il giorno successivo, nel canale Telegram «Riunioni interne». Il responsabile comunica al gruppo le contromisure il prima possibile.
+
+==== Scaletta della Sprint Retrospective <scaletta>
+
+Ogni Sprint Retrospective segue quest'ordine. Dal punto 2 in poi, ciò che si decide si scrive nel documento Google condiviso, compilato durante la riunione (@redazione-verbale).
++ Nomina del redattore del verbale interno della riunione in corso.
++ Ogni membro elenca le issue che ha svolto, riassumendone i contenuti (@rendicontazione). Se c'è una criticità, la si annota nel documento condiviso senza discuterne in quel momento.
++ Elenco dei punti da smarcare nello sprint successivo.
++ Eventuali proposte non espresse prima; si scrivono nel documento solo se approvate.
++ Individuazione delle dipendenze tra le issue (@dipendenze) e della priorità di ciascuna (@priorita), parlando anche degli eventuali punti aperti precedenti.
++ Assegnazione dei ruoli per lo sprint successivo (@ruoli).
++ Assegnazione delle issue a ogni membro, in base a ruoli e disponibilità, garantendo nel tempo una distribuzione equa del lavoro.
++ Definizione della scadenza di svolgimento e della data di verifica di ogni issue, tenendo conto anche del tempo necessario alla verifica (@pianificazione).
+
+==== Rendicontazione dello sprint <rendicontazione>
+
+Ogni membro rendiconta ciò che ha svolto nello sprint, riassumendone i contenuti. Lo scopo è allineare tutto il gruppo sull'avanzamento del progetto, indipendentemente dal ruolo.
+
+==== Redazione del verbale <redazione-verbale>
+
+Il redattore, nominato al primo punto della scaletta (@scaletta):
+- prende appunti durante la riunione;
+- compila il documento Google condiviso durante la riunione, in condivisione schermo con il resto del gruppo;
+- scrive il verbale entro il giorno successivo alla riunione, il più in fretta possibile (@verbali). La registrazione audio della riunione serve solo a sciogliere dubbi in fase di stesura.
+
+Per garantire questi tempi:
+- il redattore e il Verificatore assicurano la loro disponibilità il giorno successivo alla riunione;
+- l'amministratore apre tutte le issue necessarie lo stesso giorno della riunione (@apertura), perché il redattore possa citarle nel verbale.
 
 === Comunicazione interna <comunicazione>
 
@@ -654,18 +682,38 @@ La gestione del responsabile non ha un'issue propria: le sue ore si registrano c
 Un'issue *Obiettivo* è l'issue padre di una macro-attività della milestone. Di norma ci sono da una a tre issue Obiettivo per milestone.
 - Il lavoro si fa nelle issue degli altri moduli, collegate all'Obiettivo come *sotto-issue* di GitHub. Ogni sotto-issue ha una persona, una scadenza e un Verificatore propri.
 - L'issue Obiettivo è assegnata al responsabile in carica. Alla rotazione dei ruoli passa al nuovo responsabile (@ruoli).
-- Non ha stima delle ore, branch né pull request.
+- Non ha stima delle ore, branch né pull request, e non ha scadenza intermedia.
 - Si chiude quando sono chiuse tutte le sue sotto-issue. Prima di chiuderla, il responsabile spunta il controllo di chiusura del modulo.
 - Non ha un Verificatore: la verifica avviene sulle sotto-issue (@verifica).
 - Sull'issue Obiettivo non si registrano ore produttive (@ore). Il coordinamento del responsabile si registra con una nota, come per ogni altra attività di gestione.
 
 ==== Date, dipendenze e milestone <pianificazione>
 
-Ogni issue ha un inizio e una fine, *Start date* e *Target date*. La vista *Roadmap* della bacheca li usa e diventa un diagramma di Gantt.
+Ogni issue ha un inizio e due scadenze: *Start date*, *Completion date* e *Target date*. La vista *Roadmap* della bacheca usa lo Start date e la Target date e diventa un diagramma di Gantt.
 - Lo *Start date* è il giorno in cui l'attività può cominciare. Se non si sa, è il giorno di inizio dello sprint.
-- La *Target date* è quella scritta nell'issue, in formato `AAAA-MM-GG`.
-- Se un'attività non può cominciare prima della fine di un'altra, lo si segna sull'issue con *Relationships → Blocked by*, indicando l'issue che blocca. Le dipendenze si vedono nella Roadmap.
+- La *Completion date* è il giorno entro cui l'assegnatario finisce l'attività e chiede la verifica.
+- La *Target date* è la data entro cui il Verificatore deve aver concluso la verifica. Il tempo che separa le due scadenze è quello necessario alla verifica (@scaletta).
+- Le scadenze si scrivono nell'issue in formato `AAAA-MM-GG`. Tutti i moduli le prevedono, tranne *Obiettivo* (@obiettivi).
 - Il campo *Note e dipendenze* del modulo resta per spiegare il motivo di una dipendenza, non per elencarla.
+
+===== Dipendenze <dipendenze>
+
+Le dipendenze si assegnano con i campi *Relationships* dell'editor delle issue di GitHub. Si vedono nella Roadmap.
+- *Blocked by* / *Blocking*: la dipendenza è bloccante, per esempio quando le issue generano conflitti, errori di compilazione e simili;
+- *Parent*: il legame con l'issue Obiettivo (@obiettivi) e con le issue che nascono da una necessità di un'altra;
+- *Relates to*: il collegamento non è bloccante.
+
+===== Priorità <priorita>
+
+Ogni issue ha una priorità, che si sceglie alla riunione (@scaletta). I tempi si misurano fino alla data di validazione del Verificatore, cioè alla Target date:
+#tabella(
+  (auto, 1fr),
+  ("Priorità", "Validazione entro"),
+  [Urgent], [3-4 giorni dalla data della riunione],
+  [High], [5-6 giorni dalla data della riunione],
+  [Medium], [il giorno successivo alla riunione di metà sprint],
+  [Low], [una scadenza qualsiasi, entro il giorno precedente la riunione dello sprint successivo],
+)
 
 La milestone si imposta solo sulle issue, non sulle pull request: la pull request è già collegata alla sua issue con `Closes #n` o `Refs #n` (@pr).
 
@@ -674,7 +722,7 @@ Nella bacheca c'è la vista *Pianificazione RTB*: mostra le issue aperte raggrup
 === Apertura di un'issue <apertura>
 
 #procedura(
-  chi: [amministratore],
+  chi: [amministratore, entro il giorno della riunione in cui l'attività è decisa],
   input: [Attività decisa in riunione, oppure proposta da un membro del gruppo],
   output: [Issue assegnata e pianificata nello sprint, con inizio e scadenza],
   strumenti: [GitHub, GitHub Projects],
@@ -684,8 +732,8 @@ Nella bacheca c'è la vista *Pianificazione RTB*: mostra le issue aperte raggrup
   + Compila ruolo, stima delle ore, Verificatore e una prima versione della Definition of Done, che l'assegnatario completa prima di cominciare.
   + Assegna l'issue a una sola persona e imposta la milestone. L'issue Obiettivo si assegna al responsabile in carica.
   + Se l'issue fa parte di un Obiettivo, la collega come sotto-issue dell'issue Obiettivo.
-  + Inserisce l'issue nello sprint corrente della bacheca e compila il campo *Start date*, insieme alla scadenza. Se non sa quando l'attività può cominciare, scrive il giorno di inizio dello sprint.
-  + Se l'attività dipende da un'altra, segna la dipendenza con *Relationships → Blocked by*.
+  + Inserisce l'issue nello sprint corrente della bacheca e compila il campo *Start date*, la scadenza intermedia e la Target date (@pianificazione), insieme alla priorità (@priorita). Se non sa quando l'attività può cominciare, scrive il giorno di inizio dello sprint.
+  + Segna le dipendenze dell'attività con i campi *Relationships* (@dipendenze).
   + Se l'issue nasce da una proposta, la porta alla riunione successiva perché il gruppo la confermi a verbale. Il lavoro può cominciare anche prima della conferma.
 ]
 

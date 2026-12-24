@@ -175,7 +175,7 @@ Gli #g("use-case", "Use Case") descrivono come un #g("attore", "attore") raggiun
   - passi numerati, uno per riga, di norma da 3 a 9;
   - ogni passo è una frase semplice in forma attiva, nella forma soggetto-verbo-complemento, che indica chi compie l'azione;
   - ogni passo descrive l'intenzione e fa avanzare verso l'obiettivo, senza dettagli di interfaccia;
-  - niente condizioni o cicli nel flusso: le varianti stanno negli scenari alternativi, gli errori negli scenari di errore;
+  - niente condizioni o cicli nel flusso: le varianti si trovano negli scenari alternativi, gli errori negli scenari di errore;
   - un passo che richiama un altro caso d'uso ne riporta l'identificativo (per esempio «Il sistema esegue `UC2`»).
 
 *Scenari alternativi.*

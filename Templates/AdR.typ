@@ -76,14 +76,27 @@
 // Business Requirement
 #let business-requirement(n, titolo, testo, fonti: ()) = (n: n, titolo: titolo, testo: testo, fonti: fonti)
 
-// Scenario alternativo agganciato a un passo dello scenario principale.
+// Scenario alternativo agganciato a un passo dello scenario principale. Arriva sempre alle
+// postcondizioni dello scenario principale: se l'obiettivo non si raggiunge, è un `errore`.
 // - id: numero del passo e lettera, per esempio "4a"
 // - passi: passi di gestione, numerati in stampa come 4a1, 4a2...
-// - esito: dove si rientra nello scenario principale, oppure se il caso d'uso fallisce
+// - esito: dove si rientra nello scenario principale, oppure che il caso d'uso termina con successo
 // - estende: chiave del caso d'uso che estende questo punto («extend»); la condizione e il passo
 //   di aggancio sono quelli di questo scenario alternativo, così testo e diagramma coincidono
 #let alternativo(id, condizione, passi: (), esito: none, estende: none) = (
   id: id, condizione: condizione, passi: passi, esito: esito, estende: estende,
+)
+
+// Scenario di errore: l'obiettivo dell'attore non si raggiunge e il caso d'uso fallisce.
+// - id: numero del passo e lettera, come per gli scenari alternativi e con lettere diverse dai loro
+//   (per esempio "4b"); "*a" per un errore possibile in qualunque passo
+// - passi: passi di gestione, cioè che cosa fa il sistema (per esempio restituisce un errore)
+// - caso: chiave del caso d'uso che rappresenta l'errore; in stampa diventa un passo «Il sistema
+//   esegue UCn». Non è un «extend» e non compare nel diagramma
+// - esito: che cosa resta vero dopo il fallimento, se serve; in stampa segue «il caso d'uso fallisce:»,
+//   quindi comincia in minuscolo e finisce con il punto (per esempio «nessun ordine è registrato.»)
+#let errore(id, condizione, passi: (), caso: none, esito: none) = (
+  id: id, condizione: condizione, passi: passi, caso: caso, esito: esito,
 )
 
 // Caso d'uso.
@@ -92,6 +105,7 @@
 // - padre: chiave del caso padre, per un sotto-caso UCn.m (n è allora m)
 // - origine: numeri dei BR da cui nasce il caso d'uso
 // - pre-casi: chiavi dei casi d'uso il cui risultato è una precondizione (Norme: si cita l'identificativo)
+// - alternativi, errori: scenari alternativi (`alternativo`) e scenari di errore (`errore`)
 // - inclusioni: chiavi dei casi d'uso inclusi («include»)
 // - inclusioni-esterne: casi d'uso inclusi che un altro Analista deve ancora scrivere
 // - diagramma: percorso dalla radice del repository del diagramma esportato da draw.io
@@ -112,6 +126,7 @@
   trigger: none,
   scenario: (),
   alternativi: (),
+  errori: (),
   inclusioni: (),
   inclusioni-esterne: (),
   diagramma: none,
@@ -120,7 +135,7 @@
 ) = (
   chiave: chiave, nome: nome, n: n, padre: padre, sistema: sistema, origine: origine,
   primario: primario, secondari: secondari, pre: pre, pre-casi: pre-casi, post: post, trigger: trigger,
-  scenario: scenario, alternativi: alternativi, inclusioni: inclusioni,
+  scenario: scenario, alternativi: alternativi, errori: errori, inclusioni: inclusioni,
   inclusioni-esterne: inclusioni-esterne, diagramma: diagramma, da-confermare: da-confermare,
   da-completare: da-completare,
 )
@@ -202,11 +217,17 @@
 
 #let br-str(numeri) = numeri.map(n => "BR." + str(n)).join(", ")
 
-// Numero del passo di uno scenario alternativo: "4a" → 4
+// Numero del passo di uno scenario (alternativo o di errore): "4a" → 4
 #let passo-di(id) = {
   let m = id.match(regex("^(\d+)([a-z])$"))
   if m == none { none } else { int(m.captures.at(0)) }
 }
+
+// Uno scenario di errore può valere in qualunque passo: "*a"
+#let qualunque-passo(id) = id.match(regex("^\*[a-z]$")) != none
+
+// Un esito che dice che il caso d'uso fallisce (Norme: uno scenario alternativo non fallisce mai)
+#let esito-fallisce(esito) = testo(esito).match(regex("(?i)(il caso d.uso fallisce|fallisce anche questo caso d.uso)")) != none
 
 // ---------------------------------------------------------------------------
 // Controlli (Norme, «Analisi dei requisiti»)
@@ -251,11 +272,12 @@
       let p = trova(casi, u.padre)
       assert(p != none, message: dove + "il padre non esiste")
       assert(p.padre == none, message: dove + "un sotto-caso non può avere a sua volta un padre")
-      // Norme: un caso d'uso incluso o esteso da più casi ha un suo UCn
+      // Norme: un caso d'uso incluso, esteso o che rappresenta gli errori di più casi ha un suo UCn
       for v in casi.filter(v => v.chiave != u.padre) {
         assert(
-          not v.alternativi.any(a => a.estende == u.chiave) and not u.chiave in v.inclusioni,
-          message: dove + "è un sotto-caso ma lo estende o include anche «" + v.chiave + "»: deve avere un suo UCn",
+          not v.alternativi.any(a => a.estende == u.chiave) and not v.errori.any(e => e.caso == u.chiave)
+            and not u.chiave in v.inclusioni,
+          message: dove + "è un sotto-caso ma lo estende, lo include o lo esegue in uno scenario di errore anche «" + v.chiave + "»: deve avere un suo UCn",
         )
       }
     }
@@ -269,8 +291,8 @@
     assert(u.post.len() > 0 and u.post.all(x => not vuoto(x)), message: dove + "mancano le postcondizioni o una è vuota")
     assert(u.pre.all(x => not vuoto(x)), message: dove + "una precondizione è vuota")
     assert(u.scenario.all(x => not vuoto(x)), message: dove + "un passo dello scenario principale è vuoto")
-    let ids = u.alternativi.map(a => a.id)
-    assert.eq(ids.len(), ids.dedup().len(), message: dove + "due scenari alternativi con lo stesso identificativo")
+    let ids = u.alternativi.map(a => a.id) + u.errori.map(e => e.id)
+    assert.eq(ids.len(), ids.dedup().len(), message: dove + "due scenari (alternativi o di errore) con lo stesso identificativo")
     assert(u.scenario.len() > 0, message: dove + "manca lo scenario principale")
     for a in u.alternativi {
       let p = passo-di(a.id)
@@ -278,11 +300,25 @@
       assert(p >= 1 and p <= u.scenario.len(), message: dove + "lo scenario alternativo «" + a.id + "» si aggancia a un passo che non esiste")
       assert(not vuoto(a.condizione), message: dove + "lo scenario alternativo «" + a.id + "» non ha la condizione")
       assert(not vuoto(a.esito), message: dove + "lo scenario alternativo «" + a.id + "» non ha l'esito")
+      assert(not esito-fallisce(a.esito), message: dove + "lo scenario alternativo «" + a.id + "» fallisce: uno scenario alternativo arriva sempre alle postcondizioni, quindi va tra gli scenari di errore (`errori`)")
       assert(a.passi.all(x => not vuoto(x)), message: dove + "lo scenario alternativo «" + a.id + "» ha un passo vuoto")
       assert(a.passi.len() > 0 or a.estende != none, message: dove + "lo scenario alternativo «" + a.id + "» non ha passi di gestione")
       if a.estende != none {
         assert(trova(casi, a.estende) != none, message: dove + "«" + a.id + "» estende un caso d'uso che non esiste")
         assert(a.estende != u.chiave, message: dove + "«" + a.id + "» estende il caso d'uso stesso")
+      }
+    }
+    for e in u.errori {
+      let qui = dove + "scenario di errore «" + e.id + "»"
+      let p = passo-di(e.id)
+      assert(p != none or qualunque-passo(e.id), message: qui + ": si scrive passo e lettera (4b), oppure *a per qualunque passo")
+      if p != none { assert(p >= 1 and p <= u.scenario.len(), message: qui + " si aggancia a un passo che non esiste") }
+      assert(not vuoto(e.condizione), message: qui + " non ha la condizione")
+      assert(e.passi.all(x => not vuoto(x)), message: qui + " ha un passo vuoto")
+      assert(e.passi.len() > 0 or e.caso != none, message: qui + " non ha passi di gestione né il caso d'uso che lo rappresenta")
+      if e.caso != none {
+        assert(trova(casi, e.caso) != none, message: qui + " cita un caso d'uso che non esiste")
+        assert(e.caso != u.chiave, message: qui + " cita il caso d'uso stesso")
       }
     }
     for k in u.inclusioni { assert(trova(casi, k) != none, message: dove + "include un caso d'uso che non esiste") }
@@ -453,7 +489,22 @@
       a.id,
       a.condizione,
       a.passi + if a.estende != none { ([Il sistema esegue #rif-uc(casi, a.estende) («extend»).],) },
-      if a.esito != none { a.esito } else [il caso d'uso termina con l'esito di #rif-uc(casi, a.estende).],
+      a.esito,
+    ))))
+  }
+
+  // Punti di estensione: dove altri casi d'uso estendono questo («extend»)
+  let estensioni = u.alternativi.filter(a => a.estende != none)
+  if estensioni.len() > 0 {
+    campi.push(campo("Punti di estensione", elenco(estensioni.map(a => [passo #passo-di(a.id) («#a.id»), condizione: #a.condizione, da #rif-uc(casi, a.estende)]))))
+  }
+
+  if u.errori.len() > 0 {
+    campi.push(campo("Scenari di errore", distanza: 1.6em, ..u.errori.map(e => mostra-scenario(
+      e.id,
+      [#if qualunque-passo(e.id) [(in qualunque passo) ]#e.condizione],
+      e.passi + if e.caso != none { ([Il sistema esegue #rif-uc(casi, e.caso).],) },
+      [il caso d'uso fallisce#if e.esito != none [: #e.esito] else [.]],
     ))))
   }
 
@@ -463,6 +514,15 @@
     for a in v.alternativi.filter(a => a.estende == u.chiave) { punti.push([#rif-uc(casi, v.chiave), punto di estensione al passo #passo-di(a.id) («#a.id»), condizione: #a.condizione]) }
   }
   if punti.len() > 0 { campi.push(campo("Estende", elenco(punti))) }
+  // Scenari di errore di altri casi d'uso che questo caso rappresenta
+  let rappresenta = ()
+  for v in casi {
+    for e in v.errori.filter(e => e.caso == u.chiave) {
+      let dove = if qualunque-passo(e.id) [in qualunque passo] else [al passo #passo-di(e.id)]
+      rappresenta.push([#rif-uc(casi, v.chiave), scenario di errore «#e.id» #dove, condizione: #e.condizione])
+    }
+  }
+  if rappresenta.len() > 0 { campi.push(campo("Rappresenta gli scenari di errore", elenco(rappresenta))) }
   let incl = u.inclusioni.map(k => rif-uc(casi, k)) + u.inclusioni-esterne
   if incl.len() > 0 { campi.push(campo("Inclusioni", elenco(incl))) }
 

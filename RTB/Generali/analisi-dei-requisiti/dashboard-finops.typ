@@ -10,6 +10,7 @@
 #let ve1218 = "verbale esterno del 2026-12-18"
 #let ve1209 = "verbale interno del 2026-12-09"
 #let ve1211 = "verbale esterno del 2026-12-11"
+#let vi1223 = "verbale interno del 2026-12-23"
 
 // Diagrammi esportati da draw.io (sorgenti .drawio nella stessa cartella)
 #let diagramma(nome) = "/RTB/Generali/analisi-dei-requisiti/diagrammi/" + nome + ".svg"
@@ -20,7 +21,7 @@
   "Dashboard FinOps, budget e previsioni",
   analista: 4,
   introduzione: [
-    Questa sezione descrive la dashboard FinOps, utilizzata dall'Amministratore, e i controlli di budget che il proxy applica alle richieste. La dashboard estende quella già presente in LiteLLM, senza duplicarne le funzioni esistenti, aggiungendo le metriche della cache semantica, il calcolo del costo evitato e del risparmio netto, la gestione dei listini di prezzo dei modelli, la consultazione delle voci in cache e la previsione di spesa di fine mese. (verbale esterno del 2026-11-18, sezione «Contesto e architettura base (LiteLLM)»)
+    Questa sezione descrive la dashboard FinOps, utilizzata dall'Amministratore e, per il solo budget del proprio team, dal Responsabile di team, e i controlli di budget che il proxy applica alle richieste. La dashboard estende quella già presente in LiteLLM, senza duplicarne le funzioni esistenti, aggiungendo le metriche della cache semantica, il calcolo del costo evitato e del risparmio netto, la gestione dei listini di prezzo dei modelli, la consultazione delle voci in cache e la previsione di spesa di fine mese. (verbale esterno del 2026-11-18, sezione «Contesto e architettura base (LiteLLM)»)
   ],
 
   casi: (
@@ -30,22 +31,22 @@
       n: 9,
       sistema: "B",
       origine: (4, 6),
-      primario: "Amministratore",
-      pre: ([L'Amministratore dispone di credenziali.],),
-      post: ([L'Amministratore può usare le funzioni della dashboard.],),
-      trigger: [L'Amministratore chiede di accedere alla dashboard.],
+      primario: "Utente della dashboard",
+      pre: ([L'Utente della dashboard dispone di credenziali.],),
+      post: ([L'Utente della dashboard può usare le funzioni previste per il suo ruolo: UC30 «Consultare il budget del proprio team» se è un Responsabile di team, tutti gli altri casi d'uso della dashboard se è un Amministratore.],),
+      trigger: [L'Utente della dashboard chiede di accedere alla dashboard.],
       scenario: (
-        [Il sistema chiede le credenziali all'Amministratore.],
-        [L'Amministratore fornisce le proprie credenziali.],
+        [Il sistema chiede le credenziali all'Utente della dashboard.],
+        [L'Utente della dashboard fornisce le proprie credenziali.],
         [Il sistema verifica le credenziali.],
-        [Il sistema consente l'accesso alle funzioni della dashboard.],
+        [Il sistema consente l'accesso alle funzioni previste per il ruolo dell'Utente della dashboard.],
       ),
       alternativi: (
         alternativo("3a", [Le credenziali non sono valide.],
           passi: ([Il sistema rifiuta l'accesso e comunica che le credenziali non sono valide.],),
           esito: [si rientra al passo 1.]),
       ),
-      da-confermare: [Il gruppo propone di riusare l'accesso già presente nella dashboard di LiteLLM invece di crearne uno nuovo. Vanno confermati chi sono gli Amministratori e se serve un secondo ruolo, per esempio un responsabile di team che veda solo i consumi del proprio team: il verbale del 2026-10-26 chiede una dashboard «strettamente profilata per team», mentre quello del 2026-12-18 esclude soltanto il responsabile di team che assegna i budget. Il capitolato chiede #g("multi-tenancy", "multi-tenancy") e dati isolati tra team (slide 14 e 17): vedi RF42.],
+      da-confermare: [Il gruppo propone di riusare l'accesso già presente nella dashboard di LiteLLM invece di crearne uno nuovo. Va confermato anche chi sono gli Amministratori.],
     ),
 
     caso-d-uso(
@@ -217,26 +218,26 @@
 
     caso-d-uso(
       "confronto-cache",
-      "Confrontare la cache semantica con la cache già presente",
+      "Confrontare la cache semantica con una cache a richieste identiche",
       n: 16,
       sistema: "B",
       origine: (1, 7),
       primario: "Amministratore",
       pre: ([L'Amministratore ha concluso UC9.],),
-      post: ([L'Amministratore ha visto il confronto tra la cache semantica e la cache già presente in LiteLLM per il periodo e il modello scelti, includendo il risparmio aggiuntivo degli hit semantici.],),
-      trigger: [L'Amministratore chiede di confrontare la cache semantica con la cache già presente.],
+      post: ([L'Amministratore ha visto il confronto tra la cache semantica e una cache che risponde solo a richieste identiche per il periodo e il modello scelti, includendo il risparmio aggiuntivo degli hit semantici.],),
+      trigger: [L'Amministratore chiede di confrontare la cache semantica con una cache che risponde solo a richieste identiche.],
       scenario: (
         [L'Amministratore sceglie il periodo e il modello.],
         [Il sistema mostra il risparmio ottenuto dai soli hit esatti.],
         [Il sistema mostra il risparmio aggiuntivo ottenuto dagli hit semantici.],
-        [Il sistema mostra il miglioramento complessivo rispetto alla sola cache già presente.],
+        [Il sistema mostra il miglioramento complessivo rispetto a una cache che risponde solo a richieste identiche.],
       ),
       alternativi: (
         alternativo("2a", [Nessun hit corrisponde alla scelta fatta.],
           passi: ([Il sistema segnala che non ci sono hit per il periodo e il modello scelto.],),
           esito: esito-successo),
       ),
-      da-confermare: [Quale cache è attiva oggi. Il capitolato parla di una cache che risponde solo a richieste identiche (slide 3), mentre il verbale del 2026-11-18 parla di #g("prompt-caching", "prompt caching"), che non restituisce risposte salvate. Se oggi è attiva una cache delle risposte, gli hit esatti la rappresentano; altrimenti va deciso con che cosa confrontare la cache semantica, per esempio con le metriche che LiteLLM già espone.],
+      da-confermare: [Il termine di confronto è una proposta del gruppo: una cache che risponde solo a richieste identiche, come quella descritta dal capitolato (slide 3), rappresentata dagli hit esatti. Oggi presso la proponente è attivo solo il #g("prompt-caching", "prompt caching"), che non restituisce risposte salvate (resoconto del verbale interno del 2026-12-23). Il risparmio rispetto alla situazione di oggi si vede in UC15.],
     ),
 
     caso-d-uso(
@@ -326,12 +327,14 @@
         [Il sistema conferma l'eliminazione all'Amministratore.],
       ),
       alternativi: (
-        alternativo("3a", [L'Amministratore annulla l'eliminazione.],
-          passi: ([Il sistema lascia la voce in cache.],),
-          esito: [il caso d'uso fallisce.]),
         alternativo("4a", [La voce non esiste più, perché dopo la consultazione è scaduta o è già stata eliminata da un altro Amministratore.],
           passi: ([Il sistema comunica che la voce non esiste più.],),
           esito: esito-successo),
+      ),
+      errori: (
+        errore("3a", [L'Amministratore annulla l'eliminazione.],
+          passi: ([Il sistema lascia la voce in cache.],),
+          esito: [la voce resta in cache.]),
       ),
     ),
 
@@ -376,12 +379,14 @@
         [Il sistema conferma la chiusura all'Amministratore.],
       ),
       alternativi: (
-        alternativo("2a", [L'Amministratore annulla la chiusura.],
-          passi: ([Il sistema lascia aperta la segnalazione.],),
-          esito: [il caso d'uso fallisce.]),
         alternativo("3a", [La segnalazione è già chiusa, perché dopo la consultazione è già stata chiusa da un altro Amministratore.],
           passi: ([Il sistema comunica che la segnalazione è già stata chiusa.],),
           esito: esito-successo),
+      ),
+      errori: (
+        errore("2a", [L'Amministratore annulla la chiusura.],
+          passi: ([Il sistema lascia aperta la segnalazione.],),
+          esito: [la segnalazione resta aperta.]),
       ),
       diagramma: diagramma("UC19"),
     ),
@@ -430,6 +435,29 @@
     ),
 
     caso-d-uso(
+      "budget-proprio-team",
+      "Consultare il budget del proprio team",
+      n: 30,
+      sistema: "B",
+      origine: (6, 8),
+      primario: "Responsabile di team",
+      pre: ([Il Responsabile di team ha concluso UC9.],),
+      post: ([Il Responsabile di team ha visto la spesa del mese del team scelto e dei suoi componenti e, dove è assegnato un budget, il budget e la quota consumata.],),
+      trigger: [Il Responsabile di team chiede di controllare il budget del suo team.],
+      scenario: (
+        [Il sistema mostra i team affidati al Responsabile di team, ognuno con il budget del team, la spesa del mese e la quota consumata.],
+        [Il Responsabile di team sceglie un team.],
+        [Il sistema mostra, per ogni componente del team, la spesa del mese e, se assegnati in quel team, il budget e la quota consumata.],
+      ),
+      alternativi: (
+        alternativo("1a", [Nessun componente di un team ha un budget assegnato.],
+          passi: ([Il sistema mostra per quel team solo la spesa del mese e segnala che non c'è un budget.],),
+          esito: [si rientra al passo 2.]),
+      ),
+      da-confermare: [La proponente ha confermato che il ruolo serve per controllare il budget e non per la cache semantica. Va confermato se il Responsabile di team deve vedere anche gli avvisi (UC29) e la previsione di spesa (UC27) del suo team, e da dove il sistema ricava di quali team è responsabile.],
+    ),
+
+    caso-d-uso(
       "soglia-avviso",
       "Impostare la soglia e i canali di avviso di un team",
       n: 22,
@@ -462,7 +490,7 @@
       origine: (8,),
       primario: "Amministratore",
       pre: ([L'Amministratore ha concluso UC9.],),
-      post: ([L'Amministratore ha visto la spesa prevista a fine mese di ogni team e quali team, secondo la previsione, supereranno il loro budget.],),
+      post: ([L'Amministratore ha visto la spesa prevista a fine mese di ogni team per cui i dati bastano a stimarla e quali di questi team, secondo la previsione, supereranno il loro budget.],),
       trigger: [L'Amministratore chiede di vedere la previsione di spesa.],
       scenario: (
         [Il sistema calcola la spesa prevista a fine mese di ogni team (comportamento interno «Calcolo della previsione di spesa»).],
@@ -493,19 +521,21 @@
         [Il sistema mostra la domanda e la risposta attualmente associate alla voce.],
         [L'Amministratore inserisce la risposta corretta.],
         [Il sistema verifica che la risposta inserita non sia vuota e sia diversa da quella salvata.],
-        [Il sistema aggiorna la risposta associata alla voce in cache e registra che la voce è stata modificata.],
+        [Il sistema aggiorna la risposta associata alla voce in cache.],
         [Il sistema conferma la modifica all'Amministratore.],
       ),
       alternativi: (
-        alternativo("3a", [L'Amministratore annulla la modifica.],
-          passi: ([Il sistema mantiene invariata la voce in cache.],),
-          esito: [il caso d'uso fallisce.]),
         alternativo("4a", [La risposta inserita è vuota o uguale a quella salvata.],
           passi: ([Il sistema mostra un messaggio di errore che ne indica il motivo.],),
           esito: [si rientra al passo 3.]),
-        alternativo("5a", [La voce non esiste più, perché dopo la consultazione è scaduta o è stata eliminata da un altro Amministratore.],
+      ),
+      errori: (
+        errore("3a", [L'Amministratore annulla la modifica.],
+          passi: ([Il sistema mantiene invariata la voce in cache.],),
+          esito: [la voce resta in cache con la risposta di prima.]),
+        errore("5a", [La voce non esiste più, perché dopo la consultazione è scaduta o è stata eliminata da un altro Amministratore.],
           passi: ([Il sistema comunica che la voce non esiste più.],),
-          esito: [il caso d'uso fallisce.]),
+          esito: [nessuna voce è stata modificata.]),
       ),
       da-confermare: [La modifica di una voce è una proposta del gruppo: nessun verbale la chiede. DE19 prevede che l'Amministratore elimini le voci errate (UC18); con la modifica può correggere la risposta senza perdere la voce.],
     ),
@@ -535,7 +565,7 @@
     attivita(
       "attribuzione-costo",
       "Calcolo e attribuzione del costo di una richiesta",
-      descrizione: [Parte alla fine di ogni richiesta. Una rinuncia alla cache segue il ramo del miss; una richiesta rifiutata non ha un costo del modello. Per una voce rigenerata (RF39) il sistema calcola e registra solo il costo della rigenerazione, senza team né utente. I costi che registra sono quelli che la dashboard FinOps legge quando l'Amministratore li consulta, per esempio con UC20.],
+      descrizione: [Parte alla fine di ogni richiesta. Una rinuncia alla cache segue il ramo del miss; una richiesta rifiutata non ha un costo del modello. I costi che registra sono quelli che la dashboard FinOps legge quando l'Amministratore li consulta, per esempio con UC20.],
       passi: (
         [Il sistema riceve l'esito di una richiesta conclusa (hit o miss) con i token, la #g("chiave-api", "chiave API") usata e la data.],
         [Il sistema individua l'utente titolare della chiave e il team in cui la chiave si trovava alla data della richiesta.],
@@ -550,10 +580,11 @@
       "verifica-budget",
       "Verifica del budget di una richiesta",
       caso: "risposta",
-      passi-caso: "lo scenario 1a",
+      passi-caso: "lo scenario di errore 1a",
+      descrizione: [Se la spesa o il budget non si possono leggere, il sistema non blocca la richiesta: è il comportamento di LiteLLM con la configurazione predefinita, che il fork mantiene.],
       passi: (
         [Il sistema legge la spesa del mese corrente dell'utente richiedente.],
-        [Il sistema individua il budget assegnato all'utente. Se non è impostato, la richiesta prosegue verso la ricerca in cache.],
+        [Il sistema individua il budget assegnato all'utente. Se il budget non è impostato, oppure se la spesa o il budget non si possono leggere, la richiesta prosegue verso la ricerca in cache.],
         [Il sistema confronta la spesa con il budget.],
         [Se la spesa ha raggiunto il budget, il sistema rifiuta la richiesta, anche se la risposta si potrebbe prendere dalla cache, e comunica al Client conversazionale che il budget è esaurito; altrimenti la richiesta prosegue verso la ricerca in cache. Una risposta già in corso si completa anche se nel frattempo la spesa supera il budget, entro la #g("tolleranza-di-budget", "tolleranza") di RNF4.],
       ),
@@ -594,14 +625,13 @@ requisiti: (
     requisito("accesso-admin", "RF", n: 41,
       [Il sistema deve consentire l'accesso alla dashboard FinOps solo a chi si identifica con credenziali valide.],
       priorita: "Obbligatorio",
-      fonti: (fonte-dominio("la dashboard mostra costi e consumi per utente e può cambiare prezzi, soglie e voci in cache: va riservata a chi amministra il servizio"),),
+      fonti: (fonte-dominio("la dashboard mostra costi e consumi per utente e può cambiare prezzi, soglie e voci in cache: va riservata a chi è autorizzato"),),
       casi: ("autenticazione",)),
     requisito("isolamento-dati-team", "RF", n: 42,
       [Il sistema deve mostrare a chi consulta la dashboard solo i dati dei team per cui è abilitato.],
       priorita: "Obbligatorio",
-      fonti: (fonte-capitolato(14), fonte-capitolato(17), fonte-verbale(ve1026, "Profilazione multi-tenant e mobilità del personale")),
-      casi: ("autenticazione",),
-      da-confermare: [Oggi l'unico ruolo è l'Amministratore, abilitato a tutti i team. Va chiesto a Var Group se serve un ruolo limitato a un team, come suggerisce il verbale del 2026-10-26 con la dashboard «strettamente profilata per team»: il verbale del 2026-12-18 esclude soltanto il responsabile di team che assegna i budget.]),
+      fonti: (fonte-capitolato(14), fonte-capitolato(17), fonte-verbale(ve1026, "Profilazione multi-tenant e mobilità del personale"), fonte-decisione("D118", vi1223)),
+      casi: ("autenticazione", "budget-proprio-team")),
 
     // Listini
     requisito("listino-consulta", "RF", n: 43,
@@ -676,7 +706,7 @@ requisiti: (
       fonti: (fonte-verbale(ve1026, "Calcolo dei costi complessivi e pricing"), fonte-decisione("D47", ve1209),),
       casi: ("costi-effettivi", "risparmio-netto", "costo-fisso")),
     requisito("costo-operazioni-cache", "RF", n: 56,
-      [Il sistema deve calcolare il costo delle operazioni della cache che usano un modello: per ogni richiesta sottoposta alla cache, l'embedding e le altre operazioni; se la rigenerazione (RF39) è attiva, anche la rigenerazione di ogni voce.],
+      [Il sistema deve calcolare il costo delle operazioni della cache che usano un modello: per ogni richiesta sottoposta alla cache, l'embedding e le altre operazioni.],
       priorita: "Obbligatorio",
       fonti: (fonte-verbale(ve1026, "Calcolo dei costi complessivi e pricing"), fonte-verbale(ve1127, "Architettura, diagramma di flusso e gestione multi-turno"), fonte-decisione("D48", ve1209),),
       casi: ("costi-effettivi", "risparmio-netto"), attivita: "attribuzione-costo"),
@@ -691,11 +721,11 @@ requisiti: (
       fonti: (fonte-capitolato(13), fonte-capitolato(14), fonte-verbale(ve1026, "Calcolo dei costi complessivi e pricing"), fonte-verbale(ve1127, "Costi, modelli e dati per le previsioni")),
       casi: ("risparmio-netto",)),
     requisito("confronto-cache-attuale", "RF", n: 59,
-      [Il sistema deve mostrare il risparmio dei soli hit esatti accanto a quello degli hit semantici, per misurare il miglioramento rispetto alla cache già presente in LiteLLM.],
+      [Il sistema deve mostrare il risparmio dei soli hit esatti accanto a quello degli hit semantici, per misurare il miglioramento rispetto a una cache che risponde solo a richieste identiche.],
       priorita: "Obbligatorio",
-      fonti: (fonte-verbale(ve1118, "Funzionamento della cache semantica e similarità"), fonte-verbale(ve1118, "Dashboard, perimetro PoC / MVP e funzionalità opzionali")),
+      fonti: (fonte-capitolato(3), fonte-verbale(ve1118, "Funzionamento della cache semantica e similarità"), fonte-verbale(ve1118, "Dashboard, perimetro PoC / MVP e funzionalità opzionali")),
       casi: ("confronto-cache",),
-      da-confermare: [Quale cache è attiva oggi (UC16): se non restituisce risposte salvate, gli hit esatti non la rappresentano.]),
+      da-confermare: [Il confronto con una cache che risponde solo a richieste identiche, invece che con la situazione di oggi, è una proposta del gruppo (UC16).]),
 
     // Voci in cache e segnalazioni
     requisito("voci-elenco", "RF", n: 60,
@@ -740,9 +770,8 @@ requisiti: (
     requisito("consumi-raggruppati", "RF", n: 64,
       [L'Amministratore deve poter consultare token, costo effettivo e costo evitato del periodo raggruppati per team o per utente.],
       priorita: "Obbligatorio",
-      fonti: (fonte-capitolato(13), fonte-capitolato(14), fonte-capitolato(17), fonte-verbale(ve1026, "Profilazione multi-tenant e mobilità del personale")),
-      casi: ("consumi",),
-      da-confermare: [La domanda 4 del 2026-11-30 su Teams, su chi sia l'utente a cui attribuire un consumo, è stata rinviata alla formazione su LiteLLM: vedi RV5.]),
+      fonti: (fonte-capitolato(13), fonte-capitolato(14), fonte-capitolato(17), fonte-verbale(ve1026, "Profilazione multi-tenant e mobilità del personale"), fonte-decisione("D118", vi1223)),
+      casi: ("consumi",)),
     requisito("consumi-dettaglio", "RF", n: 65,
       [L'Amministratore deve poter vedere per ogni team gli utenti che lo compongono con i loro token e costi.],
       priorita: "Desiderabile",
@@ -761,13 +790,17 @@ requisiti: (
       casi: ("consumi", "dettaglio-consumi"),
       da-confermare: [La domanda 6 del 2026-11-30 su Teams, che chiedeva di vedere per ogni team budget, spesa e percentuale usata, è rinviata a un incontro a voce: il requisito è una proposta del gruppo, tratta dal capitolato (slide 14: budget e alert).]),
     requisito("attribuzione-chiave", "RV", n: 5,
-      [Il sistema deve attribuire ogni richiesta all'utente e al team della chiave API con cui è stata inviata, secondo i gruppi di chiavi definiti in LiteLLM.],
+      [Il sistema deve attribuire ogni richiesta all'utente titolare della chiave API personale con cui è stata inviata e al team a cui la chiave è associata in LiteLLM, senza dividere il costo tra più team.],
       priorita: "Obbligatorio",
-      fonti: (fonte-verbale(ve1026, "Profilazione multi-tenant e mobilità del personale"), fonte-verbale(ve1211, "Attribuzione dei consumi")),
-      casi: ("consumi",), attivita: "attribuzione-costo",
-      da-confermare: [Alla formazione su LiteLLM Var Group ha mostrato che ogni utente ha una sua chiave API e che le chiavi si raggruppano in team dentro LiteLLM. Var Group non ha confermato questo meccanismo come attribuzione dei consumi: la domanda 4 del 2026-11-30 su Teams è stata rinviata. Va chiesta la conferma su Teams. Va confermato anche che un utente che appartiene a più team ha una chiave API per ciascun team, perché il costo si attribuisce al team della chiave.]),
+      fonti: (fonte-verbale(ve1026, "Profilazione multi-tenant e mobilità del personale"), fonte-verbale(ve1211, "Attribuzione dei consumi"), fonte-decisione("D118", vi1223)),
+      casi: ("consumi",), attivita: "attribuzione-costo"),
 
     // Budget, soglie, avvisi, blocco
+    requisito("budget-responsabile", "RF", n: 89,
+      [Il Responsabile di team deve poter consultare, solo per i team di cui è responsabile, il budget, la spesa del mese e la quota consumata, sia dell'intero team sia di ogni componente.],
+      priorita: "Desiderabile",
+      fonti: (fonte-decisione("D118", vi1223),),
+      casi: ("budget-proprio-team",)),
     requisito("soglia-avviso-imposta", "RF", n: 69,
       [L'Amministratore deve poter impostare per ogni team una soglia di avviso, in percentuale del budget del team.],
       priorita: "Obbligatorio",
@@ -869,13 +902,13 @@ requisiti: (
     eliminato("UC", 23, "La rilevazione della soglia è un comportamento interno; la consultazione degli avvisi è UC29."),
     eliminato("UC", 24, "Rappresenta un comportamento interno, non un caso d'uso."),
     eliminato("UC", 25, "Rappresenta un comportamento interno, non un caso d'uso."),
-    eliminato("UC", 26, "Diventa lo scenario alternativo 1a di UC1 (budget esaurito)."),
+    eliminato("UC", 26, "Diventa lo scenario di errore 1a di UC1 (budget esaurito)."),
     eliminato("RF", 68, "Derivava da UC21, eliminato per lo stesso motivo."),
   ),
 
   copertura: (
     punto-capitolato(2, [Non ci sono ancora sistemi evoluti per fornire viste granulari sui costi, che di solito si conoscono solo con la fattura finale.], requisiti: ("consumi-raggruppati", "costi-effettivi", "previsione-spesa")),
-    punto-capitolato(6, [LiteLLM non ha una dashboard FinOps nativa né una previsione di spesa, e la sua multi-tenancy è limitata: è difficile isolare i costi per team.], requisiti: ("costi-effettivi", "consumi-raggruppati", "previsione-spesa", "isolamento-dati-team")),
+    punto-capitolato(6, [LiteLLM non ha una dashboard FinOps nativa né una previsione di spesa, e la sua #g("multi-tenancy", "multi-tenancy") è limitata: è difficile isolare i costi per team.], requisiti: ("costi-effettivi", "consumi-raggruppati", "previsione-spesa", "isolamento-dati-team")),
     punto-capitolato(13, [La parte FinOps attribuisce ogni costo a team e utente.], requisiti: ("consumi-raggruppati", "consumi-dettaglio", "consumi-team-storico", "attribuzione-chiave")),
     punto-capitolato(13, [La parte FinOps attribuisce i costi anche ai progetti (anche slide 14).],
       esclusione: [I progetti di LiteLLM richiedono la licenza Enterprise, che la proponente non usa: la proponente li ha esclusi (DE37 del verbale esterno del 2026-12-18), e i costi si attribuiscono a team e utenti.]),

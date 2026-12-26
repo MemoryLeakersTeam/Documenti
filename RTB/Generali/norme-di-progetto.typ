@@ -63,6 +63,10 @@ I termini con pedice #sub[G] rimandano alla voce corrispondente del #g("glossari
 - _Way of Working_ v1.0.0, Memory Leakers, autore Riccardo Peresson, 2026-10-29: `Candidatura/Generali/WoW.typ` nel #g("repository", "repository") `Documenti`;
 - ISO/IEC 12207:1995, _Information technology — Software life cycle processes_. La divisione in processi primari, di supporto e organizzativi è di questa edizione;
   // TODO(dato): link allo standard e data di consultazione
+- Object Management Group, _OMG Unified Modeling Language (OMG UML)_, versione 2.5.1, documento formal/2017-12-05, dicembre 2017;
+  // TODO(dato): link alla specifica e data di consultazione
+- A. Cockburn, _Writing Effective Use Cases_, Addison-Wesley, 2001. La numerazione degli scenari (numero del passo e lettera, asterisco per una situazione possibile in qualunque passo) segue questo testo;
+- Prof. R. Cardin, annuncio «Rappresentazione Use-Cases» nel forum del corso di Ingegneria del Software, 2026-12-12: le estensioni riportano alle postcondizioni dello scenario principale, gli errori stanno negli scenari di errore. #link("https://stem.elearning.unipd.it/mod/forum/discuss.php?d=77693")[stem.elearning.unipd.it/mod/forum/discuss.php?d=77693], consultato il 2026-12-13;
 - _Conventional Commits_ 1.0.0: #link("https://www.conventionalcommits.org/it/v1.0.0/")[conventionalcommits.org/it/v1.0.0], consultato il 2026-11-11.
 
 = Processi primari <primari>
@@ -159,6 +163,7 @@ Gli #g("use-case", "Use Case") descrivono come un #g("attore", "attore") raggiun
 *Postcondizioni.*
 - Descrivono cosa è vero alla fine, se l'obiettivo è stato raggiunto (per esempio «l'ordine è registrato e la conferma è inviata»).
 - Descrivono lo stato del sistema, non i passi per arrivarci.
+- Valgono alla fine dello scenario principale e di ogni scenario alternativo, mai alla fine di uno scenario di errore.
 
 *Trigger.*
 - È l'evento che avvia il caso d'uso: un'azione dell'attore primario o un evento esterno (per esempio «l'utente richiede l'esportazione dei dati»).
@@ -170,23 +175,35 @@ Gli #g("use-case", "Use Case") descrivono come un #g("attore", "attore") raggiun
   - passi numerati, uno per riga, di norma da 3 a 9;
   - ogni passo è una frase semplice in forma attiva, nella forma soggetto-verbo-complemento, che indica chi compie l'azione;
   - ogni passo descrive l'intenzione e fa avanzare verso l'obiettivo, senza dettagli di interfaccia;
-  - niente condizioni o cicli nel flusso: le varianti stanno negli scenari alternativi;
+  - niente condizioni o cicli nel flusso: le varianti si trovano negli scenari alternativi, gli errori negli scenari di errore;
   - un passo che richiama un altro caso d'uso ne riporta l'identificativo (per esempio «Il sistema esegue `UC2`»).
 
 *Scenari alternativi.*
-- Descrivono tutto ciò che si discosta dallo scenario principale: errori, alternative e casi rari.
+- Descrivono i percorsi diversi dallo scenario principale con cui l'attore raggiunge comunque l'obiettivo: alternative, casi rari e problemi che il sistema risolve senza rinunciare all'obiettivo. Alla fine valgono sempre le postcondizioni dello scenario principale.
 - Ogni scenario alternativo si aggancia a un passo dello scenario principale, con il numero del passo e una lettera (`5a`, `5b`), e indica:
-  - la *condizione* che si verifica (per esempio «5a. Il pagamento è rifiutato»);
+  - la *condizione* che si verifica (per esempio «5a. Il cliente sceglie il pagamento alla consegna»);
   - i *passi di gestione*, numerati (`5a1`, `5a2`);
-  - l'*esito*: si rientra nello scenario principale a un passo indicato; oppure il caso d'uso termina con successo senza i passi successivi, perché l'obiettivo è raggiunto e valgono le postcondizioni; oppure il caso d'uso fallisce. Se lo scenario esegue un caso d'uso con «extend», l'esito indica anche cosa succede se quel caso d'uso fallisce (per esempio «se `UC2` fallisce, fallisce anche questo caso d'uso»).
-- Per trovarli, a ogni passo ci si chiede: «cosa può andare storto o essere diverso qui?».
+  - l'*esito*: si rientra nello scenario principale a un passo indicato; oppure il caso d'uso termina con successo senza i passi successivi, perché l'obiettivo è raggiunto e valgono le postcondizioni.
+- Uno scenario alternativo non fallisce mai: se l'obiettivo non si raggiunge, è uno scenario di errore.
+- Per trovarli, a ogni passo ci si chiede: «cosa può andare storto o essere diverso qui?». Se l'obiettivo si raggiunge comunque, la risposta è uno scenario alternativo; altrimenti è uno scenario di errore.
 - Uno scenario alternativo lungo o comune a più casi d'uso diventa un caso d'uso a sé, collegato con una relazione «extend» (@uml). Il testo resta la fonte: condizione e passo di aggancio devono coincidere con quelli del diagramma.
+- Anche con «extend» il caso esteso arriva alle sue postcondizioni. Se il caso d'uso che estende può fallire, l'esito dice come il caso esteso le raggiunge comunque (per esempio «se `UC5` fallisce, l'ordine si registra senza buono sconto»). Se invece in quel caso l'obiettivo del caso esteso non si raggiunge, la situazione è uno scenario di errore del caso esteso.
+
+*Scenari di errore.*
+- Descrivono le situazioni in cui l'obiettivo dell'attore non si raggiunge: errori, guasti senza rimedio, dati che il sistema rifiuta e casi limite. Le postcondizioni dello scenario principale non valgono.
+- Non si rappresentano con «extend»: un'estensione riporta sempre alle postcondizioni dello scenario principale, mentre un errore le cambia.
+- Ogni scenario di errore si aggancia a un passo dello scenario principale come gli scenari alternativi (`5b`); la lettera è unica tra gli scenari alternativi e di errore dello stesso passo. Uno scenario di errore che può verificarsi in qualunque passo si indica con l'asterisco (`*a`).
+- Ogni scenario di errore indica:
+  - la *condizione* che si verifica (per esempio «5b. Il pagamento è rifiutato»);
+  - i *passi di gestione*, numerati (`5b1`, `5b2`), cioè che cosa fa il sistema (per esempio «Il sistema comunica al cliente che il pagamento non è andato a buon fine»);
+  - l'*esito*: il caso d'uso fallisce; se serve, si aggiunge che cosa resta vero (per esempio «nessun ordine è registrato»).
+- Se un errore è rappresentato da un altro caso d'uso, per esempio perché è comune a più casi d'uso, lo scenario di errore ne riporta l'identificativo («Il sistema esegue `UC8`»). Il caso d'uso che lo rappresenta elenca gli scenari di errore da cui viene eseguito. Il collegamento sta nel testo: nel diagramma non si disegna una relazione «extend».
 
 ===== Identificativi <uc-id>
 
 - Un caso d'uso si identifica come `UCn`, con `n` intero che aumenta progressivamente.
 - `UCn.m` indica un sotto-caso che appartiene a un solo caso padre, `UCn`: per esempio `UC4.2` è il secondo sotto-caso di `UC4`.
-- Un caso d'uso incluso o esteso da più casi d'uso ha un suo identificativo `UCn`, perché non appartiene a un solo padre.
+- Un caso d'uso incluso o esteso da più casi d'uso, o che rappresenta gli scenari di errore di più casi d'uso, ha un suo identificativo `UCn`, perché non appartiene a un solo padre.
 - L'identificativo si prenota prima di usarlo (@id) e non si riusa, nemmeno se il caso d'uso viene eliminato.
 
 ==== Requisiti <requisiti>
@@ -267,7 +284,8 @@ Un comportamento interno del sistema che nessun attore avvia né vede, e che qui
 
 Il diagramma dei casi d'uso segue queste regole:
 - le estensioni si rappresentano con relazioni «extend», dirette dal caso d'uso che estende verso quello esteso;
-- su ogni relazione «extend» si scrive la *condizione* in cui l'estensione avviene, nella stessa forma del campo Scenari alternativi (per esempio «se il pagamento è rifiutato»);
+- su ogni relazione «extend» si scrive la *condizione* in cui l'estensione avviene, nella stessa forma del campo Scenari alternativi (per esempio «se il cliente ha un buono sconto»);
+- un errore non si rappresenta con «extend»: sta negli scenari di errore del caso d'uso (@uc);
 - se l'estensione si aggancia a un passo preciso, si indica anche il punto di estensione (per esempio `passo 5`);
 - una relazione «extend» senza condizione è un errore: il Verificatore la segnala;
 - un'inclusione obbligatoria si rappresenta con «include», senza condizione;

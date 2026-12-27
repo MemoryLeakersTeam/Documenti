@@ -175,6 +175,8 @@ I dati trattati comprendono domande e risposte che possono contenere informazion
 - verbale interno del 2026-11-24, che contiene la decisione D28 sul mancato salvataggio in cache quando il modello dà un errore o non risponde: #link("https://memoryleakersteam.github.io/pdf/rtb/verbali_interni/2026-11-24.pdf")\;
 - verbale interno del 2026-12-09, che riporta le risposte della proponente alle domande fatte tramite chat su Microsoft Teams: #link("https://memoryleakersteam.github.io/pdf/rtb/verbali_interni/2026-12-09.pdf")\;
 - verbale interno del 2026-12-15, che contiene la decisione D94 sull'accuratezza degli hit semantici: #link("https://memoryleakersteam.github.io/pdf/rtb/verbali_interni/2026-12-15.pdf")\;
+// TODO: aggiungere il link al .pdf quando è sul sito
+- verbale interno del 2026-12-23, che contiene la decisione D118 sulle risposte della proponente all'Analisi dei Requisiti, in attesa di approvazione;
 - lezione T05 «Analisi dei requisiti», prof. Tullio Vardanega, Ingegneria del Software, A.A. 2026/2027: #link("https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T05.pdf") (consultata il 2026-12-21);
 - documentazione di LiteLLM, versione 1.91.2: #link("https://docs.litellm.ai/") (consultata il 2026-12-21);
 - dataset dei consumi di 10 team nei mesi 2026-10 e 2026-11, inviato dalla proponente per email (D46 del verbale interno del 2026-12-09).
@@ -199,10 +201,10 @@ I termini seguenti hanno un significato preciso in questo documento. Le voci del
   [Timeout del modello], [Tempo entro il quale il modello deve rispondere, configurato nel proxy. È diverso dal tempo massimo della ricerca.],
   [Risposta di errore], [Risposta del modello con un codice di stato HTTP di errore. Le risposte non valide ma senza guasto tecnico, che D53 del verbale interno del 2026-12-09 chiama anch'esse «risposte di errore», sono trattate a parte (RF38).],
   [Informazioni riservate o sensibili], [Dati personali, informazioni sulle risorse umane, contenuto di documenti riservati e segreti aziendali. La definizione parte dagli esempi del verbale esterno del 2026-11-18; la proponente l'ha accettata come punto di partenza, da estendere se i test mostrano altri casi.],
-  [Extra-#g("latenza", "latenza")], [Differenza tra il tempo di risposta con la cache semantica e quello del flusso con la sola cache già presente in LiteLLM.],
+  [Extra-#g("latenza", "latenza")], [Differenza tra il tempo di risposta con la cache semantica e quello del flusso senza la cache semantica.],
   [Costo evitato], [Costo che una richiesta servita dalla cache avrebbe avuto se fosse stata servita dal modello, calcolato sui token della richiesta e della risposta salvata e sul listino vigente alla data dell'hit (RF57).],
   [Risparmio netto], [Costo evitato meno il costo delle operazioni della cache e gli eventuali costi fissi.],
-  [Budget di un utente], [Spesa mensile massima di un utente. La assegna la proponente, fuori dal sistema, tramite il responsabile del team. Presso la proponente un utente può appartenere a più team, con un budget in ciascuno; il prodotto considera solo il caso di una chiave API personale associata a un team, e non divide i costi tra più team (RV5).],
+  [Budget di un utente], [Spesa mensile massima di un utente: la somma dei budget che i responsabili dei suoi team gli assegnano in ciascun team (verbale esterno del 2026-12-18). I budget si assegnano fuori dal sistema. Il costo di una richiesta, invece, non si divide tra più team: va al team associato alla chiave API personale (RV5).],
   [Budget del team], [Somma degli importi che i responsabili di un team assegnano ai suoi componenti. Definizione proposta dal gruppo.],
   [Layer 1, Layer 2], [I due livelli di modelli della proponente, descritti nell'architettura di riferimento.],
 )

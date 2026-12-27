@@ -454,6 +454,11 @@
           passi: ([Il sistema mostra per quel team solo la spesa del mese e segnala che non c'è un budget.],),
           esito: [si rientra al passo 2.]),
       ),
+      errori: (
+        errore("1b", [Al Responsabile di team non è affidato nessun team.],
+          passi: ([Il sistema segnala che non ci sono team da mostrare.],),
+          esito: [nessun budget è stato mostrato.]),
+      ),
       da-confermare: [La proponente ha confermato che il ruolo serve per controllare il budget e non per la cache semantica. Va confermato se il Responsabile di team deve vedere anche gli avvisi (UC29) e la previsione di spesa (UC27) del suo team, e da dove il sistema ricava di quali team è responsabile.],
     ),
 

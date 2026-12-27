@@ -305,13 +305,13 @@
       priorita: "Opzionale",
       fonti: (fonte-decisione("DE25", ve1211),), casi: ("risposta", "inoltro")),
     requisito("extra-latenza", "RNF", n: 1,
-      [Il sistema deve aggiungere meno di 0,5 s al tempo di risposta, al 90° percentile, rispetto al flusso con la sola cache già presente in LiteLLM, per preparazione del testo, embedding e ricerca in cache. Il tempo si misura sul proxy, dalla ricezione della richiesta all'inoltro al modello o alla restituzione della risposta salvata, escluso il tempo del controllo dell'input dei guardrail (RF23).],
+      [Il sistema deve aggiungere meno di 0,5 s al tempo di risposta, al 90° percentile, rispetto al flusso senza la cache semantica, per preparazione del testo, embedding e ricerca in cache. Il tempo si misura sul proxy, dalla ricezione della richiesta all'inoltro al modello o alla restituzione della risposta salvata, escluso il tempo del controllo dell'input dei guardrail (RF23).],
       priorita: "Obbligatorio",
       fonti: (fonte-decisione("DE5", ve1118), fonte-decisione("DE11", ve1127), fonte-decisione("DE22", ve1211), fonte-decisione("DE29", ve1218), fonte-decisione("D118", vi1223)), casi: ("risposta",)),
     requisito("accuratezza", "RNF", n: 2,
-      [Il sistema deve dare hit semantici corretti, cioè con una voce la cui domanda è equivalente a quella della richiesta, in almeno l'80% degli hit semantici ottenuti su un insieme di 100-200 coppie di domande etichettate come equivalenti o non equivalenti, preparato dal gruppo e descritto nel #g("piano-di-qualifica", "Piano di Qualifica").],
+      [Il sistema deve dare hit semantici corretti, cioè con una voce la cui domanda è equivalente a quella della richiesta, in almeno l'80% degli hit semantici ottenuti su un insieme di 100-200 coppie di domande etichettate come equivalenti o non equivalenti, preparato dal gruppo e descritto nel #g("piano-di-qualifica", "Piano di Qualifica"). La soglia dell'80% è indicativa.],
       priorita: "Desiderabile",
-      fonti: (fonte-decisione("D94", vi1215), fonte-decisione("DE30", ve1218)), casi: ("risposta",)),
+      fonti: (fonte-decisione("D94", vi1215), fonte-decisione("DE30", ve1218), fonte-decisione("D118", vi1223)), casi: ("risposta",)),
   ),
 
   // UC3 «Adattare la risposta salvata» (diventato comportamento interno) e RNF3 «Soglia scelta sulla

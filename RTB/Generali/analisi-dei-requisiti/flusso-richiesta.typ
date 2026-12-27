@@ -44,10 +44,7 @@
       alternativi: (
         alternativo("1a", [La richiesta contiene dati personali o sensibili e il modulo opzionale di anonimizzazione è attivo.],
           passi: ([Il sistema anonimizza la richiesta (comportamento interno «Anonimizzazione della richiesta»).],),
-          esito: [si rientra al passo 2.]),
-        alternativo("1b", [Durante 1a1, l'anonimizzazione della richiesta non riesce.],
-          passi: ([Il sistema esclude la richiesta dalla ricerca e dal salvataggio in cache.],),
-          esito: [il caso d'uso fallisce, e UC1 inoltra la richiesta al modello (UC1, scenario 1b).]),
+          esito: [si rientra al passo 2 con il testo anonimizzato.]),
         alternativo("2a", [La conversazione non ha turni precedenti (turno singolo).],
           passi: (
             [Il sistema tratta la finestra dei turni precedenti come vuota.],
@@ -60,6 +57,11 @@
         alternativo("3a", [L'ultima domanda è già autonoma rispetto alla finestra di contesto.],
           passi: ([Il sistema mantiene l'ultima domanda senza aggiungere il contesto dei turni precedenti.],),
           esito: [il caso d'uso termina con successo.]),
+      ),
+      errori: (
+        errore("1b", [Durante 1a1, l'anonimizzazione della richiesta non riesce.],
+          passi: ([Il sistema esclude la richiesta dalla ricerca e dal salvataggio in cache.],),
+          esito: [la richiesta va al modello senza passare dalla cache (UC1, scenario 1b).]),
       ),
       // Diagramma condiviso con UC1, che lo include
       diagramma: diagramma("UC1"),
@@ -98,12 +100,12 @@
       "anonimizzazione-richiesta",
       "Anonimizzazione della richiesta",
       caso: "preparazione-richiesta",
-      passi-caso: "il passo 1 (scenari 1a e 1b)",
+      passi-caso: "il passo 1 (scenario alternativo 1a e scenario di errore 1b)",
       passi: (
         [Il sistema individua i dati personali o sensibili nel testo della richiesta.],
         [Il sistema maschera o rimuove i dati individuati.],
         [Se l'anonimizzazione riesce, il sistema passa il testo anonimizzato alle fasi successive di preparazione.],
-        [Se l'anonimizzazione fallisce, il sistema esclude la richiesta dalla ricerca e dal salvataggio in cache e la passa al modello (UC1, scenario 1b).],
+        [Se l'anonimizzazione fallisce, il sistema esclude la richiesta dalla ricerca e dal salvataggio in cache (UC6, scenario di errore 1b) e la passa al modello (UC1, scenario 1b).],
       ),
     diagramma: diagramma("attivita-anonimizzazione-richiesta"),
     ),

@@ -129,7 +129,7 @@ Queste metriche misurano la pianificazione delle attività (issue) e la rendicon
 #metriche(
   ([MPR-04], [Puntualità delle issue], [issue dello sprint chiuse entro la scadenza ÷ issue dello sprint con scadenza × 100], [≥ 80%], [≥ 95%]),
   ([MPR-05], [Rapporto tra le ore], [ore registrate nello sprint ÷ ore preventivate nello sprint × 100], [da 70% a 110%], [da 90% a 105%]),
-  ([MPR-06], [Tempestività delle ore], [ore registrate sul sito entro la fine dello sprint ÷ ore svolte nello sprint × 100], [≥ 80%], [100%]),
+  ([MPR-06], [Tempestività delle ore], [ore registrate sul sito prima della retrospettiva dello sprint ÷ ore svolte nello sprint × 100], [≥ 80%], [100%]),
   ([MPR-07], [Tracciabilità delle ore], [ore registrate con issue o nota ÷ ore registrate × 100], [≥ 95%], [100%]),
   ([MPR-08], [Distribuzione delle ore], [coefficiente di variazione delle ore registrate nello sprint dai sette componenti: scarto quadratico medio ÷ media × 100], [≤ 40%], [≤ 20%]),
 )
@@ -137,7 +137,7 @@ Queste metriche misurano la pianificazione delle attività (issue) e la rendicon
 Come si misurano:
 - *MPR-04.* Si contano le issue del repository `Documenti` indicate nella voce dello sprint del Piano di Progetto. La scadenza è quella scritta nell'issue; la data di chiusura comprende il tempo della #g("verifica", "verifica"). Le issue senza scadenza non si contano. Il repository del sito non è ancora incluso.
 - *MPR-05.* Il preventivo dello sprint è quello del Piano di Progetto (somma delle stime delle issue, più le ore di gestione e di verifica); le ore registrate sono quelle del file `dati/ore/ore-Sn.csv`.
-- *MPR-06.* La data di registrazione è quella del commit su `data/ore.json` del sito.
+- *MPR-06.* La data e l'ora di registrazione sono quelle del commit su `data/ore.json` del sito. Dallo sprint 4 il termine è l'inizio della retrospettiva (D77, verbale interno del 2026-12-15; D110, verbale interno del 2026-12-23). Per gli sprint 1, 2 e 3 il termine era la fine dello sprint; con quello nuovo le misure non cambiano.
 - *MPR-07.* Contano le ore con il campo issue o con il campo nota compilato.
 - *MPR-08.* Si usano le ore registrate da ogni componente nello sprint, anche se è zero.
 

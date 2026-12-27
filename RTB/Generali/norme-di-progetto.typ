@@ -599,6 +599,12 @@ Il verificatore approva l'integrazione di una pull request in `main` o `develop`
 Ogni membro del gruppo ricopre un ruolo alla volta. I ruoli ruotano a ogni #g("sprint", "sprint").
 I membri del gruppo si organizzano da soli la rotazione e registrano sul sito le ore svolte in ogni ruolo (@ore), così da controllare che ognuno li ricopra tutti.
 
+La rotazione tiene conto di due fattori:
+- la *distribuzione del lavoro nel tempo*: i ruoli si assegnano in modo che, sprint dopo sprint, il carico di lavoro sia equo tra i membri e ognuno ricopra tutti i ruoli, come indicato dalle ore registrate (@ore);
+- la *disponibilità di ogni membro per lo sprint a venire*: si considerano le ore che ognuno ha segnato sul calendario condiviso (@scaletta), perché chi ha meno disponibilità non riceva un ruolo che richiede più ore.
+
+I ruoli si assegnano alla Sprint Retrospective, al punto «Assegnazione dei ruoli per lo sprint successivo» della scaletta (@scaletta).
+
 I ruoli dello sprint in corso sono nel file `.github/ruoli.yml`: per ogni membro, il login GitHub, il nome e il ruolo. A ogni rotazione l'amministratore aggiorna il file con una pull request. Le automazioni leggono il file nella versione su `main`:
 - il controllo delle pull request accetta solo l'approvazione del verificatore (@pr);
 - il workflow di rilascio si avvia solo dal responsabile (@rilascio);

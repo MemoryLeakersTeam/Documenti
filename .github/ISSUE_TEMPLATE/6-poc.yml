@@ -140,7 +140,7 @@ body:
         - [ ] La CI (gate) è verde sulla PR
         - [ ] Nel repository non finiscono segreti, audio o dati personali
         - [ ] Se lo stesso errore si è presentato per la seconda volta, è stato segnalato all'amministratore
-        - [ ] La PR chiude questa issue (`Closes #n`)
+        - [ ] La PR cita questa issue con il nome completo (Closes MemoryLeakersTeam/Documenti#n);
 
         **Esito** (spuntane uno):
         - [ ] ✅ Accettato

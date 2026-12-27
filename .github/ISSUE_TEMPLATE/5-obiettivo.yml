@@ -1,0 +1,71 @@
+name: Obiettivo
+description: Macro-attività di una milestone
+title: "obiettivo(<ambito>): "
+labels: ["obiettivo"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Una issue **Obiettivo** raggruppa una macro-attività della milestone. Di norma ce ne sono da una a tre per milestone.
+        Il lavoro vero si fa nelle **sotto-issue** (Documento, Analisi, Strumento, Verbale...), create con «Create sub-issue» dalla barra della issue. Ogni sotto-issue ha una persona, una scadenza e un verificatore propri.
+        Assegna questa issue al **Responsabile** in carica e imposta la milestone. Quando la rotazione dei ruoli cambia il Responsabile, passa l'assegnazione al nuovo Responsabile.
+        Questa issue non ha stima delle ore, branch né PR. Si chiude quando sono chiuse **tutte** le sotto-issue. La verifica avviene sulle sotto-issue. Sull'issue padre non si registrano ore produttive.
+
+  - type: input
+    id: origine
+    attributes:
+      label: Origine
+      description: La riunione in cui è stato deciso l'obiettivo, oppure chi lo propone. Gli ID D/A li assegna il verbale, non vanno scritti qui.
+      placeholder: "Riunione interna del AAAA-MM-GG  |  Proposta di @nome"
+    validations:
+      required: true
+
+  - type: textarea
+    id: obiettivo
+    attributes:
+      label: Obiettivo
+      description: Il risultato che la milestone deve raggiungere con questa macro-attività.
+    validations:
+      required: true
+
+  - type: input
+    id: scadenza
+    attributes:
+      label: Scadenza
+      description: Formato AAAA-MM-GG. Coincide con la scadenza della milestone o la precede. Non sono ammesse scadenze «da definire».
+      placeholder: "AAAA-MM-GG"
+    validations:
+      required: true
+
+  - type: textarea
+    id: dod
+    attributes:
+      label: Definition of Done
+      description: I criteri specifici dell'obiettivo, scritti prima di iniziare.
+      value: |
+        _Le voci le spunta il Responsabile. Quando sono tutte spuntate, chiude l'issue._
+
+        - [ ] Tutte le sotto-issue sono chiuse
+        - [ ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: controllo
+    attributes:
+      label: Controllo di chiusura
+      description: Nessun verificatore, ogni sotto-issue è già stata verificata. Il Responsabile controlla solo che il quadro sia completo.
+      value: |
+        _Il Responsabile spunta le voci prima di chiudere._
+
+        - [ ] Ogni sotto-issue è chiusa con esito ✅ Accettato
+        - [ ] Le sotto-issue coprono l'obiettivo descritto sopra
+        - [ ] Le domande o i punti rimasti aperti sono riportati per la prossima riunione
+        - [ ] Su questa issue non sono state registrate ore produttive
+    validations:
+      required: true
+
+  - type: textarea
+    id: note
+    attributes:
+      label: Note e dipendenze

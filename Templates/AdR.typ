@@ -496,7 +496,7 @@
   // Punti di estensione: dove altri casi d'uso estendono questo («extend»)
   let estensioni = u.alternativi.filter(a => a.estende != none)
   if estensioni.len() > 0 {
-    campi.push(campo("Punti di estensione", elenco(estensioni.map(a => [passo #passo-di(a.id) («#a.id»), condizione: #a.condizione, da #rif-uc(casi, a.estende)]))))
+    campi.push(campo("Punti di estensione", elenco(estensioni.map(a => [passo #passo-di(a.id) («#a.id»), da #rif-uc(casi, a.estende), condizione: #a.condizione]))))
   }
 
   if u.errori.len() > 0 {

@@ -1,11 +1,21 @@
 # Dati del documento gestiti dall'automazione del registro delle modifiche
 # (Scripts/registro.py): dopo ogni merge aggiorna versione, stato,
 # verificatore e registro. Non modificare questo file a mano.
-versione: "0.6.1"
+versione: "0.7.1"
 stato: "Verificato"
 verificatore: "Chiara Protopapa"
 firma-responsabile: ""
 registro:
+  - versione: "0.7.1"
+    data: "2026-12-27"
+    descrizione: "Scaletta riunioni, priorità e dipendenze issue, scadenza ravvicinata stesura verbali"
+    autore: "Riccardo Peresson"
+    verificatore: "Chiara Protopapa"
+  - versione: "0.7.0"
+    data: "2026-12-27"
+    descrizione: "Aggiunti gli scenari di errore ai casi d'uso, separati dagli scenari alternativi (annuncio del prof. Cardin del 2026-12-12, iniziata da Jacopo Franco e completata da Jacopo De Donà)."
+    autore: "Jacopo De Donà"
+    verificatore: "Chiara Protopapa"
   - versione: "0.6.1"
     data: "2026-12-24"
     descrizione: "Modulo Obiettivo per le issue; campi Start date e Target date, dipendenze con Relationships → Blocked by; milestone solo su issue e non su pull request"

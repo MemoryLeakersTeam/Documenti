@@ -48,6 +48,7 @@
         [Il sistema chiede al Servizio di embedding il vettore del testo preparato.],
         [Il sistema cerca nella cache condivisa le voci più simili al testo.],
         [Il sistema verifica che la voce con il punteggio più alto raggiunga la soglia di similarità.],
+        [Il sistena verifica se la risposta corrispondente a quella voce contiene informazioni personali di un altro utente.],
         [Il sistema restituisce al Client conversazionale la risposta corrispondente a quella voce.],
       ),
       alternativi: (
@@ -59,10 +60,7 @@
           estende: "inoltro", esito: esito-modello),
         alternativo("4a", [Nessuna voce raggiunge la soglia (miss).],
           estende: "inoltro", esito: esito-modello),
-        // TODO: gli scenari 5a e 5b e il comportamento interno «Adattamento della risposta salvata» si
-        // rivedono con un'issue a parte (review della #160). Da chiarire: la condizione di 5a non dice che
-        // il richiedente è un altro utente (RF10) e nessun passo cerca i riferimenti personali prima di 5a
-        alternativo("5a", [La risposta salvata contiene riferimenti personali all'utente che l'ha originata.],
+        alternativo("5a", [La risposta salvata contiene informazioni personali di un altro utente.],
           passi: ([Il sistema adatta la risposta salvata (comportamento interno «Adattamento della risposta salvata»).],),
           esito: [si rientra al passo 5 con la risposta adattata.]),
         alternativo("5b", [Durante 5a1, l'adattamento della risposta non si completa entro il tempo massimo della ricerca.],
@@ -218,16 +216,16 @@
       ),
       diagramma: diagramma("attivita-punteggio"),
     ),
-    // TODO: si rivede insieme agli scenari 5a e 5b di UC1, con la stessa issue
     attivita(
       "adattamento",
       "Adattamento della risposta salvata",
       caso: "risposta",
       passi-caso: "il passo 5a1",
       passi: (
-        [Il sistema avvia insieme l'adattamento e l'attesa del tempo massimo della ricerca, che si conta dalla ricezione della richiesta.],
+        [Il sistema avvia insieme l'adattamento della rispsota salvata solo se il richiedente è diverso dall'utente che l'ha originata e l'attesa del tempo massimo della ricerca, che si conta dalla ricezione della richiesta.],
         [Il sistema individua nella risposta salvata i riferimenti personali all'utente che l'ha originata.],
-        [Il sistema rimuove quei riferimenti e consegna la risposta adattata (UC1, passo 5).],
+        [Il sistema rimuove quei riferimenti.],
+        [Il sistema consegna la risposta adattata (UC1, passo 6).],
         [Se il tempo massimo scade prima, il sistema interrompe l'adattamento e passa la richiesta al modello (UC1, scenario 5b).],
       ),
       diagramma: diagramma("attivita-adattamento"),

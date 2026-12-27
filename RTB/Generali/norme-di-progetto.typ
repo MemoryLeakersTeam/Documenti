@@ -605,6 +605,13 @@ La rotazione tiene conto di due fattori:
 
 I ruoli si assegnano alla Sprint Retrospective, al punto «Assegnazione dei ruoli per lo sprint successivo» della scaletta (@scaletta).
 
+Lo scambio di ruoli a metà sprint è un'eccezione e avviene solo per necessità particolari, per esempio un'indisponibilità imprevista di un membro. Non si fa per preferenza personale o per comodità. Lo scambio segue queste regole:
+- i membri coinvolti ne parlano tra loro e con il responsabile, e comunicano al gruppo, nel canale Telegram «Riunioni interne», chi scambia quale ruolo, il motivo e da quando (@comunicazione);
+- lo scambio vale dal momento in cui l'amministratore aggiorna `.github/ruoli.yml` con una pull request (@ruoli), e fino ad allora i ruoli restano quelli precedenti;
+- le issue già assegnate restano alla persona che le ha in carico: lo scambio non le riassegna;
+- se lo scambio rende verificatore l'autore di una pull request ancora aperta, da quel momento l'autore non la modifica e non la verifica, perché non può verificare un proprio lavoro (@verifica). La pull request resta aperta a suo nome: la completa, sullo stesso branch, il membro che entra nel ruolo che l'autore lasciava, e la approva un altro verificatore dello sprint, come alla rotazione (@ruoli). Nella sezione _Registro delle modifiche_ si scrive chi ha iniziato l'attività e chi l'ha completata;
+- lo scambio si riporta nel verbale della riunione successiva, e da quel momento le ore si registrano con il ruolo ricoperto (@ore).
+
 I ruoli dello sprint in corso sono nel file `.github/ruoli.yml`: per ogni membro, il login GitHub, il nome e il ruolo. A ogni rotazione l'amministratore aggiorna il file con una pull request. Le automazioni leggono il file nella versione su `main`:
 - il controllo delle pull request accetta solo l'approvazione del verificatore (@pr);
 - il workflow di rilascio si avvia solo dal responsabile (@rilascio);

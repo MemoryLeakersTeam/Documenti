@@ -94,7 +94,7 @@ La fornitura comprende i rapporti con il proponente, Var Group S.p.A., e con le 
 )[
   + L'amministratore apre un'issue del modulo *Analisi* (@issue) per preparare le domande, assegnata a una persona. Le domande sono pronte entro il giorno lavorativo precedente la riunione.
   + Prima dell'inizio della riunione, il responsabile sceglie il redattore del verbale tra le persone che vi parteciperanno.
-  + L'amministratore apre l'issue del verbale con il modulo *Verbale esterno*, assegnata al redattore, e le issue delle attività decise durante la riunione del giorno stesso, lo stesso giorno della riunione (@redazione-verbale).
+  + L'amministratore apre l'issue del verbale con il modulo *Verbale esterno*, assegnata al redattore, e le issue delle attività decise durante la riunione, lo stesso giorno in cui si è tenuta (@redazione-verbale).
   + Il redattore scrive il verbale seguendo la procedura dei verbali (@verbali), con le stesse regole e gli stessi tempi di un verbale interno.
 ]
 

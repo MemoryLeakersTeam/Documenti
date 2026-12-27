@@ -137,7 +137,7 @@ Queste metriche misurano la pianificazione delle attività (issue) e la rendicon
 Come si misurano:
 - *MPR-04.* Si contano le issue del repository `Documenti` indicate nella voce dello sprint del Piano di Progetto. La scadenza è quella scritta nell'issue; la data di chiusura comprende il tempo della #g("verifica", "verifica"). Le issue senza scadenza non si contano. Il repository del sito non è ancora incluso.
 - *MPR-05.* Il preventivo dello sprint è quello del Piano di Progetto (somma delle stime delle issue, più le ore di gestione e di verifica); le ore registrate sono quelle del file `dati/ore/ore-Sn.csv`.
-- *MPR-06.* La data e l'ora di registrazione sono quelle del commit su `data/ore.json` del sito. Dallo sprint 4 il termine è l'inizio della retrospettiva (D77, verbale interno del 2026-12-15; D110, verbale interno del 2026-12-23). Per gli sprint 1, 2 e 3 il termine era la fine dello sprint; con quello nuovo le misure non cambiano.
+- *MPR-06.* La data e l'ora di registrazione sono quelle del commit su `data/ore.json` del sito. Dallo sprint 4 il termine è l'inizio della retrospettiva (D77, verbale interno del 2026-12-15; D110, verbale interno del 2026-12-23). Per gli sprint 1, 2 e 3 il termine era la fine dello sprint. Le loro misure restano valide, perché i valori sarebbero uguali anche con il nuovo termine.
 - *MPR-07.* Contano le ore con il campo issue o con il campo nota compilato.
 - *MPR-08.* Si usano le ore registrate da ogni componente nello sprint, anche se è zero.
 

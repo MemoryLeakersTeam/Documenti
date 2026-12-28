@@ -1,0 +1,126 @@
+#import "../../Templates/Verbali.typ": gloss, verbale
+
+// Collegamento a una voce del glossario sul sito
+#let g(id, termine) = link(
+  "https://memoryleakersteam.github.io/glossario#" + id,
+  text(fill: black, gloss(termine)),
+)
+#let issue(n) = link("https://github.com/MemoryLeakersTeam/Documenti/issues/" + str(n))[\##n]
+#let pr(n) = link("https://github.com/MemoryLeakersTeam/Documenti/pull/" + str(n))[\##n]
+
+#show: verbale.with(
+  dati: yaml("2026-12-28.yml"),
+  titolo: "Verbale interno del 2026-12-28",
+  tipo-documento: "Verbale Interno",
+  data: datetime(year: 2026, month: 12, day: 28),
+  ora: "09:10 – 12:00",
+  luogo: "Discord",
+  file-nome: "2026-12-28.pdf",
+  gruppo: "Memory Leakers",
+  ordine-del-giorno: (
+    [Retrospettiva dello sprint 4],
+    [Criteri di fine, issue e scadenze del PoC],
+    [Scelte tecniche del PoC: modelli, classificatore, multi-turno e dashboard],
+    [Metodo di codifica e soglie delle misure di qualità],
+    [Ruoli e attività dello sprint 5],
+    [Domande per Var Group],
+  ),
+  partecipanti: (
+    "Matteo Arcandi, Jacopo De Donà, Jacopo Franco, Matteo Marcon, Riccardo Peresson, Paolo Prevedello Ramirez, Chiara Protopapa.",
+  ),
+  distribuzione: ("Memory Leakers", "Prof. Riccardo Cardin", "Prof. Tullio Vardanega"),
+
+  decisioni: (
+    ([D119], [Stesura di un unico verbale interno per le due parti della riunione odierna, al posto dei due previsti dalla D113.]),
+    ([D120], [Assegnare i ruoli dello sprint 5, con lo scambio tra Matteo Marcon e Jacopo Franco il 2027-01-05.]),
+    ([D121], [Avere il codice del PoC pronto entro il 2027-01-08 e concludere il PoC entro il 2027-01-12, con il 2027-01-31 come ultimo limite.]),
+    ([D122], [Valutare il PoC su hit e miss, confronto con la cache esatta, classificatore, multi-turno e visualizzazione, con extra-latenza sotto 0,5 s al 90° percentile, almeno l'80% di hit corretti (valore indicativo) e il classificatore al 90%.]),
+    ([D123], [Aprire una issue per ogni modifica al codice del PoC, con assegnatario e scadenza.]),
+    ([D124], [Considerare un miss la domanda posta in una lingua diversa, con un controllo scritto dal gruppo.]),
+    ([D125], [Non salvare in cache le risposte che dipendono dalla data o da chi le chiede.]),
+    ([D126], [Realizzare in React, nella dashboard di LiteLLM, una pagina con hit esatti, hit semantici, miss, token risparmiati ed extra-latenza.]),
+    ([D127], [Usare un modello di embedding in locale e risposte simulate dei modelli durante lo sviluppo.]),
+    ([D128], [Valutare l'uso di un classificatore esterno, con altre prove e dopo il confronto con il gruppo e con Var Group. La scelta non è ancora presa.]),
+    ([D129], [Unire `develop` in `main` del repository PoC, come versione 0.1.0, dopo la prima cache semantica e prima delle nuove issue.]),
+    ([D130], [Adottare la procedura di codifica leggera per il PoC, mantenendo bloccanti i test della cache di LiteLLM tranne i due su S3, e quella completa per l'MVP.]),
+    ([D131], [Aggiornare le soglie e i metodi di misura indicati nel resoconto.]),
+    ([D132], [Il responsabile approva il rilascio del Piano di Progetto anche quando ne è autore.]),
+    ([D133], [Negli sprint in cui si modifica il Piano di Qualifica i verificatori sono almeno due.]),
+    ([D134], [Chiedere a Var Group, il 2027-01-08, un parere sull'uso di un classificatore esterno (Haiku o Jev) e sulla region di AWS Bedrock per i modelli di embedding.]),
+  ),
+
+  // (ID, Nome, Descrizione, Responsabile, Scadenza, ID Decisione, Issue)
+  attivita-todo: (
+    ([A86], [Verbale interno], [Stesura del verbale interno del 2026-12-28.], [Jacopo Franco], [2026-12-29], [D119], [DA APRIRE]),
+    ([A87], [Issue del PoC], [Aprire le issue del PoC e confermare con il gruppo assegnatari e scadenze.], [Chiara Protopapa], [2026-12-29], [D123], [DA APRIRE]),
+    ([A88], [Norme di Progetto: codifica], [Riportare nella pull request #pr(218) la procedura leggera accanto a quella completa.], [Riccardo Peresson], [2026-12-28], [D130], [#issue(207)]),
+    ([A89], [Piano di Qualifica: soglie], [Aggiornare soglie e metodi di misura.], [Paolo Prevedello Ramirez], [2027-01-04], [D131], [DA APRIRE]),
+    ([A90], [Versione 0.1.0 del PoC], [Unire `develop` in `main`.], [Chiara Protopapa], [2026-12-29], [D129], [DA DEFINIRE]),
+    ([A91], [Domande per Var Group], [Preparare le domande per lo stand-up del 2027-01-08.], [Riccardo Peresson], [2027-01-07], [D134], [DA APRIRE]),
+  ),
+  ora-fine-riunione: "12:00",
+  data-prossima-riunione: "2027-01-05",
+
+  ruoli-prossima-settimana: (
+    ([*Responsabile*], [Riccardo Peresson]),
+    ([*Amministratore*], [Chiara Protopapa]),
+    ([*Verificatori*], [Paolo Prevedello Ramirez, Jacopo Franco (poi Matteo Marcon)]),
+    ([*Analista*], [Matteo Marcon (poi Jacopo Franco)]),
+    ([*Programmatori*], [Matteo Arcandi, Jacopo De Donà]),
+  ),
+)
+
+// I collegamenti al glossario non vanno sottolineati
+#show underline: it => it.body
+
+= Introduzione
+Il presente documento riporta la riunione interna del gruppo *Memory Leakers* del *2026-12-28*, svolta su #g("discord", "Discord") in due parti, dalle 09:10 alle 10:25 e dalle 10:35 alle 12:00: prima la #g("sprint-retrospective", "retrospettiva") dello #g("sprint", "sprint") 4, poi la pianificazione del #g("poc", "PoC").
+
+= Resoconto
+
+== Retrospettiva dello sprint 4
+- *Matteo Arcandi*: avvio di #g("litellm", "LiteLLM") in locale, confronto dei #g("modelli-di-embedding", "modelli di embedding") (#issue(193)) e prima #g("cache-semantica", "cache semantica") (#issue(195)). La soglia di 0,85 è provvisoria, perché il dataset è ancora piccolo; domande che cambiano di una sola parola, come «oggi» e «ieri», possono dare lo stesso #g("cache-hit", "hit").
+- *Riccardo Peresson*: #g("issues", "issue") sulle #g("norme-di-progetto", "Norme di Progetto"), modulo delle issue del PoC e issue Obiettivo. Restano da completare alcune scadenze; la #issue(242) è un segnaposto per i commenti al PoC, da riscrivere.
+- *Matteo Marcon*: modifiche a una sezione dell'#g("analisi-dei-requisiti", "Analisi dei Requisiti") e #issue(208), con la #g("pull-request", "pull request") ancora da verificare; continua con i #g("use-case", "sotto-casi") (#issue(239), scadenza 2027-01-07).
+- *Jacopo De Donà*: lavoro sull'Analisi dei Requisiti (#issue(142), #issue(184) e #issue(185)), #g("piano-di-progetto", "Piano di Progetto") e prove sul #g("classificatore", "classificatore").
+- *Paolo Prevedello Ramirez*: chiusura dello sprint 3 e apertura del 4, domande per lo #g("stand-up", "stand-up"), email sull'Analisi dei Requisiti e al Prof. Cardin, #g("diario-di-bordo", "diario di bordo") e pianificazione del PoC.
+- *Chiara Protopapa*: parte dell'Analisi dei Requisiti sulla #g("dashboard", "dashboard"), modifiche alle Norme di Progetto e #g("piano-di-qualifica", "Piano di Qualifica").
+- *Jacopo Franco*: verifiche di Analisi dei Requisiti, Piano di Qualifica, Piano di Progetto e PoC (avvio in locale, #g("gate", "gate") e dataset).
+
+La difficoltà principale è che molte pull request si sono concentrate alla fine dello sprint.
+
+== Criteri di fine, issue e scadenze del PoC
+I criteri sono quelli concordati con Var Group il 2026-11-18. La cache semantica di base e il confronto con la cache esatta ci sono già. La scadenza del 2027-01-03 per il codice è troppo vicina, con le festività in mezzo: la spostiamo al 2027-01-08, per mostrare qualcosa a Var Group nello stand-up.
+
+== Scelte tecniche del PoC
+Nelle prove di Jacopo De Donà il classificatore basato su Haiku ha dato il 97% di risultati corretti, molto più del modello locale provato, e per questo propone di usarne uno esterno. La scelta resta da valutare. #g("jev", "Jev") è interessante, ma i suoi server sono fuori dall'Europa: ne parliamo con Var Group. Se il classificatore sarà esterno, andrà aggiunto come #g("attore", "attore") nell'Analisi dei Requisiti. Per il #g("conversazioni-multi-turno", "multi-turno") resta da scegliere tra un #g("llm", "LLM") e un approccio misto.
+
+Una domanda in un'altra lingua è un #g("cache-miss", "miss"): serve un controllo scritto da noi. Una risposta che dipende dalla data o da chi la chiede non vale per gli altri, quindi non si salva. Durante lo sviluppo usiamo un modello di embedding in locale, perché non conosciamo ancora i limiti delle chiavi di #g("aws-bedrock", "AWS Bedrock").
+
+Per la dashboard scegliamo React invece di Python: quella di LiteLLM è già in React, quindi basta aggiungere una pagina, e ci serve come prova in vista dell'#g("mvp", "MVP").
+
+== Metodo di codifica e soglie delle misure di qualità
+La procedura completa rallenterebbe troppo il PoC. In quella leggera, proposta da Matteo Arcandi, il #g("programmatore", "programmatore") scrive la specifica nella issue e comincia; il #g("verificatore", "verificatore") la controlla insieme alla pull request, oppure prima solo per i compiti oltre le 4 ore. Per l'MVP si torna alla procedura completa. Entrambe vanno riportate nelle Norme di Progetto. Il codice non si comincia finché la pull request #pr(218) non è approvata.
+
+Abbiamo confermato le modifiche alle misure discusse su #g("telegram", "Telegram") (D107):
+- MPD-09: soglia dal 95% al 100%, esclusi i test che falliscono per cause non nostre, segnati in una issue;
+- MPR-04: soglia dall'80% al 70%, calcolata sulla _Target date_\;
+- MPR-02: soglia da 0,9 a 0,8;
+- MPR-13: stesse soglie, sulla mediana;
+- MPR-07 e MPR-11: non più misurate a ogni sprint;
+- MPD-09, MPD-10, MPD-11 e MPD-13: solo sul codice scritto dal gruppo.
+
+Resta aperto se misurare il ritardo delle issue con una metrica nuova o con una nota.
+
+== Ruoli e attività dello sprint 5
+Confermiamo a verbale due regole già presenti nelle Norme di Progetto: il #g("responsabile", "responsabile") approva il rilascio del Piano di Progetto anche se ne è autore, e i verificatori sono almeno due negli sprint in cui si modifica il Piano di Qualifica.
+
+Matteo Marcon prosegue con i sotto-casi e il 2027-01-05 si scambia con Jacopo Franco, che prende quelli rimasti e le correzioni dopo le risposte del Prof. Cardin e di Var Group. Il passaggio a sprint di una settimana si valuta alla fine dello sprint 5.
+
+== Domande per Var Group
+Nello stand-up del 2027-01-08 chiediamo a Var Group:
+- un parere sull'uso di un classificatore esterno, Haiku o Jev, anche per la posizione dei server;
+- se per i modelli di embedding la #g("region", "region") di AWS Bedrock deve essere Francoforte o se vanno bene anche l'Irlanda e Milano, dove i costi sono più bassi.
+
+= Decisioni e attività
+Le decisioni e le attività emerse sono riportate nelle tabelle seguenti.

@@ -605,7 +605,7 @@ La rotazione tiene conto di due fattori:
 
 I ruoli si assegnano alla Sprint Retrospective, al punto «Assegnazione dei ruoli per lo sprint successivo» della scaletta (@scaletta).
 
-Lo scambio di ruoli a metà sprint è un'eccezione e avviene solo per necessità particolari, per esempio un'indisponibilità imprevista di un membro. Non si fa per preferenza personale o per comodità. Lo scambio segue queste regole:
+Lo scambio di ruoli durante lo sprint è un'eccezione e avviene solo per necessità particolari, per esempio un'indisponibilità imprevista di un membro. Non si fa per preferenza personale o per comodità. Lo scambio segue queste regole:
 - i membri coinvolti ne parlano tra loro e con il responsabile, e comunicano al gruppo, nel canale Telegram «Riunioni interne», chi scambia quale ruolo, il motivo e da quando (@comunicazione);
 - lo scambio vale dal momento in cui l'amministratore aggiorna `.github/ruoli.yml` con una pull request (@ruoli), e fino ad allora i ruoli restano quelli precedenti;
 - le issue già assegnate restano alla persona che le ha in carico: lo scambio non le riassegna;

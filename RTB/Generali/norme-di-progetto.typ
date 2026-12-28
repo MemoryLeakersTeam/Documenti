@@ -480,7 +480,10 @@ Se il workflow fallisce dopo i controlli (per esempio per un push rifiutato), il
 
 === Repository e rami
 
-- I documenti stanno nel repository `Documenti` dell'organizzazione _MemoryLeakersTeam_ su GitHub; il sito nel repository `MemoryLeakersTeam.github.io`.
+- I documenti stanno nel repository `Documenti` dell'organizzazione _MemoryLeakersTeam_ su GitHub; il sito nel repository `MemoryLeakersTeam.github.io`;il codice del PoC nel repository `PoC`.
+- Nel repository del sito le issue restano attive solo per non rompere i link dei verbali; le nuove issue si aprono in `Documenti` (@apertura).
+- Le issue e la bacheca di GitHub Projects stanno nel repository `Documenti`, anche per il codice e per il sito (@apertura).
+- Nel repository `PoC` le issue sono disattivate: il lavoro sul codice si traccia con le issue di `Documenti` (@apertura).
 - Il gruppo applica il modello #g("git-flow", "Git Flow"):
   - `main` contiene la versione stabile;
   - `develop` è il ramo di integrazione del codice del prodotto.
@@ -532,10 +535,11 @@ I messaggi di commit seguono i #g("conventional-commits", "Conventional Commits"
 )[
   + Apre la pull request verso `main`. Il titolo segue il formato dei Conventional Commits: la CI lo controlla.
   + Compila la descrizione con il template `.github/pull_request_template.md`:
-    - chiude la sua issue con `Closes #n`; le altre issue si citano con `Refs #n`;
+    - chiude la sua issue con `Closes #n`; le altre issue si citano con `Refs #n` (nomi completi dei repository se non in Documenti);
     - se la pull request modifica un documento da `RTB/` in poi, scrive nella sezione _Registro delle modifiche_ cosa cambia, in una frase: diventa la descrizione della riga del registro. Più voci di un elenco diventano una riga sola, separate da «;». Se continua l'attività di un altro membro, scrive anche chi l'ha iniziata (@ruoli).
   + Se la pull request modifica un documento da `RTB/` in poi, mette esattamente una label: `minor` per una modifica sostanziale, `patch` per una correzione minore (@versionamento). Una pull request che corregge solo i dati di un documento ha invece la label `correzione-registro` (@correzione).
   + Non imposta la #g("milestone", "milestone") sulla pull request: la milestone sta solo sull'issue (@pianificazione), a cui la pull request è già collegata con `Closes #n` o `Refs #n`.
+  + Assegna la pull request a sé e la inserisce nello sprint corrente della bacheca, come l'issue a cui è collegata.
   + Chiede la review al verificatore dello sprint, che riceve così la notifica.
   + Attende che la CI compili i documenti senza errori e che il controllo *Registro delle modifiche* passi.
   + Se il verificatore chiede modifiche, le applica con nuovi commit e chiede di nuovo la review.
@@ -616,21 +620,22 @@ Quando un membro continua la pull request di un altro, la sezione _Registro dell
 #tabella(
   (auto, 1fr),
   ("Ruolo", "Responsabilità"),
-  [responsabile], [Coordina il gruppo, pianifica le attività e le scadenze, rappresenta il gruppo verso l'esterno, approva il rilascio dei prodotti (@rilascio), redige il Piano di Progetto; è l'assegnatario delle issue Obiettivo delle milestone (@obiettivi)],
+  [responsabile], [Coordina il gruppo, pianifica le attività e le scadenze, segue la bacheca e sollecita gli assegnatari (@sprint), rappresenta il gruppo verso l'esterno, approva il rilascio dei prodotti (@rilascio), redige il Piano di Progetto ed è l'unico che lo modifica (@verifica); è l'assegnatario delle issue Obiettivo delle milestone (@obiettivi)],
   [amministratore], [Mantiene l'ambiente di lavoro: strumenti, procedure, automazioni e queste norme; apre le issue delle attività, ne compila inizio e scadenza e ne segna le dipendenze (@apertura); aggiorna `.github/ruoli.yml` a ogni rotazione],
   [#g("analista", "Analista")], [Analizza il problema e definisce i requisiti],
   [#g("progettista", "Progettista")], [Definisce l'architettura e le scelte realizzative del prodotto],
-  [#g("programmatore", "Programmatore")], [Scrive il codice del prodotto e i suoi test],
+  [#g("programmatore", "programmatore")], [Scrive il codice del prodotto e i suoi test, può aprire issue bug],
   [verificatore], [Verifica i prodotti secondo le checklist di queste norme; un verificatore redige il Piano di Qualifica],
 )
 
-=== Sprint e riunioni
+=== Sprint e riunioni <sprint>
 
 - Il gruppo adotta una metodologia #g("agile", "agile") e lavora a sprint di due settimane: ogni sprint va da un martedì al lunedì di due settimane dopo (D64, verbale interno del 2026-12-09).
 - La #g("sprint-retrospective", "Sprint Retrospective") si tiene il martedì dalle 14:00 alle 15:00, su #g("discord", "Discord"). All'inizio la cadenza è bisettimanale; diventerà settimanale da una data che il gruppo fisserà.
   Ogni riunione, compresa quella di metà sprint, si svolge secondo la scaletta della @scaletta.
 - Entro il sabato precedente ogni membro segna sul calendario condiviso le ore in cui è disponibile nella settimana successiva.
 - Durante lo sprint, chi incontra una difficoltà non prevista la riferisce al responsabile entro il giorno successivo, nel canale Telegram «Riunioni interne». Il responsabile comunica al gruppo le contromisure il prima possibile.
+- Durante lo sprint il responsabile segue la bacheca di GitHub Projects (@issue) e sollecita gli assegnatari delle issue vicine alla scadenza che non hanno ancora preso in carico, nel canale Telegram «ToDo» (@comunicazione). Un'issue è vicina alla scadenza quando mancano meno di 3 giorni alla *Target date* (@pianificazione).
 
 ==== Scaletta della Sprint Retrospective <scaletta>
 
@@ -740,13 +745,15 @@ Nella bacheca c'è la vista *Pianificazione RTB*: mostra le issue aperte raggrup
 
 === Apertura di un'issue <apertura>
 
+I programmatori possono aprire direttamente le issue di bug con il modulo apposito. L'amministratore le completa.
+
 #procedura(
   chi: [amministratore, entro il giorno della riunione in cui l'attività è decisa],
   input: [Attività decisa in riunione, oppure proposta da un membro del gruppo],
   output: [Issue assegnata e pianificata nello sprint, con inizio e scadenza],
   strumenti: [GitHub, GitHub Projects],
 )[
-  + Apre l'issue con il modulo della classe di attività: le issue senza modulo sono disattivate. Per una macro-attività della milestone usa il modulo *Obiettivo* (@obiettivi); per il lavoro che ne fa parte, il modulo della sua classe.
+  + Apre l'issue con il modulo della classe di attività: le issue senza modulo sono disattivate. Per una macro-attività della milestone usa il modulo *Obiettivo* (@obiettivi); per il lavoro che ne fa parte, il modulo della sua classe. Tutte le issue si aprono nel repository `Documenti`, anche quelle del PoC e del sito.
   + Nel campo *Origine* scrive la riunione in cui è stata decisa l'attività («Riunione interna del AAAA-MM-GG»), oppure «Proposta di \@nome». Gli identificativi delle decisioni e delle attività li assegna il verbale.
   + Compila ruolo, stima delle ore, verificatore e una prima versione della Definition of Done, che l'assegnatario completa prima di cominciare.
   + Assegna l'issue a una sola persona e imposta la milestone. L'issue Obiettivo si assegna al responsabile in carica.
@@ -758,7 +765,7 @@ Nella bacheca c'è la vista *Pianificazione RTB*: mostra le issue aperte raggrup
 
 === Consuntivo delle ore <ore>
 
-Le ore produttive si consuntivano sul sito del gruppo, nella pagina `/ore` (decisione della riunione interna del 2026-11-17). La pagina mostra le ore svolte da ciascun membro, per ruolo e per sprint, contro il preventivo della Dichiarazione degli impegni, e permette di scaricare un CSV per sprint da usare nel Piano di Progetto.
+Le ore produttive si consuntivano sul sito del gruppo, nella pagina `/ore` (decisione della riunione interna del 2026-11-17). La pagina mostra le ore svolte da ciascun membro, per ruolo e per sprint, contro il preventivo della Dichiarazione degli impegni, e permette di scaricare un CSV per sprint da usare nel Piano di Progetto. Il CSV è usato dal responsabile per il consuntivo dello sprint (@sprint).
 
 #procedura(
   chi: [Ogni membro del gruppo, per le proprie ore],
@@ -767,7 +774,7 @@ Le ore produttive si consuntivano sul sito del gruppo, nella pagina `/ore` (deci
   strumenti: [Pannello di amministrazione del sito (`/admin`), scheda _Ore_],
 )[
   + Registra solo le ore produttive svolte dal 2026-11-03, data dell'aggiudicazione. Non registra le attività non produttive (@non-produttive).
-  + Registra le proprie ore entro la fine dello sprint, a passi di 0,5 ore, con il ruolo ricoperto in quel momento e l'issue su cui ha lavorato (`Repository#numero`). Se l'attività riguarda più issue, le indica tutte, separate da virgole, senza dividere le ore tra le issue. Se un'issue ha richiesto da sola una parte importante del tempo, conviene registrarla a parte, così se ne conoscono le ore. Se l'attività non ha un'issue, scrive una nota che la descrive.
+  + Registra le proprie ore quando finisce di lavorare su un'issue, e comunque prima della Sprint Retrospective (@sprint), a passi di 0,5 ore, con il ruolo ricoperto in quel momento e l'issue su cui ha lavorato (`#numero`). Se l'attività riguarda più issue, le indica tutte, separate da virgole, senza dividere le ore tra le issue. Se un'issue ha richiesto da sola una parte importante del tempo, conviene registrarla a parte, così se ne conoscono le ore. Se l'attività non ha un'issue, scrive una nota che la descrive.
   + Ogni registrazione o eliminazione è un commit sul repository del sito e si pubblica subito.
 ]
 

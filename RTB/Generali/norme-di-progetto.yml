@@ -1,11 +1,16 @@
 # Dati del documento gestiti dall'automazione del registro delle modifiche
 # (Scripts/registro.py): dopo ogni merge aggiorna versione, stato,
 # verificatore e registro. Non modificare questo file a mano.
-versione: "0.7.4"
+versione: "0.7.5"
 stato: "Verificato"
-verificatore: "Chiara Protopapa"
+verificatore: "Jacopo Franco"
 firma-responsabile: ""
 registro:
+  - versione: "0.7.5"
+    data: "2026-12-28"
+    descrizione: "Aggiunta la sezione sull'uso delle maiuscole"
+    autore: "Riccardo Peresson"
+    verificatore: "Jacopo Franco"
   - versione: "0.7.4"
     data: "2026-12-28"
     descrizione: "Criteri della rotazione dei ruoli e regole per lo scambio di ruoli a metà sprint"

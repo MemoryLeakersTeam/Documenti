@@ -45,7 +45,7 @@ Il documento segue la classificazione dei processi dello standard #g("iso-iec-12
 
 Ogni procedura indica chi la esegue, cosa serve per cominciare (input), cosa produce (output), gli strumenti e i passi da seguire.
 
-Il documento è incrementale: contiene solo i processi già attivi. Un processo nuovo, per esempio l'analisi dei requisiti, si aggiunge con una sua issue *prima* che il gruppo cominci a svolgerlo.
+Il documento è incrementale: contiene solo i processi già attivi. Un processo nuovo, per esempio la progettazione, si aggiunge con una sua issue *prima* che il gruppo cominci a svolgerlo.
 
 == Glossario
 
@@ -55,9 +55,7 @@ I termini con pedice #sub[G] rimandano alla voce corrispondente del #g("glossari
 
 === Riferimenti normativi
 - Regolamento del progetto didattico (PD1), Ingegneria del Software, A.A. 2026/2027;
-  // TODO(dato): link al PD1 e data di consultazione
 - Capitolato C6 «SCSDF», Var Group S.p.A.
-  // TODO(dato): link al capitolato e data di consultazione
 
 === Riferimenti informativi
 - _Way of Working_ v1.0.0, Memory Leakers, autore Riccardo Peresson, 2026-10-29: `Candidatura/Generali/WoW.typ` nel #g("repository", "repository") `Documenti`;
@@ -110,7 +108,7 @@ Il verbale non attende le registrazioni caricate dalla proponente: serve a tracc
 
 L'analisi dei requisiti trasforma le informazioni raccolte dalle varie fonti (@fonti) in requisiti verificabili. Si chiude con un'unica #g("validazione", "validazione") della proponente sul documento completo.
 
-Il documento di Analisi dei Requisiti contiene, in quest'ordine, i Business Requirements (@br), i casi d'uso con i loro diagrammi (@uc) e i requisiti (@requisiti). Non contiene User Story: i casi d'uso descrivono già le interazioni con il sistema.
+Il documento di Analisi dei Requisiti contiene, in quest'ordine, i business requirements (@br), i casi d'uso con i loro diagrammi (@uc) e i requisiti (@requisiti). Non contiene user story: i casi d'uso descrivono già le interazioni con il sistema.
 
 ==== Procedura
 
@@ -119,21 +117,21 @@ Prima di cominciare, l'amministratore apre un'issue del modulo *Documento* per l
 #procedura(
   chi: [Analista; responsabile, per l'invio alla proponente e la raccolta della validazione; verificatore],
   input: [Capitolato C6; verbali esterni; esiti delle sessioni di #g("design-thinking", "design thinking")\; #g("stand-up", "stand-up") con la proponente],
-  output: [Documento di Analisi dei Requisiti con Business Requirements, casi d'uso, diagrammi e requisiti, validato dalla proponente],
+  output: [Documento di Analisi dei Requisiti con business requirements, casi d'uso, diagrammi e requisiti, validato dalla proponente],
   strumenti: [Typst, GitHub, Gmail, draw.io, Documenti Google],
 )[
   La prima stesura si può preparare nel documento Google condiviso del gruppo; il documento che si verifica e si valida è quello in Typst.
-  + *Analisi delle fonti.* L'Analista studia il capitolato, i verbali esterni, gli esiti del design thinking e i chiarimenti degli stand-up con la proponente, e per ogni informazione utile ne annota la fonte (@fonti).
-  + *Business Requirements.* L'Analista scrive i BR (@br).
-  + *Casi d'uso e diagrammi.* L'Analista scrive i casi d'uso (@uc) e aggiunge un diagramma #g("uml", "UML") dove serve (@uml).
-  + *Requisiti.* L'Analista ricava i requisiti dai casi d'uso e dalle fonti (@requisiti).
+  + *Analisi delle fonti.* L'analista studia il capitolato, i verbali esterni, gli esiti del design thinking e i chiarimenti degli stand-up con la proponente, e per ogni informazione utile ne annota la fonte (@fonti).
+  + *Business requirements.* L'analista scrive i BR (@br).
+  + *Casi d'uso e diagrammi.* L'analista scrive i casi d'uso (@uc) e aggiunge un diagramma #g("uml", "UML") dove serve (@uml).
+  + *Requisiti.* L'analista ricava i requisiti dai casi d'uso e dalle fonti (@requisiti).
   + *Verifica.* Il verificatore verifica il documento con la procedura di verifica (@verifica).
-  + *Validazione.* Il responsabile invia il documento alla proponente (@comunicazione-proponente) e ne chiede la validazione. Se la proponente chiede modifiche, l'Analista le applica, il verificatore effettua una nuova verifica e il responsabile invia nuovamente il documento alla proponente. Eventualmente, il ciclo si ripete fino alla validazione del documento completo. Dopo la validazione, il documento si rilascia con la procedura di rilascio (@rilascio).
+  + *Validazione.* Il responsabile invia il documento alla proponente (@comunicazione-proponente) e ne chiede la validazione. Se la proponente chiede modifiche, l'analista le applica, il verificatore effettua una nuova verifica e il responsabile invia nuovamente il documento alla proponente. Eventualmente, il ciclo si ripete fino alla validazione del documento completo. Dopo la validazione, il documento si rilascia con la procedura di rilascio (@rilascio).
 ]
 
-==== Business Requirements <br>
+==== Business requirements <br>
 
-I #g("business-requirements", "Business Requirements") descrivono perché il prodotto esiste e quale valore deve dare alla proponente. Non dicono come si comporta il sistema.
+I #g("business-requirements", "business requirements") descrivono perché il prodotto esiste e quale valore deve dare alla proponente. Non dicono come si comporta il sistema.
 
 - Si identificano come `BR.n`, con `n` intero che aumenta progressivamente. Un numero non si riusa, nemmeno se il BR viene eliminato. Si prenota prima di usarlo (@id).
 - Ogni BR indica la sua fonte (@fonti).
@@ -141,7 +139,7 @@ I #g("business-requirements", "Business Requirements") descrivono perché il pro
 
 ==== Casi d'uso <uc>
 
-Gli #g("use-case", "Use Case") descrivono come un #g("attore", "attore") raggiunge un obiettivo con il sistema. I campi sono quelli della specifica dei casi d'uso del corso, più il campo *Origine*. Per ogni campo si indica cosa deve contenere e una regola pratica per compilarlo.
+Gli #g("use-case", "use case") descrivono come un #g("attore", "attore") raggiunge un obiettivo con il sistema. I campi sono quelli della specifica dei casi d'uso del corso, più il campo *Origine*. Per ogni campo si indica cosa deve contenere e una regola pratica per compilarlo.
 
 *Identificativo e nome.*
 - L'identificativo segue le regole degli identificativi (@uc-id): `UCn` oppure `UCn.m`.
@@ -294,14 +292,119 @@ Il diagramma dei casi d'uso segue queste regole:
 - la generalizzazione tra attori si usa quando un attore può fare tutto ciò che fa un altro, e altro ancora: la freccia, con il triangolo vuoto, va dall'attore figlio all'attore padre;
 - la generalizzazione tra casi d'uso è più rara: il caso figlio aggiunge o modifica comportamenti del padre, e ciò che non ridefinisce resta come nel padre.
 
+=== Codifica <codifica>
+La codifica trasforma una specifica in codice verificato e integrato. La procedura è la stessa per chi scrive il codice da solo e per chi si fa aiutare da un agente; le regole sull'uso degli agenti sono in @ia.
+
+La procedura vale per ogni modifica al comportamento del prodotto, nel #g("poc", "PoC") e poi nell'#g("mvp", "MVP"). Una modifica che non cambia il comportamento del prodotto, per esempio alla configurazione, alle automazioni o al `README.md`, segue le stesse regole per #g("branch", "branch"), #g("gate", "gate"), #g("pull-request", "pull request") e verifica, ma non richiede la specifica né un test nuovo.
+
+Nel PoC si applica una versione alleggerita della procedura (D130, verbale interno del 2026-12-28). Il PoC è una demo usa e getta, serve a provare che le tecnologie funzionano, e le regole pensate per l'MVP costano più di quanto proteggono. Le differenze sono indicate come «Nel PoC» nelle sezioni seguenti. Per l'MVP si torna alla procedura completa: il PoC serve anche a capire quali regole servono davvero.
+
+Restano uguali, nel PoC come nell'MVP, le regole che proteggono davvero e costano poco:
+- il controllo delle chiavi e dei segreti, perché il repository è pubblico;
+- un branch da `develop` per issue e una pull request approvata da un verificatore;
+- la copertura del 70% sulle righe nuove, richiesta dal capitolato;
+- nessun test esistente si indebolisce, si salta o si cancella per far passare il gate;
+- le misure si ripetono con un comando e i dati grezzi si salvano.
+
+==== Specifica <specifica>
+
+L'issue è la specifica. Si apre nel repository `Documenti` con il modulo *PoC*, e i suoi campi contengono:
+
+#tabella(
+  (auto, 1fr),
+  ("Campo del modulo", "Contenuto"),
+  [Contesto e problema], [Il problema da risolvere],
+  [Soluzione proposta], [Il comportamento atteso e i casi limite, cioè le situazioni insolite che il codice deve gestire],
+  [#g("definition-of-done", "Definition of Done")], [I test da fare e gli altri criteri per considerare concluso il lavoro],
+)
+
+Nell'MVP, senza una specifica completa e controllata il lavoro non comincia:
++ L'amministratore apre l'issue con il problema e l'obiettivo (@apertura).
++ Il #g("progettista", "progettista") completa la specifica. Finché nello #g("sprint", "sprint") manca un progettista, la completa il #g("programmatore", "programmatore").
++ Un verificatore controlla che la specifica sia completa e non ambigua, e lo scrive in un commento dell'issue. Se manca qualcosa, la completa chi l'ha scritta.
+
+Il verificatore che controlla la specifica può essere lo stesso che poi approva la pull request: la controlla, ma non la scrive.
+
+*Nel PoC* (D130) il controllo prima di cominciare resta solo per i compiti che richiedono più di 4 ore, oppure quando ci sono dubbi sulla specifica. Negli altri casi:
++ L'amministratore apre l'issue con il problema e l'obiettivo (@apertura).
++ Il programmatore scrive la specifica nell'issue, con i campi della tabella precedente, e comincia.
++ Il verificatore controlla la specifica insieme alla pull request (@pr) e segnala i problemi con un commento: un errore nella specifica si trova nella stessa revisione del codice, invece che in due.
+
+==== Procedura
+
+#procedura(
+  chi: [Programmatore],
+  input: [Issue con la specifica (controllata prima di cominciare, o nel PoC solo nei casi di @specifica)],
+  output: [Pull request integrata in `develop`],
+  strumenti: [Git, GitHub, gate],
+)[
+  + Lavora a un compito piccolo per volta, su un branch creato da `develop` (@branch).
+  + Scrive il test di un comportamento atteso e lo esegue: il test deve fallire. Nel PoC questo passo è consigliato, non obbligatorio (@test-codice).
+  + Scrive il codice che fa passare il test.
+  + Ripete i due passi precedenti per ogni comportamento e ogni caso limite della specifica.
+  + Esegue il gate (@gate) e corregge il codice finché tutti i controlli passano.
+  + Fa i #g("commit", "commit") (@commit) e apre la pull request verso `develop` (@pr).
+  + Effettua il merge dopo l'approvazione di un verificatore (@pr).
+]
+
+==== Test <test-codice>
+
+Ogni comportamento nuovo ha un test che prima fallisce e poi passa. L'autore lo dimostra nella sezione «Come è stato provato» della pull request, dove riporta i comandi eseguiti e i loro esiti, compreso quello del test che falliva. Non serve un commit separato.
+
+*Nel PoC* (D130) il test scritto prima del codice è consigliato, non obbligatorio. Nella sezione «Come è stato provato» basta riportare i comandi lanciati e il loro esito.
+
+Tre casi hanno una regola propria:
+- *correzione di un bug*: il test nuovo riproduce il bug;
+- *refactoring*: il comportamento non cambia, quindi bastano i test esistenti;
+- *test esistente sbagliato, o non più valido perché la specifica è cambiata*: si può correggere. L'autore dichiara nella pull request quale test ha corretto e perché, e il verificatore lo controlla.
+
+Nessun test esistente si indebolisce, si salta o si cancella per far passare il gate.
+
+==== Gate <gate>
+
+Il gate è l'insieme dei controlli automatici che una modifica al codice deve superare prima di essere integrata. Si esegue con un solo comando, dalla cartella principale del repository del codice: #box[`make gate`].
+
+- L'autore lo esegue in locale prima di aprire la pull request e dopo ogni correzione.
+- GitHub esegue gli stessi controlli da solo, a ogni pull request verso `develop` o `main` e a ogni nuovo commit. Il controllo si chiama `gate` ed è obbligatorio: finché non passa, la pull request non si integra.
+
+#tabella(
+  (auto, 1fr),
+  ("Controllo", "Blocca la modifica se"),
+  [Chiavi], [Le righe nuove sembrano contenere una chiave di accesso o un'altra credenziale],
+  [Formato, stile e tipi], [Un file modificato ha più errori di prima. Gli errori già presenti in `develop` non bloccano],
+  [Import], [Il codice ha import circolari, oppure non si può importare],
+  [Test], [Fallisce un test della cache o un test dei file di test modificati. Nel PoC si aggiungono i test del nostro codice (`tests/memoryleakers/`), ma i test instabili noti non bloccano (@gate-poc)],
+  [Copertura], [I test eseguono meno del 70% delle righe nuove (#g("copertura-del-codice", "copertura del codice"))],
+  [Dashboard], [Solo se la modifica la riguarda: falliscono formato, stile, tipi, test collegati, copertura o compilazione],
+)
+
+Il `README.md` del repository del codice descrive gli strumenti e i casi particolari.
+
+Il gate dice se le regole sono rispettate, non se il codice fa ciò che chiede la specifica: questo lo controlla il verificatore. Anche la qualità della cache, per esempio quante risposte restituite sono sbagliate, si misura fuori dal gate, perché è una valutazione probabilistica e non un test con un esito certo.
+
+===== Gate nel PoC <gate-poc>
+
+Nel PoC (D130) il gate cambia in tre punti:
+- *Test*: il gate esegue i test del nostro codice (`tests/memoryleakers/`), i test della cache di LiteLLM e i file di test modificati. I test della cache di LiteLLM restano bloccanti, tranne quelli dell'elenco dei test instabili.
+- *Test instabili*: i test instabili noti sono in un elenco, in un file che modifica solo l'amministratore, ciascuno con il motivo. Un test dell'elenco gira, ma non blocca: l'esito si legge nel log. All'inizio l'elenco contiene solo i due test di `test_s3_cache.py`, che controllano l'ordine di scritture fatte in parallelo, che non è garantito, e falliscono anche su `develop` senza modifiche. L'amministratore rivede l'elenco a ogni sprint.
+- *Formato, stile e tipi*: la modalità strict (ruff e basedpyright, senza `Any`) vale per il codice che entra nel prodotto (`litellm/` e la cartella della nostra cache). Per gli script di misura e di supporto (`memoryleakers/`) bastano `ruff.toml` e i tipi in modalità standard.
+
+Il codice di LiteLLM non è nostro: i suoi test instabili non dicono niente sulle nostre modifiche. Restano bloccati gli errori che contano: chiavi pubblicate, codice nostro senza test e test cancellati per far passare il gate.
+
+==== Errori ripetuti <errori-ripetuti>
+
+Quando lo stesso errore si presenta per la seconda volta, chi se ne accorge lo segnala all'amministratore, che apre una pull request dedicata:
+- se un programma può rilevare l'errore, aggiunge un controllo al gate;
+- altrimenti aggiunge una riga ad `AGENTS.md`, il file del repository del codice con le istruzioni di lavoro. Lo legge anche chi non usa agenti.
+
 = Processi di supporto <supporto>
 
 == Documentazione
 
 === Lingua e stile
 
-- Tutti i prodotti del progetto sono in italiano, tranne i messaggi di #g("commit", "commit"), che sono in inglese.
-- Le date sono nel formato `AAAA-MM-GG`, anche nei titoli e nei nomi dei file e dei #g("branch", "branch"). I documenti già consegnati non si correggono.
+- Tutti i prodotti del progetto sono in italiano, tranne i messaggi di commit, che sono in inglese.
+- Le date sono nel formato `AAAA-MM-GG`, anche nei titoli e nei nomi dei file e dei branch. I documenti già consegnati non si correggono.
   // TODO: i template stampano alcune date nel formato GG/MM/AAAA; si correggono con un'issue a parte
 - Le parole accentate si scrivono con l'accento, non con l'apostrofo: «libertà», non «liberta'».
 - Come linea guida, non verificata con una checklist: le frasi sono brevi, con verbi in forma attiva e un solo argomento; gli elenchi sono liste puntate, non frasi lunghe.
@@ -344,7 +447,7 @@ Un documento lungo si può dividere in parti:
 - le parti stanno nella cartella `<nome>/` accanto a `<nome>.typ`, che le importa;
 - non hanno un `<nome>.yml` e non vengono compilate né pubblicate da sole;
 - ogni file della cartella, diagrammi compresi, conta come modifica del documento: la pull request ha la label `minor` o `patch` e la sezione _Registro delle modifiche_ (@pr);
-- nell'Analisi dei Requisiti ogni Analista modifica il file della sua area; le parti comuni del file principale le modifica solo chi ha l'issue corrispondente.
+- nell'Analisi dei Requisiti ogni analista modifica il file della sua area; le parti comuni del file principale le modifica solo chi ha l'issue corrispondente.
 
 Al passaggio a una nuova tappa (per esempio da `RTB/` a `PB/`), un documento si sposta con `git mv`, insieme al suo `<nome>.yml` e senza modificarlo: così versione e registro delle modifiche continuano. Lo spostamento conta come una modifica (@versionamento): serve la label, e dopo il merge il documento ha una nuova versione ed è «Verificato». Un documento copiato, invece, è un documento nuovo e riparte dalla versione 0.1.0.
 // TODO: oggi il sito rimuove la voce della tappa precedente di un documento spostato; si corregge con l'issue #9 del sito
@@ -361,7 +464,7 @@ Al passaggio a una nuova tappa (per esempio da `RTB/` a `PB/`), un documento si 
 #procedura(
   chi: [Assegnatario dell'issue],
   input: [Issue aperta con il modulo *Documento*],
-  output: [#g("pull-request", "Pull request") pronta per la verifica],
+  output: [Pull request pronta per la verifica],
   strumenti: [Typst, Git, GitHub],
 )[
   + Crea il branch da `main` seguendo la procedura dei branch (@branch).
@@ -374,7 +477,7 @@ Al passaggio a una nuova tappa (per esempio da `RTB/` a `PB/`), un documento si 
     Un documento già in `main` che ha ancora questi dati scritti nel sorgente si *migra*: riceve il suo `<nome>.yml` con i dati così come sono, cioè versione, stato, verificatore, firma e registro, con le date in `AAAA-MM-GG` e la riga più recente in cima; il sorgente passa i dati al template e non li scrive più. La migrazione è una modifica come le altre: serve la label, e il verificatore controlla che i dati del `<nome>.yml` coincidano con quelli del sorgente in `main`.
   + Compila il documento in locale, dalla cartella principale del repository, per controllare che non ci siano errori: `typst compile --root . --font-path Templates/Fonts <file>.typ`. In alternativa, `Scripts/compila.sh` compila tutti i documenti in `pdf/`.
   + Fa i commit seguendo le regole dei commit (@commit).
-  + Spunta le voci della #g("definition-of-done", "Definition of Done") man mano che le completa.
+  + Spunta le voci della Definition of Done man mano che le completa.
   + Apre la pull request seguendo la procedura delle pull request (@pr).
   + Effettua il merge della pull request in seguito all'approvazione del verificatore (@pr).
 ]
@@ -497,7 +600,8 @@ Se il workflow fallisce dopo i controlli (per esempio per un push rifiutato), il
   - `main` contiene la versione stabile;
   - `develop` è il ramo di integrazione del codice del prodotto.
 - Per la documentazione non c'è un ramo `develop`: i branch partono da `main` e tornano in `main`.
-
+- Nel repository del codice, in `main` si entra solo da `develop`, con una pull request approvata da un verificatore.
+  // TODO: chi apre la pull request da `develop` a `main`, e quando, si decide con un'issue a parte prima della consegna del PoC (2027-01-12)
 
 === Branch <branch>
 
@@ -508,7 +612,7 @@ Se il workflow fallisce dopo i controlli (per esempio per un push rifiutato), il
   strumenti: [Git],
 )[
   + Crea un branch per l'issue, da `main` per i documenti e da `develop` per il codice.
-  + Lo chiama `<tipo>/<descrizione>`, con il tipo preso dalla tabella dei commit (@commit), in minuscolo e con i trattini come separatore. Il numero dell'issue è facoltativo: per esempio `ci/51-metadati-elenco`.
+  + Lo chiama `<tipo>/<descrizione>`, con il tipo preso dalla tabella dei commit (@commit), in minuscolo e con i trattini come separatore. Per i documenti il numero dell'issue è facoltativo, per esempio `ci/51-metadati-elenco`; per il codice è obbligatorio, perché l'issue sta in un altro repository: per esempio `feat/195-cache-semantica`.
   + Un documento lungo si divide in più issue, ognuna con il suo branch.
 ]
 
@@ -516,7 +620,7 @@ Le issue del modulo *Analisi* non hanno un branch: si chiudono con un output col
 
 === Commit <commit>
 
-I messaggi di commit seguono i #g("conventional-commits", "Conventional Commits"), in inglese: `<tipo>(<ambito>): <descrizione>`. In fondo al messaggio si cita l'issue di riferimento con la riga `Refs: #n`, nel formato dei _trailer_ di Git. Nella descrizione di una pull request, invece, le issue si citano come testo semplice: `Closes #n` oppure `Refs #n`.
+I messaggi di commit seguono i #g("conventional-commits", "Conventional Commits"), in inglese: `<tipo>(<ambito>): <descrizione>`. In fondo al messaggio si cita l'issue di riferimento con la riga `Refs: #n`, nel formato dei _trailer_ di Git. Nella descrizione di una pull request, invece, le issue si citano come testo semplice: `Closes #n` oppure `Refs #n`. Nel repository del codice l'issue si cita con il nome completo, `MemoryLeakersTeam/Documenti#n`, sia nei commit sia nella descrizione.
 
 #tabella(
   (auto, 1fr),
@@ -566,13 +670,18 @@ Il controllo *Registro delle modifiche* è obbligatorio nel ruleset di `main`: f
 
 Dopo ogni review il controllo si riesegue da solo (`registro-review.yml`, @automazioni). Nel ruleset è obbligatorio solo il controllo *Registro delle modifiche*.
 
+Nel repository del codice sono obbligatori due controlli: `gate` (@gate) e `approvazione`. Il secondo blocca la pull request se:
+- non ha l'approvazione dell'ultimo commit da parte di un verificatore dello sprint diverso dall'autore, oppure un verificatore ha chiesto modifiche e non ha ancora inviato una nuova review;
+- modifica i file del gate, l'elenco dei test instabili (@gate-poc) o le istruzioni per gli agenti, e il suo autore non è l'amministratore;
+- è diretta a `main` e non parte da `develop`.
+
 Il verificatore approva l'integrazione di una pull request in `main` o `develop`, dopo aver controllato che la Definition of Done sia soddisfatta (@verifica). Il responsabile approva il rilascio di un documento, senza ulteriore verifica (@rilascio).
 
 == Verifica <verifica>
 
 === Principi
 
-- *Indipendenza*: il verificatore indicato nell'issue è chi ha il ruolo di verificatore nello sprint in `.github/ruoli.yml` (@ruoli). Il controllo *Registro delle modifiche* accetta solo la sua approvazione (@pr). L'autore di un'attività non ne è mai il verificatore, né il responsabile che ne approva il rilascio (decisione della riunione interna del 2026-11-17). Solo il responsabile in carica modifica il Piano di Progetto (D35, verbale interno del 2026-12-01): ne approva anche il rilascio, unica eccezione alla regola (@rilascio). Un verificatore redige il Piano di Qualifica (D74, verbale interno del 2026-12-15) e un altro verificatore dello sprint lo verifica: negli sprint in cui il Piano di Qualifica si modifica, i Verificatori sono almeno due.
+- *Indipendenza*: il verificatore indicato nell'issue è chi ha il ruolo di verificatore nello sprint in `.github/ruoli.yml` (@ruoli). I controlli *Registro delle modifiche*, per i documenti, e `approvazione`, per il codice, accettano solo la sua approvazione (@pr). L'autore di un'attività non ne è mai il verificatore, né il responsabile che ne approva il rilascio (decisione della riunione interna del 2026-11-17). Solo il responsabile in carica modifica il Piano di Progetto (D35, verbale interno del 2026-12-01): ne approva anche il rilascio, unica eccezione alla regola (@rilascio). Un verificatore redige il Piano di Qualifica (D74, verbale interno del 2026-12-15) e un altro verificatore dello sprint lo verifica: negli sprint in cui il Piano di Qualifica si modifica, i verificatori sono almeno due.
 - *Sola lettura*: il verificatore non modifica il prodotto che verifica. Segnala i problemi con un commento e li corregge l'autore. L'unico documento che un verificatore redige è il Piano di Qualifica, e non verifica mai le modifiche che ha scritto.
 - *Checklist scritte prima*: ogni classe di attività ha la sua checklist di verifica, scritta nel modulo dell'issue (`.github/ISSUE_TEMPLATE/`). L'amministratore abbozza la Definition of Done della singola issue quando la apre; l'assegnatario la completa prima di cominciare.
 
@@ -599,8 +708,8 @@ Il verificatore approva l'integrazione di una pull request in `main` o `develop`
   + Segna l'esito nell'issue.
   + Se l'esito è «Accettato», approva la pull request; se è «Da correggere», chiede le modifiche nella review, con i dettagli nei commenti della pull request.
   + Se l'esito è «Rifiutato», chiude la pull request senza merge. L'issue resta aperta e si ridiscute nella riunione successiva.
-  + Quando l'assegnatario chiede di nuovo la review, ripete la verifica sulle voci non ancora soddisfatte. Il controllo *Registro delle modifiche* vale solo per l'approvazione dell'ultimo commit: dopo un nuovo commit serve una nuova approvazione.
-  + Non modifica il documento né il suo `<nome>.yml`: il suo nome entra nel registro delle modifiche con il merge (@versionamento).
+  + Quando l'assegnatario chiede di nuovo la review, ripete la verifica sulle voci non ancora soddisfatte. I controlli *Registro delle modifiche* e `approvazione` considerano solo l'approvazione dell'ultimo commit: dopo un nuovo commit serve una nuova approvazione.
+  + Non modifica il prodotto che verifica. Per un documento non modifica nemmeno il suo `<nome>.yml`: il nome del verificatore entra nel registro delle modifiche con il merge (@versionamento).
 ]
 
 = Processi organizzativi <organizzativi>
@@ -609,7 +718,7 @@ Il verificatore approva l'integrazione di una pull request in `main` o `develop`
 
 === Ruoli <ruoli>
 
-Ogni membro del gruppo ricopre un ruolo alla volta. I ruoli ruotano a ogni #g("sprint", "sprint").
+Ogni membro del gruppo ricopre un ruolo alla volta. I ruoli ruotano a ogni sprint.
 I membri del gruppo si organizzano da soli la rotazione e registrano sul sito le ore svolte in ogni ruolo (@ore), così da controllare che ognuno li ricopra tutti.
 
 La rotazione tiene conto di due fattori:
@@ -645,8 +754,8 @@ Quando un membro continua la pull request di un altro, la sezione _Registro dell
   [responsabile], [Coordina il gruppo, pianifica le attività e le scadenze, segue la bacheca e sollecita gli assegnatari (@sprint), rappresenta il gruppo verso l'esterno, approva il rilascio dei prodotti (@rilascio), redige il Piano di Progetto ed è l'unico che lo modifica (@verifica); è l'assegnatario delle issue Obiettivo delle milestone (@obiettivi)],
   [amministratore], [Mantiene l'ambiente di lavoro: strumenti, procedure, automazioni e queste norme; apre le issue delle attività, ne compila inizio e scadenza e ne segna le dipendenze (@apertura); aggiorna `.github/ruoli.yml` a ogni rotazione],
   [#g("analista", "Analista")], [Analizza il problema e definisce i requisiti],
-  [#g("progettista", "Progettista")], [Definisce l'architettura e le scelte realizzative del prodotto],
-  [#g("programmatore", "programmatore")], [Scrive il codice del prodotto e i suoi test, può aprire issue bug],
+  [progettista], [Definisce l'architettura e le scelte realizzative del prodotto],
+  [programmatore], [Scrive il codice del prodotto e i suoi test, può aprire issue bug],
   [verificatore], [Verifica i prodotti secondo le checklist di queste norme; un verificatore redige il Piano di Qualifica],
 )
 
@@ -719,8 +828,9 @@ La gestione del responsabile non ha un'issue propria: le sue ore si registrano c
   [Documento], [Stesura o modifica di un documento],
   [Verbale interno], [Verbale di una riunione del gruppo],
   [Verbale esterno], [Verbale di una riunione con un'azienda],
-  [Strumento, CI o automazione], [Workflow, script e altri strumenti del repository],
+  [Strumento, CI o automazione], [Workflow, script e altri strumenti dei repository],
   [Analisi (senza PR)], [Studio di un tema o preparazione di una riunione, che si chiude con un output collegato nell'issue],
+  [PoC], [Codice del PoC: nuove funzionalità e bug (@specifica)],
 )
 
 ==== Issue Obiettivo <obiettivi>
@@ -849,7 +959,7 @@ A uno strumento di intelligenza artificiale non si forniscono:
 
 ==== Istruzioni e controlli per gli agenti
 
-Nel repository del codice, il file `AGENTS.md` contiene le istruzioni per gli agenti, e il _#g("gate","gate")_ è l'insieme dei controlli automatici che una pull request deve superare. Li modifica solo l'amministratore, con una pull request dedicata. Chi vuole cambiarli lo chiede all'amministratore.
+Nel repository del codice, il file `AGENTS.md` contiene le istruzioni per gli agenti. Questo file, i controlli del gate (@gate) e l'elenco dei test instabili (@gate-poc) li modifica solo l'amministratore, con una pull request dedicata. Chi vuole cambiarli lo chiede all'amministratore.
 
 ==== Dichiarazione dell'uso
 
@@ -864,7 +974,7 @@ L'amministratore mantiene gli strumenti del gruppo e le automazioni del reposito
 #tabella(
   (auto, 1fr),
   ("Strumento", "Uso"),
-  [GitHub], [Repository dei documenti e del sito, issue, pull request, automazioni (#g("github-actions", "GitHub Actions"))],
+  [GitHub], [Repository dei documenti, del sito e del codice, issue, pull request, automazioni (#g("github-actions", "GitHub Actions"))],
   [GitHub Projects], [Bacheca #g("kanban", "Kanban") delle attività, divisa per sprint],
   [GitHub Pages], [Sito del gruppo, con documenti pubblicati, glossario e consuntivo delle ore (@ore)],
   [Typst], [Stesura dei documenti],
@@ -876,6 +986,8 @@ L'amministratore mantiene gli strumenti del gruppo e le automazioni del reposito
 )
 
 === Automazioni del repository <automazioni>
+
+La tabella riguarda il repository `Documenti`. I controlli del repository del codice sono descritti in @gate e @pr.
 
 #tabella(
   (auto, 1fr, 2fr),

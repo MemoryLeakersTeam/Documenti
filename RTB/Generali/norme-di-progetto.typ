@@ -381,7 +381,7 @@ Ogni riunione ha un verbale, scritto da una sola persona, il redattore, con la s
   strumenti: [Typst con `Templates/Verbali.typ`, GitHub],
 )[
   + Scrive il verbale con il template dei verbali. Dopo l'indice e il registro delle modifiche, il template riporta in un riquadro data, ora, luogo, partecipanti, distribuzione e ordine del giorno: il redattore compila i campi corrispondenti.
-  + Giustifica le decisioni nel recap generale del verbale, non nel testo della singola decisione.
+  + Riporta ogni decisione nella tabella delle decisioni e ne spiega il motivo nel resoconto, non nel testo della decisione.
   + Riporta ogni attività decisa con:
     - una sola persona assegnata;
     - una scadenza in formato `AAAA-MM-GG`;

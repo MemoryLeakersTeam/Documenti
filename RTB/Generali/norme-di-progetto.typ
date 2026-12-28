@@ -588,7 +588,7 @@ Il verificatore approva l'integrazione di una pull request in `main` o `develop`
   + Controlla ogni voce della sezione Verifica dell'issue e la spunta se è soddisfatta.
   + Se una voce della Definition of Done non è vera, non la toglie: lo scrive in un commento.
   + Segna l'esito nell'issue.
-  + Se l'esito è «Accettato», approva la pull request; se è «Da correggere», chiede le modifiche nella review e rimanda all'issue per i dettagli.
+  + Se l'esito è «Accettato», approva la pull request; se è «Da correggere», chiede le modifiche nella review, con i dettagli nei commenti della pull request.
   + Se l'esito è «Rifiutato», chiude la pull request senza merge. L'issue resta aperta e si ridiscute nella riunione successiva.
   + Quando l'assegnatario chiede di nuovo la review, ripete la verifica sulle voci non ancora soddisfatte. Il controllo *Registro delle modifiche* vale solo per l'approvazione dell'ultimo commit: dopo un nuovo commit serve una nuova approvazione.
   + Non modifica il documento né il suo `<nome>.yml`: il suo nome entra nel registro delle modifiche con il merge (@versionamento).

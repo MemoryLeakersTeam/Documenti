@@ -48,7 +48,7 @@
         [Il sistema chiede al Servizio di embedding il vettore del testo preparato.],
         [Il sistema cerca nella cache condivisa le voci più simili al testo.],
         [Il sistema verifica che la voce con il punteggio più alto raggiunga la soglia di similarità.],
-        [Il sistema verifica se la risposta corrispondente a quella voce non contenga riferimenti personali all'utente che l'ha originata, se è divarso dal richiedente.],
+        [Il sistema verifica che la risposta corrispondente a quella voce non contenga riferimenti personali all'utente che l'ha originata, se è diverso dal richiedente.],
         [Il sistema restituisce al Client conversazionale la risposta corrispondente a quella voce.],
       ),
       alternativi: (

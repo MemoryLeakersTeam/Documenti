@@ -1,11 +1,16 @@
 # Dati del documento gestiti dall'automazione del registro delle modifiche
 # (Scripts/registro.py): dopo ogni merge aggiorna versione, stato,
 # verificatore e registro. Non modificare questo file a mano.
-versione: "0.7.5"
+versione: "0.8.0"
 stato: "Verificato"
 verificatore: "Jacopo Franco"
 firma-responsabile: ""
 registro:
+  - versione: "0.8.0"
+    data: "2026-12-28"
+    descrizione: "Aggiunta la sezione «Codifica» con specifica, test, gate ed errori ripetuti, con la versione leggera per il PoC. Iniziato da Jacopo De Donà, concluso da Riccardo Peresson"
+    autore: "Jacopo De Donà"
+    verificatore: "Jacopo Franco"
   - versione: "0.7.5"
     data: "2026-12-28"
     descrizione: "Aggiunta la sezione sull'uso delle maiuscole"

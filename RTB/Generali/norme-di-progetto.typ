@@ -309,10 +309,10 @@ Il diagramma dei casi d'uso segue queste regole:
 === Uso delle maiuscole <maiuscole>
 
 Oltre che a inizio frase e nei nomi propri, la lettera maiuscola iniziale si usa solo in due casi:
-- *nomi dei documenti*: Norme di Progetto, Piano di Progetto... ;
-- *Attori dell'Analisi dei Requisiti*: gli attori dei casi d'uso, si scrivono con la maiuscola in tutto il documento, compresi i diagrammi, i casi d'uso e i requisiti. Il nome di un Attore indica il suo ruolo rispetto al sistema (@uc).
+- *nomi dei documenti*: Norme di Progetto, Piano di Progetto e così via;
+- *Attori dell'Analisi dei Requisiti*: si scrivono con la maiuscola in tutto il documento, compresi i diagrammi, i casi d'uso e i requisiti. Il nome di un Attore indica il suo ruolo rispetto al sistema (@uc).
 
-Tutti gli altri termini si scrivono in minuscolo, anche quando indicano un ruolo, un processo o uno strumento.
+Tutti gli altri termini si scrivono in minuscolo, anche quando indicano un ruolo del gruppo o un processo.
 
 === Strumenti e template
 

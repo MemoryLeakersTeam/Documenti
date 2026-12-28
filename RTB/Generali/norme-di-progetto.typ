@@ -305,6 +305,15 @@ Il diagramma dei casi d'uso segue queste regole:
   // TODO: i template stampano alcune date nel formato GG/MM/AAAA; si correggono con un'issue a parte
 - Le parole accentate si scrivono con l'accento, non con l'apostrofo: «libertà», non «liberta'».
 - Come linea guida, non verificata con una checklist: le frasi sono brevi, con verbi in forma attiva e un solo argomento; gli elenchi sono liste puntate, non frasi lunghe.
+- Gli stati dei documenti, le sezioni delle issue e i testi delle interfacce si riportano come sono scritti: «Verificato», «Definition of Done».
+
+=== Uso delle maiuscole <maiuscole>
+
+Oltre che a inizio frase e nei nomi propri, la lettera maiuscola iniziale si usa solo in due casi:
+- *nomi dei documenti*: Norme di Progetto, Piano di Progetto e così via;
+- *Attori dell'Analisi dei Requisiti*: si scrivono con la maiuscola in tutto il documento, compresi i diagrammi, i casi d'uso e i requisiti. Il nome di un Attore indica il suo ruolo rispetto al sistema (@uc).
+
+Tutti gli altri termini si scrivono in minuscolo, anche quando indicano un ruolo del gruppo o un processo.
 
 === Strumenti e template
 

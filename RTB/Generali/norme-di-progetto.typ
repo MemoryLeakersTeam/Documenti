@@ -55,9 +55,7 @@ I termini con pedice #sub[G] rimandano alla voce corrispondente del #g("glossari
 
 === Riferimenti normativi
 - Regolamento del progetto didattico (PD1), Ingegneria del Software, A.A. 2026/2027;
-  // TODO(dato): link al PD1 e data di consultazione
 - Capitolato C6 «SCSDF», Var Group S.p.A.
-  // TODO(dato): link al capitolato e data di consultazione
 
 === Riferimenti informativi
 - _Way of Working_ v1.0.0, Memory Leakers, autore Riccardo Peresson, 2026-10-29: `Candidatura/Generali/WoW.typ` nel #g("repository", "repository") `Documenti`;
@@ -275,15 +273,22 @@ Il diagramma dei casi d'uso segue queste regole:
 - la generalizzazione tra casi d'uso è più rara: il caso figlio aggiunge o modifica comportamenti del padre, e ciò che non ridefinisce resta come nel padre.
 
 === Codifica <codifica>
-// TODO: la procedura nasce da una proposta e va confermata nella riunione interna del 2026-12-23; poi si cita il codice della decisione
-
 La codifica trasforma una specifica in codice verificato e integrato. La procedura è la stessa per chi scrive il codice da solo e per chi si fa aiutare da un agente; le regole sull'uso degli agenti sono in @ia.
 
 La procedura vale per ogni modifica al comportamento del prodotto, nel #g("poc", "PoC") e poi nell'#g("mvp", "MVP"). Una modifica che non cambia il comportamento del prodotto, per esempio alla configurazione, alle automazioni o al `README.md`, segue le stesse regole per #g("branch", "branch"), #g("gate", "gate"), #g("pull-request", "pull request") e verifica, ma non richiede la specifica né un test nuovo.
 
+Nel PoC si applica una versione alleggerita della procedura (D117). Il PoC è una demo usa e getta, serve a provare che le tecnologie funzionano, e le regole pensate per l'MVP costano più di quanto proteggono. Le differenze sono indicate come «Nel PoC» nelle sezioni seguenti. Per l'MVP si torna alla procedura completa: il PoC serve anche a capire quali regole servono davvero.
+
+Restano uguali, nel PoC come nell'MVP, le regole che proteggono davvero e costano poco:
+- il controllo delle chiavi e dei segreti, perché il repository è pubblico;
+- un branch da `develop` per issue e una pull request approvata da un verificatore;
+- la copertura del 70% sulle righe nuove, richiesta dal capitolato;
+- nessun test esistente si indebolisce, si salta o si cancella per far passare il gate;
+- le misure si ripetono con un comando e i dati grezzi si salvano.
+
 ==== Specifica <specifica>
 
-L'issue è la specifica. Si apre nel repository `Documenti` con il modulo *Strumento, CI o automazione*, e i suoi campi contengono:
+L'issue è la specifica. Si apre nel repository `Documenti` con il modulo *PoC*, e i suoi campi contengono:
 
 #tabella(
   (auto, 1fr),
@@ -293,23 +298,28 @@ L'issue è la specifica. Si apre nel repository `Documenti` con il modulo *Strum
   [#g("definition-of-done", "Definition of Done")], [I test da fare e gli altri criteri per considerare concluso il lavoro],
 )
 
-Senza una specifica completa e controllata, il lavoro non comincia:
+Nell'MVP, senza una specifica completa e controllata il lavoro non comincia:
 + L'amministratore apre l'issue con il problema e l'obiettivo (@apertura).
 + Il #g("progettista", "progettista") completa la specifica. Finché nello #g("sprint", "sprint") manca un progettista, la completa il #g("programmatore", "programmatore").
 + Un verificatore controlla che la specifica sia completa e non ambigua, e lo scrive in un commento dell'issue. Se manca qualcosa, la completa chi l'ha scritta.
 
 Il verificatore che controlla la specifica può essere lo stesso che poi approva la pull request: la controlla, ma non la scrive.
 
+*Nel PoC* (D117) il controllo prima di cominciare resta solo per i compiti che richiedono più di 4 ore, oppure quando ci sono dubbi sulla specifica. Negli altri casi:
++ L'amministratore apre l'issue con il problema e l'obiettivo (@apertura).
++ Il programmatore scrive la specifica nell'issue, con i campi della tabella precedente, e comincia.
++ Il verificatore controlla la specifica insieme alla pull request (@pr) e segnala i problemi con un commento: un errore nella specifica si trova nella stessa revisione del codice, invece che in due.
+
 ==== Procedura
 
 #procedura(
   chi: [Programmatore],
-  input: [Issue con la specifica controllata],
+  input: [Issue con la specifica (controllata prima di cominciare, o nel PoC solo nei casi di @specifica)],
   output: [Pull request integrata in `develop`],
   strumenti: [Git, GitHub, gate],
 )[
   + Lavora a un compito piccolo per volta, su un branch creato da `develop` (@branch).
-  + Scrive il test di un comportamento atteso e lo esegue: il test deve fallire.
+  + Scrive il test di un comportamento atteso e lo esegue: il test deve fallire. Nel PoC questo passo è consigliato, non obbligatorio (@test-codice).
   + Scrive il codice che fa passare il test.
   + Ripete i due passi precedenti per ogni comportamento e ogni caso limite della specifica.
   + Esegue il gate (@gate) e corregge il codice finché tutti i controlli passano.
@@ -320,6 +330,8 @@ Il verificatore che controlla la specifica può essere lo stesso che poi approva
 ==== Test <test-codice>
 
 Ogni comportamento nuovo ha un test che prima fallisce e poi passa. L'autore lo dimostra nella sezione «Come è stato provato» della pull request, dove riporta i comandi eseguiti e i loro esiti, compreso quello del test che falliva. Non serve un commit separato.
+
+*Nel PoC* (D117) il test scritto prima del codice è consigliato, non obbligatorio. Nella sezione «Come è stato provato» basta riportare i comandi lanciati e il loro esito.
 
 Tre casi hanno una regola propria:
 - *correzione di un bug*: il test nuovo riproduce il bug;
@@ -341,7 +353,7 @@ Il gate è l'insieme dei controlli automatici che una modifica al codice deve su
   [Chiavi], [Le righe nuove sembrano contenere una chiave di accesso o un'altra credenziale],
   [Formato, stile e tipi], [Un file modificato ha più errori di prima. Gli errori già presenti in `develop` non bloccano],
   [Import], [Il codice ha import circolari, oppure non si può importare],
-  [Test], [Fallisce un test della cache o un test dei file di test modificati],
+  [Test], [Fallisce un test della cache o un test dei file di test modificati. Nel PoC si aggiungono i test del nostro codice (`tests/memoryleakers/`), ma i test instabili noti non bloccano (@gate-poc)],
   [Copertura], [I test eseguono meno del 70% delle righe nuove (#g("copertura-del-codice", "copertura del codice"))],
   [Dashboard], [Solo se la modifica la riguarda: falliscono formato, stile, tipi, test collegati, copertura o compilazione],
 )
@@ -349,6 +361,15 @@ Il gate è l'insieme dei controlli automatici che una modifica al codice deve su
 Il `README.md` del repository del codice descrive gli strumenti e i casi particolari.
 
 Il gate dice se le regole sono rispettate, non se il codice fa ciò che chiede la specifica: questo lo controlla il verificatore. Anche la qualità della cache, per esempio quante risposte restituite sono sbagliate, si misura fuori dal gate, perché è una valutazione probabilistica e non un test con un esito certo.
+
+===== Gate nel PoC <gate-poc>
+
+Nel PoC (D117) il gate cambia in tre punti:
+- *Test*: il gate esegue i test del nostro codice (`tests/memoryleakers/`), i test della cache di LiteLLM e i file di test modificati. I test della cache di LiteLLM restano bloccanti, tranne quelli dell'elenco dei test instabili.
+- *Test instabili*: i test instabili noti sono in un elenco, in un file che modifica solo l'amministratore, ciascuno con il motivo. Un test dell'elenco gira, ma non blocca: l'esito si legge nel log. All'inizio l'elenco contiene solo i due test di `test_s3_cache.py`, che controllano l'ordine di scritture fatte in parallelo, che non è garantito, e falliscono anche su `develop` senza modifiche. L'amministratore rivede l'elenco a ogni sprint.
+- *Formato, stile e tipi*: la modalità strict (ruff e basedpyright, senza `Any`) vale per il codice che entra nel prodotto (`litellm/` e la cartella della nostra cache). Per gli script di misura e di supporto (`memoryleakers/`) bastano `ruff.toml` e i tipi in modalità standard.
+
+Il codice di LiteLLM non è nostro: i suoi test instabili non dicono niente sulle nostre modifiche. Restano bloccati gli errori che contano: chiavi pubblicate, codice nostro senza test e test cancellati per far passare il gate.
 
 ==== Errori ripetuti <errori-ripetuti>
 
@@ -620,7 +641,7 @@ Dopo ogni review il controllo si riesegue da solo (`registro-review.yml`, @autom
 
 Nel repository del codice sono obbligatori due controlli: `gate` (@gate) e `approvazione`. Il secondo blocca la pull request se:
 - non ha l'approvazione dell'ultimo commit da parte di un verificatore dello sprint diverso dall'autore, oppure un verificatore ha chiesto modifiche e non ha ancora inviato una nuova review;
-- modifica i file del gate o le istruzioni per gli agenti, e il suo autore non è l'amministratore;
+- modifica i file del gate, l'elenco dei test instabili (@gate-poc) o le istruzioni per gli agenti, e il suo autore non è l'amministratore;
 - è diretta a `main` e non parte da `develop`.
 
 Il verificatore approva l'integrazione di una pull request in `main` o `develop`, dopo aver controllato che la Definition of Done sia soddisfatta (@verifica). Il responsabile approva il rilascio di un documento, senza ulteriore verifica (@rilascio).
@@ -843,7 +864,7 @@ A uno strumento di intelligenza artificiale non si forniscono:
 
 ==== Istruzioni e controlli per gli agenti
 
-Nel repository del codice, il file `AGENTS.md` contiene le istruzioni per gli agenti. Questo file e i controlli del gate (@gate) li modifica solo l'amministratore, con una pull request dedicata. Chi vuole cambiarli lo chiede all'amministratore.
+Nel repository del codice, il file `AGENTS.md` contiene le istruzioni per gli agenti. Questo file, i controlli del gate (@gate) e l'elenco dei test instabili (@gate-poc) li modifica solo l'amministratore, con una pull request dedicata. Chi vuole cambiarli lo chiede all'amministratore.
 
 ==== Dichiarazione dell'uso
 

@@ -43,7 +43,7 @@
     ([D128], [Valutare l'uso di un classificatore esterno, con altre prove e dopo il confronto con il gruppo e con Var Group. La scelta non è ancora presa.]),
     ([D129], [Unire `develop` in `main` del repository PoC, come versione 0.1.0, dopo la prima cache semantica e prima delle nuove issue.]),
     ([D130], [Adottare la procedura di codifica leggera per il PoC, mantenendo bloccanti i test della cache di LiteLLM tranne i due su S3, e quella completa per l'MVP.]),
-    ([D131], [Aggiornare le soglie e i metodi di misura indicati nel resoconto.]),
+    ([D131], [Aggiornare le soglie e i metodi di misura indicati nel resoconto e aggiungere una metrica sui giorni di ritardo delle issue.]),
     ([D132], [Il responsabile approva il rilascio del Piano di Progetto anche quando ne è autore.]),
     ([D133], [Negli sprint in cui si modifica il Piano di Qualifica i verificatori sono almeno due.]),
     ([D134], [Chiedere a Var Group, il 2027-01-08, un parere sull'uso di un classificatore esterno (Haiku o Jev) e sulla region di AWS Bedrock per i modelli di embedding.]),
@@ -63,7 +63,7 @@
     ([A95], [PoC: misura e rapporto], [Misurare i risultati sui criteri di fine e scrivere il rapporto; prima versione entro il 2027-01-07.], [Jacopo De Donà], [2027-01-12], [D122, D123], [DA APRIRE]),
     ([A96], [PoC: prova insieme], [Provare insieme tutte le parti del PoC.], [Chiara Protopapa], [2027-01-12], [D121, D123], [DA APRIRE]),
     ([A97], [Norme di Progetto: codifica], [Riportare nella pull request #pr(218) la procedura leggera accanto a quella completa.], [Riccardo Peresson], [2026-12-28], [D130], [#issue(207)]),
-    ([A98], [Piano di Qualifica: soglie], [Aggiornare soglie e metodi di misura.], [Paolo Prevedello Ramirez], [2027-01-04], [D131], [DA APRIRE]),
+    ([A98], [Piano di Qualifica: soglie e metriche], [Aggiornare soglie e metodi di misura e aggiungere la metrica sui giorni di ritardo delle issue.], [Paolo Prevedello Ramirez], [2027-01-04], [D131], [DA APRIRE]),
     ([A99], [Versione 0.1.0 del PoC], [Unire `develop` in `main`.], [Chiara Protopapa], [2026-12-29], [D129], [DA APRIRE]),
     ([A100], [Domande per Var Group], [Preparare le domande per lo stand-up del 2027-01-08.], [Riccardo Peresson], [2027-01-07], [D134], [DA APRIRE]),
     ([A101], [Piano di Progetto: PoC], [Aggiornare la pianificazione del PoC con criteri di fine, multi-turno e nuove date.], [Riccardo Peresson], [2026-12-30], [D121, D122], [#issue(183)]),
@@ -74,8 +74,8 @@
   ruoli-prossima-settimana: (
     ([*Responsabile*], [Riccardo Peresson]),
     ([*Amministratore*], [Chiara Protopapa]),
-    ([*Verificatori*], [Paolo Prevedello Ramirez, Jacopo Franco (poi Matteo Marcon)]),
-    ([*Analista*], [Matteo Marcon (poi Jacopo Franco)]),
+    ([*Verificatori*], [Paolo Prevedello Ramirez, Jacopo Franco\*]),
+    ([*Analista*], [Matteo Marcon\*]),
     ([*Programmatori*], [Matteo Arcandi, Jacopo De Donà]),
   ),
 )
@@ -122,12 +122,14 @@ Abbiamo confermato le modifiche alle misure discusse su #g("telegram", "Telegram
 - MPR-07 e MPR-11: non più misurate a ogni sprint;
 - MPD-09, MPD-10, MPD-11 e MPD-13: solo sul codice scritto dal gruppo.
 
-Resta aperto se misurare il ritardo delle issue con una metrica nuova o con una nota.
+Su proposta di Chiara Protopapa aggiungiamo una metrica sui giorni di ritardo con cui si chiudono le issue. MPR-04 dice solo quante si chiudono entro la scadenza: nello sprint 3 erano il 25%, ma molte delle altre si sono chiuse il giorno dopo la fine dello sprint.
 
 == Ruoli e attività dello sprint 5
 Confermiamo a verbale due regole già presenti nelle Norme di Progetto: il #g("responsabile", "responsabile") approva il rilascio del Piano di Progetto anche se ne è autore, e i verificatori sono almeno due negli sprint in cui si modifica il Piano di Qualifica.
 
-Matteo Marcon prosegue con i sotto-casi e il 2027-01-05 si scambia con Jacopo Franco, che prende quelli rimasti e le correzioni dopo le risposte del Prof. Cardin e di Var Group. Il passaggio a sprint di una settimana si valuta alla fine dello sprint 5.
+\* Matteo Marcon prosegue con i sotto-casi come analista e Jacopo Franco resta verificatore fino alla riunione del 2027-01-05, poi si scambiano i ruoli. Jacopo Franco prende i sotto-casi rimasti e le correzioni dopo le risposte del Prof. Cardin e di Var Group.
+
+Il passaggio a sprint di una settimana si valuta alla fine dello sprint 5.
 
 La #issue(217) passa a Chiara Protopapa.
 

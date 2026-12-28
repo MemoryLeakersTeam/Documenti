@@ -305,6 +305,7 @@ Il diagramma dei casi d'uso segue queste regole:
   // TODO: i template stampano alcune date nel formato GG/MM/AAAA; si correggono con un'issue a parte
 - Le parole accentate si scrivono con l'accento, non con l'apostrofo: «libertà», non «liberta'».
 - Come linea guida, non verificata con una checklist: le frasi sono brevi, con verbi in forma attiva e un solo argomento; gli elenchi sono liste puntate, non frasi lunghe.
+- Gli stati dei documenti, le sezioni delle issue e i testi delle interfacce si riportano come sono scritti: «Verificato», «Definition of Done».
 
 === Uso delle maiuscole <maiuscole>
 

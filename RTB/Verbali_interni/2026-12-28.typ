@@ -13,7 +13,7 @@
   titolo: "Verbale interno del 2026-12-28",
   tipo-documento: "Verbale Interno",
   data: datetime(year: 2026, month: 12, day: 28),
-  ora: "09:10 – 12:00",
+  ora: "09:00 – 11:45",
   luogo: "Discord",
   file-nome: "2026-12-28.pdf",
   gruppo: "Memory Leakers",
@@ -33,7 +33,7 @@
   decisioni: (
     ([D119], [Stesura di un unico verbale interno per le due parti della riunione odierna, al posto dei due previsti dalla D113.]),
     ([D120], [Assegnare i ruoli dello sprint 5, con lo scambio tra Matteo Marcon e Jacopo Franco il 2027-01-05.]),
-    ([D121], [Avere il codice del PoC pronto entro il 2027-01-08 e concludere il PoC entro il 2027-01-12, con il 2027-01-31 come ultimo limite.]),
+    ([D121], [Avere il codice del PoC pronto entro il 2027-01-08 e concludere il PoC entro il 2027-01-12.]),
     ([D122], [Valutare il PoC su hit e miss, confronto con la cache esatta, classificatore, multi-turno e visualizzazione, con extra-latenza sotto 0,5 s al 90° percentile, almeno l'80% di hit corretti (valore indicativo) e il classificatore al 90%.]),
     ([D123], [Aprire una issue per ogni modifica al codice del PoC, con assegnatario e scadenza.]),
     ([D124], [Considerare un miss la domanda posta in una lingua diversa, con un controllo scritto dal gruppo.]),
@@ -52,7 +52,7 @@
   // (ID, Nome, Descrizione, Responsabile, Scadenza, ID Decisione, Issue)
   attivita-todo: (
     ([A86], [Verbale interno], [Stesura del verbale interno del 2026-12-28.], [Jacopo Franco], [2026-12-29], [D119], [DA APRIRE]),
-        ([A87], [PoC: struttura del codice e immagine], [Separare il codice del gruppo in una cartella, con un solo punto di aggancio a LiteLLM, e creare l'immagine Docker.], [Chiara Protopapa], [2026-12-30], [D123], [DA APRIRE]),
+    ([A87], [PoC: struttura del codice e immagine], [Separare il codice del gruppo in una cartella, con un solo punto di aggancio a LiteLLM, e creare l'immagine Docker.], [Chiara Protopapa], [2026-12-30], [D123], [DA APRIRE]),
     ([A88], [PoC: dataset], [Creare i dataset per il multi-turno e per il classificatore.], [Paolo Prevedello Ramirez], [2026-12-31], [D122, D123], [DA APRIRE]),
     ([A89], [PoC: cache condivisa], [Condividere la cache semantica tra utenti e modelli.], [Jacopo De Donà], [2027-01-06], [D123], [DA APRIRE]),
     ([A90], [PoC: lingua e soglia], [Aggiungere il controllo della lingua e scegliere la soglia di similarità.], [Matteo Arcandi], [2027-01-04], [D123, D124], [DA APRIRE]),
@@ -66,8 +66,9 @@
     ([A98], [Piano di Qualifica: soglie], [Aggiornare soglie e metodi di misura.], [Paolo Prevedello Ramirez], [2027-01-04], [D131], [DA APRIRE]),
     ([A99], [Versione 0.1.0 del PoC], [Unire `develop` in `main`.], [Chiara Protopapa], [2026-12-29], [D129], [DA APRIRE]),
     ([A100], [Domande per Var Group], [Preparare le domande per lo stand-up del 2027-01-08.], [Riccardo Peresson], [2027-01-07], [D134], [DA APRIRE]),
+    ([A101], [Piano di Progetto: PoC], [Aggiornare la pianificazione del PoC con criteri di fine, multi-turno e nuove date.], [Riccardo Peresson], [2026-12-30], [D121, D122], [#issue(183)]),
   ),
-  ora-fine-riunione: "12:00",
+  ora-fine-riunione: "11:45",
   data-prossima-riunione: "2027-01-05",
 
   ruoli-prossima-settimana: (
@@ -83,30 +84,32 @@
 #show underline: it => it.body
 
 = Introduzione
-Il presente documento riporta la riunione interna del gruppo *Memory Leakers* del *2026-12-28*, svolta su #g("discord", "Discord") in due parti, dalle 09:10 alle 10:25 e dalle 10:35 alle 12:00: prima la #g("sprint-retrospective", "retrospettiva") dello #g("sprint", "sprint") 4, poi la pianificazione del #g("poc", "PoC").
+Il presente documento riporta la riunione interna del gruppo *Memory Leakers* del *2026-12-28*, svolta su #g("discord", "Discord") in due parti, dalle 09:00 alle 10:25 e dalle 10:35 alle 11:45: prima la #g("sprint-retrospective", "retrospettiva") dello #g("sprint", "sprint") 4, poi la pianificazione del #g("poc", "PoC"). Avevamo previsto due riunioni separate, con un verbale ciascuna, perché pensavamo che servisse più tempo. Abbiamo invece concluso tutto in mattinata, quindi scriviamo un verbale unico.
 
 = Resoconto
 
 == Retrospettiva dello sprint 4
-- *Matteo Arcandi*: avvio di #g("litellm", "LiteLLM") in locale, confronto dei #g("modelli-di-embedding", "modelli di embedding") (#issue(193)) e prima #g("cache-semantica", "cache semantica") (#issue(195)). La soglia di 0,85 è provvisoria, perché il dataset è ancora piccolo; domande che cambiano di una sola parola, come «oggi» e «ieri», possono dare lo stesso #g("cache-hit", "hit").
-- *Riccardo Peresson*: #g("issues", "issue") sulle #g("norme-di-progetto", "Norme di Progetto"), modulo delle issue del PoC e issue Obiettivo. Restano da completare alcune scadenze; la #issue(242) è un segnaposto per i commenti al PoC, da riscrivere.
-- *Matteo Marcon*: modifiche a una sezione dell'#g("analisi-dei-requisiti", "Analisi dei Requisiti") e #issue(208), con la #g("pull-request", "pull request") ancora da verificare; continua con i #g("use-case", "sotto-casi") (#issue(239), scadenza 2027-01-07).
-- *Jacopo De Donà*: lavoro sull'Analisi dei Requisiti (#issue(142), #issue(184) e #issue(185)), #g("piano-di-progetto", "Piano di Progetto") e prove sul #g("classificatore", "classificatore").
-- *Paolo Prevedello Ramirez*: chiusura dello sprint 3 e apertura del 4, domande per lo #g("stand-up", "stand-up"), email sull'Analisi dei Requisiti e al Prof. Cardin, #g("diario-di-bordo", "diario di bordo") e pianificazione del PoC.
-- *Chiara Protopapa*: parte dell'Analisi dei Requisiti sulla #g("dashboard", "dashboard"), modifiche alle Norme di Progetto e #g("piano-di-qualifica", "Piano di Qualifica").
-- *Jacopo Franco*: verifiche di Analisi dei Requisiti, Piano di Qualifica, Piano di Progetto e PoC (avvio in locale, #g("gate", "gate") e dataset).
-
-La difficoltà principale è che molte pull request si sono concentrate alla fine dello sprint.
+- *Matteo Arcandi*: PoC, con l'avvio in locale di #g("litellm", "LiteLLM"), il dataset, il confronto dei #g("modelli-di-embedding", "modelli di embedding") e la prima #g("cache-semantica", "cache semantica"). La soglia di 0,85 è provvisoria, perché il dataset è ancora piccolo: domande che cambiano di una sola parola, come «oggi» e «ieri», possono dare lo stesso #g("cache-hit", "hit").
+- *Riccardo Peresson*: #g("norme-di-progetto", "Norme di Progetto"), organizzazione e moduli delle #g("issues", "issue") e verbale esterno del 2026-12-18. Restano da sistemare le scadenze e la #issue(242), da riscrivere.
+- *Matteo Marcon*: #g("analisi-dei-requisiti", "Analisi dei Requisiti"), con la parte sulla #g("dashboard", "dashboard") e una modifica al primo caso d'uso ancora da verificare, e verbale interno del 2026-12-15. Prosegue con i #g("use-case", "sotto-casi").
+- *Jacopo De Donà*: completamento dell'Analisi dei Requisiti con gli scenari di errore, preparazione del #g("repository", "repository") e del #g("gate", "gate") del PoC, nuova grafica di sito e documenti e prove sul #g("classificatore", "classificatore"). Ha superato di 2 ore quelle previste da analista: vanno ribilanciate nel #g("piano-di-progetto", "Piano di Progetto").
+- *Paolo Prevedello Ramirez*: Piano di Progetto, con la chiusura dello sprint 3 e l'apertura del 4, comunicazioni con Var Group e con il Prof. Cardin, domande per lo #g("stand-up", "stand-up"), #g("diario-di-bordo", "diario di bordo") e bozza della pianificazione del PoC.
+- *Chiara Protopapa*: verifiche dell'Analisi dei Requisiti (parte sulla dashboard), delle Norme di Progetto e del #g("piano-di-qualifica", "Piano di Qualifica").
+- *Jacopo Franco*: verifiche di Analisi dei Requisiti, Piano di Progetto, PoC, grafica e organizzazione delle issue; aggiornamento del Piano di Qualifica e verbale interno del 2026-12-23. Segnala come difficoltà le molte #g("pull-request", "pull request") da chiudere negli ultimi giorni dello sprint.
 
 == Criteri di fine, issue e scadenze del PoC
-I criteri sono quelli concordati con Var Group il 2026-11-18. La cache semantica di base e il confronto con la cache esatta ci sono già. La scadenza del 2027-01-03 per il codice è troppo vicina, con le festività in mezzo: la spostiamo al 2027-01-08, per mostrare qualcosa a Var Group nello stand-up.
+Paolo Prevedello Ramirez ha presentato una bozza della pianificazione del PoC (#issue(183)), che non era pronta entro la scadenza. Va aggiornata con i criteri di fine, il multi-turno e le nuove date. I criteri sono quelli concordati con Var Group il 2026-11-18. La cache semantica di base e il confronto con la cache esatta ci sono già. La scadenza del 2027-01-03 per il codice è troppo vicina, con le festività in mezzo: la spostiamo al 2027-01-08, per mostrare qualcosa a Var Group nello stand-up.
+
+Prima delle nuove issue uniamo `develop` in `main`, così abbiamo una versione stabile da cui ripartire per l'#g("mvp", "MVP").
+
+L'obiettivo della #g("rtb", "RTB") resta il 2027-01-18. Diversi membri lo ritengono difficile ed è stato proposto fine gennaio: lo valutiamo dopo lo stand-up con Var Group.
 
 == Scelte tecniche del PoC
 Nelle prove di Jacopo De Donà il classificatore basato su Haiku ha dato il 97% di risultati corretti, molto più del modello locale provato, e per questo propone di usarne uno esterno. La scelta resta da valutare. #g("jev", "Jev") è interessante, ma i suoi server sono fuori dall'Europa: ne parliamo con Var Group. Se il classificatore sarà esterno, andrà aggiunto come #g("attore", "attore") nell'Analisi dei Requisiti. Per il #g("conversazioni-multi-turno", "multi-turno") resta da scegliere tra un #g("llm", "LLM") e un approccio misto.
 
 Una domanda in un'altra lingua è un #g("cache-miss", "miss"): serve un controllo scritto da noi. Una risposta che dipende dalla data o da chi la chiede non vale per gli altri, quindi non si salva. Durante lo sviluppo usiamo un modello di embedding in locale, perché non conosciamo ancora i limiti delle chiavi di #g("aws-bedrock", "AWS Bedrock").
 
-Per la dashboard scegliamo React invece di Python: quella di LiteLLM è già in React, quindi basta aggiungere una pagina, e ci serve come prova in vista dell'#g("mvp", "MVP").
+Per la dashboard scegliamo React invece di Python: quella di LiteLLM è già in React, quindi basta aggiungere una pagina, e ci serve come prova in vista dell'MVP.
 
 == Metodo di codifica e soglie delle misure di qualità
 La procedura completa rallenterebbe troppo il PoC. In quella leggera, proposta da Matteo Arcandi, il #g("programmatore", "programmatore") scrive la specifica nella issue e comincia; il #g("verificatore", "verificatore") la controlla insieme alla pull request, oppure prima solo per i compiti oltre le 4 ore. Per l'MVP si torna alla procedura completa. Entrambe vanno riportate nelle Norme di Progetto. Il codice non si comincia finché la pull request #pr(218) non è approvata.
@@ -125,6 +128,8 @@ Resta aperto se misurare il ritardo delle issue con una metrica nuova o con una 
 Confermiamo a verbale due regole già presenti nelle Norme di Progetto: il #g("responsabile", "responsabile") approva il rilascio del Piano di Progetto anche se ne è autore, e i verificatori sono almeno due negli sprint in cui si modifica il Piano di Qualifica.
 
 Matteo Marcon prosegue con i sotto-casi e il 2027-01-05 si scambia con Jacopo Franco, che prende quelli rimasti e le correzioni dopo le risposte del Prof. Cardin e di Var Group. Il passaggio a sprint di una settimana si valuta alla fine dello sprint 5.
+
+La #issue(217) passa a Chiara Protopapa.
 
 == Domande per Var Group
 Nello stand-up del 2027-01-08 chiediamo a Var Group:

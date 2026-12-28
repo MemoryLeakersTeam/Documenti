@@ -297,7 +297,7 @@ La codifica trasforma una specifica in codice verificato e integrato. La procedu
 
 La procedura vale per ogni modifica al comportamento del prodotto, nel #g("poc", "PoC") e poi nell'#g("mvp", "MVP"). Una modifica che non cambia il comportamento del prodotto, per esempio alla configurazione, alle automazioni o al `README.md`, segue le stesse regole per #g("branch", "branch"), #g("gate", "gate"), #g("pull-request", "pull request") e verifica, ma non richiede la specifica né un test nuovo.
 
-Nel PoC si applica una versione alleggerita della procedura (D117). Il PoC è una demo usa e getta, serve a provare che le tecnologie funzionano, e le regole pensate per l'MVP costano più di quanto proteggono. Le differenze sono indicate come «Nel PoC» nelle sezioni seguenti. Per l'MVP si torna alla procedura completa: il PoC serve anche a capire quali regole servono davvero.
+Nel PoC si applica una versione alleggerita della procedura (D130, verbale interno del 2026-12-28). Il PoC è una demo usa e getta, serve a provare che le tecnologie funzionano, e le regole pensate per l'MVP costano più di quanto proteggono. Le differenze sono indicate come «Nel PoC» nelle sezioni seguenti. Per l'MVP si torna alla procedura completa: il PoC serve anche a capire quali regole servono davvero.
 
 Restano uguali, nel PoC come nell'MVP, le regole che proteggono davvero e costano poco:
 - il controllo delle chiavi e dei segreti, perché il repository è pubblico;
@@ -325,7 +325,7 @@ Nell'MVP, senza una specifica completa e controllata il lavoro non comincia:
 
 Il verificatore che controlla la specifica può essere lo stesso che poi approva la pull request: la controlla, ma non la scrive.
 
-*Nel PoC* (D117) il controllo prima di cominciare resta solo per i compiti che richiedono più di 4 ore, oppure quando ci sono dubbi sulla specifica. Negli altri casi:
+*Nel PoC* (D130) il controllo prima di cominciare resta solo per i compiti che richiedono più di 4 ore, oppure quando ci sono dubbi sulla specifica. Negli altri casi:
 + L'amministratore apre l'issue con il problema e l'obiettivo (@apertura).
 + Il programmatore scrive la specifica nell'issue, con i campi della tabella precedente, e comincia.
 + Il verificatore controlla la specifica insieme alla pull request (@pr) e segnala i problemi con un commento: un errore nella specifica si trova nella stessa revisione del codice, invece che in due.
@@ -351,7 +351,7 @@ Il verificatore che controlla la specifica può essere lo stesso che poi approva
 
 Ogni comportamento nuovo ha un test che prima fallisce e poi passa. L'autore lo dimostra nella sezione «Come è stato provato» della pull request, dove riporta i comandi eseguiti e i loro esiti, compreso quello del test che falliva. Non serve un commit separato.
 
-*Nel PoC* (D117) il test scritto prima del codice è consigliato, non obbligatorio. Nella sezione «Come è stato provato» basta riportare i comandi lanciati e il loro esito.
+*Nel PoC* (D130) il test scritto prima del codice è consigliato, non obbligatorio. Nella sezione «Come è stato provato» basta riportare i comandi lanciati e il loro esito.
 
 Tre casi hanno una regola propria:
 - *correzione di un bug*: il test nuovo riproduce il bug;
@@ -384,7 +384,7 @@ Il gate dice se le regole sono rispettate, non se il codice fa ciò che chiede l
 
 ===== Gate nel PoC <gate-poc>
 
-Nel PoC (D117) il gate cambia in tre punti:
+Nel PoC (D130) il gate cambia in tre punti:
 - *Test*: il gate esegue i test del nostro codice (`tests/memoryleakers/`), i test della cache di LiteLLM e i file di test modificati. I test della cache di LiteLLM restano bloccanti, tranne quelli dell'elenco dei test instabili.
 - *Test instabili*: i test instabili noti sono in un elenco, in un file che modifica solo l'amministratore, ciascuno con il motivo. Un test dell'elenco gira, ma non blocca: l'esito si legge nel log. All'inizio l'elenco contiene solo i due test di `test_s3_cache.py`, che controllano l'ordine di scritture fatte in parallelo, che non è garantito, e falliscono anche su `develop` senza modifiche. L'amministratore rivede l'elenco a ogni sprint.
 - *Formato, stile e tipi*: la modalità strict (ruff e basedpyright, senza `Any`) vale per il codice che entra nel prodotto (`litellm/` e la cartella della nostra cache). Per gli script di misura e di supporto (`memoryleakers/`) bastano `ruff.toml` e i tipi in modalità standard.
@@ -406,7 +406,6 @@ Quando lo stesso errore si presenta per la seconda volta, chi se ne accorge lo s
 - Tutti i prodotti del progetto sono in italiano, tranne i messaggi di commit, che sono in inglese.
 - Le date sono nel formato `AAAA-MM-GG`, anche nei titoli e nei nomi dei file e dei branch. I documenti già consegnati non si correggono.
   // TODO: i template stampano alcune date nel formato GG/MM/AAAA; si correggono con un'issue a parte
-- La maiuscola si usa solo a inizio frase, titolo o cella di tabella e nei nomi propri, compresi i nomi dei documenti (per esempio «Norme di Progetto») e degli strumenti. I ruoli del gruppo e i termini comuni, anche inglesi, sono in minuscolo: «il verificatore», «la sprint retrospective». Gli stati dei documenti, le sezioni delle issue e i testi delle interfacce si riportano come sono scritti: «Verificato», «Definition of Done».
 - Le parole accentate si scrivono con l'accento, non con l'apostrofo: «libertà», non «liberta'».
 - Come linea guida, non verificata con una checklist: le frasi sono brevi, con verbi in forma attiva e un solo argomento; gli elenchi sono liste puntate, non frasi lunghe.
 
@@ -746,8 +745,8 @@ Quando un membro continua la pull request di un altro, la sezione _Registro dell
   [responsabile], [Coordina il gruppo, pianifica le attività e le scadenze, segue la bacheca e sollecita gli assegnatari (@sprint), rappresenta il gruppo verso l'esterno, approva il rilascio dei prodotti (@rilascio), redige il Piano di Progetto ed è l'unico che lo modifica (@verifica); è l'assegnatario delle issue Obiettivo delle milestone (@obiettivi)],
   [amministratore], [Mantiene l'ambiente di lavoro: strumenti, procedure, automazioni e queste norme; apre le issue delle attività, ne compila inizio e scadenza e ne segna le dipendenze (@apertura); aggiorna `.github/ruoli.yml` a ogni rotazione],
   [#g("analista", "Analista")], [Analizza il problema e definisce i requisiti],
-  [#g("progettista", "Progettista")], [Definisce l'architettura e le scelte realizzative del prodotto],
-  [#g("programmatore", "programmatore")], [Scrive il codice del prodotto e i suoi test, può aprire issue bug],
+  [progettista], [Definisce l'architettura e le scelte realizzative del prodotto],
+  [programmatore], [Scrive il codice del prodotto e i suoi test, può aprire issue bug],
   [verificatore], [Verifica i prodotti secondo le checklist di queste norme; un verificatore redige il Piano di Qualifica],
 )
 
@@ -820,8 +819,9 @@ La gestione del responsabile non ha un'issue propria: le sue ore si registrano c
   [Documento], [Stesura o modifica di un documento],
   [Verbale interno], [Verbale di una riunione del gruppo],
   [Verbale esterno], [Verbale di una riunione con un'azienda],
-  [Strumento, CI o automazione], [Codice del prodotto (@specifica); workflow, script e altri strumenti dei repository],
+  [Strumento, CI o automazione], [Workflow, script e altri strumenti dei repository],
   [Analisi (senza PR)], [Studio di un tema o preparazione di una riunione, che si chiude con un output collegato nell'issue],
+  [PoC], [Codice del PoC: nuove funzionalità e bug (@specifica)],
 )
 
 ==== Issue Obiettivo <obiettivi>

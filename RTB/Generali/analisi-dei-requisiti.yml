@@ -1,11 +1,16 @@
 # Dati del documento gestiti dall'automazione del registro delle modifiche
 # (Scripts/registro.py): dopo ogni merge aggiorna versione, stato,
 # verificatore e registro. Non modificare questo file a mano.
-versione: "0.8.0"
+versione: "0.8.1"
 stato: "Verificato"
 verificatore: "Jacopo Franco"
 firma-responsabile: ""
 registro:
+  - versione: "0.8.1"
+    data: "2026-12-28"
+    descrizione: "Aggiornato UC1, attività di adattamento della risposta salvata e relativo diagramma"
+    autore: "Matteo Marcon"
+    verificatore: "Jacopo Franco"
   - versione: "0.8.0"
     data: "2026-12-27"
     descrizione: "Scenari di errore e risposte di Var Group (D118); nuovi attori «Utente della dashboard» e «Responsabile di team»; UC16 e RF59: confronto con una cache a richieste identiche"

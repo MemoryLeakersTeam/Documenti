@@ -57,6 +57,18 @@
   (login: "Kyara-Prot", nome: "Chiara Protopapa", preventivo: (9, 8, 11, 16, 26, 23)),
 )
 
+// Ore da amministratore di Jacopo De Donà nello sprint 4 (registrate sul sito nella pagina /ore).
+#let ore-amm-s4-jeidi = 8
+// Ore già svolte da amministratore prima dello sprint 4 e ore previste in candidatura
+#let amm-jeidi-svolte = 5
+#let amm-jeidi-previste = 8
+#let ore-spostate = if ore-amm-s4-jeidi == none { 0 } else { calc.max(0, amm-jeidi-svolte + ore-amm-s4-jeidi - amm-jeidi-previste) }
+// Ore tolte ai due ruoli per compensare lo spostamento: 3 da progettista e le restanti (2) da programmatore
+#let ore-spostate-prog = calc.min(3, ore-spostate)
+#let ore-spostate-prgm = ore-spostate - ore-spostate-prog
+// Variazione del preventivo di un componente: le ore in più passano da progettista e programmatore ad amministratore
+#let spostamento(login, ruolo) = if login != "jeidi19" { 0 } else if ruolo == "amministratore" { ore-spostate } else if ruolo == "progettista" { -ore-spostate-prog } else if ruolo == "programmatore" { -ore-spostate-prgm } else { 0 }
+
 // Vista della bacheca del gruppo (GitHub Projects) filtrata per sprint
 #let bacheca(nome) = "https://github.com/orgs/MemoryLeakersTeam/projects/2/views/1?filterQuery=sprint%3A%22" + nome.replace(" ", "+") + "%22"
 
@@ -64,10 +76,10 @@
 // Ore di verifica preventivate per ogni ora stimata nelle issue (le issue non stimano la verifica)
 #let rapporto-verifica = 0.6
 
-// Ore di gestione dell'Amministratore per ogni issue dello sprint (apertura con la descrizione)
+// Ore di gestione dell'amministratore per ogni issue dello sprint (apertura con la descrizione)
 #let ore-per-issue = 0.3
 
-// Ore di gestione del Responsabile per sprint (proponente, email, coordinamento del gruppo)
+// Ore di gestione del responsabile per sprint (proponente, email, coordinamento del gruppo)
 #let gestione-responsabile = 2
 
 // Arrotonda alla mezz'ora più vicina, perché le ore si registrano solo a mezz'ore: 3.3 -> 3.5, 7.2 -> 7
@@ -102,13 +114,13 @@
       (issue: 63, titolo: [Verbale interno del 2026-11-10], stato: "Svolta"),
       (issue: 64, titolo: [Diario di bordo del 2026-11-16], stato: "Svolta"),
       (issue: 65, titolo: [Versionamento automatico al merge: versione, stato, verificatore e registro delle modifiche nei file YAML], stato: "Svolta", ruolo: "amministratore", ore: 4),
-      (issue: 66, titolo: [Rilascio avviato dal Responsabile: versione definitiva, stato «Approvato» e firma], stato: "Svolta", ruolo: "amministratore", ore: 2),
+      (issue: 66, titolo: [Rilascio avviato dal responsabile: versione definitiva, stato «Approvato» e firma], stato: "Svolta", ruolo: "amministratore", ore: 2),
       (issue: 67, titolo: [Prima stesura delle Norme di Progetto, organizzate per processi], stato: "Svolta", ruolo: "amministratore", ore: 2),
       (issue: 73, titolo: [Migrazione del verbale interno del 2026-11-03 e correzione delle date], stato: "Svolta"),
       (issue: 1, repo: "MemoryLeakersTeam.github.io", titolo: [Sincronizzazione automatica dei documenti approvati dal repository Documenti], stato: "Svolta"),
       (issue: 4, repo: "MemoryLeakersTeam.github.io", titolo: [Registrazione delle ore produttive, con riepilogo per persona e per ruolo], stato: "Svolta", ruolo: "analista", ore: 1),
       (issue: 5, repo: "MemoryLeakersTeam.github.io", titolo: [Date nel formato AAAA-MM-GG], stato: "Svolta", ruolo: "analista", ore: 1),
-      (issue: 7, repo: "MemoryLeakersTeam.github.io", titolo: [Documenti in revisione mantenuti all'ultima versione approvata], stato: "Svolta", ruolo: "amministratore", ore: 1),    
+      (issue: 7, repo: "MemoryLeakersTeam.github.io", titolo: [Documenti in revisione mantenuti all'ultima versione approvata], stato: "Svolta", ruolo: "amministratore", ore: 1),
     ),
     rischi-attesi: ("RT1", "RO1", "RO2"),
     retrospettiva: (
@@ -122,8 +134,8 @@
         [*Ore registrate senza issue.* 8,5 delle 11,5 ore registrate nello sprint non indicano l'issue a cui si riferiscono, quindi è servito ricostruire a mano su quali attività sono state spese. Chi registra le ore indica sempre l'issue.],
         [*#g("definition-of-done", "Definition of Done") e checklist di verifica.* Alcune issue sono state chiuse con la Definition of Done o la checklist di verifica non compilate (#issue(65), #issue(66)). Ogni issue si chiude solo con entrambe compilate e l'esito spuntato; se la verifica richiede 
         prima il merge della pull request, si compilano subito dopo il merge.],
-        [*Divisione del lavoro.* Alcuni componenti non hanno ore produttive nello sprint, mentre le ore si sono concentrate su pochi ruoli. Il Responsabile distribuisce le attività in modo più equilibrato tra i componenti.],
-        [*Template dei documenti.* Non usano ancora il formato AAAA-MM-GG e la tabella «Controllo Documentale» ridotta, decisi il 2026-11-10: l'Amministratore li aggiorna nello sprint 2.],
+        [*Divisione del lavoro.* Alcuni componenti non hanno ore produttive nello sprint, mentre le ore si sono concentrate su pochi ruoli. Il responsabile distribuisce le attività in modo più equilibrato tra i componenti.],
+        [*Template dei documenti.* Non usano ancora il formato AAAA-MM-GG e la tabella «Controllo Documentale» ridotta, decisi il 2026-11-10: l'amministratore li aggiorna nello sprint 2.],
       ),
     ),
     rischi-occorsi: (
@@ -135,11 +147,11 @@
       ),
     ),
     raggiunto: [in parte. Le Norme di Progetto hanno una prima stesura, le milestone fino alla RTB sono fissate e i contatti con il proponente sono avviati; l'aggiornamento dei template è rimasto allo sprint 2.],
-    nota: [Alcuni componenti si sono occupati della stesura dei verbali, che non è ora produttiva. Per l'Amministratore il gruppo ha riconosciuto 5 ore produttive, tenendo conto di tutto il lavoro svolto nello sprint.
+    nota: [Alcuni componenti si sono occupati della stesura dei verbali, che non è ora produttiva. Per l'amministratore il gruppo ha riconosciuto 5 ore produttive, tenendo conto di tutto il lavoro svolto nello sprint.
     Il preventivo dello sprint è stato ricostruito a posteriori.],
     a-finire: (
     ristima: (:),
-    nota: [A fine sprint 1 il gruppo non ha ristimato le ore per ruolo (decisione della riunione interna del 2026-12-01). Nello sprint sono state svolte 11,5 ore contro le 29 preventivate, e per nessun ruolo le ore svolte superano quelle preventivate: Analista 2 su 2, Responsabile 1,5 su 4, Verificatore 3 su 8,5, Amministratore 5 su 14,5 (ore riconosciute dal gruppo per tutto il lavoro dello sprint). Nessun ruolo ha quindi bisogno di più ore del previsto, e le ore non usate restano disponibili negli sprint successivi: per questo la stima a finire coincide con le ore residue. Le ore svolte sono l'1,8% delle 651 del progetto, troppo poche per spostare ore tra i ruoli. Più avanti il gruppo valuterà se ridistribuire le ore tra i ruoli di ciascun componente, senza superare il costo totale. Il calendario rimanente (@calendario) non cambia.],
+    nota: [A fine sprint 1 il gruppo non ha ristimato le ore per ruolo (decisione della riunione interna del 2026-12-01). Nello sprint sono state svolte 11,5 ore contro le 29 preventivate, e per nessun ruolo le ore svolte superano quelle preventivate: analista 2 su 2, responsabile 1,5 su 4, verificatore 3 su 8,5, amministratore 5 su 14,5 (ore riconosciute dal gruppo per tutto il lavoro dello sprint). Nessun ruolo ha quindi bisogno di più ore del previsto, e le ore non usate restano disponibili negli sprint successivi: per questo la stima a finire coincide con le ore residue. Le ore svolte sono l'1,8% delle 651 del progetto, troppo poche per spostare ore tra i ruoli. Più avanti il gruppo valuterà se ridistribuire le ore tra i ruoli di ciascun componente, senza superare il costo totale. Il calendario rimanente (@calendario) non cambia.],
     ),
   ),
   (
@@ -189,7 +201,7 @@
       ),
       (
         codice: "RO2",
-        descrizione: [Nella verifica della prima stesura dell'Analisi dei Requisiti (#issue(123), 2026-12-01) sono emerse contraddizioni tra requisiti, requisiti non misurabili e 35 #g("user-story-mapping", "user story") senza fonte. Il documento non era ancora stato inviato a Var Group.],
+        descrizione: [Nella verifica della prima stesura dell'Analisi dei Requisiti (#issue(123), 2026-12-01) sono emerse contraddizioni tra requisiti, requisiti non misurabili e 35 user story senza fonte. Il documento non era ancora stato inviato a Var Group.],
         efficacia: [La mitigazione ha funzionato in parte. La verifica ha intercettato i difetti prima dell'invio e le domande raccolte in anticipo hanno avuto risposta da Var Group il 2026-11-30 (#issue(129)). Non tutti i requisiti riportavano però la fonte. Le correzioni passano da una nuova issue.],
       ),
       (
@@ -212,7 +224,7 @@
     )],
     a-finire: (
       ristima: (:),
-      nota: [A fine sprint 2 il gruppo non ha ristimato le ore per ruolo. Nello sprint sono state svolte 18,5 ore contro le 38 preventivate: Responsabile 1,5 su 2, Amministratore 3 su 10, Analista 11 su 15,5, Verificatore 3 su 10,5. Le ore di Amministratore e Verificatore si stimano con parametri fissi (0,3 ore per issue e 60% delle ore stimate), non con una stima per ogni issue, e nello sprint 1 lo scarto era analogo. Nessun ruolo ha quindi bisogno di più ore del previsto: all'Analista restano 67 ore delle 80 preventivate. Quanto manca all'Analisi dei Requisiti è stimato nelle issue dello sprint 3: 25 ore da Analista (#issue(140), #issue(141), #issue(142), #issue(143) e #issue(145)), a cui si aggiungono 10 ore provvisorie per lo sprint 4 (tracciamento finale, verifica interna e correzioni dopo la validazione con Var Group). Restano 32 ore per le attività successive. Il costo finale previsto resta 12.865 €. Il calendario rimanente (@calendario) cambia in un punto: la chiusura della stesura dell'Analisi dei Requisiti passa dal 2026-12-11 al 2026-12-15; la validazione resta al 2026-12-18.],
+      nota: [A fine sprint 2 il gruppo non ha ristimato le ore per ruolo. Nello sprint sono state svolte 18,5 ore contro le 38 preventivate: responsabile 1,5 su 2, amministratore 3 su 10, analista 11 su 15,5, verificatore 3 su 10,5. Le ore di amministratore e verificatore si stimano con parametri fissi (0,3 ore per issue e 60% delle ore stimate), non con una stima per ogni issue, e nello sprint 1 lo scarto era analogo. Nessun ruolo ha quindi bisogno di più ore del previsto: all'analista restano 67 ore delle 80 preventivate. Quanto manca all'Analisi dei Requisiti è stimato nelle issue dello sprint 3: 25 ore da analista (#issue(140), #issue(141), #issue(142), #issue(143) e #issue(145)), a cui si aggiungono 10 ore provvisorie per lo sprint 4 (tracciamento finale, verifica interna e correzioni dopo la validazione con Var Group). Restano 32 ore per le attività successive. Il costo finale previsto resta 12.865 €. Il calendario rimanente (@calendario) cambia in un punto: la chiusura della stesura dell'Analisi dei Requisiti passa dal 2026-12-11 al 2026-12-15; la validazione resta al 2026-12-18.],
     ),
     retrospettiva: (
       bene: (
@@ -225,14 +237,14 @@
         [*Scadenze.* 17 issue su 25 si sono chiuse dopo la scadenza, da 1 a 11 giorni. Le sei issue sui requisiti (dalla #issue(114) alla #issue(119)) si sono chiuse il 2026-12-01 con la verifica, quattro giorni dopo; i cinque verbali e i due diari di bordo si sono chiusi con 1-5 giorni di ritardo. La scadenza della #issue(99) era stata spostata al 2026-11-30 (verbale interno del 2026-11-24).],
         [*Registrazione delle ore.* Solo 3 delle 18,5 ore dello sprint sono state registrate sul sito entro il 2026-11-30; le altre tra il 2026-12-01 e il 2026-12-04.],
         [*Ore e issue.* 7,5 delle 18,5 ore registrate non indicano l'issue (40%); nello sprint 1 erano 8,5 su 11,5 (74%).],
-        [*Preventivo.* Sono state svolte 18,5 ore contro le 38 preventivate (49%). Per l'Amministratore e il Verificatore ne sono state registrate 3 su 10 e 3 su 10,5, perché il loro preventivo si calcola con parametri fissi e non con una stima per issue.],
+        [*Preventivo.* Sono state svolte 18,5 ore contro le 38 preventivate (49%). Per l'amministratore e il verificatore ne sono state registrate 3 su 10 e 3 su 10,5, perché il loro preventivo si calcola con parametri fissi e non con una stima per issue. *Azione:* dallo sprint 4 la formula fissa resta solo un riferimento; il responsabile adatta le ore di gestione e di verifica alla complessità e al tipo di lavoro di ogni issue (retrospettiva del verbale interno del 2026-12-15).],
         [*Analisi dei Requisiti e Norme.* I requisiti sono stati scritti prima che le Norme sull'Analisi dei Requisiti (#issue(113)) fossero pronte: la struttura con business requirements, user story e casi d'uso è del 2026-11-29, quando le coppie avevano già cominciato (verbale interno del 2026-11-24).],
-        [*Incontri con Var Group.* Il gruppo ha avuto difficoltà a coordinare le disponibilità per gli incontri oltre agli stand-up (diario di bordo del 2026-11-30).],
+        [*Incontri con Var Group.* Il gruppo ha avuto difficoltà a coordinare le disponibilità per gli incontri oltre agli stand-up (diario di bordo del 2026-11-30). *Azione:* il responsabile raccoglie in anticipo le disponibilità dei componenti e le invia a Var Group (D68, verbale interno del 2026-12-09); quando un incontro non serve, chiede una risposta asincrona.],
       ),
     ),
   ),
   (
-    codice: "S3", numero: 3, inizio: "2026-12-01", fine: "2026-12-14", stato: "In corso",
+    codice: "S3", numero: 3, inizio: "2026-12-01", fine: "2026-12-14", stato: "Concluso",
     file: "../../dati/ore/ore-S3.csv",
     ruoli: (
       "ttteo": "Responsabile", "JJ-jacopo24": "Amministratore", "Matteomarcon": "Verificatore",
@@ -241,26 +253,120 @@
     bacheca: "Sprint 3",
     obiettivo: [Correggere la prima stesura dell'Analisi dei Requisiti e completarla con casi d'uso, diagrammi UML e requisiti entro il 2026-12-15, per la validazione con Var Group del 2026-12-18. Scrivere la prima bozza del Piano di Qualifica. Chiudere lo sprint 2 nel Piano di Progetto e correggerlo dopo la verifica. Aggiornare le Norme di Progetto con le regole per l'Analisi dei Requisiti e per le ore produttive.],
     attivita: (
-      (issue: 113, titolo: [Norme di Progetto: regole per l'Analisi dei Requisiti (prosecuzione dallo sprint 2)], stato: "In revisione", ruolo: "amministratore", ore: 0.5),
+      (issue: 113, titolo: [Norme di Progetto: regole per l'Analisi dei Requisiti (prosecuzione dallo sprint 2)], stato: "Svolta", ruolo: "amministratore", ore: 0.5),
       (issue: 124, titolo: [Rimozione di ruolo e stima dalle issue dei verbali], stato: "Svolta", ruolo: "amministratore", ore: 0.15),
       (issue: 125, titolo: [Sezione delle Norme di Progetto sulle attività non produttive], stato: "Svolta", ruolo: "amministratore", ore: 0.3),
       (issue: 129, titolo: [Domande a Var Group su dashboard FinOps e cache semantica], stato: "Svolta"),
       (issue: 130, titolo: [Verbale interno del 2026-12-01], stato: "Svolta"),
-      (issue: 131, titolo: [Chiusura dello sprint 2 e apertura dello sprint 3 nel Piano di Progetto], stato: "In corso", ruolo: "responsabile", ore: 0.5),
-      (issue: 132, titolo: [Correzioni del Piano di Progetto dopo la verifica della #issue(106)], stato: "Da fare", ruolo: "responsabile", ore: 1),
-      (issue: 133, titolo: [Prima bozza del Piano di Qualifica], stato: "Da fare", ruolo: "responsabile", ore: 2),
-      (issue: 138, titolo: [Risposte di Var Group su Teams per l'Analisi dei Requisiti], stato: "Da fare"),
-      (issue: 139, titolo: [Norme di Progetto: ore produttive con issue o nota], stato: "Da fare", ruolo: "amministratore", ore: 0.3),
-      (issue: 13, repo: "MemoryLeakersTeam.github.io", titolo: [Modulo delle ore: issue o nota obbligatoria], stato: "Da fare"),
-      (issue: 140, titolo: [Analisi dei Requisiti: impostazione generale, attori e flusso della richiesta], stato: "Da fare", ruolo: "analista", ore: 6),
-      (issue: 141, titolo: [Analisi dei Requisiti: caching semantico e restituzione della risposta], stato: "Da fare", ruolo: "analista", ore: 6),
-      (issue: 142, titolo: [Analisi dei Requisiti: salvataggio in cache, classificatore e log], stato: "Da fare", ruolo: "analista", ore: 6),
-      (issue: 143, titolo: [Analisi dei Requisiti: dashboard FinOps, budget e previsioni], stato: "Da fare", ruolo: "analista", ore: 6),
-      (issue: 144, titolo: [Template dei documenti: funzioni e controlli dell'Analisi dei Requisiti], stato: "In revisione", ruolo: "amministratore", ore: 1),
-      (issue: 145, titolo: [Analisi dei Requisiti: struttura modulare del documento], stato: "Da fare", ruolo: "analista", ore: 1),
+      (issue: 131, titolo: [Chiusura dello sprint 2 e apertura dello sprint 3 nel Piano di Progetto], stato: "Svolta", ruolo: "responsabile", ore: 0.5),
+      (issue: 132, titolo: [Correzioni del Piano di Progetto dopo la verifica della #issue(106)], stato: "Svolta", ruolo: "responsabile", ore: 1),
+      (issue: 133, titolo: [Prima bozza del Piano di Qualifica], stato: "Svolta", ruolo: "responsabile", ore: 2),
+      (issue: 138, titolo: [Risposte di Var Group su Teams per l'Analisi dei Requisiti], stato: "Svolta"),
+      (issue: 139, titolo: [Norme di Progetto: ore produttive con issue o nota], stato: "Svolta", ruolo: "amministratore", ore: 0.3),
+      (issue: 13, repo: "MemoryLeakersTeam.github.io", titolo: [Modulo delle ore: issue o nota obbligatoria], stato: "Svolta"),
+      (issue: 140, titolo: [Analisi dei Requisiti: impostazione generale, attori e flusso della richiesta], stato: "Svolta", ruolo: "analista", ore: 6),
+      (issue: 141, titolo: [Analisi dei Requisiti: caching semantico e restituzione della risposta], stato: "Svolta", ruolo: "analista", ore: 6),
+      (issue: 142, titolo: [Analisi dei Requisiti: salvataggio in cache, classificatore e log], stato: "In revisione", ruolo: "analista", ore: 6),
+      (issue: 143, titolo: [Analisi dei Requisiti: dashboard FinOps, budget e previsioni], stato: "In revisione", ruolo: "analista", ore: 6),
+      (issue: 144, titolo: [Template dei documenti: funzioni e controlli dell'Analisi dei Requisiti], stato: "Svolta", ruolo: "amministratore", ore: 1),
+      (issue: 145, titolo: [Analisi dei Requisiti: struttura modulare del documento], stato: "Svolta", ruolo: "analista", ore: 1),
     ),
     rischi-attesi: ("RT1", "RO1", "RO2", "RO3", "RO4"),
-    nota: [Il preventivo del Verificatore deriva dal 60% delle ore stimate: nei due sprint precedenti le ore registrate sono state circa un quinto di quelle così calcolate.],
+    rischi-occorsi: (
+      (
+        codice: "RO4",
+        descrizione: [Integrazioni e verifiche si sono concentrate alla fine dello sprint (verbale interno del 2026-12-15). I quattro blocchi dell'Analisi dei Requisiti dipendevano dal template (#issue(144)) e dalla struttura modulare (#issue(145)), integrati il 2026-12-09.],
+        efficacia: [Il rischio era atteso. La divisione per area ha permesso di scrivere i blocchi in parallelo, ma la mitigazione non ha coperto le dipendenze e il tempo di verifica.],
+      ),
+      (
+        codice: "RO1",
+        descrizione: [Le issue non stimavano il tempo di verifica e di correzione. Gli analisti hanno registrato 27 ore contro le 25 preventivate e a fine sprint due blocchi su quattro non erano ancora verificati.],
+        efficacia: [Il rischio era atteso. Il confronto tra preventivo e consuntivo ha mostrato lo scostamento, che il gruppo ha affrontato con la decisione D79 del 2026-12-15.],
+      ),
+      (
+        codice: "RO5",
+        descrizione: [Con la rotazione dei ruoli l'Analisi dei Requisiti è passata a nuovi analisti a metà lavoro (diario di bordo del 2026-12-14).],
+        efficacia: [Il rischio non era tra quelli attesi. La divisione in blocchi, ognuno con la sua issue, ha permesso il passaggio di consegne.],
+      ),
+      (
+        codice: "RO6",
+        descrizione: [Lo stand-up del 2026-12-04 non si è svolto per un'incomprensione con la proponente (verbale interno del 2026-12-15). Le risposte su Teams si sono potute usare come fonte solo dopo averle riportate a verbale (diario di bordo del 2026-12-14).],
+        efficacia: [Il rischio non era tra quelli attesi. Var Group ha risposto su Teams e il 2026-12-11 lo stand-up si è svolto: la mitigazione ha funzionato in parte.],
+      ),
+    ),
+    raggiunto: [in parte. La prima bozza del Piano di Qualifica è scritta, lo sprint 2 è chiuso nel Piano di Progetto e le Norme di Progetto hanno le regole per l'Analisi dei Requisiti. L'Analisi dei Requisiti non era completa alla fine dello sprint: due blocchi su quattro erano ancora da verificare.],
+    nota: [Gli stati delle attività seguono la bacheca. Le #issue(139), #issue(141), #issue(13, repo: "MemoryLeakersTeam.github.io") e le correzioni della #issue(133) sono state integrate il 2026-12-15, primo giorno dello sprint 4. Le #issue(142) e #issue(143) proseguono nello sprint 4. Le issue aperte durante lo sprint (#issue(151), #issue(153), #issue(154), #issue(155), #issue(156), #issue(157), #issue(162), #issue(163) e #issue(165)) non entrano nel preventivo. Tutte le 47 ore hanno una issue o una nota.],
+    a-finire: (
+      ristima: (:),
+      nota: [Le ore per ruolo non sono ristimate: nessun ruolo ha esaurito le ore del progetto, quindi il costo finale previsto resta invariato. Il ritardo dello sprint 3 cambia ore e date così.
+      - *Ore.* Gli analisti hanno usato 27 ore nello sprint 3, 2 più del preventivo, e ne restano 40. Completamento dei blocchi, scenari di errore (#issue(184)) e analisi d'insieme (#issue(185)) si prevede di coprirli con queste ore. La verifica dei due blocchi rimasti passa ai verificatori dello sprint 4.
+      - *Date.* La chiusura della stesura passa dal 2026-12-15 al 2026-12-18 (D80, verbale interno del 2026-12-15) e l'analisi d'insieme scade il 2026-12-22. L'invio a Var Group (#issue(187)) è previsto entro il 2026-12-23 (stand-up del 2026-12-18). La validazione, prevista il 2026-12-18, diventa asincrona. Var Group è chiusa dal 2026-12-24 al 2027-01-07: se non risponde prima, la risposta e le correzioni passano allo sprint 5, insieme al lavoro per il PoC. Il PoC (2027-01-12) e la RTB (2027-01-18) restano gli obiettivi, con un margine ridotto.],
+    ),
+    retrospettiva: (
+      bene: (
+        [Le Norme di Progetto hanno le regole per l'Analisi dei Requisiti, per le attività non produttive e per la registrazione delle ore (#issue(113), #issue(125), #issue(139)).],
+        [L'Analisi dei Requisiti è divisa in file e quattro analisti l'hanno scritta in parallelo (#issue(145)); le parti sul flusso della richiesta e sul caching semantico sono complete.],
+        [Il gruppo ha scritto la prima versione del Piano di Qualifica (#issue(133)) e ha svolto con Var Group due incontri di formazione, su LiteLLM e sui modelli di embedding.],
+        [Tutti e sette i componenti hanno ore registrate, ognuna con una issue o una nota.],
+      ),
+      migliorare: (
+        [*Lavoro concentrato a fine sprint.* Integrazioni e verifiche si sono accumulate negli ultimi giorni. *Azione:* dallo sprint 4 il responsabile distribuisce le scadenze lungo lo sprint, con una data di inizio per le attività (D92 e D97, verbale interno del 2026-12-15).],
+        [*Dipendenze tra issue.* I blocchi dell'Analisi dei Requisiti hanno aspettato template e struttura modulare. *Azione:* l'amministratore definisce come indicare dipendenze e priorità nelle issue (#issue(203), #issue(158)); il responsabile pianifica per prime le issue da cui dipendono le altre.],
+        [*Verifica senza tempo proprio.* Le stime coprivano solo la stesura. *Azione:* dallo sprint 4 ogni issue prevede il tempo per verifica, correzioni e nuova verifica, con scadenza compatibile (D79, verbale interno del 2026-12-15).],
+      ),
+    ),
+  ),
+  (
+    codice: "S4", numero: 4, inizio: "2026-12-15", fine: "2026-12-28", stato: "In corso",
+    file: "../../dati/ore/ore-S4.csv",
+    ruoli: (
+      "paolopreve": "Responsabile", "Ric02P": "Amministratore (analista fino al 2026-12-18)", "jeidi19": "Analista (amministratore fino al 2026-12-18)",
+      "Matteomarcon": "Analista", "Kyara-Prot": "Verificatore", "JJ-jacopo24": "Verificatore", "ttteo": "Programmatore",
+    ),
+    bacheca: "Sprint 4",
+    obiettivo: [Concludere la bozza dell'Analisi dei Requisiti entro il 2026-12-18, verificarla nel suo insieme e inviarla a Var Group entro il 2026-12-23. Avviare il PoC: esecuzione in locale di LiteLLM, dataset di conversazioni simulate e primo confronto tra cache semantica ed esatta.],
+    attivita: (
+      (issue: 142, titolo: [Analisi dei Requisiti: salvataggio in cache, classificatore e log (prosecuzione dallo sprint 3)], stato: "Svolta", ruolo: "analista", ore: 2),
+      (issue: 143, titolo: [Analisi dei Requisiti: dashboard FinOps, budget e previsioni (prosecuzione dallo sprint 3)], stato: "Svolta", ruolo: "analista", ore: 3),
+      (issue: 184, titolo: [Analisi dei Requisiti: scenari di errore], stato: "Da fare", ruolo: "analista", ore: 2),
+      (issue: 185, titolo: [Analisi dei Requisiti: analisi d'insieme], stato: "Da fare", ruolo: "analista", ore: 2),
+      (issue: 182, titolo: [Piano di Progetto: chiusura dello sprint 3 e apertura dello sprint 4], stato: "In corso", ruolo: "responsabile", ore: 1),
+      (issue: 183, titolo: [Piano di Progetto: pianificazione del PoC], stato: "Da fare", ruolo: "responsabile", ore: 1.5),
+      (issue: 205, titolo: [Piano di Progetto: milestone PB e MVP], stato: "Da fare", ruolo: "responsabile", ore: 0.5),
+      (issue: 186, titolo: [Domande aperte per lo stand-up con Var Group], stato: "Svolta", ruolo: "responsabile", ore: 0.5),
+      (issue: 204, titolo: [Domande per l'incontro con il Prof. Cardin], stato: "Da fare", ruolo: "responsabile", ore: 0.5),
+      (issue: 188, titolo: [Repository del PoC: fork scollegato dall'originale], stato: "Svolta", ruolo: "amministratore", ore: 0.2),
+      (issue: 189, titolo: [Repository del PoC: pulizia dei file non necessari], stato: "In corso", ruolo: "amministratore", ore: 2),
+      (issue: 191, titolo: [Norme di Progetto: uso dell'intelligenza artificiale], stato: "Svolta", ruolo: "amministratore", ore: 1),
+      (issue: 197, titolo: [Sito web: sistema visivo comune], stato: "In corso"),
+      (issue: 198, titolo: [Modello del diario di bordo], stato: "Svolta"),
+      (issue: 199, titolo: [Template: colori, caratteri e tabelle in un solo file], stato: "Svolta"),
+      (issue: 201, titolo: [Norme di Progetto: autori del Piano di Progetto e del Piano di Qualifica], stato: "Svolta", ruolo: "amministratore", ore: 0.5),
+      (issue: 206, titolo: [Scambio dei ruoli del 2026-12-18], stato: "Svolta", ruolo: "amministratore", ore: 0.2),
+      (issue: 158, titolo: [Issue padre, data di inizio, dipendenze e milestone], stato: "In corso", ruolo: "amministratore", ore: 1.5),
+      (issue: 159, titolo: [Norme di Progetto: apertura delle issue], stato: "Da fare", ruolo: "amministratore", ore: 1),
+      (issue: 200, titolo: [Cruscotto del sito: campo sprint al posto della data], stato: "Da fare", ruolo: "amministratore", ore: 1),
+      (issue: 202, titolo: [Norme di Progetto: criterio di assegnazione dei ruoli], stato: "Da fare", ruolo: "amministratore", ore: 0.5),
+      (issue: 203, titolo: [Dipendenze, priorità, scadenze e tempo di verifica nelle issue], stato: "In corso", ruolo: "amministratore", ore: 1),
+      (issue: 192, titolo: [PoC: avvio in locale di proxy, database e dashboard], stato: "Svolta", ruolo: "programmatore", ore: 1),
+      (issue: 194, titolo: [PoC: dataset di conversazioni simulate], stato: "Da fare", ruolo: "programmatore", ore: 3),
+      (issue: 195, titolo: [PoC: confronto tra cache semantica ed esatta], stato: "Da fare", ruolo: "programmatore", ore: 4),
+      (issue: 196, titolo: [Piano di Qualifica: misure dello sprint 3], stato: "Da fare", ruolo: "verificatore", ore: 2),
+      (issue: 187, titolo: [Analisi dei Requisiti: invio a Var Group], stato: "Da fare", ruolo: "responsabile", ore: 0.5),
+      (issue: 208, titolo: [Analisi dei Requisiti: adattamento della risposta salvata (UC1)], stato: "Da fare", ruolo: "analista", ore: 1),
+      (issue: 167, titolo: [Norme di Progetto: scenari di errore nei casi d'uso], stato: "In corso", ruolo: "amministratore", ore: 1),
+      (issue: 168, titolo: [Template: scenari di errore nell'Analisi dei Requisiti], stato: "Da fare", ruolo: "amministratore", ore: 1),
+      (issue: 207, titolo: [Norme di Progetto: codifica, test e gate], stato: "In corso", ruolo: "amministratore", ore: 1),
+      (issue: 190, titolo: [PoC: gate e istruzioni per gli agenti], stato: "Da fare", ruolo: "amministratore", ore: 2),
+      (issue: 221, titolo: [Creazione delle issue Obiettivo], stato: "Da fare", ruolo: "amministratore", ore: 0.5),
+      (issue: 193, titolo: [PoC: confronto dei modelli di embedding], stato: "Da fare", ruolo: "programmatore", ore: 2),
+      (issue: 3, repo: "MemoryLeakersTeam.github.io", titolo: [Sito web: versione accanto ai documenti], stato: "Da fare"),
+      (issue: 179, titolo: [Verbale interno del 2026-12-15], stato: "Svolta"),
+      (issue: 180, titolo: [Verbale esterno del 2026-12-18], stato: "In corso"),
+      (issue: 181, titolo: [Diario di bordo del 2026-12-21], stato: "Da fare"),
+    ),
+    rischi-attesi: ("RT1", "RT2", "RO2", "RO4", "RO6", "RP2", "RP3"),
+    nota: [Per le #issue(142) e #issue(143) sono indicate solo le ore residue da svolgere nello sprint 4 (stime da rivedere alla retrospettiva con le ore effettive); le stime intere di 6 ore ciascuna sono già conteggiate nello sprint 3. Le ore di gestione delle issue dell'amministratore per lo sprint 4 sono da concordare con Riccardo Peresson senza cambiare il parametro degli sprint già chiusi.],
   ),
 )
 
@@ -336,11 +442,11 @@ Il documento si aggiorna alla fine di ogni sprint (@redazione).
 
 Il Piano si aggiorna alla fine di ogni sprint, con questa #g("procedura", "procedura"):
 + ogni componente registra le proprie #g("ore-produttive", "ore produttive") sul sito, nella pagina `/ore`, entro la fine dello sprint;
-+ il #g("responsabile", "Responsabile") scarica il CSV delle ore dello sprint dalla pagina `/ore` e lo salva in `dati/ore/` con il nome `ore-Sn.csv`, dove `n` è il numero dello sprint;
++ il #g("responsabile", "responsabile") scarica il CSV delle ore dello sprint dalla pagina `/ore` e lo salva in `dati/ore/` con il nome `ore-Sn.csv`, dove `n` è il numero dello sprint;
 + nella voce dello sprint concluso imposta lo stato «Concluso» e inserisce rischi occorsi, preventivo a finire e #g("sprint-retrospective", "retrospettiva"), discussi nella riunione di fine sprint a partire dalle difficoltà riportate nei #g("diario-di-bordo", "diari di bordo") dello sprint;
 + aggiunge la voce dello sprint nuovo: date, ruoli, file delle ore, nome dello sprint sulla bacheca, rischi attesi e preventivo;
 + rivede l'analisi dei rischi (rischi nuovi, probabilità e impatto) e il calendario;
-+ segue la procedura dei documenti delle #g("norme-di-progetto", "Norme di Progetto") (#g("issues", "issue"), #g("branch", "branch"), #g("pull-request", "pull request") e #g("verifica", "verifica")); dopo la verifica, il Responsabile approva il rilascio.
++ segue la procedura dei documenti delle #g("norme-di-progetto", "Norme di Progetto") (#g("issues", "issue"), #g("branch", "branch"), #g("pull-request", "pull request") e #g("verifica", "verifica")); dopo la verifica, il responsabile approva il rilascio.
 
 Consuntivo e budget residuo si calcolano dai file delle ore, quindi non si scrivono a mano.
 
@@ -380,10 +486,11 @@ I termini con pedice #sub[G] rimandano alla voce corrispondente del #g("glossari
 
 = Modello di sviluppo
 
-Il gruppo segue un modello #g("agile", "agile"), a sprint di due settimane. A ogni sprint i ruoli ruotano secondo le Norme di Progetto e il gruppo:
-- all'inizio fissa le attività come issue sulla bacheca e ne stima le ore, da cui nasce il preventivo dello sprint;
-- durante lo sprint si coordina nella riunione interna del martedì e negli #g("stand-up", "stand-up") del venerdì con Var Group;
-- alla fine registra le ore produttive, confronta preventivo e consuntivo, riporta i rischi occorsi e svolge la retrospettiva.
+Il gruppo segue un modello #g("agile", "agile"), a sprint di due settimane, dal martedì al lunedì.
+- *Pianificazione.* Nella riunione interna di inizio sprint il gruppo decide le attività. Ogni attività diventa una issue sulla bacheca, con scadenza, ruolo, stima delle ore e verificatore. Dalle stime nasce il preventivo dello sprint.
+- *Svolgimento.* Il gruppo si aggiorna nelle riunioni interne e negli #g("stand-up", "stand-up") del venerdì con Var Group. Ogni modifica passa da una pull request approvata da un verificatore. Le attività non concluse proseguono nello sprint successivo.
+- *Retrospettiva.* All'inizio dello sprint successivo il gruppo discute difficoltà e rischi occorsi, confronta preventivo e consuntivo e decide le azioni di miglioramento. Ogni componente registra le ore produttive prima della retrospettiva (D77).
+- *Rotazione.* I ruoli ruotano a ogni sprint, in base alle disponibilità e al lavoro da fare. Uno stesso ruolo può avere più componenti, e due componenti possono scambiarsi il ruolo a metà sprint (per esempio D72).
 
 Il progetto ha due revisioni di avanzamento, che sono le #g("milestone", "milestone") principali:
 - #g("rtb", "RTB") (Requirements and Technology Baseline): #g("analisi-dei-requisiti", "Analisi dei Requisiti") concordata con il proponente e #g("poc", "PoC") che dimostra la fattibilità delle tecnologie scelte. Il gruppo punta a presentarsi il 2027-01-18;
@@ -397,8 +504,8 @@ Le milestone intermedie sono nel calendario (@calendario).
 
 = Risorse e ruoli
 
-Il gruppo è composto da sette componenti. Il Regolamento del progetto didattico prevede sei ruoli: Responsabile, #g("amministratore", "Amministratore"), #g("analista", "Analista"), #g("progettista", "Progettista"), 
-#g("programmatore", "Programmatore") e #g("verificatore", "Verificatore"). Ognuno ricopre un solo ruolo alla volta e i ruoli ruotano a ogni sprint secondo le Norme di Progetto, così che ogni componente li ricopra tutti (Regolamento del progetto didattico).
+Il gruppo è composto da sette componenti. Il Regolamento del progetto didattico prevede sei ruoli: responsabile, #g("amministratore", "amministratore"), #g("analista", "analista"), #g("progettista", "progettista"), 
+#g("programmatore", "programmatore") e #g("verificatore", "verificatore"). Ognuno ricopre un solo ruolo alla volta e i ruoli ruotano a ogni sprint secondo le Norme di Progetto, così che ogni componente li ricopra tutti (Regolamento del progetto didattico).
 
 #let compiti = (
   responsabile: [Coordina il gruppo e le sue attività, elabora piani e scadenze, rappresenta il gruppo verso proponente e #g("committente", "committente") e approva il rilascio dei prodotti.],
@@ -418,7 +525,7 @@ Il gruppo è composto da sette componenti. Il Regolamento del progetto didattico
 Le ore preventivate e rendicontate sono ore produttive: ore di lavoro su un'attività del progetto, svolte nel ruolo assegnato nello sprint e registrate sul sito (@sprint-sez). Per regolamento ogni 
 componente ne dedica tra 80 e 95, contate solo dopo l'aggiudicazione del 2026-11-03; il gruppo ne ha dichiarate 93 a testa. Lo studio individuale su strumenti e metodi non è ora produttiva (Norme di Progetto; dispensa «Gestione di progetto»).
 
-La ripartizione delle ore tra ruoli e componenti del preventivo iniziale è un obiettivo verso cui tendere, non un vincolo: il Responsabile la rivede a ogni sprint in base al consuntivo. Il costo totale accettato 
+La ripartizione delle ore tra ruoli e componenti del preventivo iniziale è un obiettivo verso cui tendere, non un vincolo: il responsabile la rivede a ogni sprint in base al consuntivo. Il costo totale accettato 
 all'aggiudicazione, #euro(preventivo-costo), è invece un limite che non si può superare: se il costo sostenuto si avvicina a quel limite, il gruppo rinegozia al ribasso i requisiti con il proponente (Regolamento del progetto didattico).
 
 = Analisi dei rischi
@@ -451,7 +558,7 @@ Per ogni rischio si indicano:
     i #g("vector-store", "vector store") e #g("redis", "Redis"). Il tempo per impararle potrebbe rallentare progettazione e sviluppo.],
     probabilita: "Alta", impatto: "Medio",
     mitigazione: [Studio delle tecnologie fin dalle prime settimane (che non è ora produttiva), condivisione delle conoscenze nel gruppo e confronto con il proponente in caso di dubbi.],
-    contingenza: [Il Responsabile sposta allo sprint successivo le attività che dipendono dalla tecnologia e il gruppo chiede a Var Group un incontro di formazione o un esempio di riferimento.],
+    contingenza: [Il responsabile sposta allo sprint successivo le attività che dipendono dalla tecnologia e il gruppo chiede a Var Group un incontro di formazione o un esempio di riferimento.],
     indicatore: [Attività sulle tecnologie chiuse oltre la scadenza e domande sulle tecnologie ancora aperte a fine sprint (consuntivo e retrospettiva di sprint).],
   ),
   (
@@ -460,15 +567,15 @@ Per ogni rischio si indicano:
     #g("classificatore", "classificatore") esterno #g("jev", "Jev"). Un ritardo nel rilascio delle chiavi, un servizio non disponibile o un limite di utilizzo potrebbero bloccare il lavoro.],
     probabilita: "Media", impatto: "Alto",
     mitigazione: [Il gruppo chiede le chiavi con anticipo rispetto alle attività che le usano e tiene sotto controllo il consumo dei servizi.],
-    contingenza: [Il Responsabile segnala subito il problema al proponente. Nel frattempo il gruppo prosegue con risposte simulate o con modelli #g("open-source", "open source") in locale.],
+    contingenza: [Il responsabile segnala subito il problema al proponente. Nel frattempo il gruppo prosegue con risposte simulate o con modelli #g("open-source", "open source") in locale.],
     indicatore: [Richieste di chiavi o accessi senza risposta, errori o limiti di utilizzo dei servizi durante i test.],
   ),
   (
     codice: "RO1", nome: "Stima errata delle risorse",
     descrizione: [La ripartizione delle ore tra i ruoli e nel tempo potrebbe rivelarsi errata, per l'inesperienza del gruppo nella pianificazione di progetti di queste dimensioni, rischiando di restare con poche ore per alcune attività.],
     probabilita: "Alta", impatto: "Alto",
-    mitigazione: [Il Responsabile confronta a ogni sprint le ore svolte con quelle preventivate (@sprint-sez). Gli scostamenti si discutono nella riunione successiva, per ridistribuire le attività o recuperare il ritardo nello sprint successivo.],
-    contingenza: [Il Responsabile ridistribuisce le ore tra ruoli e sprint e aggiorna il preventivo a finire. Se il budget complessivo è a rischio, il gruppo concorda con il proponente quali requisiti desiderabili e opzionali rimandare.],
+    mitigazione: [Il responsabile confronta a ogni sprint le ore svolte con quelle preventivate (@sprint-sez). Gli scostamenti si discutono nella riunione successiva, per ridistribuire le attività o recuperare il ritardo nello sprint successivo.],
+    contingenza: [Il responsabile ridistribuisce le ore tra ruoli e sprint e aggiorna il preventivo a finire. Se il budget complessivo è a rischio, il gruppo concorda con il proponente quali requisiti desiderabili e opzionali rimandare.],
     indicatore: [Scostamento tra ore preventivate e ore registrate nel consuntivo di sprint, per ruolo e per componente (pagina `/ore`).],
   ),
   (
@@ -476,8 +583,8 @@ Per ogni rischio si indicano:
     descrizione: [Se l'analisi non è abbastanza approfondita o il confronto con il proponente è insufficiente, i requisiti possono risultare incompleti o sbagliati e correggerli più avanti costa molto.],
     probabilita: "Media", impatto: "Alto",
     mitigazione: [Analisi dei requisiti attenta, raccogliendo le domande in anticipo su un documento condiviso per chiarirle con Var Group negli incontri periodici. Ogni requisito riporta la sua fonte e il gruppo sottopone i requisiti al proponente per la #g("validazione", "validazione").],
-    contingenza: [Gli analisti correggono i requisiti con una nuova issue appena il proponente segnala l'errore. Il Responsabile valuta l'impatto sulle attività e sulle ore già pianificate.],
-    indicatore: [Requisiti segnalati dal Verificatore o da Var Group come errati, ambigui o senza fonte; domande sui requisiti ancora aperte a fine sprint.],
+    contingenza: [Gli analisti correggono i requisiti con una nuova issue appena il proponente segnala l'errore. Il responsabile valuta l'impatto sulle attività e sulle ore già pianificate.],
+    indicatore: [Requisiti segnalati dal verificatore o da Var Group come errati, ambigui o senza fonte; domande sui requisiti ancora aperte a fine sprint.],
   ),
   (
     codice: "RO3", nome: "Requisiti che cambiano",
@@ -485,7 +592,7 @@ Per ogni rischio si indicano:
     sono ancora da confermare con Var Group.],
     probabilita: "Media", impatto: "Medio",
     mitigazione: [Il gruppo porta le domande aperte agli incontri periodici con il proponente. Ogni modifica ai requisiti passa da un verbale esterno o da una riunione con il proponente, e da una nuova issue.],
-    contingenza: [Il Responsabile stima le ore della modifica. Se non rientra nel budget, il gruppo concorda con il proponente cosa rimandare o rendere opzionale.],
+    contingenza: [Il responsabile stima le ore della modifica. Se non rientra nel budget, il gruppo concorda con il proponente cosa rimandare o rendere opzionale.],
     indicatore: [Modifiche ai requisiti richieste da Var Group dopo la loro stesura (verbali esterni, stand-up) e issue sui requisiti non previste nello sprint.],
   ),
   (
@@ -495,16 +602,16 @@ Per ogni rischio si indicano:
     probabilita: "Media", impatto: "Medio",
     mitigazione: [Il lavoro si divide per area, ogni attività ha la sua issue con un assegnatario e il gruppo segue le procedure delle Norme di Progetto. Chi introduce un codice nuovo lo comunica prima agli altri.],
     contingenza: [Chi nota il problema lo segnala al gruppo. Gli assegnatari coinvolti concordano la correzione e la svolgono con una nuova issue.],
-    indicatore: [Conflitti tra branch, codici di requisiti o #g("use-case", "casi d'uso") duplicati e correzioni di coordinamento richieste dal Verificatore.],
+    indicatore: [Conflitti tra branch, codici di requisiti o #g("use-case", "casi d'uso") duplicati e correzioni di coordinamento richieste dal verificatore.],
   ),
   (
     codice: "RO5", nome: "Rotazione dei ruoli e verifica indipendente",
     descrizione: [Il regolamento chiede che ogni componente ricopra tutti i ruoli per un tempo congruo e che ogni attività abbia una verifica indipendente. Con la rotazione ogni due settimane, un componente potrebbe ricoprire un ruolo nella 
     fase in cui quel ruolo ha poco lavoro, oppure verificare un lavoro a cui ha partecipato.],
     probabilita: "Media", impatto: "Medio",
-    mitigazione: [I ruoli ruotano secondo le regole delle Norme di Progetto. Il Responsabile controlla a ogni sprint le ore per componente e ruolo rispetto al preventivo. Il verificatore non verifica il proprio lavoro 
+    mitigazione: [I ruoli ruotano secondo le regole delle Norme di Progetto. Il responsabile controlla a ogni sprint le ore per componente e ruolo rispetto al preventivo. Il verificatore non verifica il proprio lavoro 
     e non apre pull request nello sprint in cui verifica.],
-    contingenza: [Il Responsabile assegna il ruolo mancante al componente negli sprint in cui quel ruolo ha più lavoro. Se una verifica non è indipendente, la ripete un altro componente.],
+    contingenza: [Il responsabile assegna il ruolo mancante al componente negli sprint in cui quel ruolo ha più lavoro. Se una verifica non è indipendente, la ripete un altro componente.],
     indicatore: [Verifiche svolte da chi ha partecipato al lavoro e ore per ruolo e componente lontane dal preventivo (pagina `/ore`).],
   ),
   (
@@ -512,7 +619,7 @@ Per ogni rischio si indicano:
     descrizione: [Le risposte del proponente potrebbero arrivare in ritardo e gli incontri, fissati in orari concordati con l'azienda, potrebbero cadere in momenti in cui non tutti riescono a partecipare. Domande senza risposta e componenti assenti agli incontri rallentano l'analisi e le decisioni.],
     probabilita: "Media", impatto: "Medio",
     mitigazione: [Il gruppo raccoglie le domande in anticipo in un documento condiviso e usa il canale #g("microsoft-teams", "Microsoft Teams") concordato con Var Group per le comunicazioni rapide. Chi partecipa a un incontro ne riporta l'esito agli assenti.],
-    contingenza: [Se una risposta tarda, il Responsabile sollecita il proponente. Nel frattempo il gruppo prosegue sulle parti che non dipendono dalla risposta e segna come da confermare i requisiti coinvolti.],
+    contingenza: [Se una risposta tarda, il responsabile sollecita il proponente. Nel frattempo il gruppo prosegue sulle parti che non dipendono dalla risposta e segna come da confermare i requisiti coinvolti.],
     indicatore: [Domande a Var Group ancora senza risposta dopo lo stand-up successivo e componenti assenti agli incontri.],
   ),
   (
@@ -520,7 +627,7 @@ Per ogni rischio si indicano:
     descrizione: [Durante la sessione invernale, dal 2027-01-18 al 2027-02-19, e nelle settimane prima degli appelli i componenti hanno meno tempo per il progetto. La sessione inizia lo stesso giorno fissato come obiettivo per la RTB.],
     probabilita: "Alta", impatto: "Medio",
     mitigazione: [Le milestone critiche (Analisi dei Requisiti e PoC) cadono prima della sessione. Ogni componente comunica in anticipo i propri appelli e il preventivo dello sprint tiene conto della disponibilità ridotta.],
-    contingenza: [Il Responsabile ridistribuisce le attività tra i componenti disponibili e sposta agli sprint successivi quelle non urgenti.],
+    contingenza: [Il responsabile ridistribuisce le attività tra i componenti disponibili e sposta agli sprint successivi quelle non urgenti.],
     indicatore: [Appelli comunicati dai componenti per lo sprint e calo delle ore registrate rispetto al preventivo dello sprint.],
   ),
   (
@@ -528,7 +635,7 @@ Per ogni rischio si indicano:
     descrizione: [Alcuni componenti sono studenti lavoratori e tutti hanno impegni personali: trovare orari adatti a tutto il gruppo e al proponente è difficile, quindi a riunioni e incontri potrebbe mancare qualcuno.],
     probabilita: "Alta", impatto: "Basso",
     mitigazione: [Chi prevede un'assenza la comunica in anticipo. Gli appunti degli incontri si condividono con tutto il gruppo. Ogni attività ha un'issue con assegnatario e stato aggiornato, così un altro componente può subentrare.],
-    contingenza: [Il Responsabile riassegna le attività bloccate e aggiorna il preventivo dello sprint.],
+    contingenza: [Il responsabile riassegna le attività bloccate e aggiorna il preventivo dello sprint.],
     indicatore: [Assenze alla riunione del martedì e issue chiuse dopo la scadenza (consuntivo di sprint).],
   ),
   (
@@ -536,7 +643,7 @@ Per ogni rischio si indicano:
     descrizione: [Nel periodo natalizio, dal 2026-12-24 al 2027-01-01, la disponibilità dei componenti si riduce. Il periodo cade negli sprint 4 e 5, tra la validazione dell'Analisi dei Requisiti (2026-12-18) e il PoC (2027-01-12).],
     probabilita: "Alta", impatto: "Medio",
     mitigazione: [La validazione dell'Analisi dei Requisiti è fissata prima del periodo. Ogni componente comunica in anticipo i giorni in cui non è disponibile e il preventivo degli sprint 4 e 5 tiene conto della disponibilità ridotta.],
-    contingenza: [Il Responsabile ridistribuisce le attività tra i componenti disponibili e sposta agli sprint successivi quelle non urgenti, dando la precedenza a quelle necessarie per il PoC.],
+    contingenza: [Il responsabile ridistribuisce le attività tra i componenti disponibili e sposta agli sprint successivi quelle non urgenti, dando la precedenza a quelle necessarie per il PoC.],
     indicatore: [Giorni di indisponibilità comunicati per il periodo natalizio e ore previste per gli sprint 4 e 5 non coperte.],
   ),
   (
@@ -544,7 +651,7 @@ Per ogni rischio si indicano:
     descrizione: [I componenti lavorano a distanza e in fasce orarie diverse (RP2). Disaccordi non risolti, incomprensioni nei messaggi o carichi di lavoro percepiti come ingiusti possono rallentare decisioni e verifiche e ridurre l'impegno.],
     probabilita: "Bassa", impatto: "Medio",
     mitigazione: [Le decisioni si prendono nella riunione del martedì e si scrivono a verbale con la loro motivazione. I ruoli ruotano a ogni sprint e le ore sono pubbliche sul sito, così il carico di ognuno è visibile a tutti. Chi non è d'accordo lo dice nella riunione e nelle verifiche motiva ogni richiesta di modifica.],
-    contingenza: [Il Responsabile porta il tema alla riunione successiva e il gruppo decide. Se serve, ridistribuisce le attività.],
+    contingenza: [Il responsabile porta il tema alla riunione successiva e il gruppo decide. Se serve, ridistribuisce le attività.],
     indicatore: [Disaccordi non risolti dopo la riunione del martedì, richieste di verifica o risposte lasciate senza risposta oltre la scadenza dell'issue e componenti che non partecipano agli incontri.],
   ),
 )
@@ -575,8 +682,8 @@ Il gruppo lavora a sprint di due settimane, dal martedì al lunedì di due setti
   ("Sprint", "Inizio", "Fine", "Milestone e note"),
   [S1], [2026-11-03], [2026-11-16], [],
   [S2], [2026-11-17], [2026-11-30], [2026-11-30: base di analisi e conoscenza delle tecnologie],
-  [S3], [2026-12-01], [2026-12-14], [Stesura dell'Analisi dei Requisiti per area],
-  [S4], [2026-12-15], [2026-12-28], [2026-12-15: chiusura della stesura dell'Analisi dei Requisiti (obiettivo, prima era il 2026-12-11); 2026-12-18: validazione; dal 2026-12-24 periodo natalizio],
+  [S3], [2026-12-01], [2026-12-14], [Stesura dell'Analisi dei Requisiti per area, completata nello sprint 4],
+  [S4], [2026-12-15], [2026-12-28], [2026-12-18: chiusura della stesura dell'Analisi dei Requisiti (prima era il 2026-12-15); 2026-12-23: invio a Var Group per la validazione asincrona; avvio del PoC; dal 2026-12-24 periodo natalizio e chiusura di Var Group fino al 2027-01-07],
   [S5], [2026-12-29], [2027-01-11], [fino al 2027-01-01 periodo natalizio],
   [S6], [2027-01-12], [2027-01-25], [2027-01-12: PoC; 2027-01-18: RTB (obiettivo); dal 2027-01-18 sessione d'esame],
   [S7], [2027-01-26], [2027-02-08], [sessione d'esame],
@@ -608,19 +715,19 @@ Il gruppo la redige con queste attività:
 
 Il capitolato chiedeva di sviluppare i requisiti con lo #g("user-story-mapping", "User Story Mapping"). Analizzata questa richiesta con Var Group, che ha risposto che le ripetizioni tra user story e casi d'uso non servono (2026-12-04), il gruppo ha deciso che bastano casi d'uso e requisiti e non scrive user story (riunione interna del 2026-12-09, D60). La prima stesura (#issue(123)) le conteneva e va corretta.
 
-Gli analisti si dividono il lavoro per area del prodotto, cache semantica e dashboard FinOps (riunione interna del 2026-11-24, D29). Con la rotazione dei ruoli del 2026-12-01 proseguono l'analisi gli Analisti dello sprint 3: Chiara Protopapa, Jacopo De Donà, Riccardo Peresson e Paolo Prevedello Ramirez. Ognuno scrive un blocco: impostazione generale e flusso della richiesta (#issue(140)), caching semantico (#issue(141)), salvataggio in cache e classificatore (#issue(142)), dashboard FinOps (#issue(143)). Prima si fissano il #g("template", "template") dei documenti (#issue(144)) e la struttura modulare dell'Analisi dei Requisiti (#issue(145)).
+Gli analisti si dividono il lavoro per area del prodotto, cache semantica e dashboard FinOps (riunione interna del 2026-11-24, D29). Con la rotazione dei ruoli del 2026-12-01 proseguono l'analisi gli analisti dello sprint 3: Chiara Protopapa, Jacopo De Donà, Riccardo Peresson e Paolo Prevedello Ramirez. Ognuno scrive un blocco: impostazione generale e flusso della richiesta (#issue(140)), caching semantico (#issue(141)), salvataggio in cache e classificatore (#issue(142)), dashboard FinOps (#issue(143)). Prima si fissano il #g("template", "template") dei documenti (#issue(144)) e la struttura modulare dell'Analisi dei Requisiti (#issue(145)).
 
 #tabella(
   (auto, auto, 1fr, auto),
-  ("Sprint", "Periodo", "Attività", "Ore da Analista"),
+  ("Sprint", "Periodo", "Attività", "Ore da analista"),
   [S2], [2026-11-17 → 2026-11-30], [Design thinking, prima stesura dei requisiti nel documento condiviso, domande allo stand-up del 2026-11-27, prima stesura in #g("typst", "Typst") (#issue(123), 2026-12-01)], [11 (svolte)],
-  [S3], [2026-12-01 → 2026-12-14], [Correzioni della prima stesura (#issue(123)), struttura modulare, attori, casi d'uso e requisiti per area], [25 (stima)],
-  [S4], [2026-12-15 → 2026-12-28], [Chiusura della stesura il 2026-12-15, tracciamento finale, verifica interna e validazione con Var Group il 2026-12-18], [10 (stima provvisoria)],
+  [S3], [2026-12-01 → 2026-12-14], [Correzioni della prima stesura (#issue(123)), struttura modulare, attori, casi d'uso e requisiti per area], [27 (svolte)],
+  [S4], [2026-12-15 → 2026-12-28], [Chiusura della stesura il 2026-12-18, scenari di errore, verifica, analisi d'insieme e invio a Var Group il 2026-12-23], [da stimare],
 )
 
 Milestone e avvio dell'analisi dopo il design thinking: verbale interno del 2026-11-17.
 
-Le issue dei quattro blocchi scadono il 2026-12-15, primo giorno dello sprint 4: la chiusura della stesura passa quindi dal 2026-12-11 al 2026-12-15, perché le correzioni della prima stesura si fanno nello sprint 3. La validazione resta al 2026-12-18, prima del periodo natalizio (RP3). Se Var Group chiede correzioni, il gruppo le fa subito dopo e prima del 2026-12-24; ciò che resta passa allo sprint 5, dopo le attività necessarie al PoC. La verifica interna e il tracciamento finale hanno tre giorni di tempo, un margine stretto: il gruppo conferma date e ore nella riunione del 2026-12-09.
+Alla fine dello sprint 3 la stesura non era completa. Il gruppo ha spostato la chiusura al 2026-12-18 (D80). Nello sprint 4 lavorano all'analisi Matteo Marcon, Riccardo Peresson fino al 2026-12-18 e poi Jacopo De Donà. La validazione, prevista il 2026-12-18, diventa asincrona: il gruppo invia il documento a Var Group entro il 2026-12-23. Le correzioni non concluse entro lo sprint 4 passano allo sprint 5, insieme alle attività per il PoC.
 
 = Preventivo iniziale
 
@@ -702,12 +809,17 @@ committente nel diario di bordo del 2026-11-23. Ogni membro registra le proprie 
 
     === Preventivo
     #let stimate = attivita.filter(a => "ore" in a)
-    #if stimate.len() == 0 [
+    #if s.at("stime-mancanti", default: false) [
+      Da completare: nelle attività mancano le stime scritte nelle issue.
+    ] else if stimate.len() == 0 [
       Da definire.
     ] else [
       #let stima-issue(r) = stimate.filter(a => a.ruolo == r.id).map(a => a.ore).sum(default: 0)
       #let ore-da-verificare = stimate.map(a => a.ore).sum()
-      #let gestione(r) = if r.id == "amministratore" { attivita.len() * ore-per-issue } else if r.id == "responsabile" { gestione-responsabile } else { 0 }
+      #let gestione-amm = s.at("gestione-amm", default: none)
+      #let gestione(r) = if r.id == "amministratore" {
+        if gestione-amm != none { gestione-amm } else { attivita.len() * ore-per-issue }
+      } else if r.id == "responsabile" { gestione-responsabile } else { 0 }
       #let verifica(r) = if r.id == "verificatore" { ore-da-verificare * rapporto-verifica } else { 0 }
       #let prev(r) = mezz-ora(stima-issue(r) + gestione(r) + verifica(r))
       #let usati = ruoli.filter(r => prev(r) > 0 or ore-ruolo(righe, r.id) > 0)
@@ -724,11 +836,25 @@ committente nel diario di bordo del 2026-11-23. Ogni membro registra le proprie 
         [*#euro(usati.map(r => prev(r) * r.tariffa).sum())*],
         [*#euro(costo(righe))*],
       )
-      Il preventivo è la somma delle stime scritte nelle issue dello sprint. Non entrano nel preventivo le issue dei verbali e dei diari di bordo, che non sono ore produttive, le comunicazioni del Responsabile, già comprese nelle sue ore di gestione, e le attività più piccole non stimate. L'esclusione dei verbali è la decisione D31 del verbale interno del 2026-11-24.     
-      Le issue non stimano la verifica: le ore del Verificatore sono stimate come il #num(rapporto-verifica * 100)% delle ore stimate per le attività da verificare. 
-      All'Amministratore si aggiungono #num(ore-per-issue) ore per ogni issue dello sprint, per aprirla con la sua descrizione: queste ore non passano dalla verifica.
-      Al Responsabile si aggiungono #num(gestione-responsabile) ore per sprint per i rapporti con il proponente, le email e il coordinamento del gruppo, anche queste senza verifica.
-      Le ore preventivate di ogni ruolo sono arrotondate alla mezz'ora più vicina, come quelle registrate.
+      Il preventivo è la somma delle stime scritte nelle issue dello sprint. Non entrano nel preventivo le issue dei verbali e dei diari di bordo, che non sono ore produttive, le comunicazioni del responsabile, già comprese nelle sue ore di gestione, e le attività più piccole non stimate. L'esclusione dei verbali è la decisione D31 del verbale interno del 2026-11-24.
+      Le issue non stimano la verifica: le ore del verificatore sono stimate come il #num(rapporto-verifica * 100)% delle ore stimate per le attività da verificare.
+      #if gestione-amm != none [
+        All'amministratore si aggiungono #num(gestione-amm) ore per aprire e aggiornare le issue dello sprint, impostate senza usare la formula fissa di #num(ore-per-issue) ore per issue: queste ore non passano dalla verifica.
+      ] else [
+        All'amministratore si aggiungono #num(ore-per-issue) ore per ogni issue dello sprint, per aprirla con la sua descrizione: queste ore non passano dalla verifica.
+      ]
+      Al responsabile si aggiungono #num(gestione-responsabile) ore per sprint per i rapporti con il proponente, le email e il coordinamento del gruppo, anche queste senza verifica.
+      Le ore preventivate di ogni ruolo sono arrotondate alla mezz'ora più vicina, come quelle registrate. Le ore dedicate alle seguenti attività dello sprint 4 non vengono conteggiate come ore produttive, quindi non hanno stima e non entrano nel preventivo: #issue(197), #issue(198) e #issue(199).
+    ]
+
+    #if s.codice == "S4" [
+      *Ore da amministratore di Jacopo De Donà.* Il preventivo iniziale prevede #amm-jeidi-previste ore, di cui #amm-jeidi-svolte già svolte nello sprint 1. Le ore oltre le #amm-jeidi-previste passano su di lui ad amministratore, ruolo che ha ricoperto fino allo scambio del 2026-12-18, togliendole da progettista e programmatore: il totale resta di 93 ore e il costo non aumenta.
+      #if ore-amm-s4-jeidi == none [
+        La quantità da spostare è da completare con le ore registrate nello sprint 4.
+      ] else [
+        #let variazione-costo = 20 * ore-spostate - 25 * ore-spostate-prog - 15 * ore-spostate-prgm
+        Con #num(ore-amm-s4-jeidi) ore registrate sul sito nello sprint 4 se ne spostano #num(ore-spostate) (#num(ore-spostate-prog) da progettista e #num(ore-spostate-prgm) da programmatore): il preventivo di Jacopo De Donà diventa di #num(8 + ore-spostate) ore da amministratore, #num(16 - ore-spostate-prog) da progettista e #num(26 - ore-spostate-prgm) da programmatore, mentre quelle da analista restano 12. Il costo totale #if variazione-costo < 0 [scende di #euro(-variazione-costo)] else if variazione-costo > 0 [sale di #euro(variazione-costo)] else [resta invariato].
+      ]
     ]
 
     === Consuntivo
@@ -847,14 +973,14 @@ Ore e costi svolti dall'inizio del progetto, confrontati con il preventivo inizi
 
 == Per componente e ruolo
 
-Ore residue di ciascun componente per ogni ruolo.
+Ore residue di ciascun componente per ogni ruolo, con gli spostamenti di ore tra ruoli decisi negli sprint (@sprint-sez).
 
 #tabella(
   (2.4fr,) + ruoli.map(_ => 1fr) + (1fr,),
   ("Componente",) + ruoli.map(r => r.sigla) + ("Totale",),
   ..membri.map(m => (
     m.nome,
-    ..ruoli.enumerate().map(((i, r)) => num(m.preventivo.at(i) - ore-persona-ruolo(tutte, m.login, r.id))),
+    ..ruoli.enumerate().map(((i, r)) => num(m.preventivo.at(i) + spostamento(m.login, r.id) - ore-persona-ruolo(tutte, m.login, r.id))),
     [*#num(m.preventivo.sum() - ore-persona(tutte, m.login))*],
   )).flatten(),
 )

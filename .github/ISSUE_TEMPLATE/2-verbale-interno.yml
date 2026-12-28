@@ -27,6 +27,15 @@ body:
       required: true
 
   - type: input
+    id: completion_date
+    attributes:
+      label: Scadenza intermedia
+      description: Formato AAAA-MM-GG. La data entro cui chi svolge l'issue completa il lavoro e avvisa il verificatore. Deve essere precedente alla scadenza.
+      placeholder: "AAAA-MM-GG"
+    validations:
+      required: true
+
+  - type: input
     id: scadenza
     attributes:
       label: Scadenza

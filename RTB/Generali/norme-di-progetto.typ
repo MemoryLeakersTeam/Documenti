@@ -61,6 +61,10 @@ I termini con pedice #sub[G] rimandano alla voce corrispondente del #g("glossari
 - _Way of Working_ v1.0.0, Memory Leakers, autore Riccardo Peresson, 2026-10-29: `Candidatura/Generali/WoW.typ` nel #g("repository", "repository") `Documenti`;
 - ISO/IEC 12207:1995, _Information technology — Software life cycle processes_. La divisione in processi primari, di supporto e organizzativi è di questa edizione;
   // TODO(dato): link allo standard e data di consultazione
+- Object Management Group, _OMG Unified Modeling Language (OMG UML)_, versione 2.5.1, documento formal/2017-12-05, dicembre 2017;
+  // TODO(dato): link alla specifica e data di consultazione
+- A. Cockburn, _Writing Effective Use Cases_, Addison-Wesley, 2001. La numerazione degli scenari (numero del passo e lettera, asterisco per una situazione possibile in qualunque passo) segue questo testo;
+- Prof. R. Cardin, annuncio «Rappresentazione Use-Cases» nel forum del corso di Ingegneria del Software, 2026-12-12: le estensioni riportano alle postcondizioni dello scenario principale, gli errori stanno negli scenari di errore. #link("https://stem.elearning.unipd.it/mod/forum/discuss.php?d=77693")[stem.elearning.unipd.it/mod/forum/discuss.php?d=77693], consultato il 2026-12-13;
 - _Conventional Commits_ 1.0.0: #link("https://www.conventionalcommits.org/it/v1.0.0/")[conventionalcommits.org/it/v1.0.0], consultato il 2026-11-11.
 
 = Processi primari <primari>
@@ -91,10 +95,12 @@ La fornitura comprende i rapporti con il proponente, Var Group S.p.A., e con le 
   strumenti: [#g("github", "GitHub") (issue), Gmail],
 )[
   + L'amministratore apre un'issue del modulo *Analisi* (@issue) per preparare le domande, assegnata a una persona. Le domande sono pronte entro il giorno lavorativo precedente la riunione.
-  + Alla fine della riunione, il responsabile sceglie il redattore del verbale.
-  + L'amministratore apre l'issue del verbale con il modulo *Verbale esterno*, assegnata al redattore.
-  + Il redattore scrive il verbale seguendo la procedura dei verbali (@verbali).
+  + Prima dell'inizio della riunione, il responsabile sceglie il redattore del verbale tra le persone che vi parteciperanno.
+  + L'amministratore apre l'issue del verbale con il modulo *Verbale esterno*, assegnata al redattore, e le issue delle attività decise durante la riunione, lo stesso giorno in cui si è tenuta (@redazione-verbale).
+  + Il redattore scrive il verbale seguendo la procedura dei verbali (@verbali), con le stesse regole e gli stessi tempi di un verbale interno.
 ]
+
+Il verbale non attende le registrazioni caricate dalla proponente: serve a tracciare le decisioni e a creare le issue, e la registrazione è solo un supporto per i dubbi.
 
 == Sviluppo
 
@@ -109,7 +115,7 @@ Il documento di Analisi dei Requisiti contiene, in quest'ordine, i business requ
 Prima di cominciare, l'amministratore apre un'issue del modulo *Documento* per l'analisi dei requisiti (@apertura).
 
 #procedura(
-  chi: [Analista; responsabile, per l'invio alla proponente e la raccolta della validazione; Verificatore],
+  chi: [Analista; responsabile, per l'invio alla proponente e la raccolta della validazione; verificatore],
   input: [Capitolato C6; verbali esterni; esiti delle sessioni di #g("design-thinking", "design thinking")\; #g("stand-up", "stand-up") con la proponente],
   output: [Documento di Analisi dei Requisiti con business requirements, casi d'uso, diagrammi e requisiti, validato dalla proponente],
   strumenti: [Typst, GitHub, Gmail, draw.io, Documenti Google],
@@ -157,6 +163,7 @@ Gli #g("use-case", "use case") descrivono come un #g("attore", "attore") raggiun
 *Postcondizioni.*
 - Descrivono cosa è vero alla fine, se l'obiettivo è stato raggiunto (per esempio «l'ordine è registrato e la conferma è inviata»).
 - Descrivono lo stato del sistema, non i passi per arrivarci.
+- Valgono alla fine dello scenario principale e di ogni scenario alternativo, mai alla fine di uno scenario di errore.
 
 *Trigger.*
 - È l'evento che avvia il caso d'uso: un'azione dell'attore primario o un evento esterno (per esempio «l'utente richiede l'esportazione dei dati»).
@@ -168,23 +175,35 @@ Gli #g("use-case", "use case") descrivono come un #g("attore", "attore") raggiun
   - passi numerati, uno per riga, di norma da 3 a 9;
   - ogni passo è una frase semplice in forma attiva, nella forma soggetto-verbo-complemento, che indica chi compie l'azione;
   - ogni passo descrive l'intenzione e fa avanzare verso l'obiettivo, senza dettagli di interfaccia;
-  - niente condizioni o cicli nel flusso: le varianti stanno negli scenari alternativi;
+  - niente condizioni o cicli nel flusso: le varianti si trovano negli scenari alternativi, gli errori negli scenari di errore;
   - un passo che richiama un altro caso d'uso ne riporta l'identificativo (per esempio «Il sistema esegue `UC2`»).
 
 *Scenari alternativi.*
-- Descrivono tutto ciò che si discosta dallo scenario principale: errori, alternative e casi rari.
+- Descrivono i percorsi diversi dallo scenario principale con cui l'attore raggiunge comunque l'obiettivo: alternative, casi rari e problemi che il sistema risolve senza rinunciare all'obiettivo. Alla fine valgono sempre le postcondizioni dello scenario principale.
 - Ogni scenario alternativo si aggancia a un passo dello scenario principale, con il numero del passo e una lettera (`5a`, `5b`), e indica:
-  - la *condizione* che si verifica (per esempio «5a. Il pagamento è rifiutato»);
+  - la *condizione* che si verifica (per esempio «5a. Il cliente sceglie il pagamento alla consegna»);
   - i *passi di gestione*, numerati (`5a1`, `5a2`);
-  - l'*esito*: si rientra nello scenario principale a un passo indicato; oppure il caso d'uso termina con successo senza i passi successivi, perché l'obiettivo è raggiunto e valgono le postcondizioni; oppure il caso d'uso fallisce. Se lo scenario esegue un caso d'uso con «extend», l'esito indica anche cosa succede se quel caso d'uso fallisce (per esempio «se `UC2` fallisce, fallisce anche questo caso d'uso»).
-- Per trovarli, a ogni passo ci si chiede: «cosa può andare storto o essere diverso qui?».
+  - l'*esito*: si rientra nello scenario principale a un passo indicato; oppure il caso d'uso termina con successo senza i passi successivi, perché l'obiettivo è raggiunto e valgono le postcondizioni.
+- Uno scenario alternativo non fallisce mai: se l'obiettivo non si raggiunge, è uno scenario di errore.
+- Per trovarli, a ogni passo ci si chiede: «cosa può andare storto o essere diverso qui?». Se l'obiettivo si raggiunge comunque, la risposta è uno scenario alternativo; altrimenti è uno scenario di errore.
 - Uno scenario alternativo lungo o comune a più casi d'uso diventa un caso d'uso a sé, collegato con una relazione «extend» (@uml). Il testo resta la fonte: condizione e passo di aggancio devono coincidere con quelli del diagramma.
+- Anche con «extend» il caso esteso arriva alle sue postcondizioni. Se il caso d'uso che estende può fallire, l'esito dice come il caso esteso le raggiunge comunque (per esempio «se `UC5` fallisce, l'ordine si registra senza buono sconto»). Se invece in quel caso l'obiettivo del caso esteso non si raggiunge, la situazione è uno scenario di errore del caso esteso.
+
+*Scenari di errore.*
+- Descrivono le situazioni in cui l'obiettivo dell'attore non si raggiunge: errori, guasti senza rimedio, dati che il sistema rifiuta e casi limite. Le postcondizioni dello scenario principale non valgono.
+- Non si rappresentano con «extend»: un'estensione riporta sempre alle postcondizioni dello scenario principale, mentre un errore le cambia.
+- Ogni scenario di errore si aggancia a un passo dello scenario principale come gli scenari alternativi (`5b`); la lettera è unica tra gli scenari alternativi e di errore dello stesso passo. Uno scenario di errore che può verificarsi in qualunque passo si indica con l'asterisco (`*a`).
+- Ogni scenario di errore indica:
+  - la *condizione* che si verifica (per esempio «5b. Il pagamento è rifiutato»);
+  - i *passi di gestione*, numerati (`5b1`, `5b2`), cioè che cosa fa il sistema (per esempio «Il sistema comunica al cliente che il pagamento non è andato a buon fine»);
+  - l'*esito*: il caso d'uso fallisce; se serve, si aggiunge che cosa resta vero (per esempio «nessun ordine è registrato»).
+- Se un errore è rappresentato da un altro caso d'uso, per esempio perché è comune a più casi d'uso, lo scenario di errore ne riporta l'identificativo («Il sistema esegue `UC8`»). Il caso d'uso che lo rappresenta elenca gli scenari di errore da cui viene eseguito. Il collegamento sta nel testo: nel diagramma non si disegna una relazione «extend».
 
 ===== Identificativi <uc-id>
 
 - Un caso d'uso si identifica come `UCn`, con `n` intero che aumenta progressivamente.
 - `UCn.m` indica un sotto-caso che appartiene a un solo caso padre, `UCn`: per esempio `UC4.2` è il secondo sotto-caso di `UC4`.
-- Un caso d'uso incluso o esteso da più casi d'uso ha un suo identificativo `UCn`, perché non appartiene a un solo padre.
+- Un caso d'uso incluso o esteso da più casi d'uso, o che rappresenta gli scenari di errore di più casi d'uso, ha un suo identificativo `UCn`, perché non appartiene a un solo padre.
 - L'identificativo si prenota prima di usarlo (@id) e non si riusa, nemmeno se il caso d'uso viene eliminato.
 
 ==== Requisiti <requisiti>
@@ -265,7 +284,8 @@ Un comportamento interno del sistema che nessun attore avvia né vede, e che qui
 
 Il diagramma dei casi d'uso segue queste regole:
 - le estensioni si rappresentano con relazioni «extend», dirette dal caso d'uso che estende verso quello esteso;
-- su ogni relazione «extend» si scrive la *condizione* in cui l'estensione avviene, nella stessa forma del campo Scenari alternativi (per esempio «se il pagamento è rifiutato»);
+- su ogni relazione «extend» si scrive la *condizione* in cui l'estensione avviene, nella stessa forma del campo Scenari alternativi (per esempio «se il cliente ha un buono sconto»);
+- un errore non si rappresenta con «extend»: sta negli scenari di errore del caso d'uso (@uc);
 - se l'estensione si aggancia a un passo preciso, si indica anche il punto di estensione (per esempio `passo 5`);
 - una relazione «extend» senza condizione è un errore: il verificatore la segnala;
 - un'inclusione obbligatoria si rappresenta con «include», senza condizione;
@@ -456,7 +476,7 @@ Al passaggio a una nuova tappa (per esempio da `RTB/` a `PB/`), un documento si 
 
 === Verbali <verbali>
 
-Ogni riunione ha un verbale, scritto da una sola persona, il redattore, con la sua issue (modulo *Verbale interno* o *Verbale esterno*). Il responsabile sceglie il redattore alla fine della riunione; il redattore scrive il verbale entro 3 giorni dalla riunione.
+Ogni riunione ha un verbale, scritto da una sola persona, il redattore, con la sua issue (modulo *Verbale interno* o *Verbale esterno*). Per un verbale interno il redattore è nominato al primo punto della (@scaletta); per uno esterno lo sceglie il responsabile prima dell'inizio della riunione. Il redattore scrive il verbale entro il giorno successivo alla riunione (@redazione-verbale).
 
 #procedura(
   chi: [Redattore del verbale],
@@ -500,9 +520,9 @@ La versione di un documento ha la forma `X.Y.Z`. La prima cifra conta i rilasci 
 #tabella(
   (1fr, 1fr, auto),
   ("Evento", "Chi lo avvia", "Versione"),
-  [Documento nuovo integrato in `main`], [Verificatore, approvando la pull request], [0.1.0],
-  [Correzione minore integrata (label `patch`)], [Verificatore, approvando la pull request], [X.Y.Z → X.Y.(Z+1)],
-  [Modifica sostanziale integrata (label `minor`)], [Verificatore, approvando la pull request], [X.Y.Z → X.(Y+1).0],
+  [Documento nuovo integrato in `main`], [verificatore, approvando la pull request], [0.1.0],
+  [Correzione minore integrata (label `patch`)], [verificatore, approvando la pull request], [X.Y.Z → X.Y.(Z+1)],
+  [Modifica sostanziale integrata (label `minor`)], [verificatore, approvando la pull request], [X.Y.Z → X.(Y+1).0],
   [Rilascio (@rilascio)], [responsabile, avviando `rilascio.yml`], [X.Y.Z → (X+1).0.0],
 )
 
@@ -564,7 +584,10 @@ Se il workflow fallisce dopo i controlli (per esempio per un push rifiutato), il
 
 === Repository e rami
 
-- I documenti stanno nel repository `Documenti` dell'organizzazione _MemoryLeakersTeam_ su GitHub; il sito nel repository `MemoryLeakersTeam.github.io`; il codice del PoC nel repository `PoC`. Le issue del codice si aprono in `Documenti`.
+- I documenti stanno nel repository `Documenti` dell'organizzazione _MemoryLeakersTeam_ su GitHub; il sito nel repository `MemoryLeakersTeam.github.io`;il codice del PoC nel repository `PoC`.
+- Nel repository del sito le issue restano attive solo per non rompere i link dei verbali; le nuove issue si aprono in `Documenti` (@apertura).
+- Le issue e la bacheca di GitHub Projects stanno nel repository `Documenti`, anche per il codice e per il sito (@apertura).
+- Nel repository `PoC` le issue sono disattivate: il lavoro sul codice si traccia con le issue di `Documenti` (@apertura).
 - Il gruppo applica il modello #g("git-flow", "Git Flow"):
   - `main` contiene la versione stabile;
   - `develop` è il ramo di integrazione del codice del prodotto.
@@ -615,17 +638,17 @@ I messaggi di commit seguono i #g("conventional-commits", "Conventional Commits"
   output: [Pull request in attesa di verifica],
   strumenti: [GitHub],
 )[
-  + Apre la pull request verso `main`; per il codice, verso `develop`. Il titolo segue il formato dei Conventional Commits: nel repository `Documenti` la CI lo controlla.
-  + Compila la descrizione con il template del repository, `.github/pull_request_template.md`. La pull request chiude la sua issue con `Closes`; le altre issue si citano con `Refs` (@commit).
-  + Completa la pull request secondo ciò che modifica:
-    - *documento da `RTB/` in poi*:
-      - nella sezione _Registro delle modifiche_ scrive cosa cambia, in una frase: diventa la descrizione della riga del registro. Più voci di un elenco diventano una riga sola, separate da «;». Se continua l'attività di un altro membro, scrive anche chi l'ha iniziata (@ruoli);
-      - mette esattamente una label: `minor` per una modifica sostanziale, `patch` per una correzione minore (@versionamento). Una pull request che corregge solo i dati di un documento ha invece la label `correzione-registro` (@correzione);
-    - *codice*: nella sezione «Come è stato provato» riporta i comandi eseguiti e gli esiti (@test-codice). Non servono né le label di versione né il registro delle modifiche.
+  + Apre la pull request verso `main`. Il titolo segue il formato dei Conventional Commits: la CI lo controlla.
+  + Compila la descrizione con il template `.github/pull_request_template.md`:
+    - chiude la sua issue con `Closes #n`; le altre issue si citano con `Refs #n` (nomi completi dei repository se non in Documenti);
+    - se la pull request modifica un documento da `RTB/` in poi, scrive nella sezione _Registro delle modifiche_ cosa cambia, in una frase: diventa la descrizione della riga del registro. Più voci di un elenco diventano una riga sola, separate da «;». Se continua l'attività di un altro membro, scrive anche chi l'ha iniziata (@ruoli).
+  + Se la pull request modifica un documento da `RTB/` in poi, mette esattamente una label: `minor` per una modifica sostanziale, `patch` per una correzione minore (@versionamento). Una pull request che corregge solo i dati di un documento ha invece la label `correzione-registro` (@correzione).
+  + Non imposta la #g("milestone", "milestone") sulla pull request: la milestone sta solo sull'issue (@pianificazione), a cui la pull request è già collegata con `Closes #n` o `Refs #n`.
+  + Assegna la pull request a sé e la inserisce nello sprint corrente della bacheca, come l'issue a cui è collegata.
   + Chiede la review al verificatore dello sprint, che riceve così la notifica.
-  + Attende che i controlli automatici passino: per un documento, la compilazione e il controllo *Registro delle modifiche*; per il codice, il `gate` (@gate). I controlli *Registro delle modifiche* e `approvazione` passano solo dopo l'approvazione del verificatore.
+  + Attende che la CI compili i documenti senza errori e che il controllo *Registro delle modifiche* passi.
   + Se il verificatore chiede modifiche, le applica con nuovi commit e chiede di nuovo la review.
-  + All'approvazione del verificatore, effettua il merge nel ramo di destinazione, entro il giorno successivo all'approvazione e comunque prima della rotazione dei ruoli.
+  + All'approvazione del verificatore, effettua il merge su `main`, entro il giorno successivo all'approvazione e comunque prima della rotazione dei ruoli.
 ]
 
 Il controllo *Registro delle modifiche* è obbligatorio nel ruleset di `main`: finché non passa, la pull request non si integra. Il motivo del blocco è nel riepilogo del controllo. Il controllo blocca la pull request se:
@@ -660,14 +683,14 @@ Il verificatore approva l'integrazione di una pull request in `main` o `develop`
   (auto, auto, 1fr),
   ("Sezione dell'issue", "Chi la spunta", "Quando"),
   [Definition of Done], [Assegnatario], [Man mano che completa le voci; quando sono tutte spuntate avvisa il verificatore],
-  [Verifica], [Verificatore], [Dopo che l'assegnatario ha finito],
-  [Esito], [Verificatore], [Alla fine della verifica: «Accettato», «Da correggere» o «Rifiutato»],
+  [Verifica], [verificatore], [Dopo che l'assegnatario ha finito],
+  [Esito], [verificatore], [Alla fine della verifica: «Accettato», «Da correggere» o «Rifiutato»],
 )
 
 === Verifica di un'attività
 
 #procedura(
-  chi: [Verificatore],
+  chi: [verificatore],
   input: [Issue con la Definition of Done spuntata; pull request, se l'attività ne prevede una],
   output: [Esito della verifica nell'issue; pull request approvata o con richiesta di modifiche],
   strumenti: [GitHub],
@@ -675,7 +698,7 @@ Il verificatore approva l'integrazione di una pull request in `main` o `develop`
   + Controlla ogni voce della sezione Verifica dell'issue e la spunta se è soddisfatta.
   + Se una voce della Definition of Done non è vera, non la toglie: lo scrive in un commento.
   + Segna l'esito nell'issue.
-  + Se l'esito è «Accettato», approva la pull request; se è «Da correggere», chiede le modifiche nella review e rimanda all'issue per i dettagli.
+  + Se l'esito è «Accettato», approva la pull request; se è «Da correggere», chiede le modifiche nella review, con i dettagli nei commenti della pull request.
   + Se l'esito è «Rifiutato», chiude la pull request senza merge. L'issue resta aperta e si ridiscute nella riunione successiva.
   + Quando l'assegnatario chiede di nuovo la review, ripete la verifica sulle voci non ancora soddisfatte. I controlli *Registro delle modifiche* e `approvazione` considerano solo l'approvazione dell'ultimo commit: dopo un nuovo commit serve una nuova approvazione.
   + Non modifica il prodotto che verifica. Per un documento non modifica nemmeno il suo `<nome>.yml`: il nome del verificatore entra nel registro delle modifiche con il merge (@versionamento).
@@ -689,6 +712,19 @@ Il verificatore approva l'integrazione di una pull request in `main` o `develop`
 
 Ogni membro del gruppo ricopre un ruolo alla volta. I ruoli ruotano a ogni sprint.
 I membri del gruppo si organizzano da soli la rotazione e registrano sul sito le ore svolte in ogni ruolo (@ore), così da controllare che ognuno li ricopra tutti.
+
+La rotazione tiene conto di due fattori:
+- la *distribuzione del lavoro nel tempo*: i ruoli si assegnano in modo che, sprint dopo sprint, il carico di lavoro sia equo tra i membri e ognuno ricopra tutti i ruoli, come indicato dalle ore registrate (@ore);
+- la *disponibilità di ogni membro per lo sprint a venire*: si considerano le ore che ognuno ha segnato sul calendario condiviso (@scaletta), perché chi ha meno disponibilità non riceva un ruolo che richiede più ore.
+
+I ruoli si assegnano alla Sprint Retrospective, al punto «Assegnazione dei ruoli per lo sprint successivo» della scaletta (@scaletta).
+
+Lo scambio di ruoli durante lo sprint è un'eccezione e avviene solo per necessità particolari, per esempio un'indisponibilità imprevista di un membro. Non si fa per preferenza personale o per comodità. Lo scambio segue queste regole:
+- i membri coinvolti ne parlano tra loro e con il responsabile, e comunicano al gruppo, nel canale Telegram «Riunioni interne», chi scambia quale ruolo, il motivo e da quando (@comunicazione);
+- lo scambio vale dal momento in cui l'amministratore aggiorna `.github/ruoli.yml` con una pull request (@ruoli), e fino ad allora i ruoli restano quelli precedenti;
+- le issue già assegnate restano alla persona che le ha in carico: lo scambio non le riassegna;
+- se lo scambio rende verificatore l'autore di una pull request ancora aperta, da quel momento l'autore non la modifica e non la verifica, perché non può verificare un proprio lavoro (@verifica). La pull request resta aperta a suo nome: la completa, sullo stesso branch, il membro che entra nel ruolo che l'autore lasciava, e la approva un altro verificatore dello sprint, come alla rotazione (@ruoli). Nella sezione _Registro delle modifiche_ si scrive chi ha iniziato l'attività e chi l'ha completata;
+- lo scambio si riporta nel verbale della riunione successiva, e da quel momento le ore si registrano con il ruolo ricoperto (@ore).
 
 I ruoli dello sprint in corso sono nel file `.github/ruoli.yml`: per ogni membro, il login GitHub, il nome e il ruolo. A ogni rotazione l'amministratore aggiorna il file con una pull request. Le automazioni leggono il file nella versione su `main`:
 - il controllo delle pull request accetta solo l'approvazione del verificatore (@pr);
@@ -707,22 +743,50 @@ Quando un membro continua la pull request di un altro, la sezione _Registro dell
 #tabella(
   (auto, 1fr),
   ("Ruolo", "Responsabilità"),
-  [responsabile], [Coordina il gruppo, pianifica le attività e le scadenze, rappresenta il gruppo verso l'esterno, approva il rilascio dei prodotti (@rilascio), redige il Piano di Progetto; è l'assegnatario delle issue Obiettivo delle milestone (@obiettivi)],
+  [responsabile], [Coordina il gruppo, pianifica le attività e le scadenze, segue la bacheca e sollecita gli assegnatari (@sprint), rappresenta il gruppo verso l'esterno, approva il rilascio dei prodotti (@rilascio), redige il Piano di Progetto ed è l'unico che lo modifica (@verifica); è l'assegnatario delle issue Obiettivo delle milestone (@obiettivi)],
   [amministratore], [Mantiene l'ambiente di lavoro: strumenti, procedure, automazioni e queste norme; apre le issue delle attività, ne compila inizio e scadenza e ne segna le dipendenze (@apertura); aggiorna `.github/ruoli.yml` a ogni rotazione],
   [#g("analista", "Analista")], [Analizza il problema e definisce i requisiti],
-  [Progettista], [Definisce l'architettura e le scelte realizzative del prodotto],
-  [Programmatore], [Scrive il codice del prodotto e i suoi test],
-  [Verificatore], [Verifica i prodotti secondo le checklist di queste norme; un verificatore redige il Piano di Qualifica],
+  [#g("progettista", "Progettista")], [Definisce l'architettura e le scelte realizzative del prodotto],
+  [#g("programmatore", "programmatore")], [Scrive il codice del prodotto e i suoi test, può aprire issue bug],
+  [verificatore], [Verifica i prodotti secondo le checklist di queste norme; un verificatore redige il Piano di Qualifica],
 )
 
-=== Sprint e riunioni
+=== Sprint e riunioni <sprint>
 
 - Il gruppo adotta una metodologia #g("agile", "agile") e lavora a sprint di due settimane: ogni sprint va da un martedì al lunedì di due settimane dopo (D64, verbale interno del 2026-12-09).
-- La #g("sprint-retrospective", "sprint retrospective") si tiene il martedì dalle 14:00 alle 15:00, su #g("discord", "Discord"). All'inizio la cadenza è bisettimanale; diventerà settimanale da una data che il gruppo fisserà.
-  - 14:00–14:30: discussione dello sprint concluso;
-  - 14:30–15:00: rotazione dei ruoli, discussione dello sprint successivo e assegnazione delle attività.
+- La #g("sprint-retrospective", "Sprint Retrospective") si tiene il martedì dalle 14:00 alle 15:00, su #g("discord", "Discord"). All'inizio la cadenza è bisettimanale; diventerà settimanale da una data che il gruppo fisserà.
+  Ogni riunione, compresa quella di metà sprint, si svolge secondo la scaletta della @scaletta.
 - Entro il sabato precedente ogni membro segna sul calendario condiviso le ore in cui è disponibile nella settimana successiva.
 - Durante lo sprint, chi incontra una difficoltà non prevista la riferisce al responsabile entro il giorno successivo, nel canale Telegram «Riunioni interne». Il responsabile comunica al gruppo le contromisure il prima possibile.
+- Durante lo sprint il responsabile segue la bacheca di GitHub Projects (@issue) e sollecita gli assegnatari delle issue vicine alla scadenza che non hanno ancora preso in carico, nel canale Telegram «ToDo» (@comunicazione). Un'issue è vicina alla scadenza quando mancano meno di 3 giorni alla *Target date* (@pianificazione).
+
+==== Scaletta della Sprint Retrospective <scaletta>
+
+Ogni Sprint Retrospective segue quest'ordine. Dal punto 2 in poi, ciò che si decide si scrive nel documento Google condiviso, compilato durante la riunione (@redazione-verbale).
+La scaletta si utilizza anche per le riunioni di metà sprint, omettendo i punti non necessari.
++ Nomina del redattore del verbale interno della riunione in corso.
++ Ogni membro elenca le issue che ha svolto, riassumendone i contenuti (@rendicontazione). Se c'è una criticità, la si annota nel documento condiviso senza discuterne in quel momento.
++ Elenco dei punti da smarcare nello sprint successivo.
++ Eventuali proposte non espresse prima; si scrivono nel documento solo se approvate.
++ Individuazione delle dipendenze tra le issue (@dipendenze) e della priorità di ciascuna (@priorita), parlando anche degli eventuali punti aperti precedenti.
++ Assegnazione dei ruoli per lo sprint successivo (@ruoli).
++ Assegnazione delle issue a ogni membro, in base a ruoli e disponibilità, garantendo nel tempo una distribuzione equa del lavoro.
++ Definizione della scadenza di svolgimento e della data di verifica di ogni issue, tenendo conto anche del tempo necessario alla verifica (@pianificazione).
+
+==== Rendicontazione dello sprint <rendicontazione>
+
+Ogni membro rendiconta ciò che ha svolto e le ore produttive che ha utilizzato nello sprint, riassumendone i contenuti. Lo scopo è allineare tutto il gruppo sull'avanzamento del progetto, indipendentemente dal ruolo.
+
+==== Redazione del verbale <redazione-verbale>
+
+Il redattore, nominato al primo punto della scaletta (@scaletta):
+- prende appunti durante la riunione;
+- compila il documento Google condiviso durante la riunione, in condivisione schermo con il resto del gruppo;
+- scrive il verbale entro il giorno successivo alla riunione, il più in fretta possibile (@verbali). La registrazione audio della riunione serve solo a sciogliere dubbi in fase di stesura.
+
+Per garantire questi tempi:
+- il redattore e il verificatore assicurano la loro disponibilità il giorno successivo alla riunione;
+- l'amministratore apre tutte le issue necessarie lo stesso giorno della riunione (@apertura), perché il redattore possa citarle nel verbale.
 
 === Comunicazione interna <comunicazione>
 
@@ -763,20 +827,40 @@ La gestione del responsabile non ha un'issue propria: le sue ore si registrano c
 ==== Issue Obiettivo <obiettivi>
 
 Un'issue *Obiettivo* è l'issue padre di una macro-attività della milestone. Di norma ci sono da una a tre issue Obiettivo per milestone.
-- Il lavoro si fa nelle issue degli altri moduli, collegate all'Obiettivo come *sotto-issue* di GitHub. Ogni sotto-issue ha una persona, una scadenza e un Verificatore propri.
+- Il lavoro si fa nelle issue degli altri moduli, collegate all'Obiettivo come *sotto-issue* di GitHub. Ogni sotto-issue ha una persona, una scadenza e un verificatore propri.
 - L'issue Obiettivo è assegnata al responsabile in carica. Alla rotazione dei ruoli passa al nuovo responsabile (@ruoli).
-- Non ha stima delle ore, branch né pull request.
+- Non ha stima delle ore, branch né pull request, e non ha scadenza intermedia.
 - Si chiude quando sono chiuse tutte le sue sotto-issue. Prima di chiuderla, il responsabile spunta il controllo di chiusura del modulo.
-- Non ha un Verificatore: la verifica avviene sulle sotto-issue (@verifica).
+- Non ha un verificatore: la verifica avviene sulle sotto-issue (@verifica).
 - Sull'issue Obiettivo non si registrano ore produttive (@ore). Il coordinamento del responsabile si registra con una nota, come per ogni altra attività di gestione.
 
 ==== Date, dipendenze e milestone <pianificazione>
 
-Ogni issue ha un inizio e una fine, *Start date* e *Target date*. La vista *Roadmap* della bacheca li usa e diventa un diagramma di Gantt.
+Ogni issue ha un inizio e due scadenze: *Start date*, *Completion date* e *Target date*. La vista *Roadmap* della bacheca usa lo Start date e la Target date e diventa un diagramma di Gantt.
 - Lo *Start date* è il giorno in cui l'attività può cominciare. Se non si sa, è il giorno di inizio dello sprint.
-- La *Target date* è quella scritta nell'issue, in formato `AAAA-MM-GG`.
-- Se un'attività non può cominciare prima della fine di un'altra, lo si segna sull'issue con *Relationships → Blocked by*, indicando l'issue che blocca. Le dipendenze si vedono nella Roadmap.
+- La *Completion date* è il giorno entro cui l'assegnatario finisce l'attività e chiede la verifica.
+- La *Target date* è la data entro cui il verificatore deve aver concluso la verifica. Il tempo che separa le due scadenze è quello necessario alla verifica (@scaletta).
+- Le scadenze si scrivono nell'issue in formato `AAAA-MM-GG`. Tutti i moduli le prevedono, tranne *Obiettivo* (@obiettivi).
 - Il campo *Note e dipendenze* del modulo resta per spiegare il motivo di una dipendenza, non per elencarla.
+
+===== Dipendenze <dipendenze>
+
+Le dipendenze si assegnano con i campi *Relationships* dell'editor delle issue di GitHub. Si vedono nella Roadmap.
+- *Blocked by* / *Blocking*: la dipendenza è bloccante, per esempio quando le issue generano conflitti, errori di compilazione e simili;
+- *Parent*: il legame con l'issue Obiettivo (@obiettivi) e con le issue che nascono da una necessità di un'altra;
+- *Relates to*: il collegamento non è bloccante.
+
+===== Priorità <priorita>
+
+Ogni issue ha una priorità, che si sceglie alla riunione (@scaletta). I tempi si misurano fino alla data di validazione del verificatore, cioè alla Target date:
+#tabella(
+  (auto, 1fr),
+  ("Priorità", "Validazione entro"),
+  [Urgent], [3-4 giorni dalla data della riunione],
+  [High], [5-6 giorni dalla data della riunione],
+  [Medium], [il giorno successivo alla riunione di metà sprint],
+  [Low], [una scadenza qualsiasi, entro il giorno precedente la riunione dello sprint successivo],
+)
 
 La milestone si imposta solo sulle issue, non sulle pull request: la pull request è già collegata alla sua issue con `Closes #n` o `Refs #n` (@pr).
 
@@ -784,25 +868,27 @@ Nella bacheca c'è la vista *Pianificazione RTB*: mostra le issue aperte raggrup
 
 === Apertura di un'issue <apertura>
 
+I programmatori possono aprire direttamente le issue di bug con il modulo apposito. L'amministratore le completa.
+
 #procedura(
-  chi: [amministratore],
+  chi: [amministratore, entro il giorno della riunione in cui l'attività è decisa],
   input: [Attività decisa in riunione, oppure proposta da un membro del gruppo],
   output: [Issue assegnata e pianificata nello sprint, con inizio e scadenza],
   strumenti: [GitHub, GitHub Projects],
 )[
-  + Apre l'issue con il modulo della classe di attività: le issue senza modulo sono disattivate. Per una macro-attività della milestone usa il modulo *Obiettivo* (@obiettivi); per il lavoro che ne fa parte, il modulo della sua classe.
+  + Apre l'issue con il modulo della classe di attività: le issue senza modulo sono disattivate. Per una macro-attività della milestone usa il modulo *Obiettivo* (@obiettivi); per il lavoro che ne fa parte, il modulo della sua classe. Tutte le issue si aprono nel repository `Documenti`, anche quelle del PoC e del sito.
   + Nel campo *Origine* scrive la riunione in cui è stata decisa l'attività («Riunione interna del AAAA-MM-GG»), oppure «Proposta di \@nome». Gli identificativi delle decisioni e delle attività li assegna il verbale.
-  + Compila ruolo, stima delle ore, Verificatore e una prima versione della Definition of Done, che l'assegnatario completa prima di cominciare.
+  + Compila ruolo, stima delle ore, verificatore e una prima versione della Definition of Done, che l'assegnatario completa prima di cominciare.
   + Assegna l'issue a una sola persona e imposta la milestone. L'issue Obiettivo si assegna al responsabile in carica.
   + Se l'issue fa parte di un Obiettivo, la collega come sotto-issue dell'issue Obiettivo.
-  + Inserisce l'issue nello sprint corrente della bacheca e compila il campo *Start date*, insieme alla scadenza. Se non sa quando l'attività può cominciare, scrive il giorno di inizio dello sprint.
-  + Se l'attività dipende da un'altra, segna la dipendenza con *Relationships → Blocked by*.
+  + Inserisce l'issue nello sprint corrente della bacheca e compila il campo *Start date*, la scadenza intermedia e la Target date (@pianificazione), insieme alla priorità (@priorita). Se non sa quando l'attività può cominciare, scrive il giorno di inizio dello sprint.
+  + Segna le dipendenze dell'attività con i campi *Relationships* (@dipendenze).
   + Se l'issue nasce da una proposta, la porta alla riunione successiva perché il gruppo la confermi a verbale. Il lavoro può cominciare anche prima della conferma.
 ]
 
 === Consuntivo delle ore <ore>
 
-Le ore produttive si consuntivano sul sito del gruppo, nella pagina `/ore` (decisione della riunione interna del 2026-11-17). La pagina mostra le ore svolte da ciascun membro, per ruolo e per sprint, contro il preventivo della Dichiarazione degli impegni, e permette di scaricare un CSV per sprint da usare nel Piano di Progetto.
+Le ore produttive si consuntivano sul sito del gruppo, nella pagina `/ore` (decisione della riunione interna del 2026-11-17). La pagina mostra le ore svolte da ciascun membro, per ruolo e per sprint, contro il preventivo della Dichiarazione degli impegni, e permette di scaricare un CSV per sprint da usare nel Piano di Progetto. Il CSV è usato dal responsabile per il consuntivo dello sprint (@sprint).
 
 #procedura(
   chi: [Ogni membro del gruppo, per le proprie ore],
@@ -811,7 +897,7 @@ Le ore produttive si consuntivano sul sito del gruppo, nella pagina `/ore` (deci
   strumenti: [Pannello di amministrazione del sito (`/admin`), scheda _Ore_],
 )[
   + Registra solo le ore produttive svolte dal 2026-11-03, data dell'aggiudicazione. Non registra le attività non produttive (@non-produttive).
-  + Registra le proprie ore entro la fine dello sprint, a passi di 0,5 ore, con il ruolo ricoperto in quel momento e l'issue su cui ha lavorato (`Repository#numero`). Se l'attività riguarda più issue, le indica tutte, separate da virgole, senza dividere le ore tra le issue. Se un'issue ha richiesto da sola una parte importante del tempo, conviene registrarla a parte, così se ne conoscono le ore. Se l'attività non ha un'issue, scrive una nota che la descrive.
+  + Registra le proprie ore quando finisce di lavorare su un'issue, e comunque prima della Sprint Retrospective (@sprint), a passi di 0,5 ore, con il ruolo ricoperto in quel momento e l'issue su cui ha lavorato (`#numero`). Se l'attività riguarda più issue, le indica tutte, separate da virgole, senza dividere le ore tra le issue. Se un'issue ha richiesto da sola una parte importante del tempo, conviene registrarla a parte, così se ne conoscono le ore. Se l'attività non ha un'issue, scrive una nota che la descrive.
   + Ogni registrazione o eliminazione è un commit sul repository del sito e si pubblica subito.
 ]
 

@@ -540,7 +540,7 @@ I messaggi di commit seguono i #g("conventional-commits", "Conventional Commits"
   + Se la pull request modifica un documento da `RTB/` in poi, mette esattamente una label: `minor` per una modifica sostanziale, `patch` per una correzione minore (@versionamento). Una pull request che corregge solo i dati di un documento ha invece la label `correzione-registro` (@correzione).
   + Non imposta la #g("milestone", "milestone") sulla pull request: la milestone sta solo sull'issue (@pianificazione), a cui la pull request è già collegata con `Closes #n` o `Refs #n`.
   + Assegna la pull request a sé e la inserisce nello sprint corrente della bacheca, come l'issue a cui è collegata.
-  + Chiede la review al Verificatore dello sprint, che riceve così la notifica.
+  + Chiede la review al verificatore dello sprint, che riceve così la notifica.
   + Attende che la CI compili i documenti senza errori e che il controllo *Registro delle modifiche* passi.
   + Se il verificatore chiede modifiche, le applica con nuovi commit e chiede di nuovo la review.
   + All'approvazione del verificatore, effettua il merge su `main`, entro il giorno successivo all'approvazione e comunque prima della rotazione dei ruoli.
@@ -624,8 +624,8 @@ Quando un membro continua la pull request di un altro, la sezione _Registro dell
   [amministratore], [Mantiene l'ambiente di lavoro: strumenti, procedure, automazioni e queste norme; apre le issue delle attività, ne compila inizio e scadenza e ne segna le dipendenze (@apertura); aggiorna `.github/ruoli.yml` a ogni rotazione],
   [#g("analista", "Analista")], [Analizza il problema e definisce i requisiti],
   [#g("progettista", "Progettista")], [Definisce l'architettura e le scelte realizzative del prodotto],
-  [#g("programmatore", "Programmatore")], [Scrive il codice del prodotto e i suoi test, può aprire issue bug],
-  [Verificatore], [Verifica i prodotti secondo le checklist di queste norme; un Verificatore redige il Piano di Qualifica],
+  [#g("programmatore", "programmatore")], [Scrive il codice del prodotto e i suoi test, può aprire issue bug],
+  [verificatore], [Verifica i prodotti secondo le checklist di queste norme; un verificatore redige il Piano di Qualifica],
 )
 
 === Sprint e riunioni <sprint>
@@ -745,7 +745,7 @@ Nella bacheca c'è la vista *Pianificazione RTB*: mostra le issue aperte raggrup
 
 === Apertura di un'issue <apertura>
 
-I Programmatori possono aprire direttamente le issue di bug con il modulo apposito. L'amministratore le completa.
+I programmatori possono aprire direttamente le issue di bug con il modulo apposito. L'amministratore le completa.
 
 #procedura(
   chi: [amministratore, entro il giorno della riunione in cui l'attività è decisa],

@@ -67,6 +67,7 @@
     ([A99], [Versione 0.1.0 del PoC], [Unire `develop` in `main`.], [Chiara Protopapa], [2026-12-29], [D129], [DA APRIRE]),
     ([A100], [Domande per Var Group], [Preparare le domande per lo stand-up del 2027-01-08.], [Riccardo Peresson], [2027-01-07], [D134], [DA APRIRE]),
     ([A101], [Piano di Progetto: PoC], [Aggiornare la pianificazione del PoC con criteri di fine, multi-turno e nuove date.], [Riccardo Peresson], [2026-12-30], [D121, D122], [#issue(183)]),
+    ([A102], [PoC: gate leggero], [Aggiungere al gate i test del codice del gruppo e l'elenco dei test instabili, limitare i controlli strict al codice del prodotto e aggiornare `AGENTS.md`.], [Chiara Protopapa], [2026-12-31], [D130], [DA APRIRE]),
   ),
   ora-fine-riunione: "11:45",
   data-prossima-riunione: "2027-01-05",

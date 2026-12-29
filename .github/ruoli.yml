@@ -8,7 +8,8 @@
 # - nel registro, autore e verificatore sono il «nome» corrispondente al login.
 sprint:
   inizio: "2026-12-15"
-  fine: "2026-12-28"
+  inizio: "2026-12-29"
+  fine: "2027-01-11"
 membri:
   - login: "Matteomarcon"
     nome: "Matteo Marcon"

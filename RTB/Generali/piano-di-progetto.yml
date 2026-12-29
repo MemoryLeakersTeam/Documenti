@@ -1,11 +1,16 @@
 # Dati del documento gestiti dall'automazione del registro delle modifiche
 # (Scripts/registro.py): dopo ogni merge aggiorna versione, stato,
 # verificatore e registro. Non modificare questo file a mano.
-versione: "0.6.0"
+versione: "0.7.0"
 stato: "Verificato"
-verificatore: "Jacopo Franco"
+verificatore: "Chiara Protopapa"
 firma-responsabile: ""
 registro:
+  - versione: "0.7.0"
+    data: "2026-12-29"
+    descrizione: "Aggiornata la sottosezione PoC del Piano di Progetto"
+    autore: "Paolo Prevedello Ramirez"
+    verificatore: "Chiara Protopapa"
   - versione: "0.6.0"
     data: "2026-12-29"
     descrizione: "Aggiunte le date per PB e MVP"

@@ -686,13 +686,15 @@ Il gruppo lavora a sprint di due settimane, dal martedì al lunedì di due setti
   [S4], [2026-12-15], [2026-12-28], [2026-12-18: chiusura della stesura dell'Analisi dei Requisiti (prima era il 2026-12-15); 2026-12-23: invio a Var Group per la validazione asincrona; avvio del PoC; dal 2026-12-24 periodo natalizio e chiusura di Var Group fino al 2027-01-07],
   [S5], [2026-12-29], [2027-01-11], [fino al 2027-01-01 periodo natalizio],
   [S6], [2027-01-12], [2027-01-25], [2027-01-12: PoC; 2027-01-18: RTB (obiettivo); dal 2027-01-18 sessione d'esame; avvio progettazione PB],
-  [S7], [2027-01-26], [2027-02-08], [sessione d'esame; 2027-02-08: prima stesura della Specifica Tecnica],
-  [S8], [2027-02-09], [2027-02-22], [sessione d'esame fino al 2027-02-19; sviluppo dei requisiti obbligatori],
-  [S9], [2027-02-23], [2027-03-08], [2027-03-08: MVP e Specifica Tecnica completa per Var Group],
-  [S10], [2027-03-09], [2027-03-22], [2027-03-19: PB (obiettivo); consegna finale entro il 2027-03-23],
+  [S7], [2027-01-26], [2027-02-08], [sessione d'esame; 2027-02-08: prima stesura della Specifica Tecnica; sviluppo cache semantica (@pianificazione-pb)],
+  [S8], [2027-02-09], [2027-02-22], [sessione d'esame fino al 2027-02-19; sviluppo dashboard FinOps (@pianificazione-pb)],
+  [S9], [2027-02-23], [2027-03-08], [2027-03-08: MVP e Specifica Tecnica completa per Var Group; chiusura requisiti obbligatori (@pianificazione-pb)],
+  [S10], [2027-03-09], [2027-03-22], [2027-03-19: PB (obiettivo); correzioni post-MVP e copertura test ≥ 70%; consegna finale entro il 2027-03-23],
 )
 
-Milestone fino alla RTB dal verbale interno del 2026-11-17; milestone dopo la RTB (MVP e PB) proposte nella #issue(205) (riunione interna del 2026-12-15); periodi di rallentamento dalla Dichiarazione degli impegni.<pianificazione-rtb>
+Milestone fino alla RTB dal verbale interno del 2026-11-17; milestone dopo la RTB (MVP e PB) proposte nella #issue(205) (riunione interna del 2026-12-15); periodi di rallentamento dalla Dichiarazione degli impegni.
+
+= Pianificazione della RTB <pianificazione-rtb>
 
 Per la RTB servono l'Analisi dei Requisiti, concordata con il proponente, e il PoC (@calendario).
 // TODO: sottosezione sul PoC
@@ -728,9 +730,9 @@ Alla fine dello sprint 3 la stesura non era completa. Il gruppo ha spostato la c
 
 = Pianificazione della PB e dell'MVP <pianificazione-pb>
 
-Il gruppo fissa le milestone dopo la RTB, le date proposte sono coerenti con la consegna finale del 2027-03-23 (Dichiarazione degli impegni) e restano provvisorie fino alla conferma del gruppo dopo il riscontro definitivo di Var Group, il cui stand-up riprende il 2027-01-08.
+Il gruppo fissa le milestone dopo la RTB. Le date proposte sono coerenti con la consegna finale del 2027-03-23 (Dichiarazione degli impegni) e restano provvisorie fino alla conferma del gruppo dopo il riscontro definitivo di Var Group, il cui stand-up riprende il 2027-01-08.
 
-Per la PB il Prof. Riccardo Cardin valuta la Specifica Tecnica «a semaforo»; il gruppo presenta il prodotto a Var Group, che lo valuta come MVP con i test di accettazione; con il semaforo verde il gruppo presenta il lavoro al Prof. Tullio Vardanega. Le due settimane tra MVP (2027-03-08) e PB (2027-03-19) coprono le correzioni dopo la valutazione del proponente e lasciano quattro giorni di margine prima del 2027-03-23.
+Per la PB il Prof. Riccardo Cardin valuta la Specifica Tecnica «a semaforo»; il gruppo presenta il prodotto a Var Group, che lo valuta come MVP con i test di accettazione; con il semaforo verde il gruppo presenta il lavoro al Prof. Tullio Vardanega. Gli 11 giorni tra MVP (2027-03-08) e PB (2027-03-19) coprono le correzioni dopo la valutazione del proponente e lasciano quattro giorni di margine prima del 2027-03-23.
 
 == Milestone dopo la RTB
 
@@ -740,6 +742,22 @@ Per la PB il Prof. Riccardo Cardin valuta la Specifica Tecnica «a semaforo»; i
   [2027-02-08], [Prima stesura della Specifica Tecnica], [Architettura della cache semantica e della dashboard FinOps definita alla fine dello sprint 7, durante la sessione d'esame.],
   [2027-03-08], [MVP], [Prodotto completo per tutti i requisiti obbligatori, test di accettazione pronti e Specifica Tecnica completa per la valutazione di Var Group.],
   [2027-03-19], [PB (obiettivo)], [Correzioni post-MVP concluse, copertura dei test almeno al 70% (capitolato), documentazione verificata e candidatura pronta entro il 2027-03-23.],
+)
+
+== Assegnazione dei requisiti agli sprint
+
+Il gruppo applica le priorità dell'Analisi dei Requisiti: realizza prima i requisiti obbligatori (inclusi nell'MVP entro lo sprint 9), poi gli eventuali requisiti desiderabili e infine quelli opzionali, se il tempo e il budget residuo lo consentono.
+
+La tabella assegna agli sprint dal 6 al 10 i requisiti aggiornati al 2026-12-29 in base all'Analisi dei Requisiti v0.7.0 (inviata il 2026-12-22, rif. DE24 e DE36), ai riscontri di Var Group via email (2026-12-22 e 2026-12-23) e su Microsoft Teams (2026-12-23) raccolti nella #issue(187), e alla pianificazione del PoC. Restano esclusi o in rimozione dall'Analisi dei Requisiti (con identificativi da spostare in Sezione 8 senza riusarli): RF13 (con UC5 e i riferimenti in UC1 scenario 3b e RF14), RF39 e RF86 (rigenerazione delle risposte frequenti, introdotta in DE25 e rimossa anche dai riferimenti in RF31), RF40 (già rimosso con DE28 del 2026-12-18) e RF68 (assegnazione del budget, esclusa con UC21). I punti ancora aperti — verifica della coerenza delle priorità (Obbligatorio, Desiderabile, Opzionale), chiarimenti su RF36, RF42/UC9, modello di embedding definitivo su AWS Bedrock in region europea (RV4/DE23), versioni dei modelli Bedrock («5.5» rispetto a Claude Haiku 4.5 e Sonnet 4.6) e la parte restante del capitolo 9 — passano dallo stand-up del 2027-01-08; dopo tale confronto il gruppo completerà la tabella con l'elenco integrale dei codici e delle priorità definitive.
+
+#tabella(
+  (auto, auto, 1.5fr, 1.9fr),
+  ("Sprint", "Periodo", "Obiettivi principali", "Requisiti assegnati"),
+  [S6], [2027-01-12 → 2027-01-25], [Consegna del PoC (2027-01-12), presentazione alla RTB (2027-01-18), eventuali correzioni e avvio della progettazione della PB (inizio sessione d'esame il 2027-01-18).], [Vincoli architetturali e di qualità del PoC: RV1–RV14.],
+  [S7], [2027-01-26 → 2027-02-08], [Sessione d'esame (RP1). Prima stesura della Specifica Tecnica e sviluppo del nucleo della cache semantica.], [RV1, RV2, RV4, RV6, RV9–RV14; cache semantica: RF1, RF2, RF4–RF8, RF22, RF23, RF25–RF27, RF31–RF33, RF36, RF79, RF80, RF85; eventuale verifica di RF28, RF81 e RF82 dopo il 2027-01-08.],
+  [S8], [2027-02-09 → 2027-02-22], [Sessione d'esame fino al 2027-02-19. Sviluppo della dashboard FinOps, dei budget e degli avvisi; avvio dei test di unità e integrazione.], [RV5, RV14; dashboard FinOps: RF42, RF51–RF59, RF64, RF65, RF69, RF71–RF76, RF88; eventuale verifica di RF45, RF50, RF66, RF67 e RF87 dopo il 2027-01-08 (in revisione al 2027-01-08: RF42, RF51, RF53, RF69, RF75, RF76).],
+  [S9], [2027-02-23 → 2027-03-08], [Piena disponibilità dopo la sessione. Chiusura dei requisiti obbligatori, test di sistema e di accettazione, Specifica Tecnica completa e MVP (2027-03-08).], [RNF1 (0,5 s, vincolante), RNF2, RNF3 e RNF7 (indicativi), RNF5, RNF6, verifica di RNF4; chiusura di RV1–RV14 e degli RF obbligatori (desiderabili solo a seguire).],
+  [S10], [2027-03-09 → 2027-03-22], [Correzioni post-MVP con Var Group, copertura dei test almeno al 70% (capitolato), verifica finale e candidatura alla PB (2027-03-19, entro il 2027-03-23).], [Correzioni sugli RF obbligatori emerse dai test di accettazione e verifica finale di RNF6; eventuali desiderabili e opzionali se restano ore e budget.],
 )
 
 = Preventivo iniziale

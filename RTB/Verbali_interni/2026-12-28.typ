@@ -51,7 +51,7 @@
 
   // (ID, Nome, Descrizione, Responsabile, Scadenza, ID Decisione, Issue)
   attivita-todo: (
-    ([A86], [Verbale interno], [Stesura del verbale interno del 2026-12-28.], [Jacopo Franco], [2026-12-29], [D119], [DA APRIRE]),
+    ([A86], [Verbale interno], [Stesura del verbale interno del 2026-12-28.], [Jacopo Franco], [2026-12-30], [D119], [#issue(256)]),
     ([A87], [PoC: struttura del codice e immagine], [Separare il codice del gruppo in una cartella, con un solo punto di aggancio a LiteLLM, e creare l'immagine Docker.], [Chiara Protopapa], [2026-12-30], [D123], [DA APRIRE]),
     ([A88], [PoC: dataset], [Creare i dataset per il multi-turno e per il classificatore.], [Paolo Prevedello Ramirez], [2026-12-31], [D122, D123], [DA APRIRE]),
     ([A89], [PoC: cache condivisa], [Condividere la cache semantica tra utenti e modelli.], [Jacopo De Donà], [2027-01-06], [D123], [DA APRIRE]),
@@ -60,11 +60,11 @@
     ([A92], [PoC: classificatore], [Aggiungere il classificatore prima del salvataggio in cache.], [Matteo Arcandi], [2027-01-05], [D123, D125, D128], [DA APRIRE]),
     ([A93], [PoC: dati nei log], [Registrare nei log i dati della cache.], [Matteo Arcandi], [2027-01-04], [D123, D126], [DA APRIRE]),
     ([A94], [PoC: visualizzazione], [Creare la pagina della dashboard con i dati della cache.], [Matteo Arcandi], [2027-01-08], [D123, D126], [DA APRIRE]),
-    ([A95], [PoC: misura e rapporto], [Misurare i risultati sui criteri di fine e scrivere il rapporto; prima versione entro il 2027-01-07.], [Jacopo De Donà], [2027-01-12], [D122, D123], [DA APRIRE]),
-    ([A96], [PoC: prova insieme], [Provare insieme tutte le parti del PoC.], [Chiara Protopapa], [2027-01-12], [D121, D123], [DA APRIRE]),
+    ([A95], [PoC: misura e rapporto], [Misurare i risultati sui criteri di fine e scrivere il rapporto; prima versione entro il 2027-01-07.], [Jacopo De Donà], [2027-01-11], [D122, D123], [DA APRIRE]),
+    ([A96], [PoC: prova insieme], [Provare insieme tutte le parti del PoC.], [Chiara Protopapa], [2027-01-11], [D121, D123], [DA APRIRE]),
     ([A97], [Norme di Progetto: codifica], [Riportare nella pull request #pr(218) la procedura leggera accanto a quella completa.], [Riccardo Peresson], [2026-12-28], [D130], [#issue(207)]),
     ([A98], [Piano di Qualifica: soglie e metriche], [Aggiornare soglie e metodi di misura e aggiungere la metrica sui giorni di ritardo delle issue.], [Paolo Prevedello Ramirez], [2027-01-04], [D131], [DA APRIRE]),
-    ([A99], [Versione 0.1.0 del PoC], [Unire `develop` in `main`.], [Chiara Protopapa], [2026-12-29], [D129], [DA APRIRE]),
+    ([A99], [Versione 0.1.0 del PoC], [Unire `develop` in `main`.], [Chiara Protopapa], [2026-12-30], [D129], [DA APRIRE]),
     ([A100], [Domande per Var Group], [Preparare le domande per lo stand-up del 2027-01-08.], [Riccardo Peresson], [2027-01-07], [D134], [DA APRIRE]),
     ([A101], [Piano di Progetto: PoC], [Aggiornare la pianificazione del PoC con criteri di fine, multi-turno e nuove date.], [Riccardo Peresson], [2026-12-30], [D121, D122], [#issue(183)]),
     ([A102], [PoC: gate leggero], [Aggiungere al gate i test del codice del gruppo e l'elenco dei test instabili, limitare i controlli strict al codice del prodotto e aggiornare `AGENTS.md`.], [Chiara Protopapa], [2026-12-31], [D130], [DA APRIRE]),
@@ -90,7 +90,7 @@ Il presente documento riporta la riunione interna del gruppo *Memory Leakers* de
 = Resoconto
 
 == Retrospettiva dello sprint 4
-- *Matteo Arcandi*: PoC, con l'avvio in locale di #g("litellm", "LiteLLM"), il dataset, il confronto dei #g("modelli-di-embedding", "modelli di embedding") e la prima #g("cache-semantica", "cache semantica"). La soglia di 0,85 è provvisoria, perché il dataset è ancora piccolo: domande che cambiano di una sola parola, come «oggi» e «ieri», possono dare lo stesso #g("cache-hit", "hit").
+- *Matteo Arcandi*: PoC, con l'avvio in locale di #g("litellm", "LiteLLM"), il #g("dataset", "dataset"), il confronto dei #g("modelli-di-embedding", "modelli di embedding") e la prima #g("cache-semantica", "cache semantica"). La soglia di 0,85 è provvisoria, perché il dataset è ancora piccolo: domande che cambiano di una sola parola, come «oggi» e «ieri», possono dare lo stesso #g("cache-hit", "hit").
 - *Riccardo Peresson*: #g("norme-di-progetto", "Norme di Progetto"), organizzazione e moduli delle #g("issues", "issue") e verbale esterno del 2026-12-18. Restano da sistemare le scadenze e la #issue(242), da riscrivere.
 - *Matteo Marcon*: #g("analisi-dei-requisiti", "Analisi dei Requisiti"), con la parte sulla #g("dashboard", "dashboard") e una modifica al primo caso d'uso ancora da verificare, e verbale interno del 2026-12-15. Prosegue con i #g("use-case", "sotto-casi").
 - *Jacopo De Donà*: completamento dell'Analisi dei Requisiti con gli scenari di errore, preparazione del #g("repository", "repository") e del #g("gate", "gate") del PoC, nuova grafica di sito e documenti e prove sul #g("classificatore", "classificatore"). Ha superato di 2 ore quelle previste da analista: vanno ribilanciate nel #g("piano-di-progetto", "Piano di Progetto").
@@ -99,7 +99,7 @@ Il presente documento riporta la riunione interna del gruppo *Memory Leakers* de
 - *Jacopo Franco*: verifiche di Analisi dei Requisiti, Piano di Progetto, PoC, grafica e organizzazione delle issue; aggiornamento del Piano di Qualifica e verbale interno del 2026-12-23. Segnala come difficoltà le molte #g("pull-request", "pull request") da chiudere negli ultimi giorni dello sprint.
 
 == Criteri di fine, issue e scadenze del PoC
-Paolo Prevedello Ramirez ha presentato una bozza della pianificazione del PoC (#issue(183)), che non era pronta entro la scadenza. Va aggiornata con i criteri di fine, il multi-turno e le nuove date. I criteri sono quelli concordati con Var Group il 2026-11-18. La cache semantica di base e il confronto con la cache esatta ci sono già. La scadenza del 2027-01-03 per il codice è troppo vicina, con le festività in mezzo: la spostiamo al 2027-01-08, per mostrare qualcosa a Var Group nello stand-up.
+Paolo Prevedello Ramirez ha presentato una bozza della pianificazione del PoC (#issue(183)), che non era pronta entro la scadenza. Va aggiornata con i criteri di fine, il multi-turno e le nuove date. I criteri sono quelli concordati con Var Group il 2026-11-18. La cache semantica di base e il confronto con la #g("cache-esatta", "cache esatta") ci sono già. La scadenza del 2027-01-03 per il codice è troppo vicina, con le festività in mezzo: la spostiamo al 2027-01-08, per mostrare qualcosa a Var Group nello stand-up.
 
 Prima delle nuove issue uniamo `develop` in `main`, così abbiamo una versione stabile da cui ripartire per l'#g("mvp", "MVP").
 
@@ -110,14 +110,14 @@ Nelle prove di Jacopo De Donà il classificatore basato su Haiku ha dato il 97% 
 
 Una domanda in un'altra lingua è un #g("cache-miss", "miss"): serve un controllo scritto da noi. Una risposta che dipende dalla data o da chi la chiede non vale per gli altri, quindi non si salva. Durante lo sviluppo usiamo un modello di embedding in locale, perché non conosciamo ancora i limiti delle chiavi di #g("aws-bedrock", "AWS Bedrock").
 
-Per la dashboard scegliamo React invece di Python: quella di LiteLLM è già in React, quindi basta aggiungere una pagina, e ci serve come prova in vista dell'MVP.
+Per la dashboard scegliamo #g("react", "React") invece di Python: quella di LiteLLM è già in React, quindi basta aggiungere una pagina, e ci serve come prova in vista dell'MVP.
 
 == Metodo di codifica e soglie delle misure di qualità
 La procedura completa rallenterebbe troppo il PoC. In quella leggera, proposta da Matteo Arcandi, il #g("programmatore", "programmatore") scrive la specifica nella issue e comincia; il #g("verificatore", "verificatore") la controlla insieme alla pull request, oppure prima solo per i compiti oltre le 4 ore. Per l'MVP si torna alla procedura completa. Entrambe vanno riportate nelle Norme di Progetto. Il codice non si comincia finché la pull request #pr(218) non è approvata.
 
 Abbiamo confermato le modifiche alle misure discusse su #g("telegram", "Telegram") (D107):
 - MPD-09: soglia dal 95% al 100%, esclusi i test che falliscono per cause non nostre, segnati in una issue;
-- MPR-04: soglia dall'80% al 70%, calcolata sulla _Target date_\;
+- MPR-04: soglia dall'80% al 70%, calcolata sulla _#g("target-date", "Target date")_\;
 - MPR-02: soglia da 0,9 a 0,8;
 - MPR-13: stesse soglie, sulla mediana;
 - MPR-07 e MPR-11: non più misurate a ogni sprint;

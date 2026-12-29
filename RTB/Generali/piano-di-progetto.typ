@@ -659,7 +659,7 @@ La pianificazione parte dalla scadenza del PoC (2027-01-12) e risale fino all'in
 #tabella(
   (auto, 1fr, 1.2fr),
   ("Data", "Traguardo verso il PoC", "Sprint"),
-  [2027-01-12], [Consegna della milestone PoC (dopo la chiusura delle issue 9 e 10 il 2027-01-11; l'unione di `develop` in `main`, versione 0.1.0, è svolta a parte il 2026-12-30).], [S6 (inizio)],
+  [2027-01-12], [Consegna della milestone PoC (dopo la chiusura delle issue 9 e 10 il 2027-01-11).], [S6 (inizio)],
   [2027-01-09 → 2027-01-11], [Esecuzione della versione definitiva della misura completa e rapporto (issue 9, scadenza 2027-01-11) e prova di tutte le parti insieme (issue 10, amministratore, scadenza 2027-01-11).], [S5 (fine)],
   [2027-01-08], [Visualizzazione iniziale dei dati (issue 8) e primo giro della misura completa (issue 9) pronti per lo stand-up con Var Group (issue dedicata per domande e demo, verbale esterno).], [S5],
   [2027-01-07], [Scadenza delle modifiche non bloccanti della PoC#3 (#issue(242)).], [S5],

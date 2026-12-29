@@ -675,7 +675,6 @@ Per ogni rischio si indicano:
 
 Il gruppo lavora a sprint di due settimane, dal martedì al lunedì di due settimane dopo, con le date della pagina `/ore` del sito. La tabella riporta per ogni sprint le milestone e i periodi di disponibilità ridotta. La consegna finale è prevista entro il 2027-03-23 (Dichiarazione degli impegni).
 
-// TODO: confini degli sprint da allineare in tutto il progetto: il Piano e il sito (/ore) usano martedì–lunedì, le Norme (Sprint e riunioni) martedì–martedì; da decidere in riunione
 
 #tabella(
   (auto, auto, auto, 1fr),
@@ -696,8 +695,7 @@ Milestone fino alla RTB dal verbale interno del 2026-11-17; milestone dopo la RT
 
 = Pianificazione della RTB <pianificazione-rtb>
 
-Per la RTB servono l'Analisi dei Requisiti, concordata con il proponente, e il PoC (@calendario).
-// TODO: sottosezione sul PoC
+Per la RTB servono l'Analisi dei Requisiti, concordata con il proponente, e il PoC (@poc). Le date principali sono nel calendario (@calendario).
 
 == Analisi dei Requisiti
 
@@ -758,6 +756,136 @@ La tabella assegna provvisoriamente agli sprint dal 6 al 10 le sole aree di lavo
   [S8], [2027-02-09 → 2027-02-22], [Sessione d'esame fino al 2027-02-19. Sviluppo della dashboard FinOps, dei budget e degli avvisi; avvio dei test di unità e integrazione.], [Dashboard FinOps (requisiti obbligatori e vincoli).],
   [S9], [2027-02-23 → 2027-03-08], [Piena disponibilità dopo la sessione. Chiusura dei requisiti obbligatori, test di sistema e di accettazione, Specifica Tecnica completa e MVP (2027-03-08).], [Requisiti obbligatori rimasti (funzionali, non funzionali e vincoli); avvio dei desiderabili solo a obbligatori conclusi.],
   [S10], [2027-03-09 → 2027-03-22], [Correzioni post-MVP con Var Group, copertura dei test almeno al 70% (capitolato), verifica finale e candidatura alla PB (2027-03-19, entro il 2027-03-23).], [Correzioni sui requisiti obbligatori emerse dai test di accettazione; eventuali requisiti desiderabili e opzionali residui solo se restano ore e budget.],
+)
+
+== PoC <poc>
+
+Il PoC scade il 2027-01-12 e serve alla presentazione della RTB, fissata come obiettivo al 2027-01-18 (@calendario). Il gruppo avvia la preparazione nello sprint 4, in parallelo alla chiusura dell'Analisi dei Requisiti, e svolge realizzazione, misure e rilascio nello sprint 5, prima della sessione d'esame.
+
+=== Che cosa deve dimostrare il PoC e con quali misure
+
+Il PoC dimostra che le tecnologie scelte reggono l'estensione di LiteLLM prevista dal capitolato e dai vincoli dell'Analisi dei Requisiti. Il gruppo verifica sei punti:
+
+- *Estensione di LiteLLM senza reimplementazione (RV2, DE26):* il prototipo estende un fork di LiteLLM 1.91.2, confermato come base dal verbale esterno del 2026-12-18 (DE26), con il codice del gruppo isolato in una cartella dedicata e un solo punto di aggancio in LiteLLM, senza riscrivere il proxy e senza middleware esterni.
+- *Funzionamento della cache semantica (RV1, RV3, RV4, RV10, RF2, RF3, RF6, DE16–DE21 del verbale esterno del 2026-12-11):* il prototipo calcola gli embedding tramite AWS Bedrock in una region europea, confronta le domande con librerie open source consolidate e un vector store e restituisce in chiaro le risposte equivalenti in una sola cache condivisa fra utenti e modelli. Applica un controllo sul contenuto delle risposte (DE17), non salva ciò che è riservato o ha risposta variabile (DE20, RF25, RF38, RF78, RF83), conserva il testo delle richieste per contare gli hit errati (DE21) e prevede la cancellazione manuale delle voci errate (DE19).
+- *Conversazioni multiturno (RF16–RF20, DE7 del verbale esterno del 2026-11-18, D95 del verbale interno del 2026-12-15):* il prototipo gestisce anche le conversazioni a più turni, compreso il primo messaggio. Esclude il system prompt dal testo cercato e salvato, costruisce una rappresentazione autonoma dell'ultima domanda con il contesto dei turni precedenti (al più N turni, N configurabile con valore iniziale 10) e dà più peso all'ultima domanda. La richiesta a turno singolo è un caso del multiturno con storico vuoto. Il riuso del ragionamento di una singola chiamata al modello è facoltativo (D95).
+- *Gestione degli errori (RF36, RF79, D28 del verbale interno del 2026-11-24, DE18, DE28 del verbale esterno del 2026-12-18):* se il modello di generazione o il classificatore fallisce o non risponde, la risposta non viene salvata in cache; se fallisce un servizio coinvolto nel caching, il sistema ignora la cache semantica e non ritenta (DE28). Per la chiamata al modello di generazione, nella revisione via email del capitolo 9 Var Group ha chiesto di evitare nuovi tentativi anche in caso di timeout, modificando DE18: il punto resta da formalizzare a verbale.
+- *Modello di embedding (RV4, DE23 del verbale esterno del 2026-12-11):* il gruppo ha confrontato i modelli di embedding disponibili e propone per il PoC Cohere Embed Multilingual v3 (`cohere.embed-multilingual-v3`) su AWS Bedrock in eu-central-1 (Francoforte), a 1024 dimensioni. Come ripiego locale, senza chiavi AWS, propone Snowflake Arctic Embed L v2.0 servito da Ollama (`ollama/snowflake-arctic-embed2`), anch'esso a 1024 dimensioni. La scelta scritta chiude la #issue(193).
+- *Visualizzazione dei dati e fattibilità della dashboard FinOps (RF8, RF32–RF34, RV5–RV8, RV14, D54 del verbale interno del 2026-12-09):* il prototipo registra nei log tipo di hit, punteggio, token risparmiati, motivo del miss e tempo massimo e mostra una prima pagina con hit e miss, punteggio, token risparmiati ed extra-latenza. Il gruppo verifica inoltre i limiti della dashboard integrata di LiteLLM rispetto al budget (RV5 confermato dal verbale interno del 2026-12-23; resta aperto solo RV8).
+
+Il gruppo documenta le scelte architetturali con Architecture Decision Records (ADR), tiene il codice originale in un repository Git con licenza open source (RV9, RV11, RV12) e separa i test deterministici dalla valutazione probabilistica della cache semantica (RV13). I criteri di fine del PoC restano tracciati nella Definition of Done della #issue(183). La copertura di almeno il 70% richiesta dal capitolato vale per il prodotto finale.
+
+Il gruppo valuta il PoC con le misure seguenti.
+
+#tabella(
+  (1.5fr, 2.3fr, 1.2fr),
+  ("Misura", "Che cosa rileva il gruppo", "Riferimento"),
+  [Extra-latenza della cache], [Solo tempo aggiunto dal codice del gruppo (embedding, ricerca vettoriale, controllo sul contenuto e salvataggio), misurato al 90° percentile nel punto del proxy ed escluso il tempo delle guardrail, anche per le chat a più turni. Limite vincolante: meno di 0,5 s.], [DE22, DE29, RNF1],
+  [Accuratezza degli hit], [Su un dataset di 100–200 unità, con chat fino a cinque domande, generato o reperito online: confronto da cache vuota tra cache esatta, di base e nostra (hit corretti, hit errati e mancati hit). Soglia indicativa non vincolante: almeno l'80% di hit corretti.], [D94 (verbale interno del 2026-12-15), DE30, RNF2, RNF7],
+  [Conversazioni multiturno], [Su un dataset di chat di più turni (fino a cinque domande, DE30), comprese le coppie `contesto_diverso`: hit corretti e mancati hit sulle domande che dipendono dal contesto precedente. Il tempo di costruzione della rappresentazione rientra nell'extra-latenza.], [RF16–RF20, D95, DE7, DE30],
+  [Controllo sul contenuto e privacy], [Quota di risposte riservate o variabili intercettate dal classificatore prima del salvataggio in cache; verifica che, se il classificatore non risponde, la voce non venga salvata.], [DE17, DE20, RF25, RF38, RF78, RF83],
+  [Modello di embedding scelto], [Conferma della scelta già scritta nella #issue(193): accuratezza degli hit e latenza di calcolo dell'embedding sul dataset del PoC.], [DE23, RV4],
+  [Dati nei log e risparmio stimato], [Tipo di hit, punteggio, token risparmiati, motivo del miss e tempo massimo, riportati nella pagina iniziale dei dati. Riduzione stimata indicativa sui listini Claude Enterprise (Layer 1) e AWS Bedrock Europa (Layer 2, da confermare).], [RF8, RF32–RF34, RV7, RV8],
+  [Limiti nativi di LiteLLM], [Esito della verifica su fork 1.91.2, budget, avvisi, blocchi, log e adeguatezza della dashboard integrata; limiti aperti scritti nel rapporto.], [RV2, RV5, RV6, RV14],
+  [Test deterministici], [Esito dei test su errore o timeout del modello (RF79), servizi di caching e classificatore in errore senza salvataggio e senza retry (DE28), privacy e controllo lingua/soglia (RF6), separati dalla valutazione probabilistica.], [D28, DE18–DE20, RV13],
+)
+
+=== Pianificazione all'indietro dal 2027-01-12
+
+La pianificazione parte dalla scadenza del PoC (2027-01-12) e risale fino all'inizio dello sprint 4 (2026-12-15). Gli uffici di Var Group sono chiusi dal 2026-12-24 al 2027-01-07 e gli stand-up riprendono il 2027-01-08 (verbale esterno del 2026-12-18): le attività del gruppo non dipendono da risposte di Var Group prima di quella data. Le chiavi AWS sono arrivate su Teams il 2026-12-21, ma il gruppo sviluppa con modelli locali (RT2). UC16 e RF59 verranno aperte dopo la risposta di Var Group, presumibilmente nello sprint 6.
+
+#tabella(
+  (auto, 1fr, 1.2fr),
+  ("Data", "Traguardo verso il PoC", "Sprint"),
+  [2027-01-12], [Consegna della milestone PoC (dopo la chiusura delle issue 9 e 10 il 2027-01-11).], [S6 (inizio)],
+  [2027-01-09 → 2027-01-11], [Esecuzione della versione definitiva della misura completa e rapporto (issue 9, scadenza 2027-01-11) e prova di tutte le parti insieme (issue 10, amministratore, scadenza 2027-01-11).], [S5 (fine)],
+  [2027-01-08], [Visualizzazione iniziale dei dati (issue 8) e primo giro della misura completa (issue 9) pronti per lo stand-up con Var Group (issue dedicata per domande e demo, verbale esterno).], [S5],
+  [2027-01-07], [Scadenza delle modifiche non bloccanti della PoC#3 (#issue(242)).], [S5],
+  [2027-01-06], [Completamento delle issue 3 (cache condivisa) e 5 (contesto multiturno).], [S5],
+  [2027-01-05], [Completamento della issue 6 (classificatore prima del salvataggio).], [S5],
+  [2027-01-04], [Completamento delle issue 4 (controllo della lingua e scelta della soglia) e 7 (dati della cache nei log).], [S5],
+  [2026-12-31], [Completamento della issue 2 (dataset per multiturno e classificatore) e del gate leggero (issue 11, amministratore); avvio delle issue 3, 5, 6 e 7 dopo il merge della struttura modulare (issue 1).], [S5],
+  [2026-12-29 → 2026-12-30], [Chiusura delle issue aperte (#issue(195)/PoC#5, #issue(193), #issue(183), #issue(217) scaduta il 2026-12-28). Unione di PoC#5, poi issue 1 (scadenza 2026-12-30); avvio in parallelo delle issue 2 (scadenza 2026-12-31) e 4 (scadenza 2027-01-04).], [S5 (inizio)],
+  [2026-12-30], [Unione di `develop` in `main` (versione 0.1.0), attività a parte dell'amministratore prima delle nuove issue.], [S5 (inizio)],
+  [2026-12-28], [Fine dello sprint 4: fork, avvio locale, dataset (#issue(194)), confronto embedding (#issue(193)) e cache semantica di base (#issue(195)) lavorati; restano aperte le verifiche e il merge di PoC#5.], [S4 (fine)],
+  [2026-12-23], [Dataset di prova pronto (#issue(194), A56).], [S4],
+  [2026-12-18], [Fork del PoC scollegato e pulito (#issue(188), #issue(189)); avvio locale del PoC (#issue(192)).], [S4],
+  [2026-12-15], [Inizio dello sprint 4 e avvio delle attività preparatorie del PoC.], [S4 (inizio)],
+)
+
+=== Attività degli sprint 4 e 5
+
+Lo sprint 4 usa le issue già aperte per il PoC. Per lo sprint 5 il gruppo ha definito 11 nuove issue numerate provvisoriamente da `1` a `11`: l'amministratore le apre su GitHub con i rispettivi numeri e assegna i componenti secondo la rotazione dello sprint 5 (2 programmatori, 2 verificatori, 1 analista, 1 amministratore e 1 responsabile; 0 progettisti).
+
+*Sprint 4 (2026-12-15 → 2026-12-28) — Preparazione e ambiente*
+
+#tabella(
+  (auto, 2.5fr, 1fr, 1fr, auto, auto),
+  ("Issue", "Attività", "Dipendenze", "Ruolo", "Ore", "Scadenza"),
+  [#issue(188)], [Repository del PoC: fork scollegato dall'originale (D85).], [Nessuna], [amministratore], [0,2], [2026-12-17],
+  [#issue(189)], [Repository del PoC: pulizia dei file non necessari (D86).], [#issue(188)], [amministratore], [2], [2026-12-18],
+  [#issue(192)], [Avvio in locale di proxy, database e dashboard del PoC (D87).], [#issue(189)], [programmatore], [1], [2026-12-18],
+  [#issue(190)], [Gate e istruzioni per gli agenti nel repository del PoC (chiusa).], [#issue(189)], [programmatore], [2], [2026-12-28],
+  [#issue(194)], [Dataset di conversazioni simulate (D88, DE30).], [#issue(192)], [programmatore], [3], [2026-12-23],
+  [#issue(195)], [Cache semantica di base e prima misura (PoC#5, da verificare e unire).], [#issue(194)], [programmatore], [4], [2026-12-28],
+  [#issue(193)], [Confronto dei modelli di embedding e scelta del modello (DE23, da chiudere con la scelta scritta).], [#issue(192)], [programmatore], [2], [2026-12-28],
+  [*Totale*], [*Attività PoC nello sprint 4 (stime)*], [-], [-], [*14,2*], [-],
+)
+
+Dal consuntivo `ore-S4.csv`, sulle sole issue del PoC risultano registrate 12 ore isolate: 7 ore da programmatore (`#192`: 1 ora, `#193`: 2 ore, `#195`: 4 ore; nessuna registrazione da programmatore su `#190` e `#194`) e 5 ore da verificatore (`#188`, `#189` e `#192`: 2 ore; `#190` e `#194`: 3 ore). Le ore da amministratore su `#188`, `#189` e `#190` sono registrate insieme ad altre issue del repository `Documenti` e non sono scomponibili per singola issue. Restano da chiudere all'avvio dello sprint 5 le issue #issue(195) (PoC#5), #issue(193), #issue(183), #issue(217) (scaduta il 2026-12-28) e #issue(242) (scadenza 2027-01-07). 
+
+*Sprint 5 (2026-12-29 → 2027-01-11) — Realizzazione, misure e rilascio*
+
+Prima delle nuove issue (scadenza 2026-12-30), l'amministratore svolge come attività a parte l'unione di `develop` in `main` (versione 0.1.0). Vanno inoltre previste le attività ricorrenti (verbale del 2026-12-28, chiusura dello sprint 4 e apertura del 5 nel Piano di Progetto, diario di bordo, verbale esterno del 2027-01-08) e una issue per domande e demo dello stand-up del 2027-01-08. Le issue `1`–`11` riguardano il PoC:
+
+#tabella(
+  (auto, 2.5fr, 1fr, 1fr, auto, auto),
+  ("ID", "Attività", "Dipendenze", "Ruolo", "Ore", "Finestra"),
+  [1], [`chore(poc): struttura del codice nostro e immagine costruita dal fork` — Cartella separata per il codice del gruppo, un solo punto di aggancio in LiteLLM, immagine Docker dal codice del gruppo, glossario del dominio.], [PoC#5 (#issue(195))], [amministratore], [2], [2026-12-29 → 2026-12-30],
+  [2], [`test(poc): dataset per multiturno e classificatore` — Conversazioni fino a 5 domande (DE30), coppie multiturno che devono dare hit, casi riservati e con risposta variabile.], [Nessuna], [verificatore], [2], [2026-12-29 → 2026-12-31],
+  [3], [`feat(poc): cache condivisa fra utenti e modelli` — La parafrasi di un altro utente, con un altro modello, è un hit (RF2, RF3).], [1], [programmatore], [4], [2026-12-31 → 2027-01-06],
+  [4], [`feat(poc): controllo della lingua e scelta della soglia` — «Strada A», soglia scelta sul dataset e decisione sulle domande che cambiano per una parola (RF6).], [PoC#5 (#issue(195))], [programmatore], [2], [2026-12-29 → 2027-01-04],
+  [5], [`feat(poc): contesto multiturno` — Modulo che prepara il testo da confrontare, misurato sulle coppie `contesto_diverso` (RF16–RF20).], [1, 2], [programmatore], [4], [2026-12-31 → 2027-01-06],
+  [6], [`feat(poc): classificatore prima del salvataggio` — Non si salva ciò che è riservato o ha risposta variabile; se il classificatore non risponde, non si salva (RF25, RF38, RF78, RF83).], [1, 2], [programmatore], [3], [2026-12-31 → 2027-01-05],
+  [7], [`feat(poc): dati della cache nei log` — Tipo di hit, punteggio, token risparmiati, motivo del miss, tempo massimo (RF8, RF32–RF34).], [1], [programmatore], [2], [2026-12-31 → 2027-01-04],
+  [8], [`feat(poc): visualizzazione iniziale dei dati` — Una pagina con hit e miss, punteggio, token risparmiati, extra-latenza.], [7], [programmatore], [4], [2027-01-05 → 2027-01-08],
+  [9], [`test(poc): misura completa e rapporto` — Un comando, da cache vuota: cache esatta, di base e nostra; latenza al p90; dati grezzi; limiti scritti (primo giro entro il 2027-01-08, versione definitiva dopo).], [3–7], [programmatore], [3], [2027-01-05 → 2027-01-11],
+  [10], [`chore(poc): prova di tutte le parti insieme` — Verifica del funzionamento con tutte le parti integrate (l'unione di `develop` in `main`, versione 0.1.0, è un'attività a parte dell'amministratore con scadenza 2026-12-30).], [9], [amministratore], [2], [2027-01-09 → 2027-01-11],
+  [11], [`chore(poc): gate leggero` — Predisposizione del gate leggero nel repository del PoC.], [Nessuna], [amministratore], [2], [2026-12-29 → 2026-12-31],
+  [*Totale*], [*Nuove issue PoC nello sprint 5 (stime dirette)*], [-], [-], [*30*], [-],
+)
+
+Nota di pianificazione: l'ordine operativo prevede di eseguire le issue 3, 5, 6 e 7 in parallelo, ma la ripartizione dello sprint 5 prevede 2 programmatori (per un totale di 13 ore su quelle quattro issue); senza derogare alla regola di un solo ruolo per persona, i due programmatori se le suddividono in due flussi (per esempio 3 e 5 da 8 ore, 6 e 7 da 5 ore). Sull'issue 2, assegnata a un verificatore, la verifica indipendente va affidata al secondo verificatore dello sprint (RO5).
+
+Il PoC impegna quindi 19,2 ore nello sprint 4 (14,2 di stima più 5 di verifica registrate) e 30 ore di stima diretta nello sprint 5, così ripartite tra i ruoli. Il costo diretto complessivo è di 779 € sulle tariffe del progetto e non include le quote di gestione né le ore di verifica di sprint 5.
+
+#tabella(
+  (1.5fr, 1fr, 1fr, 1fr),
+  ("Ruolo", "Ore sprint 4", "Ore sprint 5", "Totale PoC"),
+  [Responsabile], [0], [0], [0],
+  [Amministratore], [2,2], [6], [8,2],
+  [Progettista], [0], [0], [0],
+  [Programmatore], [12], [22], [34],
+  [Verificatore], [5], [2], [7],
+  [*Totale*], [*19,2*], [*30*], [*49,2*],
+)
+
+Applicando alle sole 11 issue dello sprint 5 la formula standard del preventivo (@sprint-sez), si aggiungono 3,5 ore di gestione dell'amministratore (11 × 0,3 = 3,3, arrotondato alla mezz'ora), 2 ore di gestione del responsabile e 18 ore di verifica (60% delle 30 ore stimate), portando il preventivo dello sprint 5 per il solo PoC a 53,5 ore e 880 € (escluse l'unione di `develop` in `main`, le issue aperte dallo sprint 4 e quelle documentali).
+
+=== Rischi del PoC
+
+I rischi del PoC derivano dal catalogo nella sezione «Analisi dei rischi». La tabella riporta l'impatto sul PoC e la risposta del gruppo, con attenzione prioritaria all'uso delle chiavi AWS, arrivate su Teams il 2026-12-21.
+
+#tabella(
+  (auto, 1.5fr, 1.7fr, 1.7fr),
+  ("Codice", "Rischio per il PoC", "Mitigazione", "Contingenza"),
+  [RT2], [Il budget delle chiavi AWS Bedrock (region europea), arrivate su Teams il 2026-12-21, è limitato e non va consumato per sviluppare. Limiti d'uso o quote possono bloccare la misura completa su Bedrock (issue 9), e Var Group è chiusa fino al 2027-01-07.], [Il gruppo sviluppa e testa le issue 3–8 con il modello locale Snowflake Arctic Embed L v2.0 su Ollama (stesse 1024 dimensioni di Cohere) e usa le chiavi AWS solo per le misure finali con Cohere (issue 9), stimando prima il numero di chiamate.], [Se le chiavi non funzionano o il budget non basta, il gruppo completa la misura sul modello locale, scrive a Var Group su Teams e riporta il limite aperto nel rapporto dell'issue 9.],
+  [RT1], [Tecnologie nuove (LiteLLM 1.91.2, embedding, vector store) rallentano il PoC.], [La issue 1 isola il codice del gruppo in una cartella separata con un solo punto di aggancio in LiteLLM; il gruppo documenta le scelte negli ADR e nei limiti del rapporto.], [Il responsabile riduce la portata delle funzioni non bloccanti (a partire dalla pagina iniziale dei dati, issue 8) e chiede chiarimenti mirati allo stand-up del 2027-01-08.],
+  [RP3], [Il periodo natalizio (fino al 2027-01-01) riduce la disponibilità all'avvio dello sprint 5.], [Ogni componente comunica in anticipo i giorni di assenza. Il gruppo anticipa l'unione di `develop` in `main` (2026-12-30), il merge di PoC#5 e l'issue 1 tra il 2026-12-29 e il 2026-12-30, e avvia in parallelo le issue 2 (scadenza 2026-12-31) e 4 (scadenza 2027-01-04).], [Il responsabile concentra le ore sulle issue critiche (1, 3, 5, 6 e 9) e rinvia dopo il 2027-01-12 le correzioni documentali non bloccanti.],
+  [RO1], [Stima errata delle risorse (lo sprint 5 impegna 22 ore dirette di programmazione con 2 soli programmatori) o verifica compressa a fine sprint.], [Il gruppo chiude prima un giro della misura completa entro il 2027-01-08 e riserva dal 2027-01-09 al 2027-01-11 alla misura definitiva e alla prova di tutte le parti insieme (issue 9 e 10).], [Se le issue 3, 5 o 6 superano la stima, il gruppo semplifica la pagina dell'issue 8 e aggiorna il preventivo a finire a fine sprint.],
+  [RO4], [Modifiche in parallelo sullo stesso file di LiteLLM generano conflitti tra le issue 3, 5, 6 e 7.], [La issue 1 separa il codice del gruppo in una cartella dedicata con un solo punto di aggancio in LiteLLM prima dell'avvio delle issue 3, 5, 6 e 7. Ogni issue ha un branch dedicato.], [Gli assegnatari non avviano le issue 3, 5, 6 e 7 finché la issue 1 non è unita; in caso di conflitto si coordinano subito con il responsabile.],
+  [RO5], [L'issue 2 (`test(poc): dataset`) è assegnata al ruolo verificatore e il team dello sprint 5 ha 2 verificatori e 0 progettisti.], [Il verificatore che redige l'issue 2 non può verificare il proprio lavoro: la verifica indipendente spetta al secondo verificatore dello sprint 5.], [Se serve maggiore indipendenza o tempo di verifica, il responsabile riassegna la scrittura del dataset a un programmatore o all'analista.],
+  [RP1], [La sessione d'esame inizia il 2027-01-18, obiettivo della RTB.], [Il gruppo chiude il PoC entro il 2027-01-12, lasciando sei giorni di margine prima della sessione e della presentazione RTB.], [Se un componente ha un appello a ridosso del 2027-01-12, il responsabile riassegna le issue 9 o 10 all'altro programmatore o a un membro disponibile.],
 )
 
 = Preventivo iniziale

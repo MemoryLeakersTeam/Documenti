@@ -52,22 +52,22 @@
   // (ID, Nome, Descrizione, Responsabile, Scadenza, ID Decisione, Issue)
   attivita-todo: (
     ([A86], [Verbale interno], [Stesura del verbale interno del 2026-12-28.], [Jacopo Franco], [2026-12-30], [D119], [#issue(256)]),
-    ([A87], [PoC: struttura del codice e immagine], [Separare il codice del gruppo in una cartella, con un solo punto di aggancio a LiteLLM, e creare l'immagine Docker.], [Chiara Protopapa], [2026-12-30], [D123], [DA APRIRE]),
-    ([A88], [PoC: dataset], [Creare i dataset per il multi-turno e per il classificatore.], [Paolo Prevedello Ramirez], [2026-12-31], [D122, D123], [DA APRIRE]),
-    ([A89], [PoC: cache condivisa], [Condividere la cache semantica tra utenti e modelli.], [Jacopo De Donà], [2027-01-06], [D123], [DA APRIRE]),
-    ([A90], [PoC: lingua e soglia], [Aggiungere il controllo della lingua e scegliere la soglia di similarità.], [Matteo Arcandi], [2027-01-04], [D123, D124], [DA APRIRE]),
-    ([A91], [PoC: multi-turno], [Gestire le domande che dipendono dai messaggi precedenti.], [Jacopo De Donà], [2027-01-06], [D122, D123], [DA APRIRE]),
-    ([A92], [PoC: classificatore], [Aggiungere il classificatore prima del salvataggio in cache.], [Matteo Arcandi], [2027-01-05], [D123, D125, D128], [DA APRIRE]),
-    ([A93], [PoC: dati nei log], [Registrare nei log i dati della cache.], [Matteo Arcandi], [2027-01-04], [D123, D126], [DA APRIRE]),
-    ([A94], [PoC: visualizzazione], [Creare la pagina della dashboard con i dati della cache.], [Matteo Arcandi], [2027-01-08], [D123, D126], [DA APRIRE]),
-    ([A95], [PoC: misura e rapporto], [Misurare i risultati sui criteri di fine e scrivere il rapporto; prima versione entro il 2027-01-07.], [Jacopo De Donà], [2027-01-11], [D122, D123], [DA APRIRE]),
-    ([A96], [PoC: prova insieme], [Provare insieme tutte le parti del PoC.], [Chiara Protopapa], [2027-01-11], [D121, D123], [DA APRIRE]),
+    ([A87], [PoC: struttura del codice e immagine], [Separare il codice del gruppo in una cartella, con un solo punto di aggancio a LiteLLM, e creare l'immagine Docker.], [Chiara Protopapa], [2026-12-30], [D123], [#issue(260)]),
+    ([A88], [PoC: dataset], [Creare i dataset per il multi-turno e per il classificatore.], [Paolo Prevedello Ramirez], [2026-12-31], [D122, D123], [#issue(263)]),
+    ([A89], [PoC: cache condivisa], [Condividere la cache semantica tra utenti e modelli.], [Jacopo De Donà], [2027-01-06], [D123], [#issue(264)]),
+    ([A90], [PoC: lingua e soglia], [Aggiungere il controllo della lingua e scegliere la soglia di similarità.], [Matteo Arcandi], [2027-01-04], [D123, D124], [#issue(265)]),
+    ([A91], [PoC: multi-turno], [Gestire le domande che dipendono dai messaggi precedenti.], [Jacopo De Donà], [2027-01-06], [D122, D123], [#issue(266)]),
+    ([A92], [PoC: classificatore], [Aggiungere il classificatore prima del salvataggio in cache.], [Matteo Arcandi], [2027-01-05], [D123, D125, D128], [#issue(267)]),
+    ([A93], [PoC: dati nei log], [Registrare nei log i dati della cache.], [Matteo Arcandi], [2027-01-04], [D123, D126], [#issue(268)]),
+    ([A94], [PoC: visualizzazione], [Creare la pagina della dashboard con i dati della cache.], [Matteo Arcandi], [2027-01-08], [D123, D126], [#issue(269)]),
+    ([A95], [PoC: misura e rapporto], [Misurare i risultati sui criteri di fine e scrivere il rapporto; prima versione entro il 2027-01-07.], [Jacopo De Donà], [2027-01-11], [D122, D123], [#issue(270)]),
+    ([A96], [PoC: prova insieme], [Provare insieme tutte le parti del PoC.], [Chiara Protopapa], [2027-01-11], [D121, D123], [#issue(271)]),
     ([A97], [Norme di Progetto: codifica], [Riportare nella pull request #pr(218) la procedura leggera accanto a quella completa.], [Riccardo Peresson], [2026-12-28], [D130], [#issue(207)]),
-    ([A98], [Piano di Qualifica: soglie e metriche], [Aggiornare soglie e metodi di misura e aggiungere la metrica sui giorni di ritardo delle issue.], [Paolo Prevedello Ramirez], [2027-01-04], [D131], [DA APRIRE]),
-    ([A99], [Versione 0.1.0 del PoC], [Unire `develop` in `main`.], [Chiara Protopapa], [2026-12-30], [D129], [DA APRIRE]),
-    ([A100], [Domande per Var Group], [Preparare le domande per lo stand-up del 2027-01-08.], [Riccardo Peresson], [2027-01-07], [D134], [DA APRIRE]),
-    ([A101], [Piano di Progetto: PoC], [Aggiornare la pianificazione del PoC con criteri di fine, multi-turno e nuove date.], [Riccardo Peresson], [2026-12-30], [D121, D122], [#issue(183)]),
-    ([A102], [PoC: gate leggero], [Aggiungere al gate i test del codice del gruppo e l'elenco dei test instabili, limitare i controlli strict al codice del prodotto e aggiornare `AGENTS.md`.], [Chiara Protopapa], [2026-12-31], [D130], [DA APRIRE]),
+    ([A98], [Piano di Qualifica: soglie e metriche], [Aggiornare soglie e metodi di misura e aggiungere la metrica sui giorni di ritardo delle issue.], [Paolo Prevedello Ramirez], [2027-01-04], [D131], [#issue(272)]),
+    ([A99], [Versione 0.1.0 del PoC], [Unire `develop` in `main`.], [Chiara Protopapa], [2026-12-30], [D129], [#issue(261)]),
+    ([A100], [Domande per Var Group], [Preparare le domande per lo stand-up del 2027-01-08.], [Riccardo Peresson], [2027-01-07], [D134], [#issue(273)]),
+    ([A101], [Piano di Progetto: PoC], [Aggiornare la pianificazione del PoC con criteri di fine, multi-turno e nuove date.], [Paolo Prevedello Ramirez], [2026-12-30], [D121, D122], [#issue(183)]),
+    ([A102], [PoC: gate leggero], [Aggiungere al gate i test del codice del gruppo e l'elenco dei test instabili, limitare i controlli strict al codice del prodotto e aggiornare `AGENTS.md`.], [Chiara Protopapa], [2026-12-31], [D130], [#issue(262)]),
   ),
   ora-fine-riunione: "11:45",
   data-prossima-riunione: "2027-01-05",
@@ -92,7 +92,7 @@ Il presente documento riporta la riunione interna del gruppo *Memory Leakers* de
 == Retrospettiva dello sprint 4
 - *Matteo Arcandi*: PoC, con l'avvio in locale di #g("litellm", "LiteLLM"), il #g("dataset", "dataset"), il confronto dei #g("modelli-di-embedding", "modelli di embedding") e la prima #g("cache-semantica", "cache semantica"). La soglia di 0,85 è provvisoria, perché il dataset è ancora piccolo: domande che cambiano di una sola parola, come «oggi» e «ieri», possono dare lo stesso #g("cache-hit", "hit").
 - *Riccardo Peresson*: #g("norme-di-progetto", "Norme di Progetto"), organizzazione e moduli delle #g("issues", "issue") e verbale esterno del 2026-12-18. Restano da sistemare le scadenze e la #issue(242), da riscrivere.
-- *Matteo Marcon*: #g("analisi-dei-requisiti", "Analisi dei Requisiti"), con la parte sulla #g("dashboard", "dashboard") e una modifica al primo caso d'uso ancora da verificare, e verbale interno del 2026-12-15. Prosegue con i #g("use-case", "sotto-casi").
+- *Matteo Marcon*: #g("analisi-dei-requisiti", "Analisi dei Requisiti"), con la parte sulla #g("dashboard", "dashboard") e una modifica al primo caso d'uso ancora da verificare, e verbale interno del 2026-12-15. Prosegue con i #g("use-case", "sotto-casi") (#issue(239)).
 - *Jacopo De Donà*: completamento dell'Analisi dei Requisiti con gli scenari di errore, preparazione del #g("repository", "repository") e del #g("gate", "gate") del PoC, nuova grafica di sito e documenti e prove sul #g("classificatore", "classificatore"). Ha superato di 2 ore quelle previste da analista: vanno ribilanciate nel #g("piano-di-progetto", "Piano di Progetto").
 - *Paolo Prevedello Ramirez*: Piano di Progetto, con la chiusura dello sprint 3 e l'apertura del 4, comunicazioni con Var Group e con il Prof. Cardin, domande per lo #g("stand-up", "stand-up"), #g("diario-di-bordo", "diario di bordo") e bozza della pianificazione del PoC.
 - *Chiara Protopapa*: verifiche dell'Analisi dei Requisiti (parte sulla dashboard), delle Norme di Progetto e del #g("piano-di-qualifica", "Piano di Qualifica").
